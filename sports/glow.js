@@ -33,7 +33,9 @@
     + '.jg-sweep{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:1}'
     + '.jg-sweep::before{content:"";position:absolute;top:-40%;bottom:-40%;width:38%;left:-45%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.07) 35%,rgba(255,255,255,.2) 50%,rgba(255,255,255,.07) 65%,transparent)}'
     + '.jg-sweep.go::before{animation:jgSweep 1.6s cubic-bezier(.4,0,.2,1) forwards}'
-    + '@keyframes jgSweep{to{left:120%}}'
+    /* 11-28 (smoothness): the sweep slides with transform, which the phone's graphics chip moves on its own. It used to animate
+       `left`, which made the browser lay the card out again on every one of its ~96 frames. Same path: 165% of the card. */
+    + '@keyframes jgSweep{to{transform:translateX(434%) skewX(-18deg)}}'
     /* live cards breathe in their league color (the home page's .lc carry --c) */
     + '@media (prefers-reduced-motion:no-preference){.lc.jg-live{animation:jgLive 2.6s ease-in-out infinite}}'
     + '@keyframes jgLive{0%,100%{box-shadow:var(--sh,0 1px 2px rgba(0,0,0,.2)),0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent)}50%{box-shadow:var(--sh,0 1px 2px rgba(0,0,0,.2)),0 0 0 1px color-mix(in srgb,var(--c) 70%,transparent),0 0 26px -4px color-mix(in srgb,var(--c) 75%,transparent)}}'

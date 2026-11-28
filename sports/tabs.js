@@ -129,13 +129,15 @@
       if (!have[cur.tab]) cur.tab = first0;
       show(cur.tab, false);
     } finally { busy = false; } }
+  /* 11-28 (smoothness): a redraw of the page is handled straight from the observer below (before the paint), so the tab row
+     is there in the first frame instead of arriving after it and shoving the page down. soon() is for hash changes. */
   var q = 0; function soon(){ if (!q) q = setTimeout(function(){ q = 0; apply(); }, 0); }   /* not requestAnimationFrame: it does not run in a background tab */
   D.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('#view .jtab button[data-t]'); if (b) { e.preventDefault(); show(b.dataset.t, true); return; }
     /* a link to a section on this page (the summary tiles, "full list" links): open its tab first */
     var a = e.target.closest && e.target.closest('#view a[href*="#s-"]'); if (a && H.classList.contains('jt-on')) { var id = a.getAttribute('href').split('#').pop(), el = D.getElementById(id);
       if (el) { var hit = blocks().filter(function(x){ return x[0] === el || x[0].contains(el); })[0]; if (hit && hit[1] !== '*' && hit[1] !== cur.tab) show(hit[1], false); } } }, true);
   addEventListener('hashchange', function(){ want = ((location.hash || '').split('#')[2] || ''); soon(); });
-  function start(){ view = D.getElementById('view'); if (!view) return; css(); new MutationObserver(function(ms){ if (busy) return; for (var i = 0; i < ms.length; i++) { var t = ms[i].target; if (t === view || (t.parentElement === view && [].some.call(ms[i].addedNodes, function(n){ return n.nodeType === 1 && (n.matches('.sec, .card') || n.querySelector && n.querySelector('.sec')); }))) { soon(); return; } } }).observe(view, { childList: true, subtree: true });   /* the page itself, or a slot filled in later (box score, analytics) */ apply(); }
+  function start(){ view = D.getElementById('view'); if (!view) return; css(); new MutationObserver(function(ms){ if (busy) return; for (var i = 0; i < ms.length; i++) { var t = ms[i].target; if (t === view || (t.parentElement === view && [].some.call(ms[i].addedNodes, function(n){ return n.nodeType === 1 && (n.matches('.sec, .card') || n.querySelector && n.querySelector('.sec')); }))) { apply(); return; } } }).observe(view, { childList: true, subtree: true });   /* the page itself, or a slot filled in later (box score, analytics) */ apply(); }
   window.JSH_TABS = { apply: apply, show: show };
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start); else start();
 })();

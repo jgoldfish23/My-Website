@@ -82,6 +82,13 @@ html.jsh-xmas :is(.jsh-dock,.btab,.jbl){background:#0c2418!important;border-colo
      - Placeholders: the hubs start with gray shapes in #view while their data loads. This swaps those shapes for ones in the
        shape of the page being opened (a team page, a game, the scoreboard, a player) as soon as the parser reaches #view. -->
 <style>
+/* 11-28 (smoothness): while a hub boots, hold its header at the height it will finish at, so the page under it does not
+   hop when the menus arrive. .nav:not(.navg) = the menu before the app has built its tabs; #asof:empty = the updated-at line
+   before it is filled. Sizes are the finished ones (phone: one pill row; wider: tab row + pill row + the scores strip). */
+header.top .nav:not(.navg){min-height:96px}
+#asof.asof:empty{box-sizing:border-box;min-height:22px}
+@media (min-width:761px){header.top:has(.nav:not(.navg)) #ticker[hidden]{display:block!important;visibility:hidden;height:35px}}
+@media (max-width:760px){header.top .nav:not(.navg){min-height:47px}}
 .jsh-gl{flex:none;display:grid;place-items:center;width:34px;height:30px;margin-left:6px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.08);color:#dfe6f3;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .jsh-gl:hover{background:rgba(255,255,255,.16);color:#fff}
 .jsh-gl:focus-visible{outline:2px solid #7cb6ff;outline-offset:2px}
@@ -405,7 +412,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Stage: the clean team-color gradient behind every CFB, NFL and NBA page (polish/stage.js, published by build.sh as /sports/stage.js) -->
 <script src="/sports/stage.js?v=20261127a" defer></script>
 <!-- Glow: spotlight, tap light, header sweeps, live glow and win confetti on every page (polish/glow.js, published by build.sh as /sports/glow.js) -->
-<script src="/sports/glow.js?v=20261126z" defer></script>
+<script src="/sports/glow.js?v=20261128a" defer></script>
 <!-- Vibe: glowing numbers, live breathe and a declutter pass (arena beams removed 2026-11-24; polish/vibe.js) -->
 <script src="/sports/vibe.js?v=20261124a" defer></script>
 <!-- Touch: the phone tune-up on every page - bigger tap areas, nothing under 11 px, names not cut off (polish/touch.js, published by build.sh as /sports/touch.js) -->
@@ -421,7 +428,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Finish: the refined look - floating bottom menu, press feedback, card depth, steadier type, blocks that ease in as you scroll (polish/finish.js, published by build.sh as /sports/finish.js) -->
 <script src="/sports/finish.js?v=20261127d" defer></script>
 <!-- Team pages in tabs: Overview, Schedule, Stats, Players, More (polish/tabs.js, published by build.sh as /sports/tabs.js, 2026-11-18) -->
-<script src="/sports/tabs.js?v=20261127a" defer></script>
+<script src="/sports/tabs.js?v=20261128a" defer></script>
 <!-- Moments (polish/moments.js, 2026-11-19): win celebrations, upset ribbons, league-best glow, loading bars, chart draw-in and tap tips -->
 <script src="/sports/moments.js?v=20261127a" defer></script>
 <!-- Night (polish/night.js, 2026-11-24): Live night feel + heat motion on Live Center and home; still backdrop, no beams/grids -->
@@ -434,6 +441,8 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <script src="/sports/holiday.js?v=20261127e" defer></script>
 <!-- Search: one search box for every team, player and page across the three hubs (search/search.js, published by build.sh as /sports/search.js) -->
 <script src="/sports/search.js?v=20261028a" defer></script>
+<!-- TV Guide full-screen TV mode (polish/tvfull.js, 2026-11-28): the "TV mode" button on each hub's TV Guide; /cfb/?tvfull=1#/tv opens straight into it -->
+<script src="/sports/tvfull.js?v=20261128a" defer></script>
 <!-- Ask the Hub (the AI analyst, ask/ask.js published as /sports/ask.js) is switched OFF at Jamo's request (2026-10-27, "Hide the AI assistant for now").
      To bring it back, put this tag back in (and bump ?v=): <script src="/sports/ask.js?v=20261027c" defer></script> -->
 <title>CBB · Jamo Sports Hub</title>
@@ -5303,7 +5312,8 @@ function route(){ routeInner(false); applyPageTheme(); renderTicker(); btMark();
 let NAVS = -1;   /* page changes inside the hub this visit: Back steps back through them, else opens the parent page */
 window.addEventListener('hashchange', () => { NAVS++; route(); });
 function asofBar(){ const a = $('#asof'); if (a) a.innerHTML = '<span>Data as of ' + esc(AS_OF) + ' · times ' + tzName() + '</span><span id="livestamp"></span>'; }
-asofBar(); route(); setTimeout(btBuild, 0);
+/* 11-28 (smoothness): the mark goes on before the first paint - it used to arrive with the bar a moment later, so a phone drew the top tab row, then dropped it, and the whole page hopped up */
+document.body.classList.add('has-btab'); asofBar(); route(); setTimeout(btBuild, 0);
 if (LIVE.on) setTimeout(livePoll, 50);
 })();
 </script>
@@ -5519,10 +5529,11 @@ if (LIVE.on) setTimeout(livePoll, 50);
   const btn=s=>{ const b=s.nextElementSibling; return b&&b.classList.contains('fr-more')?b:null; };
   const setOpen=(s,open)=>{ s.classList.toggle('fr-clamp',!open); if(open) s.removeAttribute('title'); else s.title='Tap to read more'; const b=btn(s); if(b){ b.textContent=open?'Less ▴':'More ▾'; b.setAttribute('aria-expanded',String(open)); } };
   const clamp=()=>{ q=0; V.querySelectorAll('.page-head .sub').forEach(s=>{ if(s.dataset.fr) return; s.dataset.fr='1'; if((s.textContent||'').length<120) return; s.classList.add('fr-clamp'); s.title='Tap to read more';
-    requestAnimationFrame(()=>{ if(!s.isConnected||btn(s)||s.scrollHeight<=s.clientHeight+2) return; const b=document.createElement('button'); b.type='button'; b.className='fr-more'; b.textContent='More ▾'; b.setAttribute('aria-expanded','false'); s.after(b); }); }); };
+    /* 11-28 (smoothness): measured and added in the same pass, before the page paints - it used to arrive a frame or two later and push the page down */
+    if(!s.isConnected||btn(s)||s.scrollHeight<=s.clientHeight+2) return; const b=document.createElement('button'); b.type='button'; b.className='fr-more'; b.textContent='More ▾'; b.setAttribute('aria-expanded','false'); s.after(b); }); };
   V.addEventListener('click', e=>{ const t=e.target.closest?e.target:null; if(!t) return; const b=t.closest('.fr-more'); if(b){ const s=b.previousElementSibling; if(s) setOpen(s,s.classList.contains('fr-clamp')); return; }
     const s=t.closest('.page-head .sub.fr-clamp'); if(!s||t.closest('a')) return; setOpen(s,true); });
-  new MutationObserver(()=>{ if(!q) q=setTimeout(clamp,40); }).observe(V,{childList:true,subtree:true}); clamp(); })();
+  new MutationObserver(clamp).observe(V,{childList:true,subtree:true}); clamp(); })();   /* straight from the observer (it runs before the paint), not on a timer */
 /* 2026-11-05 polish (Jamo: "Enhance the design and UX. Polish the app and improve overall"):
    - readable small print: any page text drawn under 11 px (tags, labels, captions; dozens per page) grows to 11 px.
      One pass after each redraw over the text in #view; svg text (chart labels) is left alone.
@@ -5541,7 +5552,9 @@ if (LIVE.on) setTimeout(livePoll, 50);
     while((n=w.nextNode())){ const e=n.parentElement; if(!e||done.has(e)) continue; done.add(e); if(e.closest('svg,.pk-avg,[data-keep-size]')) continue;
       const t=e.textContent.trim(); if(t.length<100&&LOAD.test(t)) e.classList.add('jsh-load');
       const f=parseFloat(getComputedStyle(e).fontSize); if(f>=7&&f<11) e.style.fontSize='11px'; } };
-  new MutationObserver(()=>{ if(!q) q=setTimeout(run,60); }).observe(V,{childList:true,subtree:true}); run(); })();
+  /* 11-28 (smoothness): straight from the observer, which runs before the page paints. On a 60 ms timer the page drew once with the
+     tiny text, then again with it enlarged, and everything under it twitched a few pixels (and again on every redraw). */
+  new MutationObserver(run).observe(V,{childList:true,subtree:true}); run(); })();
 /* fresh:end */
 </script>
 <script type="text/x-jsh-app">

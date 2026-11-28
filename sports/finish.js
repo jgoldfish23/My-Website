@@ -111,4 +111,31 @@
   function xsGo(){ xsAll(); if (window.MutationObserver) new MutationObserver(xsAll).observe(D.body, { childList: true, subtree: true }); }
   if (D.body) xsGo(); else D.addEventListener('DOMContentLoaded', xsGo);
 })();
+/* ---------- pictures (2026-11-28, Jamo: "design, graphics, and smoothness") ----------
+   - a logo or photo eases in the first time it arrives instead of popping onto the page. Nothing is hidden beforehand - the
+     fade is started by the picture's own load event - so a picture can never be left invisible. One already on the phone
+     (a redraw, the next page) is not faded again.
+   - a picture that could not be loaded, after the hub's own fallbacks have had their turn, is hidden instead of showing the
+     browser's broken-picture mark with its caption spilling over the card. It comes back if it later loads.
+   - a team logo in the bottom tabs gets a thin light edge in the dark theme, so a dark logo (the Jazz note, the Ravens)
+     does not sink into the bar. */
+(function(){
+  var D = document, seen = Object.create(null), calm = false;
+  try { calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var s = D.createElement('style'); s.id = 'jsh-img-css';
+  s.textContent = '@keyframes jshImgIn{from{opacity:0}}img.jsh-img-in{animation:jshImgIn .24s ease-out}'
+    + 'img.jsh-img-x{visibility:hidden!important}'
+    + 'html.jsh-dk .bt-i img{filter:grayscale(.6) drop-shadow(0 0 .7px rgba(255,255,255,.9)) drop-shadow(0 0 1.6px rgba(255,255,255,.45))}'
+    + 'html.jsh-dk .bt-i.on img{filter:drop-shadow(0 0 .7px rgba(255,255,255,.9)) drop-shadow(0 0 1.6px rgba(255,255,255,.45))}';
+  (D.head || D.documentElement).appendChild(s);
+  D.addEventListener('load', function(e){ var i = e.target; if (!i || i.nodeName !== 'IMG') return;
+    i.__jshErr = ''; if (i.classList.contains('jsh-img-x')) i.classList.remove('jsh-img-x');
+    var u = i.currentSrc || i.src || ''; if (!u || u.slice(0, 5) === 'data:') return;
+    var now = performance.now(), first = seen[u]; if (!first) seen[u] = now; else if (now - first > 150) return;   /* every copy of a new logo fades together; later ones are just there */
+    if (calm || i.classList.contains('jsh-img-in')) return;
+    try { if (getComputedStyle(i).animationName !== 'none') return; } catch (x) { return; }   /* a picture that already moves keeps its own animation */
+    i.classList.add('jsh-img-in'); setTimeout(function(){ i.classList.remove('jsh-img-in'); }, 420); }, true);   /* on a timer, not animationend: a picture that is not on screen never plays it */
+  D.addEventListener('error', function(e){ var i = e.target; if (!i || i.nodeName !== 'IMG') return; var src = i.getAttribute('src') || ''; if (!src) return; i.__jshErr = src;
+    setTimeout(function(){ if (i.isConnected && i.__jshErr && i.getAttribute('src') === i.__jshErr && i.complete && !i.naturalWidth) i.classList.add('jsh-img-x'); }, 2500); }, true);
+})();
 /* finish:end */

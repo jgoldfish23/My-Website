@@ -424,7 +424,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Fluid: page changes inside view transitions (rows grow into headers, highlights slide, days and weeks slide sideways), swiping between days and weeks, rolling scores (polish/fluid.js, published by build.sh as /sports/fluid.js) -->
 <script src="/sports/fluid.js?v=20261119a" defer></script>
 <!-- Finish: the refined look - floating bottom menu, press feedback, card depth, steadier type, blocks that ease in as you scroll (polish/finish.js, published by build.sh as /sports/finish.js) -->
-<script src="/sports/finish.js?v=20261127d" defer></script>
+<script src="/sports/finish.js?v=20261128a" defer></script>
 <!-- Team pages in tabs: Overview, Schedule, Stats, Players, More (polish/tabs.js, published by build.sh as /sports/tabs.js, 2026-11-18) -->
 <script src="/sports/tabs.js?v=20261128a" defer></script>
 <!-- Moments (polish/moments.js, 2026-11-19): win celebrations, upset ribbons, league-best glow, loading bars, chart draw-in and tap tips -->
@@ -16331,27 +16331,51 @@ function plOffG(team,name){ return plPart()[team+'|'+dkey(name)]||null; }
 let PLPART=null; function plPart(){ if(PLPART) return PLPART; PLPART={}; (loadText('d-part')||'').split('\n').forEach(l=>{ const p=l.split('|'); if(p.length>=4&&p[0]) PLPART[p[0]+'|'+dkey(p[1])]={gp:+p[2], gs:+p[3]}; }); return PLPART; }
 function plAdd(e, cat, L, s){ const map=PL_CATMAP[cat]; if(!map) return; L.forEach((lab,i)=>{ const f=map[lab]; const v=s[i]; if(!f||v==null||v==='') return;
   if(Array.isArray(f)){ const fr=bfrac(v); e[f[0]]=(e[f[0]]||0)+fr[0]; e[f[1]]=(e[f[1]]||0)+fr[1]; } else if(PL_MAXF.has(f)) e[f]=Math.max(e[f]||0,bnum(v)); else e[f]=(e[f]||0)+bnum(v); }); }
-function plData(){ const nBox=Object.keys(BOX).length; if(PLD&&PLD_N===nBox) return PLD; PLD_N=nBox;
-  const P={}, TG={};
-  Object.values(BOX).forEach(b=>{ const gm=GAME_BY_KEY[b.key]; const wk=gm?gm.week:0;
+/* 2026-11-28 (smoothness): this is the heaviest sum on the site - every stat line of every player in ~1,700 box scores - and it
+   used to run in one go the first time a page asked, freezing a phone for about a second (4.5 s on a slow one) when Players was
+   tapped. Same sums, same order, but done in steps: plWork(until) carries on from where it stopped and hands back when the clock
+   passes `until`. plWarm (below) runs it a few milliseconds at a time while the phone is idle after the page has drawn, so the
+   answer is usually ready before it is asked for; plData() finishes whatever is left on the spot. */
+let PLW=null;
+function plWork(until){ const nBox=Object.keys(BOX).length; if(PLD&&PLD_N===nBox) return true;
+  if(!PLW||PLW.n!==nBox) PLW={n:nBox, boxes:Object.values(BOX), i:0, P:{}, TG:{}, ph:1, dk:new Map()};
+  const W=PLW, P=W.P, TG=W.TG, late=()=>until&&performance.now()>until;
+  const dk=n=>{ let v=W.dk.get(n); if(v===undefined){ v=dkey(n); W.dk.set(n,v); } return v; };   /* the same name comes up in a dozen games */
+  while(W.ph===1){ if(W.i>=W.boxes.length){ W.pl=Object.values(P); W.pi=0; W.byG={}; W.ph=2; break; }
+    const b=W.boxes[W.i++]; const gm=GAME_BY_KEY[b.key]; const wk=gm?gm.week:0;
     ['A','H'].forEach(side=>{ const tn=side==='H'?b.home:b.away, on=side==='H'?b.away:b.home; const t=T[tn]; if(!t||(t.level!=='FBS'&&t.level!=='FCS')) return; const my=b.players[side]; if(!my||!Object.keys(my).length) return;
       TG[tn]=(TG[tn]||0)+1;
-      const rows={}; Object.keys(my).forEach(cat=>{ const L=BOXL[cat]||[]; my[cat].forEach(p=>{ const k=tn+'|'+dkey(p.n); const r=rows[k]||(rows[k]={n:p.n,e:{}}); plAdd(r.e,cat,L,p.s); }); });
+      const rows={}; Object.keys(my).forEach(cat=>{ const L=BOXL[cat]||[]; my[cat].forEach(p=>{ const k=tn+'|'+dk(p.n); const r=rows[k]||(rows[k]={n:p.n,e:{}}); plAdd(r.e,cat,L,p.s); }); });
       const tot={tpa:0,trc:0,txr:0,txy:0,txtd:0}; Object.values(rows).forEach(r=>{ tot.tpa+=r.e.pa||0; tot.trc+=r.e.rc||0; tot.txr+=r.e.xr||0; tot.txy+=r.e.xy||0; tot.txtd+=r.e.xtd||0; });
       Object.entries(rows).forEach(([k,r])=>{ const p=P[k]||(P[k]={id:k, n:r.n, t:tn, lvl:t.level, s:{}, wk:[]}); const e=Object.assign(r.e, tot);
-        Object.entries(e).forEach(([f,v])=>{ if(PL_MAXF.has(f)) p.s[f]=Math.max(p.s[f]||0,v); else p.s[f]=(p.s[f]||0)+v; }); p.wk.push(Object.assign({k:wk, o:on}, e)); }); }); });
-  const byG={}, n={};
-  Object.values(P).forEach(p=>{ p.gp=p.wk.length; { const op=plPart()[p.t+'|'+dkey(p.n)]; if(op){ p.gp=Math.max(p.gp, op.gp); p.gs=op.gs; p.gpOff=1; } } p.tg=Math.max(p.gp, TG[p.t]||0); p.wk.sort((a,b)=>a.k-b.k);
-    const dp=plDepthPos(p.t,p.n); p.pos=dp||''; p.g=(dp?PL_POS[dp]:null)||plGuess(p.s,p.gp); if(p.g==='QB'&&(p.s.pa||0)<1&&!dp) p.g=null; if(!p.g||!PL_CFG[p.g]) return;
-    if(!p.pos) p.pos=p.g; p.m={}; p.pc={}; (byG[p.g+'|'+p.lvl]||(byG[p.g+'|'+p.lvl]=[])).push(p); });
-  Object.entries(byG).forEach(([gk,list])=>{ const c=PL_CFG[gk.split('|')[0]]; const keys=[...new Set([].concat(c.std, c.adv||[], c.key, c.radar, c.head, [c.sort]))];
-    list.forEach(p=>{ p.q=!!c.q(p); keys.forEach(k=>{ const v=PL_M[k].f(p.s,p); p.m[k]=(v==null||!isFinite(v))?null:v; }); });
-    const qs=list.filter(p=>p.q); n[gk]=qs.length;
-    keys.forEach(k=>{ const m=PL_M[k], arr=qs.map(p=>p.m[k]).filter(v=>v!=null).sort((a,b)=>a-b);
-      list.forEach(p=>{ const v=p.m[k]; if(v==null||!arr.length){ p.pc[k]=null; return; } let lo=0, hi=arr.length; while(lo<hi){ const md=(lo+hi)>>1; if(arr[md]<v) lo=md+1; else hi=md; } let eq=0; while(lo+eq<arr.length&&arr[lo+eq]===v) eq++; const pr=(lo+eq/2)/arr.length*100; p.pc[k]=Math.round(m.lo?100-pr:pr); }); }); });
-  const byId={}; Object.values(byG).flat().forEach(p=>{ byId[p.id]=p; });
-  const last=Math.max(0,...Object.values(BOX).map(b=>{ const gm=GAME_BY_KEY[b.key]; return gm?gm.week:0; }));
-  return PLD={byG, byId, n, last}; }
+        Object.entries(e).forEach(([f,v])=>{ if(PL_MAXF.has(f)) p.s[f]=Math.max(p.s[f]||0,v); else p.s[f]=(p.s[f]||0)+v; }); p.wk.push(Object.assign({k:wk, o:on}, e)); }); });
+    if(late()) return false; }
+  while(W.ph===2){ if(W.pi>=W.pl.length){ W.gs=Object.entries(W.byG); W.gi=0; W.nq={}; W.ph=3; break; } const byG=W.byG;
+    for(let c=0; c<120&&W.pi<W.pl.length; c++){ const p=W.pl[W.pi++]; p.gp=p.wk.length; { const op=plPart()[p.t+'|'+dk(p.n)]; if(op){ p.gp=Math.max(p.gp, op.gp); p.gs=op.gs; p.gpOff=1; } } p.tg=Math.max(p.gp, TG[p.t]||0); p.wk.sort((a,b)=>a.k-b.k);
+      const dp=plDepthPos(p.t,p.n); p.pos=dp||''; p.g=(dp?PL_POS[dp]:null)||plGuess(p.s,p.gp); if(p.g==='QB'&&(p.s.pa||0)<1&&!dp) p.g=null; if(!p.g||!PL_CFG[p.g]) continue;
+      if(!p.pos) p.pos=p.g; p.m={}; p.pc={}; (byG[p.g+'|'+p.lvl]||(byG[p.g+'|'+p.lvl]=[])).push(p); }
+    if(late()) return false; }
+  while(W.ph===3){ if(W.gi>=W.gs.length){ W.ph=4; break; } const [gk,list]=W.gs[W.gi]; const n=W.nq;   /* one position group: its numbers first, then its percentile ranks a stat at a time */
+    if(!W.keys){ const c=PL_CFG[gk.split('|')[0]]; W.keys=[...new Set([].concat(c.std, c.adv||[], c.key, c.radar, c.head, [c.sort]))];
+      list.forEach(p=>{ p.q=!!c.q(p); W.keys.forEach(k=>{ const v=PL_M[k].f(p.s,p); p.m[k]=(v==null||!isFinite(v))?null:v; }); });
+      W.qs=list.filter(p=>p.q); n[gk]=W.qs.length; W.ki=0; }
+    else if(W.ki<W.keys.length){ const k=W.keys[W.ki++]; const m=PL_M[k], arr=W.qs.map(p=>p.m[k]).filter(v=>v!=null).sort((a,b)=>a-b);
+      list.forEach(p=>{ const v=p.m[k]; if(v==null||!arr.length){ p.pc[k]=null; return; } let lo=0, hi=arr.length; while(lo<hi){ const md=(lo+hi)>>1; if(arr[md]<v) lo=md+1; else hi=md; } let eq=0; while(lo+eq<arr.length&&arr[lo+eq]===v) eq++; const pr=(lo+eq/2)/arr.length*100; p.pc[k]=Math.round(m.lo?100-pr:pr); }); }
+    else { W.keys=null; W.qs=null; W.gi++; }
+    if(late()) return false; }
+  const byId={}; Object.values(W.byG).flat().forEach(p=>{ byId[p.id]=p; });
+  const last=Math.max(0,...W.boxes.map(b=>{ const gm=GAME_BY_KEY[b.key]; return gm?gm.week:0; }));
+  PLD={byG:W.byG, byId, n:W.nq, last}; PLD_N=nBox; PLW=null; return true; }
+function plData(){ plWork(0); return PLD; }
+/* 10 ms of it, then 12 ms off, starting once the page has drawn - short enough to fit inside one frame, so animations keep their
+   pace. It waits while a finger is on the screen or the page is scrolling, and while the tab is hidden. (Idle callbacks were tried
+   first: with snow or a ticker moving there is almost no idle time, and the sum took over 20 s on a slow phone.) */
+(function plWarm(){ let last=0; const ev=['touchstart','touchmove','wheel','scroll','keydown','pointerdown'], mark=()=>{ last=performance.now(); };
+  ev.forEach(t=>addEventListener(t,mark,{passive:true,capture:true}));
+  const go=()=>{ if(document.hidden||performance.now()-last<350){ setTimeout(go,250); return; }
+    let done=true; try{ done=plWork(performance.now()+10); }catch(e){ done=true; }
+    if(!done) setTimeout(go,12); else { ev.forEach(t=>removeEventListener(t,mark,{capture:true})); window.JSH_PL_READY=Math.round(performance.now()); } };
+  setTimeout(go,1500); })();
 const plList=(g,lvl)=>(plData().byG[g+'|'+lvl]||[]);
 function plVal(p,k,per){ const v=p.m[k]; return (per&&PL_M[k].per&&v!=null&&p.gp)?v/p.gp:v; }
 const plHref=p=>'#/player/'+enc(p.t)+'/'+enc(p.n);

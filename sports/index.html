@@ -133,6 +133,8 @@ a.tc.phi-kelly{box-shadow:inset 6px 0 0 #d5dde3,inset 0 1px 0 rgba(255,255,255,.
 .tc-name{font-family:var(--disp);font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.05;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tc-meta{margin-top:3px;font-size:12.5px;color:rgba(255,255,255,.82);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tc-meta b{color:#fff;font-weight:700}
+.tc-meta.tight .tc-mx{display:none}
+:root #teams .tc-meta.tight.tighter{font-size:10px;letter-spacing:-.02em}
 .tc-next{margin-top:auto;padding:11px 12px;border-radius:14px;background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.12)}
 .tc-k{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72)}
 .tc-g{margin-top:4px;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1067,7 +1069,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Fluid: page changes inside view transitions (rows grow into headers, highlights slide, days and weeks slide sideways), swiping between days and weeks, rolling scores (polish/fluid.js, published by build.sh as /sports/fluid.js) -->
 <script src="/sports/fluid.js?v=20261119a" defer></script>
 <!-- Finish: the refined look - floating bottom menu, press feedback, card depth, steadier type, blocks that ease in as you scroll (polish/finish.js, published by build.sh as /sports/finish.js) -->
-<script src="/sports/finish.js?v=20261127d" defer></script>
+<script src="/sports/finish.js?v=20261128a" defer></script>
 <!-- Team pages in tabs: Overview, Schedule, Stats, Players, More (polish/tabs.js, published by build.sh as /sports/tabs.js, 2026-11-18) -->
 <script src="/sports/tabs.js?v=20261128a" defer></script>
 <!-- Moments (polish/moments.js, 2026-11-19): win celebrations, upset ribbons, league-best glow, loading bars, chart draw-in and tap tips -->
@@ -5827,6 +5829,10 @@ const nbaPre = TODAY < (nbaOpener || '9999');
 /* ---------- small pieces ---------- */
 const logoImg = (src, eager) => src ? '<img src="' + src + '" alt=""' + (eager ? '' : ' loading="lazy"') + ' onerror="this.style.visibility=\'hidden\'">' : '<span class="sw" style="background:#64748b"></span>';
 /* the hero and the team cards sit at the top of the page, so their logos load right away; the lists below load as they scroll in */
+/* team card line: if it does not fit, drop its optional piece(s) (.tc-mx) rather than cut it off. Measured right after the cards
+   are written, so it is settled before the page paints; again when the window changes width. */
+function metaFit() { document.querySelectorAll('#teams .tc-meta').forEach(m => { m.classList.remove('tight', 'tighter'); if (!m.clientWidth) return; if (m.scrollWidth > m.clientWidth + 1) m.classList.add('tight'); if (m.scrollWidth > m.clientWidth + 1) m.classList.add('tighter'); }); }
+addEventListener('resize', () => { clearTimeout(metaFit.t); metaFit.t = setTimeout(metaFit, 150); });
 const plate = (src, cls) => '<span class="' + (cls || 'plate') + '">' + logoImg(src, true) + '</span>';
 const teamGames = (sport, t) => O[sport].list().filter(g => g.away === t || g.home === t).map(applyLive).sort((a, b) => (kickMs(a.date, a.time) || 0) - (kickMs(b.date, b.time) || 0));
 const record = (sport, t, gs) => { if (O[sport].recStr && O[sport].recStr(t)) return O[sport].recStr(t); let w = 0, l = 0, tie = 0; gs.forEach(g => { if (!played(g)) return; if (O[sport].recOnly && !O[sport].recOnly(g)) return; const mine = g.home === t ? g.hs : g.as, them = g.home === t ? g.as : g.hs; if (mine > them) w++; else if (mine < them) l++; else tie++; }); return w + '-' + l + (tie ? '-' + tie : ''); };
@@ -5971,7 +5977,10 @@ function teamCard(f, i){ const o = O[f.sport], t = f.team; const gs = teamGames(
   /* front_nba_switch: preseason until a regular-season game is final, whatever the date says */
   const nbaReg = f.sport === 'nba' && NBA.some(x => x.stype === 2 && played(x));
   const preseason = f.sport === 'nba' && !nbaReg;
-  const meta = ((f.sport === 'cfb' || f.sport === 'cbb') && o.nick(t) ? esc(o.nick(t)) + ' · ' : '') + (counted.length ? '<b>' + record(f.sport, t, gs) + '</b>' + (preseason ? ' preseason' : '') : (preseason ? 'Preseason' : nbaReg ? '<b>0-0</b>' : 'No games yet')) + (o.group(t) ? ' · ' + esc(o.group(t)) : '');
+  /* 11-28: the piece in .tc-mx (the nickname; for the NBA, the conference ahead of the division) is dropped when the line would
+     not fit the card - it used to be cut off with dots ("Cougars · 9-2 · Bi…", "3-17 · West · Nort…"). See metaFit(). */
+  const grp = o.group(t) ? esc(o.group(t)) : '', gcut = grp.indexOf(' · ');
+  const meta = ((f.sport === 'cfb' || f.sport === 'cbb') && o.nick(t) ? '<span class="tc-mx">' + esc(o.nick(t)) + ' · </span>' : '') + (counted.length ? '<b>' + record(f.sport, t, gs) + '</b>' + (preseason ? ' preseason' : '') : (preseason ? 'Preseason' : nbaReg ? '<b>0-0</b>' : 'No games yet')) + (grp ? ' · ' + (gcut > 0 ? '<span class="tc-mx">' + grp.slice(0, gcut + 3) + '</span>' + grp.slice(gcut + 3) : grp) : '');
   let nx;
   if (live) { const mine = live.home === t ? live.hs : live.as, them = live.home === t ? live.as : live.hs; nx = '<div class="tc-next"><div class="tc-k"><span class="pill-live">LIVE</span><span>' + esc(liveClock(live)) + '</span></div><div class="tc-sc">' + mine + '<span class="dim">–</span>' + them + '<span class="dim">' + (live.home === t ? 'vs ' : 'at ') + esc(o.name(live.home === t ? live.away : live.home)) + '</span></div></div>'; }
   else if (next) { const opp = next.home === t ? next.away : next.home; const k = kickMs(next.date, next.time); nx = '<div class="tc-next"><div class="tc-k"><span>Next</span><span>' + esc(dayStr(next)) + (timed(next) ? ' · ' + esc(kickStr(next)) : '') + '</span></div><div class="tc-g">' + (next.neutral ? 'vs' : (next.home === t ? 'vs' : 'at')) + ' ' + esc(o.full(opp)) + '</div>' + ((net(next) || lineStr(next, o)) ? '<div class="tc-gx">' + [net(next), lineStr(next, o)].filter(Boolean).map(x => '<span>' + esc(x) + '</span>').join('<i>·</i>') + '</div>' : '') + (timed(next) ? '<div class="tc-cd" data-cd="' + k + '">' + cdHTML(k) + '</div>' : '') + '</div>'; }
@@ -6002,7 +6011,7 @@ function pickCard(p, i){ const s = SPORT[p[0]]; return '<button type="button" cl
 function teamsHTML(){ const cards = FAVS.slice().sort((a, b) => { const x = favSoonKey(a), y = favSoonKey(b); return x === y ? 0 : x < y ? -1 : 1; }).map((f, i) => teamCard(f, i)).filter(Boolean);
   let n = cards.length;
   PICKS.forEach(p => { if (FAVS.some(f => f.sport === p[0])) return; cards.push(pickCard(p, n++)); });
-  $('#teams').innerHTML = cards.join('');
+  $('#teams').innerHTML = cards.join(''); metaFit();
   const open = cards.length > FAVS.length;
   const lead = document.getElementById('yt-lead'); if (lead) lead.hidden = !open;
   /* 11-26: the full-width Change teams button only while a league still needs a team; otherwise it lives in More */
@@ -6260,7 +6269,7 @@ function recapHTML(){ const box = $('#recap'); if (!box) return; const L = recap
         + '<b class="rc-sc">' + (rk ? '<i>#' + rk + '</i> ' : '') + esc(f.sport === 'cfb' ? t : o.name(t)) + ' ' + mine + ', ' + esc(o.name(opp)) + ' ' + them + '</b>'
         + '<span class="rc-meta">' + record(f.sport, t, gs) + (nx ? ' · next: ' + esc(dayStr(nx)) + ' ' + (nx.home === t ? 'vs ' : 'at ') + esc(o.name(nx.home === t ? nx.away : nx.home)) : '') + '</span>'
         + '<span class="rc-pl" data-rc="' + esc(key) + '">' + (RECAP.lines[key] || []).map(s => '<span>' + esc(s) + '</span>').join('') + '</span></span>'
-        + (o.logo(t) ? '<img class="rc-lg" src="' + o.logo(t) + '" alt="" loading="lazy">' : '') + '</a>'; }).join('') + '</div>';
+        + (o.logo(t) ? '<img class="rc-lg" src="' + (f.sport === 'nba' && !lightMode ? '/nba/img/logos/' + t + '-dark.png' : o.logo(t)) + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + o.logo(t) + '\'">' : '') + '</a>'; }).join('') + '</div>';   /* 11-28: the NBA logo drawn for dark backgrounds in the dark theme, like the rookie race below (falls back to the regular one) */
   box.hidden = false; L.forEach(rcLoad); }
 /* live game mode (2026-11-19, Jamo picked "Live game mode"): your teams' games in the next 8 days, saved for the live bar
    (sports-hub/polish/follow.js), which puts each one on screen on every page from 10 minutes before kickoff. The win

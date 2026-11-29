@@ -67,6 +67,13 @@
     + '.gd-now-panel small,.gn-now-panel small{display:block;margin-top:4px;font-size:13px;font-weight:600;letter-spacing:.04em;opacity:.7}'
     /* TV bar */
     + '.jsh-gd-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 4px}'
+    + '.crumb.bb:has(>.jsh-gd-bar){flex-wrap:wrap;gap:8px 10px}'
+    + '.crumb>.jsh-gd-bar.in-crumb.fl{float:right;margin:0 0 6px 10px}.crumb:has(>.jsh-gd-bar.fl)::after{content:"";display:block;clear:both}'
+    + '.crumb>.jsh-gd-bar.in-crumb{flex:none;margin:0 0 0 auto;gap:8px}'
+    + '.crumb>.jsh-gd-bar.in-crumb .jsh-gd-tvbtn{min-height:34px;padding:0 14px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}'
+    + '.crumb>.jsh-gd-bar.in-crumb .jsh-gd-tvbtn::before{content:"";width:15px;height:12px;border:1.8px solid currentColor;border-radius:3px;box-sizing:border-box;flex:none;opacity:.85}'
+    + '.crumb>.jsh-gd-bar.in-crumb .jsh-gd-cycle{margin-left:0}'
+    + 'body.jsh-gd-tv .crumb:has(>.jsh-gd-bar) .bb-t{display:none}'
     + '.jsh-gd-bar .jsh-gd-tvbtn{appearance:none;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;'
     +   'border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}'
     + 'html.jsh-lt .jsh-gd-bar .jsh-gd-tvbtn{border-color:rgba(15,23,42,.2);background:rgba(15,23,42,.06);color:#0f172a}'
@@ -80,6 +87,7 @@
     + 'body.jsh-gd-tv .ticker,body.jsh-gd-tv .btm,body.jsh-gd-tv .fin-wrap,body.jsh-gd-tv #fin-wrap,'
     + 'body.jsh-gd-tv .tabs,body.jsh-gd-tv .subnav,body.jsh-gd-tv nav.tabs{display:none!important}'
     + 'body.jsh-gd-tv.jbl-on{padding-bottom:0!important}'
+    + 'body.jsh-gd-tv :is(#btab,.btab){display:none!important}:root body.jsh-gd-tv.has-btab{padding-bottom:0!important}'   /* 11-29: the phone bottom tabs stayed on screen in TV mode */
     + 'body.jsh-gd-tv main,body.jsh-gd-tv #view{max-width:none;padding:12px 18px 28px;overflow-x:hidden}'
     + 'body.jsh-gd-tv .back,body.jsh-gd-tv .eyebrow,body.jsh-gd-tv .gd-links,body.jsh-gd-tv .gn-links,'
     + 'body.jsh-gd-tv .gd-col,body.jsh-gd-tv .gside,body.jsh-gd-tv .grid.g2,body.jsh-gd-tv .card,'
@@ -161,8 +169,14 @@
         + '<span class="jsh-gd-cycle"><button type="button" data-gd-cycle="prev" aria-label="Previous focus">‹</button>'
         + '<button type="button" data-gd-cycle="pause" aria-label="Pause focus rotation">Pause</button>'
         + '<button type="button" data-gd-cycle="next" aria-label="Next focus">›</button></span>';
+      /* 11-29 (Jamo: "Fix where tv mode is"): the button used to sit on a row of its own between the scoreboard and the
+         status strip, where it looked dropped in. It now rides at the right end of the Back row at the top of the page;
+         the old spot is only the fallback for a page without that row. */
+      var crumb = view.querySelector('.crumb');
       var now = view.querySelector('.gd-now, .gn-now');
-      if (now) now.insertAdjacentElement('beforebegin', bar);
+      if (crumb && crumb.classList.contains('bb')) { bar.classList.add('in-crumb'); crumb.appendChild(bar); }   /* college: Back, the trail, then the button */
+      else if (crumb) { bar.classList.add('in-crumb', 'fl'); crumb.insertBefore(bar, crumb.firstChild); }       /* NBA: the trail is loose text, so the button floats right and the text runs beside it */
+      else if (now) now.insertAdjacentElement('beforebegin', bar);
       else jt.insertAdjacentElement('beforebegin', bar);
     }
     try { if (sessionStorage.getItem(SK) === '1') setTv(true); } catch (e) {}

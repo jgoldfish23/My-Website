@@ -317,4 +317,21 @@
     if (D.body && window.MutationObserver) new MutationObserver(setOn).observe(D.body, { attributes: true, attributeFilter: ['class'] }); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init); else init();
 })();
+/* ---------- live games rest while they are off screen (2026-11-28, Jamo: "smoothness") ----------
+   Every live game carries three endless animations - the dot's pulse, Holo's ping around it and Vibe's glow on the card. On a
+   Saturday with 30+ games in progress that is about a hundred of them running at once, nearly all below the fold, and the
+   scoreboard scrolled at half its frame rate (measured, 4x-slowed phone: 31-34 ms a frame; with them off, 19 ms). This pauses
+   them on any live card or row that is outside the screen (plus a margin, so nothing is seen starting up) and lets them run
+   again when it comes back. Nothing visible changes. Pausing is animation-play-state only: no layout, no repaint of its own. */
+(function(){ var D = document; if (!window.IntersectionObserver || !window.MutationObserver) return;
+  var SEL = '#view .gm.islive,#view .livecard,#view .wcard.holo-live,#view .pw-row.live,.fd a.tc';
+  var s = D.createElement('style'); s.id = 'holo-rest-css';
+  s.textContent = '.holo-rest::after,.holo-rest .livedot,.holo-rest .livedot::after,.holo-rest :is(.sb-live,.pill-live)::after{animation-play-state:paused!important}';
+  (D.head || D.documentElement).appendChild(s);
+  var io = new IntersectionObserver(function(es){ for (var i = 0; i < es.length; i++) es[i].target.classList.toggle('holo-rest', !es[i].isIntersecting); }, { rootMargin: '300px 0px' });
+  var q = 0; function scan(){ q = 0; var l = D.querySelectorAll(SEL); for (var i = 0; i < l.length; i++) io.observe(l[i]); }   /* observing one twice is a no-op */
+  function soon(){ if (!q) q = setTimeout(scan, 200); }
+  function start(){ scan(); new MutationObserver(soon).observe(D.body, { childList: true, subtree: true }); }
+  if (D.body) start(); else D.addEventListener('DOMContentLoaded', start);
+})();
 /* holo:end */

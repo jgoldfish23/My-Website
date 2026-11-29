@@ -587,7 +587,7 @@ button.tc{width:100%;margin:0;font:inherit;text-align:left;cursor:pointer}
 .tc-cell>a.tc{height:100%;min-width:0}
 .teams .tc-cell>a.tc.has-sw{padding-bottom:46px!important}
 .tc-cell .tc-schemes{position:absolute;left:10px;right:10px;bottom:8px;z-index:2;display:flex;flex-wrap:nowrap;align-items:center;gap:0;margin:0}
-.tc-cell .tc-swatch{flex:none;appearance:none;display:inline-grid;place-items:center;width:30px;height:30px;padding:0;margin:0;border:0;border-radius:50%;background:transparent;font-size:0;cursor:pointer}
+.tc-cell .tc-swatch{flex:0 1 30px;min-width:24px;appearance:none;display:inline-grid;place-items:center;width:30px;height:30px;padding:0;margin:0;border:0;border-radius:50%;background:transparent;font-size:0;cursor:pointer}
 .tc-cell .tc-swatch i{width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--sw) 50%,var(--sw2,var(--sw)) 50%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
 .tc-cell .tc-swatch.on i{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55),0 0 0 2px rgba(0,0,0,.45),0 0 0 4px #fff}
 .tc-cell .tc-swatch:hover i{transform:scale(1.12)}
@@ -5780,6 +5780,7 @@ const cardColor = (c, alt) => { let x = hexRgb(c) ? '#' + c.replace('#', '') : '
 const META = JSON.parse(txt('d-meta') || '{}');
 const CFB = []; { const seen = {}; txt('d-cfb').split('\n').forEach(l => { const p = l.split('|'); if (p.length < 14) return; const k = p[1] + '|' + p[2] + '|' + p[3]; const g = {sport:'cfb', week:+p[0], date:p[1], away:p[2], home:p[3], as:p[4] === '' ? null : +p[4], hs:p[5] === '' ? null : +p[5], st:p[6], time:p[7], neutral:p[8] === 'N', spread:p[9] === '' ? null : +p[9], tv:p[13], ar:+p[14] || 0, hr:+p[15] || 0, fcs:p[16] === 'F'}; if (seen[k]) { const o = seen[k]; if (o.spread == null && g.spread != null) o.spread = g.spread; if (!o.ar && g.ar) o.ar = g.ar; if (!o.hr && g.hr) o.hr = g.hr; return; } seen[k] = g; g.id = k; CFB.push(g); }); }
 const CFBLOGO = {}; txt('d-cfblogos').split('\n').forEach(l => { const p = l.split('|'); if (p[1]) CFBLOGO[p[0]] = p[1]; });
+const CFB_HOSTED = new Set(Object.values(CFBLOGO).map(String));   /* school ids the site keeps its own logo for (11-29: college basketball uses them too) */
 const CFBT = {}; txt('d-cfbteams').split('\n').forEach(l => { const p = l.split('|'); if (p[0]) CFBT[p[0]] = {color:p[1], alt:p[2], mascot:p[3], conf:p[4]}; });
 const NFL = txt('d-nfl').split('\n').map(l => l.split('|')).filter(p => p.length >= 12).map(p => ({sport:'nfl', stype:+p[0], week:+p[1], date:p[2], time:p[3], id:p[4], away:p[5], home:p[6], as:p[7] === '' ? null : +p[7], hs:p[8] === '' ? null : +p[8], st:p[9], neutral:p[10] === 'N', tv:p[11], spread:p[12] === '' || p[12] == null ? null : +p[12]}));
 const NFLW = txt('d-nflweeks').split('\n').map(l => l.split('|')).filter(p => p.length >= 6).map(p => ({stype:+p[0], week:+p[1], label:p[2], start:p[4], end:p[5]}));
@@ -5813,7 +5814,7 @@ const O = {
     href: g => '/nfl/#/game/' + g.id, teamHref: ab => '/nfl/#/team/' + encodeURIComponent(ab), list: () => NFL, recOnly: g => g.stype === 2 },
   nba: { name: ab => (NBAT[ab] && NBAT[ab].nick) || ab, full: ab => (NBAT[ab] && NBAT[ab].full) || ab, nick: ab => (NBAT[ab] && NBAT[ab].nick) || '', logo: ab => '/nba/img/logos/' + ab + '.png', color: ab => (NBAT[ab] && NBAT[ab].color) || '#334155', alt: ab => (NBAT[ab] && NBAT[ab].alt) || '', group: ab => NBAT[ab] ? NBAT[ab].conf + ' · ' + NBAT[ab].div : '',
     href: g => '/nba/#/game/' + g.id, teamHref: ab => '/nba/#/team/' + encodeURIComponent(ab), list: () => NBA, recOnly: g => g.stype !== 1 || !NBA.some(x => x.stype === 2 && played(x)) },
-  cbb: { name: id => cbbT(id, 1) || id, full: id => cbbT(id, 2) || id, nick: id => cbbT(id, 3) || '', logo: id => cbbT(id, 0) ? 'https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/' + id + '.png&w=320&h=320' : null, color: id => cbbT(id, 4) || '#334155', alt: id => cbbT(id, 5) || '', group: id => cbbT(id, 6) || '',
+  cbb: { name: id => cbbT(id, 1) || id, full: id => cbbT(id, 2) || id, nick: id => cbbT(id, 3) || '', logo: id => cbbT(id, 0) ? (CFB_HOSTED.has(String(id)) ? '/cfb/img/logos/' + id + '.png' : 'https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/' + id + '.png&w=320&h=320') : null, logo2: id => cbbT(id, 0) ? 'https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/' + id + '.png&w=320&h=320' : null, color: id => cbbT(id, 4) || '#334155', alt: id => cbbT(id, 5) || '', group: id => cbbT(id, 6) || '',
     href: g => '/cbb/#/game/' + g.id, teamHref: id => '/cbb/#/team/' + encodeURIComponent(id), list: () => CBB,
     rank: (n, gs) => { const g = gs.filter(x => !played(x)).concat(gs.slice().reverse())[0]; return g ? (g.home === n ? g.hr : g.ar) : 0; } }
 };
@@ -5846,13 +5847,15 @@ const nbaOpener = NBA.filter(g => g.stype === 2).map(g => g.date).sort()[0];
 const nbaPre = TODAY < (nbaOpener || '9999');
 
 /* ---------- small pieces ---------- */
-const logoImg = (src, eager) => src ? '<img src="' + src + '" alt=""' + (eager ? '' : ' loading="lazy"') + ' onerror="this.style.visibility=\'hidden\'">' : '<span class="sw" style="background:#64748b"></span>';
+/* alt (11-29): a second address to try before giving up - the home card's BYU basketball logo came up blank on a phone when ESPN's
+   image server did not answer, so a school the site already has a football logo for uses that copy first and ESPN's second */
+const logoImg = (src, eager, alt) => src ? '<img src="' + src + '" alt=""' + (eager ? '' : ' loading="lazy"') + (alt && alt !== src ? ' data-alt="' + esc(alt) + '"' : '') + ' onerror="if(this.dataset.alt){var a=this.dataset.alt;this.removeAttribute(\'data-alt\');this.src=a}else this.style.visibility=\'hidden\'">' : '<span class="sw" style="background:#64748b"></span>';
 /* the hero and the team cards sit at the top of the page, so their logos load right away; the lists below load as they scroll in */
 /* team card line: if it does not fit, drop its optional piece(s) (.tc-mx) rather than cut it off. Measured right after the cards
    are written, so it is settled before the page paints; again when the window changes width. */
 function metaFit() { document.querySelectorAll('#teams .tc-meta').forEach(m => { m.classList.remove('tight', 'tighter'); if (!m.clientWidth) return; if (m.scrollWidth > m.clientWidth + 1) m.classList.add('tight'); if (m.scrollWidth > m.clientWidth + 1) m.classList.add('tighter'); }); }
 addEventListener('resize', () => { clearTimeout(metaFit.t); metaFit.t = setTimeout(metaFit, 150); });
-const plate = (src, cls) => '<span class="' + (cls || 'plate') + '">' + logoImg(src, true) + '</span>';
+const plate = (src, cls, alt) => '<span class="' + (cls || 'plate') + '">' + logoImg(src, true, alt) + '</span>';
 const teamGames = (sport, t) => O[sport].list().filter(g => g.away === t || g.home === t).map(applyLive).sort((a, b) => (kickMs(a.date, a.time) || 0) - (kickMs(b.date, b.time) || 0));
 const record = (sport, t, gs) => { if (O[sport].recStr && O[sport].recStr(t)) return O[sport].recStr(t); let w = 0, l = 0, tie = 0; gs.forEach(g => { if (!played(g)) return; if (O[sport].recOnly && !O[sport].recOnly(g)) return; const mine = g.home === t ? g.hs : g.as, them = g.home === t ? g.as : g.hs; if (mine > them) w++; else if (mine < them) l++; else tie++; }); return w + '-' + l + (tie ? '-' + tie : ''); };
 const lineStr = (g, o) => { if (g.spread == null || isNaN(g.spread)) return ''; if (g.spread === 0) return 'pick \'em'; const f = g.spread < 0 ? g.home : g.away; return o.name(f) + ' -' + Math.abs(g.spread); };
@@ -5952,9 +5955,10 @@ const SCHEMES = {
     /* 11-26 (Jamo): white with Mountain Purple type and edge */
     {id:'white', name:'White/Purple', c1:'#ffffff', c2:'#e6e0ee', rail:'#4e008e', cls:'tc-white', sw:'#ffffff', sw2:'#4e008e', wi:'#3a0a6a', wa:'#4e008e'},
     {id:'sky', name:'Sky Blue', c1:'#6caedf', c2:'#4b93cc', rail:'#161616', cls:'tc-light'},
-    {id:'green', name:'Green', c1:'#0c6b45', c2:'#043528', rail:'#f9a01b'},
-    {id:'yellow', name:'Yellow', c1:'#8a5a10', c2:'#3a2204', rail:'#f9a01b'},
-    {id:'navy', name:'Navy', c1:'#002b5c', c2:'#001433', rail:'#f9a01b'}
+    {id:'green', name:'Green', c1:'#0c6b45', c2:'#043528', rail:'#f9a01b'}
+    /* 11-29 (Jamo: "remove the last 2 Jazz card color choices and fix that"): Yellow and Navy are gone - seven dots ran off the
+       end of the card into the next one. A phone that had picked either falls back to Purple (activeScheme). Five is the most a
+       card holds; the dots now also squeeze together on a narrow phone instead of spilling out (.tc-swatch below). */
   ]
 };
 const hexNorm = h => { const m = /^#?([0-9a-f]{6})$/i.exec(h || ''); return m ? '#' + m[1].toLowerCase() : ''; };
@@ -6016,7 +6020,7 @@ function teamCard(f, i){ const o = O[f.sport], t = f.team; const gs = teamGames(
   const sw = schemeHTML(f.sport, t);
   return '<div class="tc-cell"' + (sch.wi ? ' style="--wi:' + sch.wi + ';--wa:' + (sch.wa || sch.wi) + '"' : '') + '><a class="tc rise' + deep + (sw ? ' has-sw' : '') + '" style="--i:' + i + ';--tc:' + c1 + ';--tc2:' + c2 + (sch.rail ? ';--rail:' + sch.rail : '') + '" href="' + o.teamHref(t) + '" aria-label="' + esc(o.full(t)) + ' team page">' + (logo ? '<img class="wm" src="' + logo + '" alt="">' : '')
     + '<div class="tc-top"><span class="tc-sport">' + SPORT[f.sport].icon + esc(SPORT[f.sport].short) + '</span>' + (rk ? '<span class="tc-rank">#' + rk + '</span>' : '') + '</div>'
-    + '<div class="tc-id">' + plate(logo) + '<div style="min-width:0"><div class="tc-name" data-mini="' + esc(f.sport === 'cfb' ? t : o.name(t)) + '">' + esc(f.sport === 'cfb' ? t : f.sport === 'cbb' ? o.name(t) : o.full(t)) + '</div><div class="tc-meta">' + meta + '</div></div></div>'
+    + '<div class="tc-id">' + plate(logo, null, o.logo2 ? o.logo2(t) : '') + '<div style="min-width:0"><div class="tc-name" data-mini="' + esc(f.sport === 'cfb' ? t : o.name(t)) + '">' + esc(f.sport === 'cfb' ? t : f.sport === 'cbb' ? o.name(t) : o.full(t)) + '</div><div class="tc-meta">' + meta + '</div></div></div>'
     + nx + sig + lastLine + '</a>' + sw + '</div>'; }
 /* front_soonest: soonest game first - a live game, then the next kickoff; no game left goes last */
 function favSoonKey(f){ const gs = teamGames(f.sport, f.team); if (gs.some(g => g.live)) return -1; const n = gs.find(g => !played(g) && !g.live && g.st !== 'CANCELED' && g.st !== 'POSTPONED'); if (!n) return Infinity; const k = kickMs(n.date, n.time); return k != null ? k : Date.parse(n.date + 'T12:00:00Z'); }

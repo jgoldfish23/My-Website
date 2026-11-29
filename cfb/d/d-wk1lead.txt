@@ -2464,36 +2464,69 @@
 2026-11-21|Hawai'i|Nevada|Nevada|passingYards|AJ Bianco|QB|8/18, 106 YDS
 2026-11-21|Hawai'i|Nevada|Nevada|rushingYards|Herschel Turner|RB|13 CAR, 73 YDS
 2026-11-21|Hawai'i|Nevada|Nevada|receivingYards|Marshaun Brown|WR|4 REC, 61 YDS
-2026-11-28|Boise State|Colorado State|Boise State|passingYards|Maddux Madsen|QB|16/23, 237 YDS, 1 INT
-2026-11-28|Boise State|Colorado State|Boise State|rushingYards|Dylan Riley|RB|12 CAR, 75 YDS, 2 TD
-2026-11-28|Boise State|Colorado State|Boise State|receivingYards|Rasean Jones|WR|6 REC, 123 YDS
-2026-11-28|Kansas|Oklahoma State|Oklahoma State|passingYards|Drew Mestemaker|QB|11/21, 194 YDS, 1 TD
-2026-11-28|Kansas|Oklahoma State|Kansas|rushingYards|Yasin Willis|RB|17 CAR, 100 YDS, 1 TD
-2026-11-28|Kansas|Oklahoma State|Oklahoma State|receivingYards|Caleb Hawkins|RB|4 REC, 89 YDS, 1 TD
-2026-11-28|San Diego State|Washington State|San Diego State|passingYards|Stone Saunders|QB|2/9, 74 YDS, 1 TD, 1 INT
-2026-11-28|San Diego State|Washington State|Washington State|rushingYards|Julian Dugger|QB|15 CAR, 99 YDS, 1 TD
-2026-11-28|San Diego State|Washington State|San Diego State|receivingYards|Javion Kinnard|RB|1 REC, 66 YDS, 1 TD
-2026-11-28|Tennessee|Vanderbilt|Tennessee|passingYards|George MacIntyre|QB|13/18, 119 YDS, 2 TD
-2026-11-28|Tennessee|Vanderbilt|Tennessee|rushingYards|Javin Gordon|RB|13 CAR, 51 YDS
-2026-11-28|Tennessee|Vanderbilt|Tennessee|receivingYards|Braylon Staley|WR|6 REC, 57 YDS, 1 TD
-2026-11-28|Purdue|Indiana|Indiana|passingYards|Josh Hoover|QB|7/10, 98 YDS
-2026-11-28|Purdue|Indiana|Purdue|rushingYards|Fame Ijeboi|RB|10 CAR, 32 YDS
-2026-11-28|Purdue|Indiana|Purdue|receivingYards|Tra'Mar Harris|WR|3 REC, 49 YDS
-2026-11-28|Auburn|Alabama|Auburn|passingYards|Byrum Brown|QB|3/3, 58 YDS
-2026-11-28|Auburn|Alabama|Alabama|rushingYards|Daniel Hill|RB|4 CAR, 60 YDS
-2026-11-28|Auburn|Alabama|Auburn|receivingYards|DeShawn Spencer|WR|1 REC, 38 YDS
-2026-11-28|Washington|Oregon|Washington|passingYards|Dezmen Roebuck|WR|1/1, 26 YDS
-2026-11-28|Washington|Oregon|Oregon|rushingYards|Brandon Smith|RB|6 CAR, 28 YDS
-2026-11-28|Washington|Oregon|Washington|receivingYards|Chris Lawson|WR|2 REC, 26 YDS
-2026-11-28|Pittsburgh|California|California|passingYards|Jaron-Keawe Sagapolutele|QB|11/12, 78 YDS
-2026-11-28|Pittsburgh|California|Pittsburgh|rushingYards|Ja'Kyrian Turner|RB|8 CAR, 46 YDS
-2026-11-28|Pittsburgh|California|California|receivingYards|Carson Perry-Smith|RB|2 REC, 28 YDS
+2026-11-28|Sacramento State|Hawai'i|Hawai'i|passingYards|Bjorn Jurgensen|QB|23/36, 211 YDS
+2026-11-28|Sacramento State|Hawai'i|Sacramento State|rushingYards|Isaiah Ene|RB|13 CAR, 48 YDS, 1 TD
+2026-11-28|Sacramento State|Hawai'i|Hawai'i|receivingYards|Titan Lacaden|WR|4 REC, 39 YDS
+2026-11-24|Kent State|Eastern Michigan|Kent State|passingYards|Ethan Thanthanavong|QB|16/27, 234 YDS, 1 TD, 2 INT
+2026-11-24|Kent State|Eastern Michigan|Eastern Michigan|rushingYards|Amareon Blue|RB|20 CAR, 137 YDS, 1 TD
+2026-11-24|Kent State|Eastern Michigan|Kent State|receivingYards|Wayne Harris|WR|5 REC, 125 YDS
+2026-11-24|Miami (OH)|Western Michigan|Miami (OH)|passingYards|Drew Bellisari|QB|13/26, 214 YDS, 2 TD
+2026-11-24|Miami (OH)|Western Michigan|Western Michigan|rushingYards|Jalen Buckley|RB|19 CAR, 126 YDS, 2 TD
+2026-11-24|Miami (OH)|Western Michigan|Miami (OH)|receivingYards|Maleek Huggins|WR|4 REC, 77 YDS
+2026-11-26|TCU|Texas Tech|Texas Tech|passingYards|Thomas Castellanos|QB|20/25, 374 YDS, 3 TD
+2026-11-26|TCU|Texas Tech|TCU|rushingYards|Major Everhart|WR|14 CAR, 138 YDS
+2026-11-26|TCU|Texas Tech|Texas Tech|receivingYards|Malcolm Simmons|WR|4 REC, 110 YDS, 1 TD
+2026-11-27|West Virginia|Utah|Utah|passingYards|Devon Dampier|QB|17/21, 393 YDS, 5 TD
+2026-11-27|West Virginia|Utah|West Virginia|rushingYards|Cam Cook|RB|13 CAR, 43 YDS
+2026-11-27|West Virginia|Utah|Utah|receivingYards|Braden Pegan|WR|5 REC, 134 YDS, 2 TD
+2026-11-27|Texas|Texas A&M|Texas A&M|passingYards|Brady Hart|QB|22/35, 201 YDS
+2026-11-27|Texas|Texas A&M|Texas|rushingYards|Michael Terry III|RB|12 CAR, 50 YDS
+2026-11-27|Texas|Texas A&M|Texas A&M|receivingYards|Aaron Gregory|WR|7 REC, 120 YDS
+2026-11-27|Nebraska|Iowa|Iowa|passingYards|Hank Brown|QB|13/18, 173 YDS, 1 TD
+2026-11-27|Nebraska|Iowa|Nebraska|rushingYards|Jamal Rule|RB|18 CAR, 106 YDS, 1 TD
+2026-11-27|Nebraska|Iowa|Nebraska|receivingYards|Luke Lindenmeyer|TE|6 REC, 63 YDS
+2026-11-27|Florida|Florida State|Florida State|passingYards|Ashton Daniels|QB|18/32, 183 YDS, 2 INT
+2026-11-27|Florida|Florida State|Florida|rushingYards|Jadan Baugh|RB|19 CAR, 77 YDS, 1 TD
+2026-11-27|Florida|Florida State|Florida State|receivingYards|Micahi Danzy|WR|2 REC, 75 YDS
+2026-11-27|Mississippi State|Ole Miss|Ole Miss|passingYards|Trinidad Chambliss|QB|23/36, 237 YDS, 2 TD
+2026-11-27|Mississippi State|Ole Miss|Mississippi State|rushingYards|Fluff Bothwell|RB|18 CAR, 129 YDS, 1 TD
+2026-11-27|Mississippi State|Ole Miss|Mississippi State|receivingYards|Marquis Johnson|WR|5 REC, 96 YDS
+2026-11-27|Tulsa|UTSA|UTSA|passingYards|Owen McCown|QB|22/32, 353 YDS, 2 TD, 1 INT
+2026-11-27|Tulsa|UTSA|UTSA|rushingYards|Will Henderson III|RB|16 CAR, 105 YDS
+2026-11-27|Tulsa|UTSA|UTSA|receivingYards|AJ Wilson|WR|4 REC, 153 YDS, 2 TD
+2026-11-27|Buffalo|Akron|Akron|passingYards|Cibastian Broughton|QB|11/24, 192 YDS, 1 TD
+2026-11-27|Buffalo|Akron|Buffalo|rushingYards|Messiah Burch|RB|24 CAR, 130 YDS, 1 TD
+2026-11-27|Buffalo|Akron|Akron|receivingYards|Kyan Mason|WR|4 REC, 95 YDS
+2026-11-27|Toledo|Ohio|Ohio|passingYards|Levi Davis|QB|17/28, 288 YDS, 1 TD, 1 INT
+2026-11-27|Toledo|Ohio|Toledo|rushingYards|CJ Miller|RB|15 CAR, 109 YDS, 2 TD
+2026-11-27|Toledo|Ohio|Ohio|receivingYards|Preston Bowman|WR|8 REC, 150 YDS
+2026-11-27|App State|South Alabama|App State|passingYards|Malachi Singleton|QB|22/28, 240 YDS, 2 INT
+2026-11-27|App State|South Alabama|App State|rushingYards|Jaquari Lewis|RB|25 CAR, 93 YDS, 1 TD
+2026-11-27|App State|South Alabama|App State|receivingYards|Darrin Fugitt|TE|5 REC, 79 YDS
+2026-11-27|Temple|Memphis|Memphis|passingYards|Marcus Stokes|QB|13/19, 260 YDS, 2 TD, 2 INT
+2026-11-27|Temple|Memphis|Memphis|rushingYards|Jaylin Carter|RB|21 CAR, 103 YDS, 2 TD
+2026-11-27|Temple|Memphis|Memphis|receivingYards|Stonka Burnside|WR|5 REC, 117 YDS, 1 TD
+2026-11-27|North Dakota State|San José State|San José State|passingYards|Luke Weaver|QB|26/50, 306 YDS, 2 TD, 3 INT
+2026-11-27|North Dakota State|San José State|North Dakota State|rushingYards|DJ Scott|RB|17 CAR, 86 YDS, 2 TD
+2026-11-27|North Dakota State|San José State|San José State|receivingYards|Carson Clark|WR|13 REC, 137 YDS, 2 TD
+2026-11-27|Air Force|New Mexico|New Mexico|passingYards|Luke Moga|QB|19/26, 248 YDS, 3 TD, 1 INT
+2026-11-27|Air Force|New Mexico|New Mexico|rushingYards|Kiefer Sibley|RB|16 CAR, 115 YDS, 2 TD
+2026-11-27|Air Force|New Mexico|New Mexico|receivingYards|Bailen George|WR|6 REC, 100 YDS, 2 TD
+2026-11-27|Minnesota|Wisconsin|Wisconsin|passingYards|Colton Joseph|QB|12/18, 217 YDS, 1 TD, 2 INT
+2026-11-27|Minnesota|Wisconsin|Wisconsin|rushingYards|Colton Joseph|QB|20 CAR, 101 YDS, 2 TD
+2026-11-27|Minnesota|Wisconsin|Wisconsin|receivingYards|Eugene Hilton Jr.|WR|2 REC, 59 YDS
 2026-11-28|Georgia Tech|Georgia|Georgia|passingYards|Gunner Stockton|QB|20/26, 233 YDS, 4 TD
 2026-11-28|Georgia Tech|Georgia|Georgia Tech|rushingYards|Justice Haynes|RB|14 CAR, 88 YDS
 2026-11-28|Georgia Tech|Georgia|Georgia|receivingYards|Talyn Taylor|WR|4 REC, 66 YDS, 1 TD
 2026-11-28|Notre Dame|Syracuse|Notre Dame|passingYards|CJ Carr|QB|15/23, 269 YDS, 3 TD, 1 INT
 2026-11-28|Notre Dame|Syracuse|Syracuse|rushingYards|Ahmad Miller|RB|22 CAR, 75 YDS, 1 TD
 2026-11-28|Notre Dame|Syracuse|Syracuse|receivingYards|Calvin Russell III|WR|6 REC, 130 YDS
+2026-11-28|Tennessee|Vanderbilt|Vanderbilt|passingYards|Jared Curtis|QB|17/36, 171 YDS
+2026-11-28|Tennessee|Vanderbilt|Tennessee|rushingYards|Javin Gordon|RB|31 CAR, 129 YDS
+2026-11-28|Tennessee|Vanderbilt|Vanderbilt|receivingYards|Junior Sherrill|WR|7 REC, 93 YDS
+2026-11-28|Auburn|Alabama|Alabama|passingYards|Keelon Russell|QB|19/31, 216 YDS, 1 TD, 1 INT
+2026-11-28|Auburn|Alabama|Alabama|rushingYards|Daniel Hill|RB|14 CAR, 141 YDS, 1 TD
+2026-11-28|Auburn|Alabama|Auburn|receivingYards|Keshaun Singleton|WR|2 REC, 83 YDS
 2026-11-28|Boston College|Miami|Miami|passingYards|Darian Mensah|QB|29/40, 431 YDS, 5 TD
 2026-11-28|Boston College|Miami|Boston College|rushingYards|Bo MacCormack III|RB|21 CAR, 69 YDS, 1 TD
 2026-11-28|Boston College|Miami|Miami|receivingYards|Daylyn Upshaw|WR|8 REC, 173 YDS
@@ -2506,9 +2539,21 @@
 2026-11-28|Cincinnati|BYU|BYU|passingYards|Bear Bachmeier|QB|21/28, 332 YDS, 3 TD
 2026-11-28|Cincinnati|BYU|Cincinnati|rushingYards|Cole Tabb|RB|19 CAR, 128 YDS
 2026-11-28|Cincinnati|BYU|BYU|receivingYards|Legend Glasker|WR|8 REC, 161 YDS, 2 TD
+2026-11-28|Washington|Oregon|Washington|passingYards|Demond Williams Jr.|QB|28/39, 270 YDS, 3 TD
+2026-11-28|Washington|Oregon|Oregon|rushingYards|Brandon Smith|RB|21 CAR, 100 YDS, 1 TD
+2026-11-28|Washington|Oregon|Washington|receivingYards|Chris Lawson|WR|7 REC, 147 YDS, 1 TD
+2026-11-28|Purdue|Indiana|Indiana|passingYards|Josh Hoover|QB|17/22, 284 YDS, 3 TD
+2026-11-28|Purdue|Indiana|Purdue|rushingYards|Fame Ijeboi|RB|18 CAR, 99 YDS
+2026-11-28|Purdue|Indiana|Indiana|receivingYards|Charlie Becker|WR|5 REC, 129 YDS, 2 TD
+2026-11-28|Arizona State|Arizona|Arizona State|passingYards|Jake Fette|QB|30/53, 369 YDS, 2 TD
+2026-11-28|Arizona State|Arizona|Arizona State|rushingYards|Cardae Mack|RB|15 CAR, 53 YDS, 1 TD
+2026-11-28|Arizona State|Arizona|Arizona State|receivingYards|Reed Harris|WR|12 REC, 173 YDS, 2 TD
 2026-11-28|Oklahoma|Missouri|Missouri|passingYards|Austin Simmons|QB|19/27, 385 YDS, 3 TD, 2 INT
 2026-11-28|Oklahoma|Missouri|Oklahoma|rushingYards|John Mateer|QB|19 CAR, 59 YDS, 2 TD
 2026-11-28|Oklahoma|Missouri|Missouri|receivingYards|Naeshaun Montgomery|WR|3 REC, 133 YDS, 2 TD
+2026-11-28|Baylor|Houston|Baylor|passingYards|DJ Lagway|QB|20/39, 266 YDS, 1 INT
+2026-11-28|Baylor|Houston|Baylor|rushingYards|Caden Knighten|RB|12 CAR, 133 YDS, 3 TD
+2026-11-28|Baylor|Houston|Baylor|receivingYards|Gavin Freeman|WR|9 REC, 90 YDS
 2026-11-28|Louisville|Kentucky|Louisville|passingYards|Lincoln Kienholz|QB|23/36, 150 YDS, 1 TD
 2026-11-28|Louisville|Kentucky|Kentucky|rushingYards|Mikkel Skinner|TE|19 CAR, 121 YDS, 1 TD
 2026-11-28|Louisville|Kentucky|Kentucky|receivingYards|Kenny Darby|WR|4 REC, 72 YDS
@@ -2605,54 +2650,27 @@
 2026-11-28|Michigan State|Rutgers|Michigan State|passingYards|Kayd Coffman|QB|24/34, 249 YDS, 3 TD, 3 INT
 2026-11-28|Michigan State|Rutgers|Michigan State|rushingYards|Jaziun Patterson|RB|22 CAR, 92 YDS
 2026-11-28|Michigan State|Rutgers|Rutgers|receivingYards|Ben Black III|WR|2 REC, 82 YDS, 1 TD
-2026-11-24|Kent State|Eastern Michigan|Kent State|passingYards|Ethan Thanthanavong|QB|16/27, 234 YDS, 1 TD, 2 INT
-2026-11-24|Kent State|Eastern Michigan|Eastern Michigan|rushingYards|Amareon Blue|RB|20 CAR, 137 YDS, 1 TD
-2026-11-24|Kent State|Eastern Michigan|Kent State|receivingYards|Wayne Harris|WR|5 REC, 125 YDS
-2026-11-24|Miami (OH)|Western Michigan|Miami (OH)|passingYards|Drew Bellisari|QB|13/26, 214 YDS, 2 TD
-2026-11-24|Miami (OH)|Western Michigan|Western Michigan|rushingYards|Jalen Buckley|RB|19 CAR, 126 YDS, 2 TD
-2026-11-24|Miami (OH)|Western Michigan|Miami (OH)|receivingYards|Maleek Huggins|WR|4 REC, 77 YDS
-2026-11-26|TCU|Texas Tech|Texas Tech|passingYards|Thomas Castellanos|QB|20/25, 374 YDS, 3 TD
-2026-11-26|TCU|Texas Tech|TCU|rushingYards|Major Everhart|WR|14 CAR, 138 YDS
-2026-11-26|TCU|Texas Tech|Texas Tech|receivingYards|Malcolm Simmons|WR|4 REC, 110 YDS, 1 TD
-2026-11-27|West Virginia|Utah|Utah|passingYards|Devon Dampier|QB|17/21, 393 YDS, 5 TD
-2026-11-27|West Virginia|Utah|West Virginia|rushingYards|Cam Cook|RB|13 CAR, 43 YDS
-2026-11-27|West Virginia|Utah|Utah|receivingYards|Braden Pegan|WR|5 REC, 134 YDS, 2 TD
-2026-11-27|Texas|Texas A&M|Texas A&M|passingYards|Brady Hart|QB|22/35, 201 YDS
-2026-11-27|Texas|Texas A&M|Texas|rushingYards|Michael Terry III|RB|12 CAR, 50 YDS
-2026-11-27|Texas|Texas A&M|Texas A&M|receivingYards|Aaron Gregory|WR|7 REC, 120 YDS
-2026-11-27|Nebraska|Iowa|Iowa|passingYards|Hank Brown|QB|13/18, 173 YDS, 1 TD
-2026-11-27|Nebraska|Iowa|Nebraska|rushingYards|Jamal Rule|RB|18 CAR, 106 YDS, 1 TD
-2026-11-27|Nebraska|Iowa|Nebraska|receivingYards|Luke Lindenmeyer|TE|6 REC, 63 YDS
-2026-11-27|Florida|Florida State|Florida State|passingYards|Ashton Daniels|QB|18/32, 183 YDS, 2 INT
-2026-11-27|Florida|Florida State|Florida|rushingYards|Jadan Baugh|RB|19 CAR, 77 YDS, 1 TD
-2026-11-27|Florida|Florida State|Florida State|receivingYards|Micahi Danzy|WR|2 REC, 75 YDS
-2026-11-27|Mississippi State|Ole Miss|Ole Miss|passingYards|Trinidad Chambliss|QB|23/36, 237 YDS, 2 TD
-2026-11-27|Mississippi State|Ole Miss|Mississippi State|rushingYards|Fluff Bothwell|RB|18 CAR, 129 YDS, 1 TD
-2026-11-27|Mississippi State|Ole Miss|Mississippi State|receivingYards|Marquis Johnson|WR|5 REC, 96 YDS
-2026-11-27|Tulsa|UTSA|UTSA|passingYards|Owen McCown|QB|22/32, 353 YDS, 2 TD, 1 INT
-2026-11-27|Tulsa|UTSA|UTSA|rushingYards|Will Henderson III|RB|16 CAR, 105 YDS
-2026-11-27|Tulsa|UTSA|UTSA|receivingYards|AJ Wilson|WR|4 REC, 153 YDS, 2 TD
-2026-11-27|Buffalo|Akron|Akron|passingYards|Cibastian Broughton|QB|11/24, 192 YDS, 1 TD
-2026-11-27|Buffalo|Akron|Buffalo|rushingYards|Messiah Burch|RB|24 CAR, 130 YDS, 1 TD
-2026-11-27|Buffalo|Akron|Akron|receivingYards|Kyan Mason|WR|4 REC, 95 YDS
-2026-11-27|Toledo|Ohio|Ohio|passingYards|Levi Davis|QB|17/28, 288 YDS, 1 TD, 1 INT
-2026-11-27|Toledo|Ohio|Toledo|rushingYards|CJ Miller|RB|15 CAR, 109 YDS, 2 TD
-2026-11-27|Toledo|Ohio|Ohio|receivingYards|Preston Bowman|WR|8 REC, 150 YDS
-2026-11-27|App State|South Alabama|App State|passingYards|Malachi Singleton|QB|22/28, 240 YDS, 2 INT
-2026-11-27|App State|South Alabama|App State|rushingYards|Jaquari Lewis|RB|25 CAR, 93 YDS, 1 TD
-2026-11-27|App State|South Alabama|App State|receivingYards|Darrin Fugitt|TE|5 REC, 79 YDS
-2026-11-27|Temple|Memphis|Memphis|passingYards|Marcus Stokes|QB|13/19, 260 YDS, 2 TD, 2 INT
-2026-11-27|Temple|Memphis|Memphis|rushingYards|Jaylin Carter|RB|21 CAR, 103 YDS, 2 TD
-2026-11-27|Temple|Memphis|Memphis|receivingYards|Stonka Burnside|WR|5 REC, 117 YDS, 1 TD
-2026-11-27|North Dakota State|San José State|San José State|passingYards|Luke Weaver|QB|26/50, 306 YDS, 2 TD, 3 INT
-2026-11-27|North Dakota State|San José State|North Dakota State|rushingYards|DJ Scott|RB|17 CAR, 86 YDS, 2 TD
-2026-11-27|North Dakota State|San José State|San José State|receivingYards|Carson Clark|WR|13 REC, 137 YDS, 2 TD
-2026-11-27|Air Force|New Mexico|New Mexico|passingYards|Luke Moga|QB|19/26, 248 YDS, 3 TD, 1 INT
-2026-11-27|Air Force|New Mexico|New Mexico|rushingYards|Kiefer Sibley|RB|16 CAR, 115 YDS, 2 TD
-2026-11-27|Air Force|New Mexico|New Mexico|receivingYards|Bailen George|WR|6 REC, 100 YDS, 2 TD
-2026-11-27|Minnesota|Wisconsin|Wisconsin|passingYards|Colton Joseph|QB|12/18, 217 YDS, 1 TD, 2 INT
-2026-11-27|Minnesota|Wisconsin|Wisconsin|rushingYards|Colton Joseph|QB|20 CAR, 101 YDS, 2 TD
-2026-11-27|Minnesota|Wisconsin|Wisconsin|receivingYards|Eugene Hilton Jr.|WR|2 REC, 59 YDS
+2026-11-28|Boise State|Colorado State|Boise State|passingYards|Maddux Madsen|QB|20/27, 301 YDS, 1 TD, 1 INT
+2026-11-28|Boise State|Colorado State|Boise State|rushingYards|Dylan Riley|RB|18 CAR, 108 YDS, 3 TD
+2026-11-28|Boise State|Colorado State|Boise State|receivingYards|Rasean Jones|WR|7 REC, 136 YDS
+2026-11-28|Kansas|Oklahoma State|Oklahoma State|passingYards|Drew Mestemaker|QB|23/44, 393 YDS, 4 TD
+2026-11-28|Kansas|Oklahoma State|Kansas|rushingYards|Yasin Willis|RB|40 CAR, 216 YDS, 4 TD
+2026-11-28|Kansas|Oklahoma State|Oklahoma State|receivingYards|Wyatt Young|WR|7 REC, 129 YDS, 1 TD
+2026-11-28|San Diego State|Washington State|San Diego State|passingYards|Stone Saunders|QB|7/25, 113 YDS, 1 TD, 1 INT
+2026-11-28|San Diego State|Washington State|Washington State|rushingYards|Julian Dugger|QB|29 CAR, 185 YDS, 1 TD
+2026-11-28|San Diego State|Washington State|San Diego State|receivingYards|Javion Kinnard|RB|1 REC, 66 YDS, 1 TD
+2026-11-28|Pittsburgh|California|California|passingYards|Jaron-Keawe Sagapolutele|QB|31/42, 347 YDS, 2 TD, 2 INT
+2026-11-28|Pittsburgh|California|Pittsburgh|rushingYards|Ja'Kyrian Turner|RB|14 CAR, 73 YDS
+2026-11-28|Pittsburgh|California|California|receivingYards|Chase Hendricks|WR|14 REC, 139 YDS, 1 TD
+2026-11-28|Nevada|UNLV|UNLV|passingYards|Jackson Arnold|QB|15/22, 234 YDS, 2 TD
+2026-11-28|Nevada|UNLV|UNLV|rushingYards|Jackson Arnold|QB|15 CAR, 122 YDS, 1 TD
+2026-11-28|Nevada|UNLV|UNLV|receivingYards|Taeshaun Lyons|WR|5 REC, 123 YDS, 1 TD
+2026-11-28|Texas State|Utah State|Texas State|passingYards|Brad Jackson|QB|27/45, 394 YDS, 3 TD, 1 INT
+2026-11-28|Texas State|Utah State|Texas State|rushingYards|Torrance Burgess Jr.|RB|15 CAR, 57 YDS
+2026-11-28|Texas State|Utah State|Texas State|receivingYards|Beau Sparks|WR|8 REC, 143 YDS, 2 TD
+2026-11-28|Oregon State|Fresno State|Oregon State|passingYards|Maalik Murphy|QB|20/26, 258 YDS, 2 TD
+2026-11-28|Oregon State|Fresno State|Oregon State|rushingYards|Cornell Hatcher Jr.|RB|4 CAR, 68 YDS
+2026-11-28|Oregon State|Fresno State|Oregon State|receivingYards|Jesse Legree|WR|10 REC, 123 YDS, 1 TD
 2026-08-27|Maine|Towson|Towson|passingYards|Andrew Indorf|QB|15/21, 267 YDS, 2 TD, 1 INT
 2026-08-27|Maine|Towson|Towson|rushingYards|Kemarrion Battles|RB|18 CAR, 89 YDS
 2026-08-27|Maine|Towson|Towson|receivingYards|Cleveland Charlton|WR|4 REC, 136 YDS, 1 TD
@@ -4807,9 +4825,9 @@
 2026-11-21|Stetson|San Diego|San Diego|passingYards|Dom Nankil|QB|19/26, 237 YDS, 3 TD
 2026-11-21|Stetson|San Diego|San Diego|rushingYards|Adam Criter|RB|23 CAR, 194 YDS, 3 TD
 2026-11-21|Stetson|San Diego|San Diego|receivingYards|Cole Monach|WR|9 REC, 127 YDS, 3 TD
-2026-11-28|Incarnate Word|Montana|Montana|passingYards|Keali'i Ah Yat|QB|5/9, 80 YDS, 2 TD, 1 INT
-2026-11-28|Incarnate Word|Montana|Montana|rushingYards|Eli Gillman|RB|4 CAR, 7 YDS
-2026-11-28|Incarnate Word|Montana|Montana|receivingYards|Brooks Davis|WR|1 REC, 52 YDS
+2026-11-26|Tuskegee|Alabama State|Alabama State|passingYards|Aaron Frye|QB|16/27, 222 YDS, 1 TD
+2026-11-26|Tuskegee|Alabama State|Alabama State|rushingYards|Jamarie Hostzclaw|RB|8 CAR, 50 YDS
+2026-11-26|Tuskegee|Alabama State|Alabama State|receivingYards|Daionte Hicks|WR|5 REC, 75 YDS
 2026-11-28|Harvard|Monmouth|Monmouth|passingYards|Frankie Weaver|QB|24/48, 228 YDS, 1 TD, 1 INT
 2026-11-28|Harvard|Monmouth|Harvard|rushingYards|Cole Allen|RB|21 CAR, 163 YDS, 1 TD
 2026-11-28|Harvard|Monmouth|Monmouth|receivingYards|Gavin Nelson|WR|8 REC, 106 YDS
@@ -4834,6 +4852,6 @@
 2026-11-28|Long Island University|Northern Arizona|Northern Arizona|passingYards|Ty Pennington|QB|18/23, 294 YDS, 2 TD
 2026-11-28|Long Island University|Northern Arizona|Long Island University|rushingYards|Nathan Gray|RB|12 CAR, 71 YDS
 2026-11-28|Long Island University|Northern Arizona|Northern Arizona|receivingYards|Myseth Currie|WR|4 REC, 131 YDS
-2026-11-26|Tuskegee|Alabama State|Alabama State|passingYards|Aaron Frye|QB|16/27, 222 YDS, 1 TD
-2026-11-26|Tuskegee|Alabama State|Alabama State|rushingYards|Jamarie Hostzclaw|RB|8 CAR, 50 YDS
-2026-11-26|Tuskegee|Alabama State|Alabama State|receivingYards|Daionte Hicks|WR|5 REC, 75 YDS
+2026-11-28|Incarnate Word|Montana|Incarnate Word|passingYards|Emmett Brown|QB|23/51, 494 YDS, 2 TD, 1 INT
+2026-11-28|Incarnate Word|Montana|Incarnate Word|rushingYards|Jayden Hibbler|RB|12 CAR, 136 YDS
+2026-11-28|Incarnate Word|Montana|Incarnate Word|receivingYards|Roy Alexander|WR|8 REC, 194 YDS, 1 TD

@@ -257,7 +257,7 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
     + '.fw-x{flex:none;width:36px;height:36px;margin-right:-6px;border:0;background:transparent;color:#aab4c5;font-size:20px;line-height:1;cursor:pointer;border-radius:10px}'
     + '.fw-x:hover{color:#fff;background:rgba(255,255,255,.08)}'
     /* phones: the logos stand in for the team letters, so a 112-105 game still fits on one line */
-    + '@media (max-width:420px){.fw-k{display:none}.fw-c{font-size:12px}.fw-t.lg .ab{display:none}.fw-t{gap:7px}.fw-p{padding:2px 6px}}'
+    + '@media (max-width:500px){.fw-k{display:none}.fw-c{font-size:12px}.fw-t.lg .ab{display:none}.fw-t{gap:7px}.fw-p{padding:2px 6px}}'   /* 11-29: was 420px - a 440-wide iPhone cut UTAH to a single letter */
     /* the button on game pages */
     + '.fw-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:36px;padding:6px 14px;border-radius:999px;cursor:pointer;'
     + 'font:700 13px/1 Inter,system-ui,sans-serif;color:var(--ink,#e8eef8);background:transparent;border:1px solid color-mix(in srgb,var(--accent,#5b8cff) 50%,var(--line,#2a3448))}'

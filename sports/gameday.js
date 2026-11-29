@@ -68,12 +68,12 @@
     /* TV bar */
     + '.jsh-gd-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 4px}'
     + '.crumb.bb:has(>.jsh-gd-bar){flex-wrap:wrap;gap:8px 10px}'
-    + '.crumb>.jsh-gd-bar.in-crumb.fl{float:right;margin:0 0 6px 10px}.crumb:has(>.jsh-gd-bar.fl)::after{content:"";display:block;clear:both}'
+    + '.crumb.jsh-bb{display:flex;align-items:center;gap:8px 10px}.crumb.jsh-bb .backbtn{flex:none;margin-right:0}.crumb.jsh-bb .bb-t{min-width:0;flex:1;line-height:1.45}'
     + '.crumb>.jsh-gd-bar.in-crumb{flex:none;margin:0 0 0 auto;gap:8px}'
     + '.crumb>.jsh-gd-bar.in-crumb .jsh-gd-tvbtn{min-height:34px;padding:0 14px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}'
     + '.crumb>.jsh-gd-bar.in-crumb .jsh-gd-tvbtn::before{content:"";width:15px;height:12px;border:1.8px solid currentColor;border-radius:3px;box-sizing:border-box;flex:none;opacity:.85}'
     + '.crumb>.jsh-gd-bar.in-crumb .jsh-gd-cycle{margin-left:0}'
-    + 'body.jsh-gd-tv .crumb:has(>.jsh-gd-bar) .bb-t{display:none}'
+    + 'body.jsh-gd-tv .crumb:has(>.jsh-gd-bar) .bb-t{display:none}body.jsh-gd-tv .crumb:has(>.jsh-gd-bar){flex-wrap:nowrap}body.jsh-gd-tv .crumb>.jsh-gd-bar.in-crumb{margin-left:0;flex:1;flex-wrap:nowrap;justify-content:flex-start}body.jsh-gd-tv .crumb>.jsh-gd-bar .jsh-gd-cycle{margin-left:auto}'
     + '.jsh-gd-bar .jsh-gd-tvbtn{appearance:none;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;'
     +   'border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}'
     + 'html.jsh-lt .jsh-gd-bar .jsh-gd-tvbtn{border-color:rgba(15,23,42,.2);background:rgba(15,23,42,.06);color:#0f172a}'
@@ -174,8 +174,12 @@
          the old spot is only the fallback for a page without that row. */
       var crumb = view.querySelector('.crumb');
       var now = view.querySelector('.gd-now, .gn-now');
-      if (crumb && crumb.classList.contains('bb')) { bar.classList.add('in-crumb'); crumb.appendChild(bar); }   /* college: Back, the trail, then the button */
-      else if (crumb) { bar.classList.add('in-crumb', 'fl'); crumb.insertBefore(bar, crumb.firstChild); }       /* NBA: the trail is loose text, so the button floats right and the text runs beside it */
+      if (crumb && !crumb.classList.contains('bb')) {   /* NBA: the trail is loose text - gather it into the same column the college row has */
+        var tr = D.createElement('span'); tr.className = 'bb-t'; Array.prototype.slice.call(crumb.childNodes).forEach(function (n) { if (!(n.nodeType === 1 && n.classList.contains('backbtn'))) tr.appendChild(n); });
+        if (tr.firstChild && tr.firstChild.nodeType === 3) tr.firstChild.nodeValue = tr.firstChild.nodeValue.replace(/^\s*·\s*/, '');
+        var dot = tr.querySelector('.dim'); if (dot && /^\s*·\s*$/.test(dot.textContent) && dot === tr.firstElementChild && !tr.firstChild.nodeValue) dot.remove();
+        crumb.classList.add('bb', 'jsh-bb'); crumb.appendChild(tr); }
+      if (crumb) { bar.classList.add('in-crumb'); crumb.appendChild(bar); }
       else if (now) now.insertAdjacentElement('beforebegin', bar);
       else jt.insertAdjacentElement('beforebegin', bar);
     }

@@ -704,6 +704,9 @@ a.tc.phi-kelly:hover{box-shadow:inset 6px 0 0 #d5dde3,0 26px 50px -24px rgba(0,0
   else if (m === 11 && d === tg) kind = 'thanks';
   else if ((m === 11 && d > tg) || (m === 12 && d <= 26)) kind = 'xmas';
   if (!kind) return;
+  /* 11-29 (Jamo: "Have the Christmas theme be optional"): the tree button in the top bar turns it off and on (localStorage jsh-xmas - a key of its own, because the hubs rewrite jsh-shared from their settings).
+     The season is noted either way, so the button shows; ?hol=xmas still forces a look at it. */
+  if (kind === 'xmas') { document.documentElement.dataset.jshSeason = 'xmas'; var off = false; try { off = localStorage.getItem('jsh-xmas') === 'off'; } catch (e) {} if (off && !q) return; }
   document.documentElement.classList.add(kind === 'thanks' ? 'jsh-thanks' : 'jsh-xmas');
   document.documentElement.dataset.jshHol = kind;
 })();
@@ -712,12 +715,12 @@ a.tc.phi-kelly:hover{box-shadow:inset 6px 0 0 #d5dde3,0 26px 50px -24px rgba(0,0
 /* Painted with the page, not only after holiday.js. A phone should see the field, the bar, and the bottom chrome. */
 html.jsh-thanks,html.jsh-thanks body,html.jsh-thanks body::before{background:radial-gradient(90% 46% at 50% -10%,rgba(240,170,60,.55),transparent 58%),linear-gradient(180deg,#4a2a12,#24160c 46%,#140e09)!important;background-color:#140e09!important}
 html.jsh-thanks.light,html.jsh-thanks.light body,html.jsh-thanks.light body::before,html.jsh-thanks[data-theme="light"],html.jsh-thanks[data-theme="light"] body,html.jsh-thanks[data-theme="light"] body::before{background:linear-gradient(180deg,#f8e6c8,#f3d7ae 50%,#edd0b0)!important;background-color:#f6e4c4!important}
-html.jsh-xmas,html.jsh-xmas body,html.jsh-xmas body::before{background:radial-gradient(70% 42% at 0% -8%,rgba(36,150,90,.55),transparent 60%),radial-gradient(60% 40% at 100% 0%,rgba(176,28,48,.5),transparent 62%),linear-gradient(180deg,#0d3d2a,#07140f 50%,#1a0c10)!important;background-color:#071410!important}
+html.jsh-xmas,html.jsh-xmas body,html.jsh-xmas body::before{background:radial-gradient(70% 40% at 0% -10%,rgba(28,118,72,.36),transparent 60%),radial-gradient(60% 38% at 100% -4%,rgba(150,24,42,.3),transparent 62%),linear-gradient(180deg,#07251a,#040b08 46%,#0e0709)!important;background-color:#040b08!important}
 html.jsh-xmas.light,html.jsh-xmas.light body,html.jsh-xmas.light body::before,html.jsh-xmas[data-theme="light"],html.jsh-xmas[data-theme="light"] body,html.jsh-xmas[data-theme="light"] body::before{background:linear-gradient(180deg,#e5f6ee,#f7e8ea 55%,#e7f3ec)!important;background-color:#e7f3ec!important}
 html.jsh-thanks .jsh{background:#2a160c!important}
-html.jsh-xmas .jsh{background:#071a12!important}
+html.jsh-xmas .jsh{background:#05130d!important}
 html.jsh-thanks :is(.jsh-dock,.btab,.jbl){background:#2a160c!important;border-color:rgba(240,186,96,.55)!important;color:#f6e2b8}
-html.jsh-xmas :is(.jsh-dock,.btab,.jbl){background:#0c2418!important;border-color:rgba(220,64,78,.5)!important;color:#e7f6ee}
+html.jsh-xmas :is(.jsh-dock,.btab,.jbl){background:#081b12!important;border-color:rgba(232,190,96,.42)!important;color:#e7f6ee}
 </style>
 <!-- Glance mode and page-shaped placeholders (2026-11-19, Jamo picked "Compact glance mode" and "Smoother loading").
      - Glance: the switch next to light/dark (.jsh-gl) tightens spacing, trims subtitles and shrinks big numbers so more fits
@@ -849,6 +852,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .jsh-th:focus-visible{outline:2px solid #7cb6ff;outline-offset:2px}
 .jsh-th svg{width:17px;height:17px}
 .jsh-th .mn,.jsh-th.lt .sn{display:none}
+/* the Christmas switch (11-29): shown only in the season; lit when the theme is on */
+.jsh-xm{flex:none;display:grid;place-items:center;width:34px;height:30px;margin-left:6px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.08);color:#aab6c8;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.jsh-xm[hidden]{display:none}
+.jsh-xm:hover{background:rgba(255,255,255,.16);color:#fff}
+.jsh-xm:focus-visible{outline:2px solid #7cb6ff;outline-offset:2px}
+.jsh-xm svg{width:17px;height:17px}
+.jsh-xm.on{background:rgba(46,160,98,.26);color:#8cf0b4;box-shadow:inset 0 0 0 1px rgba(240,200,96,.5)}
+.jsh-xm .st{fill:#aab6c8}.jsh-xm.on .st{fill:#ffd166}
+@media (max-width:560px){.jsh-xm{margin-left:2px;width:30px}}
 .jsh-th.lt .mn{display:block}
 @media (min-width:1100px){.jsh-th{margin-left:auto}.jsh .jsh-th~.jsh-sb{margin-left:6px}}
 @media (max-width:560px){.jsh-th{margin-left:2px}.jsh .jsh-th~.jsh-sb{margin-left:2px}.jsh .jsh-nav a:not(.on){padding:0 5px}}   /* room for the switch: the league icons sit a little closer */
@@ -923,6 +935,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
   </nav>
   <button type="button" class="jsh-gl" title="Glance mode: fit more on the screen" aria-label="Glance mode: fit more on the screen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg></button>
   <button type="button" class="jsh-th" title="Switch between light and dark" aria-label="Switch between light and dark"><svg class="sn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="mn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
+  <button type="button" class="jsh-xm" hidden aria-pressed="false" title="Christmas theme" aria-label="Christmas theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.6 8.2 9.6h2L6.6 14.4h2.6L5 19.4h14l-4.2-5h2.6l-3.600-4.800h2Z"/><path d="M12 19.4V22"/><path class="st" stroke="none" d="M12 1.200l.9 1.900 2.100.2-1.600 1.400.5 2-1.900-1.100-1.900 1.100.5-2L9 3.300l2.100-.2Z"/></svg></button>
 </div>
 <script>
 /* Jamo Sports Hub: light/dark and the time zone follow you between CFB, NFL and NBA (each keeps its own favourite team).
@@ -954,6 +967,15 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
     if (window.__jshThemeAck !== t) { try { var k = hub + '-settings', o = JSON.parse(localStorage.getItem(k) || '{}') || {}; o.theme = t; localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} R.dataset.theme = t; }
     paint(); });
   paint(); addEventListener('load', paint); setTimeout(paint, 1200);
+})();
+/* the Christmas switch (2026-11-29, Jamo: "Have the Christmas theme be optional. Just add it as optional theme change"). In the
+   season the tree button sits beside the light/dark switch; a tap saves the choice (localStorage jsh-xmas, read by every page before
+   it paints) and reloads the page with the theme off or on. It is on until turned off. Light and dark both have a Christmas look. */
+(function(){ var b = document.querySelector('.jsh-xm'), R = document.documentElement; if (!b || R.dataset.jshSeason !== 'xmas') return;
+  var on = R.classList.contains('jsh-xmas'), s = on ? 'Christmas theme is on. Tap to turn it off' : 'Christmas theme is off. Tap to turn it on';
+  b.hidden = false; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.title = s; b.setAttribute('aria-label', s);
+  b.addEventListener('click', function(){ try { localStorage.setItem('jsh-xmas', on ? 'off' : 'on'); } catch (e) {}
+    var u = location.href.replace(/([?&])hol=[^&#]*&?/, '$1').replace(/[?&](?=#|$)/, ''); if (u !== location.href) location.replace(u); else location.reload(); });
 })();
 /* phones (2026-10-21): tuck the hub's sticky header (sub-tabs + scores strip) away on scroll down, bring it back on scroll up */
 (function(){ var last = 0, h = null, mq = window.matchMedia('(max-width:760px), (max-height:560px)');
@@ -1081,7 +1103,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Shell (polish/shell.js, 2026-11-24): phone dock, home-screen splash, night game pages -->
 <script src="/sports/shell.js?v=20261126h" defer></script>
 <!-- Holiday (polish/holiday.js, 2026-11-26): Thanksgiving for the day, then Christmas through December 26 -->
-<script src="/sports/holiday.js?v=20261127e" defer></script>
+<script src="/sports/holiday.js?v=20261129a" defer></script>
 <!-- Search: one search box for every team, player and page across the three hubs (search/search.js, published by build.sh as /sports/search.js) -->
 <script src="/sports/search.js?v=20261028a" defer></script>
 <!-- TV Guide full-screen TV mode (polish/tvfull.js, 2026-11-28): the "TV mode" button on each hub's TV Guide; /cfb/?tvfull=1#/tv opens straight into it -->

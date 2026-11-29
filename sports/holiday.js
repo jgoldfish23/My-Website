@@ -49,6 +49,11 @@
   }
 
   var kind = which(today());
+  /* 11-29 (Jamo: "Have the Christmas theme be optional"): the tree button in the top bar (hubbar.html) saves localStorage jsh-xmas;
+     'off' leaves the hub in its normal look for the season. ?hol=xmas still forces a look at it. */
+  if (kind === 'xmas') { var forced = false, off = false; try { forced = !!new URLSearchParams(location.search).get('hol'); } catch (e) {}
+    try { off = localStorage.getItem('jsh-xmas') === 'off'; } catch (e) {}
+    if (off && !forced) kind = ''; }
   if (!kind) return;
 
   H.classList.add(kind === 'thanks' ? 'jsh-thanks' : 'jsh-xmas');
@@ -58,12 +63,14 @@
      !important so the holiday field covers the phone, the home page, Live, and every hub. */
   var fieldT = 'radial-gradient(90% 46% at 50% -10%,rgba(240,170,60,.55),transparent 58%),radial-gradient(48% 36% at 100% 100%,rgba(150,48,16,.5),transparent 70%),radial-gradient(42% 32% at 0% 100%,rgba(110,42,12,.4),transparent 70%),linear-gradient(180deg,#4a2a12 0%,#24160c 46%,#140e09 100%)';
   var fieldTl = 'radial-gradient(90% 46% at 50% -8%,rgba(214,140,46,.45),transparent 60%),radial-gradient(50% 40% at 100% 100%,rgba(180,84,32,.22),transparent 70%),linear-gradient(180deg,#f8e6c8 0%,#f3d7ae 48%,#edd0b0 100%)';
-  var fieldX = 'radial-gradient(70% 42% at 0% -8%,rgba(36,150,90,.55),transparent 60%),radial-gradient(60% 40% at 100% 0%,rgba(176,28,48,.5),transparent 62%),radial-gradient(50% 32% at 50% 110%,rgba(212,168,64,.28),transparent 70%),linear-gradient(180deg,#0d3d2a 0%,#07140f 48%,#1a0c10 100%)';
+  /* 11-29 (Jamo: "Have dark mode Christmas mode be a little bit of a darker background"): a deeper evergreen-to-black, with the
+     green and red glows at about two thirds of what they were, so the cards and scores sit on something close to night */
+  var fieldX = 'radial-gradient(70% 40% at 0% -10%,rgba(28,118,72,.36),transparent 60%),radial-gradient(60% 38% at 100% -4%,rgba(150,24,42,.3),transparent 62%),radial-gradient(50% 30% at 50% 112%,rgba(200,160,64,.14),transparent 70%),linear-gradient(180deg,#07251a 0%,#040b08 46%,#0e0709 100%)';
   var fieldXl = 'radial-gradient(70% 42% at 0% -8%,rgba(22,130,78,.28),transparent 62%),radial-gradient(56% 36% at 100% 0%,rgba(176,32,48,.16),transparent 64%),linear-gradient(180deg,#e5f6ee 0%,#f7e8ea 55%,#e7f3ec 100%)';
   var css = ''
     + 'html.jsh-thanks,html.jsh-thanks body{background:' + fieldT + '!important;background-color:#140e09!important}'
     + 'html.jsh-thanks.light,html.jsh-thanks.light body,html.jsh-thanks[data-theme="light"],html.jsh-thanks[data-theme="light"] body{background:' + fieldTl + '!important;background-color:#f6e4c4!important}'
-    + 'html.jsh-xmas,html.jsh-xmas body{background:' + fieldX + '!important;background-color:#071410!important}'
+    + 'html.jsh-xmas,html.jsh-xmas body{background:' + fieldX + '!important;background-color:#040b08!important}'
     + 'html.jsh-xmas.light,html.jsh-xmas.light body,html.jsh-xmas[data-theme="light"],html.jsh-xmas[data-theme="light"] body{background:' + fieldXl + '!important;background-color:#e7f3ec!important}'
     + 'html.jsh-thanks body::before,html.jsh-thanks.jsh-night body::before,html.jsh-thanks.jsh-home-night body::before,html.jsh-thanks.jsh-stg body::before{background:' + fieldT + '!important;opacity:1!important}'
     + 'html.jsh-thanks.light body::before,html.jsh-thanks[data-theme="light"] body::before{background:' + fieldTl + '!important}'
@@ -76,11 +83,11 @@
     + 'html.jsh-xmas.light .jsh-hol-wash,html.jsh-xmas[data-theme="light"] .jsh-hol-wash{background:' + fieldXl + '}'
     + '.jsh-hol-frame{position:fixed;inset:0;z-index:45;pointer-events:none}'
     + 'html.jsh-thanks .jsh-hol-frame{box-shadow:inset 0 0 120px rgba(180,80,16,.18)}'
-    + 'html.jsh-xmas .jsh-hol-frame{box-shadow:inset 0 0 80px rgba(20,80,48,.22)}'
+    + 'html.jsh-xmas .jsh-hol-frame{box-shadow:inset 0 0 90px rgba(6,30,18,.34)}html.jsh-xmas:is(.light,[data-theme="light"]) .jsh-hol-frame{box-shadow:inset 0 0 80px rgba(20,80,48,.14)}'
     + 'html.jsh-thanks .jsh,html.jsh-xmas .jsh{position:sticky;top:0;z-index:80}'
     + 'html.jsh-thanks .jsh{background:#2a160c!important;background-image:linear-gradient(180deg,#8a3e10,#2a160c 72%,rgba(74,42,18,0))!important;border-bottom-color:transparent!important;box-shadow:none!important}'
     + 'html.jsh-thanks .jsh-brand b{background:linear-gradient(90deg,#ffe08a,#f0a040);-webkit-background-clip:text;background-clip:text;color:transparent}'
-    + 'html.jsh-xmas .jsh{background:#071a12!important;background-image:linear-gradient(90deg,#0e6a40,#071a12 40%,#071a12 62%,#6e1824)!important;border-bottom-color:rgba(240,196,96,.4)!important}'
+    + 'html.jsh-xmas .jsh{background:#05130d!important;background-image:linear-gradient(90deg,#0a5031,#05130d 40%,#05130d 62%,#571320)!important;border-bottom-color:rgba(240,196,96,.4)!important}'
     + 'html.jsh-xmas .jsh-brand b{background:linear-gradient(90deg,#8cf0b4,#f0d060);-webkit-background-clip:text;background-clip:text;color:transparent}'
     + '.jsh-hol{position:relative;z-index:1;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:10px;min-height:0;padding:8px 16px 9px;font-family:"Inter Tight","Inter",system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1.2;text-align:center}'
     + 'html.jsh-thanks .jsh-hol{flex-direction:column;position:relative;top:auto;color:#fff6e4;background:none;border-bottom:0;padding:2px 8px 0;gap:0}'
@@ -107,7 +114,7 @@
     + 'html.jsh-thanks.light .jsh-hol .gd,html.jsh-thanks[data-theme="light"] .jsh-hol .gd,html.jsh-xmas.light .jsh-hol .gd,html.jsh-xmas[data-theme="light"] .jsh-hol .gd{fill:#7a3e0c}'
     + 'html.jsh-thanks.light .jsh-hol .w,html.jsh-thanks[data-theme="light"] .jsh-hol .w,html.jsh-xmas.light .jsh-hol .w,html.jsh-xmas[data-theme="light"] .jsh-hol .w{stroke:#3a2412}'
     + 'html.jsh-thanks:not(.light):not([data-theme="light"]) :is(header.top,.top:not(.sec)){background:#3a2212!important;color:#f8e7c4;border-bottom-color:rgba(240,186,96,.45)!important}'
-    + 'html.jsh-xmas:not(.light):not([data-theme="light"]) :is(header.top,.top:not(.sec)){background:#0c2e22!important;color:#e7f6ee;border-bottom-color:rgba(240,196,96,.35)!important}'
+    + 'html.jsh-xmas:not(.light):not([data-theme="light"]) :is(header.top,.top:not(.sec)){background:#061a12!important;color:#e7f6ee;border-bottom-color:rgba(240,196,96,.3)!important}'
     + 'html.jsh-thanks.light :is(header.top,.top:not(.sec)),html.jsh-thanks[data-theme="light"] :is(header.top,.top:not(.sec)){background:#f6e0bc!important;color:#3a2412;border-bottom-color:rgba(140,70,20,.35)!important}'
     + 'html.jsh-xmas.light :is(header.top,.top:not(.sec)),html.jsh-xmas[data-theme="light"] :is(header.top,.top:not(.sec)){background:#e5f4ec!important;color:#0c3a28;border-bottom-color:rgba(140,32,48,.3)!important}'
     + 'html.jsh-thanks .yt{position:relative;margin-top:2px}'
@@ -123,7 +130,7 @@
     + 'html.jsh-thanks.light .yt-menu,html.jsh-thanks[data-theme="light"] .yt-menu{background:#fffaf2!important;border:1px solid rgba(140,70,20,.45)!important;box-shadow:0 18px 40px -16px rgba(58,36,18,.45)!important;z-index:80}'
     + 'html.jsh-thanks.light .yt-menu a,html.jsh-thanks.light .yt-menu button,html.jsh-thanks[data-theme="light"] .yt-menu a,html.jsh-thanks[data-theme="light"] .yt-menu button{color:#3a2412}'
     + 'html.jsh-thanks :is(.jsh-dock,.btab,.jbl){background:#2a160c!important;border-color:rgba(240,186,96,.55)!important;color:#f6e2b8}'
-    + 'html.jsh-xmas :is(.jsh-dock,.btab,.jbl){background:#0c2418!important;border-color:rgba(220,64,78,.5)!important;color:#e7f6ee}'
+    + 'html.jsh-xmas :is(.jsh-dock,.btab,.jbl){background:#081b12!important;border-color:rgba(232,190,96,.42)!important;color:#e7f6ee}'
     + 'html.jsh-thanks.light :is(.jsh-dock,.btab,.jbl),html.jsh-thanks[data-theme="light"] :is(.jsh-dock,.btab,.jbl){background:#f8e8cc!important;color:#3a2412;border-color:rgba(140,70,20,.35)!important}'
     + 'html.jsh-xmas.light :is(.jsh-dock,.btab,.jbl),html.jsh-xmas[data-theme="light"] :is(.jsh-dock,.btab,.jbl){background:#e7f6ee!important;color:#0c3a28;border-color:rgba(140,32,48,.35)!important}'
     + 'body.boardmode .jsh-hol,body.boardmode .jsh-hol-frame{display:none}'
@@ -162,6 +169,24 @@
     + 'html.jsh-xmas.light .jsh-xmas-trees .tr,html.jsh-xmas[data-theme="light"] .jsh-xmas-trees .tr{fill:#1f6b46}html.jsh-xmas.light .jsh-xmas-trees .tr2,html.jsh-xmas[data-theme="light"] .jsh-xmas-trees .tr2{fill:#2f8a5c}'
     + 'html.jsh-xmas.light .jsh-xmas-trees .gr,html.jsh-xmas[data-theme="light"] .jsh-xmas-trees .gr{fill:#fff}'
     + '@media (prefers-reduced-motion:reduce){.jsh-xmas-trees .tw{animation:none}}'
+    /* ---------- 11-29 round 3 (Jamo: "enhance the Christmas design and make it more Christmas. Have it blended well") ----------
+       - the band under the top bar fades into the page instead of ending on a hard edge
+       - on the league pages in dark mode the cards take a faint evergreen tint and the card glass a green-black, so the content
+         sits in the scene rather than on gray panels over it (not on the TV Guide or the big board, which have their own look)
+       - section headings get a candy-cane mark and a gold-to-green rule; holly sits either side of the one-line band on the
+         league pages (snow on the bottom tabs was tried and looked like a glitch above the rounded bar - left out)
+       - a wreath with berries rings the team logo on team pages */
+    + '.jsh-xmas-h{position:relative;z-index:2;flex:none;width:24px;height:16px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}.jsh-xmas-h.m{transform:scaleX(-1)}'
+    + '@media (max-width:360px){.jsh-xmas-h{display:none}}'
+    + 'html.jsh-xmas .jsh-hol{background:none!important;isolation:isolate}'
+    + 'html.jsh-xmas .jsh-hol::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-16px;z-index:0;pointer-events:none;background:linear-gradient(90deg,#0a4a2e,#0b3323 38%,#4e111b 70%,#7c1826);-webkit-mask-image:linear-gradient(180deg,#000 68%,transparent);mask-image:linear-gradient(180deg,#000 68%,transparent)}'
+    + 'html.jsh-xmas.jsh-dk body:not(.tvmode):not(.boardmode) :is(#view,.asof){--surface:#0e1512;--surface-2:#141d19;--surface-3:#1e2923;--line:#28332c;--line-2:#212b26}'
+    + 'html.jsh-xmas.jsh-dk.vibe-on body:not(.tvmode):not(.boardmode) #view :is(.card,.tile,.wcard,.gm){background-color:rgba(5,15,11,.56)}'
+    + 'html.jsh-xmas :is(#view,.fd,#fd,.lv) .sec h2::before{width:5px;border-radius:3px;background:repeating-linear-gradient(135deg,#e63946 0 3px,#fff 3px 6px)!important;box-shadow:0 0 0 .5px rgba(0,0,0,.25)}'
+    + 'html.jsh-xmas :is(#view,.fd,#fd,.lv) .sec::after{background:linear-gradient(90deg,rgba(240,200,96,.75),rgba(46,160,98,.4) 42%,transparent 88%)!important}'
+    + 'html.jsh-xmas #view .thead .mono.logo::after{content:"";position:absolute;inset:-10px;border-radius:50%;pointer-events:none;z-index:1;'
+    +   'background:radial-gradient(circle at 50% 4.5%,#ff4d5e 0 3px,transparent 3.6px),radial-gradient(circle at 87.5% 31%,#e63946 0 2.6px,transparent 3.200px),radial-gradient(circle at 12.5% 31%,#e63946 0 2.6px,transparent 3.200px),radial-gradient(circle at 44% 95.5%,#ff4d5e 0 2.8px,transparent 3.400px),radial-gradient(circle at 56% 95.5%,#e63946 0 2.8px,transparent 3.400px),repeating-conic-gradient(from 3deg,#0a4429 0deg,#1f9458 5deg,#0d5433 9deg,#0a4429 12deg);'
+    +   '-webkit-mask-image:radial-gradient(closest-side,transparent 74%,#000 77%,#000 96%,transparent 100%);mask-image:radial-gradient(closest-side,transparent 74%,#000 77%,#000 96%,transparent 100%);filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}'
     + 'body:is(.boardmode,.tvmode,.livetv) .jsh-cap{display:none}'
     + 'body.boardmode :is(.jsh-snow,.jsh-hat),body.livetv .jsh-snow{display:none}'
     + '@media print{.jsh-hol,.jsh-hol-wash,.jsh-hol-frame,.jsh-snow,.jsh-hat{display:none}}';
@@ -236,7 +261,8 @@
     if (kind === 'thanks') {
       strip.innerHTML = '<span class="jsh-hol-k">Happy Thanksgiving</span><span class="jsh-hol-art" aria-hidden="true"><img src="/sports/holiday/thanks-turkey.png?v=20261126l" alt=""><img src="/sports/holiday/thanks-football.png?v=20261126l" alt=""><img src="/sports/holiday/thanks-pie.png?v=20261126l" alt=""></span>';
     } else {
-      strip.innerHTML = '<span class="jsh-xmas-k">Merry Christmas</span><span class="jsh-xmas-c">' + xmasCount(/jsh-hol-slim/.test(strip.className)) + '</span>' + lights() + (/jsh-hol-slim/.test(strip.className) ? '' : ornaments());
+      var holly = function (m) { return '<svg class="jsh-xmas-h' + (m ? ' m' : '') + '" viewBox="0 0 28 18" aria-hidden="true"><path fill="#1f9a5a" d="M13 9C9 3 4 2 1 4c2 1 2 3 1 4 2 0 3 1 3 3 2-1 4-1 5 1 1-1 2-2 3-3Z"/><path fill="#157a48" d="M15 9c4-6 9-7 12-5-2 1-2 3-1 4-2 0-3 1-3 3-2-1-4-1-5 1-1-1-2-2-3-3Z"/><circle cx="13" cy="11" r="2.2" fill="#e63946"/><circle cx="16.2" cy="12" r="2" fill="#ff4d5e"/><circle cx="14.5" cy="14.5" r="1.9" fill="#c8102e"/></svg>'; }, slim0 = /jsh-hol-slim/.test(strip.className);
+      strip.innerHTML = (slim0 ? holly(0) : '') + '<span class="jsh-xmas-k">Merry Christmas</span><span class="jsh-xmas-c">' + xmasCount(slim0) + '</span>' + (slim0 ? holly(1) : '') + lights() + (slim0 ? '' : ornaments());
       hat(); var slim = /jsh-hol-slim/.test(strip.className);
       if (!slim) { snow(); treeline(); }
       else if (!/^\/sports\/live/.test(location.pathname)) setTimeout(function () { snow(true); }, 1200);   /* after the page has drawn */

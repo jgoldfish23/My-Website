@@ -96,7 +96,7 @@
     + 'body.jsh-gd-tv .gd-now,body.jsh-gd-tv .gn-now{position:sticky;top:8px;z-index:30}'
     + 'body.jsh-gd-tv .gd-now-chips,body.jsh-gd-tv .gn-now-chips{opacity:.85}'
     + 'body.jsh-gd-tv .gd-now-focus,body.jsh-gd-tv .gn-now-focus{display:block}'
-    + 'body.jsh-gd-tv .jt-score,body.jsh-gd-tv .dc-sc{font-size:clamp(64px,12vw,120px)!important}'
+    + 'body.jsh-gd-tv .jt-score{font-size:clamp(64px,12vw,120px)!important}'   /* 11-30: the NBA board (.dc-sc) sizes its score from its own space - nba-hub/p1.html */
     + 'body.jsh-gd-tv .jt-per,body.jsh-gd-tv .jt-clock{font-size:clamp(26px,4.5vw,44px)!important}'
     + 'body.jsh-gd-tv .wpb,body.jsh-gd-tv .gn-wp,body.jsh-gd-tv .wo{max-width:100%}'
     + '@media (prefers-reduced-motion:no-preference){'

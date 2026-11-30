@@ -2886,4 +2886,92 @@ P|177|H|kickReturns|Derius Davis||4362477|1;24;24.0;24;0
 P|177|H|puntReturns|Derius Davis||4362477|1;0;0.0;0;0
 P|177|H|kicking|Cameron Dicker||4362081|1/1;100.0;28;1/1;4
 P|177|H|punting|JK Scott||3126368|5;216;43.2;0;2;52
+G|178|401873086|2026-11-29|LV|CLE
+T|178|A|firstDowns=12;firstDownsPassing=7;firstDownsRushing=5;firstDownsPenalty=0;thirdDownEff=4-14;fourthDownEff=0-0;totalOffensivePlays=54;totalYards=223;yardsPerPlay=4.1;totalDrives=12;netPassingYards=150;completionAttempts=11/15;yardsPerPass=7.1;interceptions=0;sacksYardsLost=6-24;rushingYards=73;rushingAttempts=33;yardsPerRushAttempt=2.2;redZoneAttempts=0-0;totalPenaltiesYards=6-45;turnovers=0;fumblesLost=0;interceptions=0;defensiveTouchdowns=0;possessionTime=30:42;defSacks=3;defTfl=7
+T|178|H|firstDowns=20;firstDownsPassing=13;firstDownsRushing=4;firstDownsPenalty=3;thirdDownEff=4-13;fourthDownEff=0-1;totalOffensivePlays=62;totalYards=325;yardsPerPlay=5.2;totalDrives=11;netPassingYards=248;completionAttempts=24/38;yardsPerPass=6.0;interceptions=0;sacksYardsLost=3-22;rushingYards=77;rushingAttempts=21;yardsPerRushAttempt=3.7;redZoneAttempts=1-2;totalPenaltiesYards=7-45;turnovers=1;fumblesLost=1;interceptions=0;defensiveTouchdowns=0;possessionTime=29:18;defSacks=6;defTfl=11
+S|178|2|4:50|CLE|Andre Szmyt 36 Yd Field Goal|0|3
+S|178|2|1:08|LV|Matt Gay 54 Yd Field Goal|3|3
+S|178|2|0:04|CLE|Jerry Jeudy 4 Yd pass from Deshaun Watson (Andre Szmyt Kick)|3|10
+S|178|3|13:21|LV|Michael Mayer 22 Yd pass from Fernando Mendoza (Matt Gay Kick)|10|10
+S|178|3|3:57|CLE|Andre Szmyt 48 Yd Field Goal|10|13
+S|178|4|14:14|LV|Matt Gay 38 Yd Field Goal|13|13
+S|178|4|6:38|LV|Matt Gay 43 Yd Field Goal|16|13
+W|178|67;63;66;66;65;68;66;68;67;58;63;64;67;63;66;67;69;70;63;69;63;71;70;81;72;63;66;63;67;69;69;58;66;64;66;56;50;43;39;37;33;22;33;26;0;0
+P|178|A|passing|Fernando Mendoza||4837248|11/15;174;11.6;1;0;6-24;28.0;133.8
+P|178|A|rushing|Ashton Jeanty||4890973|15;42;2.8;0;13
+P|178|A|rushing|Mike Washington Jr.||4686658|9;19;2.1;0;11
+P|178|A|rushing|Fernando Mendoza||4837248|8;10;1.3;0;8
+P|178|A|rushing|Connor Heyward||4241961|1;2;2.0;0;2
+P|178|A|receiving|Michael Mayer||4429086|5;73;14.6;1;23;5
+P|178|A|receiving|Ashton Jeanty||4890973|3;66;22.0;0;31;3
+P|178|A|receiving|Tre Tucker||4428718|1;24;24.0;0;24;2
+P|178|A|receiving|Connor Heyward||4241961|1;8;8.0;0;8;2
+P|178|A|receiving|Jack Bech||4603186|1;3;3.0;0;3;1
+P|178|A|receiving|Mike Washington Jr.||4686658|0;0;0.0;0;0;1
+P|178|A|fumbles|Isaiah Pola-Mao||4259632|0;0;1
+P|178|A|defensive|Nakobe Dean||4426340|10;5;0;1;1;0;0
+P|178|A|defensive|Darien Porter||4430330|7;6;0;0;0;0;0
+P|178|A|defensive|Quay Walker||4379416|7;3;0;1;1;0;0
+P|178|A|defensive|Taron Johnson||3121003|7;2;0;0;0;0;0
+P|178|A|defensive|Treydan Stukes||4697757|6;4;0;1;0;0;0
+P|178|A|defensive|Eric Stokes||4259561|5;4;0;0;0;0;0
+P|178|A|defensive|Jeremy Chinn||4043169|4;3;0;0;0;0;0
+P|178|A|defensive|Kwity Paye||4258194|3;1;1;1;0;1;0
+P|178|A|defensive|Chris Williams||4034530|2;2;1;1;0;0;0
+P|178|A|defensive|Folorunso Fatukasi||3045172|2;1;0;0;0;0;0
+P|178|A|defensive|Maxx Crosby||3916655|2;1;0.5;1;0;1;0
+P|178|A|defensive|Anthony Goodlow||4372378|2;0;0;0;0;0;0
+P|178|A|defensive|Connor Heyward||4241961|1;1;0;0;0;0;0
+P|178|A|defensive|Tristin McCollum||4250393|1;1;0;0;0;0;0
+P|178|A|defensive|Thomas Booker IV||4360749|1;1;0;1;0;0;0
+P|178|A|defensive|Dylan Laube||4366963|1;1;0;0;0;0;0
+P|178|A|defensive|Malcolm Koonce||4239719|1;0;0.5;0;0;1;0
+P|178|A|defensive|Dareke Young||4401805|1;0;0;0;0;0;0
+P|178|A|defensive|Tommy Eichenberg||4429560|1;0;0;0;0;0;0
+P|178|A|kickReturns|Dylan Laube||4366963|2;64;32.0;36;0
+P|178|A|puntReturns|Malik Benson||5150247|1;11;11.0;11;0
+P|178|A|kicking|Matt Gay||4249087|3/3;100.0;54;1/1;10
+P|178|A|punting|AJ Cole||3686689|6;287;47.8;0;3;58
+P|178|H|passing|Deshaun Watson||3122840|24/37;270;7.3;1;0;3-22;60.1;95.6
+P|178|H|passing|Shedeur Sanders||4432762|0/1;0;0.0;0;0;0-0;0.1;39.6
+P|178|H|rushing|Quinshon Judkins||4685702|12;42;3.5;0;11
+P|178|H|rushing|Deshaun Watson||3122840|4;26;6.5;0;11
+P|178|H|rushing|Dylan Sampson||5081397|3;11;3.7;0;12
+P|178|H|rushing|KC Concepcion||4870653|1;1;1.0;0;1
+P|178|H|rushing|Harold Fannin Jr.||5083076|1;-3;-3.0;0;-3
+P|178|H|receiving|Jerry Jeudy||4241463|5;70;14.0;1;22;8
+P|178|H|receiving|KC Concepcion||4870653|5;62;12.4;0;35;8
+P|178|H|receiving|Harold Fannin Jr.||5083076|6;52;8.7;0;14;7
+P|178|H|receiving|Tylan Wallace||4241424|3;42;14.0;0;24;6
+P|178|H|receiving|Quinshon Judkins||4685702|2;24;12.0;0;13;2
+P|178|H|receiving|Dylan Sampson||5081397|3;20;6.7;0;12;5
+P|178|H|receiving|Blake Whiteheart||4362018|0;0;0.0;0;0;1
+P|178|H|fumbles|Malachi Corley||4613104|1;1;0
+P|178|H|fumbles|Raheim Sanders||4601080|1;0;0
+P|178|H|fumbles|Isaiah Bond||4808839|1;0;0
+P|178|H|fumbles|Zaire Mitchell-Paden||4876006|0;0;1
+P|178|H|fumbles|Dylan Sampson||5081397|0;0;1
+P|178|H|defensive|Carson Schwesinger||4876017|14;7;2;2;1;2;0
+P|178|H|defensive|Ronnie Hickman||4569620|7;5;0;1;0;0;0
+P|178|H|defensive|Grant Delpit||4242208|6;3;0;0;0;0;0
+P|178|H|defensive|Emmanuel McNeil-Warren||4837186|5;4;0;1;0;0;0
+P|178|H|defensive|Mason Graham||4873232|5;3;0;2;0;0;0
+P|178|H|defensive|Quincy Williams||3110565|4;3;0;1;0;0;0
+P|178|H|defensive|Maliek Collins||3040471|4;2;2;1;0;3;0
+P|178|H|defensive|Adin Huntington||4605792|3;2;1;2;0;1;0
+P|178|H|defensive|Jared Verse||4578085|3;1;1;0;0;1;0
+P|178|H|defensive|Isaiah McGuire||4427963|3;1;0;1;0;1;0
+P|178|H|defensive|Myles Harden||4695783|3;1;0;0;0;0;0
+P|178|H|defensive|Sam Kamara||4033855|2;1;0;0;0;0;0
+P|178|H|defensive|Easton Mascarenas-Arnold||5085888|2;0;0;0;0;0;0
+P|178|H|defensive|Blake Whiteheart||4362018|1;1;0;0;0;0;0
+P|178|H|defensive|Denzel Ward||3915535|1;0;0;0;1;0;0
+P|178|H|defensive|Winston Reid||4251125|1;0;0;0;0;0;0
+P|178|H|defensive|Sam Williams||4567242|1;0;0;0;0;0;0
+P|178|H|kickReturns|Malachi Corley||4613104|2;32;16.0;22;0
+P|178|H|kickReturns|Isaiah Bond||4808839|1;24;24.0;24;0
+P|178|H|kickReturns|Raheim Sanders||4601080|1;0;0.0;0;0
+P|178|H|puntReturns|KC Concepcion||4870653|1;7;7.0;7;0
+P|178|H|kicking|Andre Szmyt||4258620|2/2;100.0;48;1/1;7
+P|178|H|punting|Corey Bojorquez||4039396|6;248;41.3;0;3;52
 

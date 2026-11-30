@@ -148,6 +148,57 @@ const SPECTACLE_CSS = [
   '.cm-fold>summary{cursor:pointer}',
 ].join('');
 
+/** Yule layer on Bidhall Reliquary — holly, soft snow, garland ember, depth & fluid motion. Not a theme swap. */
+const YULE_CSS = [
+  /* —— Christmas accents (guildhall, not mall Santa) —— */
+  '.cm-yule-garland{pointer-events:none;position:fixed;left:0;right:0;top:0;height:52px;z-index:2;background:linear-gradient(180deg,rgba(28,48,28,.55) 0%,rgba(18,32,18,.22) 55%,transparent 100%),radial-gradient(ellipse at 12% 0%,rgba(90,28,28,.35),transparent 42%),radial-gradient(ellipse at 50% 0%,rgba(212,175,55,.18),transparent 48%),radial-gradient(ellipse at 88% 0%,rgba(90,28,28,.32),transparent 42%)}',
+  '.cm-yule-garland::before,.cm-yule-garland::after{content:"";position:absolute;top:10px;width:120%;height:18px;left:-10%;opacity:.72;background:repeating-linear-gradient(90deg,transparent 0 14px,#1f3a22 14px 22px,transparent 22px 28px,#6a201c 28px 32px,transparent 32px 40px,#d4af37 40px 43px,transparent 43px 52px);filter:blur(.2px);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}',
+  '.cm-yule-garland::after{top:22px;opacity:.45;transform:scaleY(-1);animation:cm-garland-ember 5.5s ease-in-out infinite}',
+  '@keyframes cm-garland-ember{0%,100%{opacity:.35;filter:blur(.3px) brightness(.95)}50%{opacity:.62;filter:blur(.15px) brightness(1.12)}}',
+  '.cm-yule-holly{pointer-events:none;position:fixed;z-index:2;width:72px;height:72px;opacity:.78}',
+  '.cm-yule-holly-tl{top:36px;left:6px}',
+  '.cm-yule-holly-tr{top:36px;right:6px;transform:scaleX(-1)}',
+  '.cm-yule-ember{pointer-events:none;position:fixed;left:50%;bottom:-8%;width:min(90vw,720px);height:42vh;transform:translateX(-50%);z-index:0;background:radial-gradient(ellipse at 50% 100%,rgba(196,92,38,.22),rgba(138,48,24,.08) 38%,transparent 70%);animation:cm-ember-breathe 7.2s ease-in-out infinite}',
+  '@keyframes cm-ember-breathe{0%,100%{opacity:.55}50%{opacity:.95}}',
+  '.cm-snow{box-shadow:0 0 4px rgba(232,240,255,.45);opacity:.55}',
+  '.cm-snow-dust{pointer-events:none;position:fixed;inset:0;z-index:2;opacity:.22;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#e8f0ff 40%,transparent 50%),radial-gradient(1px 1px at 28% 42%,#f0e6c8 40%,transparent 50%),radial-gradient(1.5px 1.5px at 44% 12%,#e8f0ff 40%,transparent 50%),radial-gradient(1px 1px at 61% 55%,#f6edd4 40%,transparent 50%),radial-gradient(1.5px 1.5px at 73% 22%,#e8f0ff 40%,transparent 50%),radial-gradient(1px 1px at 86% 48%,#f0e6c8 40%,transparent 50%),radial-gradient(1.5px 1.5px at 18% 72%,#e8f0ff 40%,transparent 50%),radial-gradient(1px 1px at 52% 78%,#f6edd4 40%,transparent 50%),radial-gradient(1.5px 1.5px at 92% 68%,#e8f0ff 40%,transparent 50%)}',
+  '.cm-pine-edge{position:relative}',
+  '.cm-pine-edge::before{content:"";pointer-events:none;position:absolute;left:8px;right:8px;top:0;height:3px;opacity:.55;background:repeating-linear-gradient(90deg,#1f3a22 0 10px,transparent 10px 16px,#6a201c 16px 19px,transparent 19px 26px,#d4af37 26px 28px,transparent 28px 36px)}',
+  /* —— Depth & fluidity —— */
+  '.cm-depth-stone{box-shadow:inset 0 0 0 1px var(--cm-gold, #d4af37),inset 0 0 0 4px #0a0907,inset 0 1px 0 rgba(255,246,212,.12),inset 0 0 48px #00000099,0 2px 0 rgba(255,246,212,.06),0 12px 28px rgba(0,0,0,.55),0 28px 48px rgba(0,0,0,.35) !important}',
+  '.cm-depth-parch{box-shadow:inset 0 0 0 1px #7a6230,inset 0 0 0 5px #b89d68,inset 0 0 40px rgba(212,175,55,.14),inset 0 -24px 48px rgba(138,72,28,.08),0 2px 0 rgba(255,246,212,.18),0 14px 32px rgba(0,0,0,.42),0 28px 56px rgba(0,0,0,.28) !important}',
+  '.cm-parch-drift{pointer-events:none;position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:inherit}',
+  '.cm-parch-drift::before{content:"";position:absolute;inset:-12% -8%;background:radial-gradient(ellipse at 22% 18%,rgba(255,236,190,.28),transparent 42%),radial-gradient(ellipse at 78% 72%,rgba(196,120,48,.14),transparent 48%),radial-gradient(ellipse at 48% 48%,rgba(243,230,192,.08),transparent 55%);animation:cm-parch-drift 14s ease-in-out infinite}',
+  '@keyframes cm-parch-drift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(1.6%,-1.2%,0) scale(1.03)}}',
+  '.cm-light-drift{pointer-events:none;position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 30% 20%,rgba(255,220,160,.07),transparent 42%),radial-gradient(ellipse at 70% 60%,rgba(212,175,55,.05),transparent 48%);animation:cm-light-drift 18s ease-in-out infinite}',
+  '@keyframes cm-light-drift{0%,100%{opacity:.55;transform:translate3d(0,0,0)}50%{opacity:1;transform:translate3d(1.2%,.8%,0)}}',
+  '.cm-view{animation:cm-view-fluid .48s cubic-bezier(.22,.82,.28,1) both}',
+  '@keyframes cm-view-fluid{from{opacity:0;transform:translateY(12px) scale(.992);filter:blur(1.5px)}to{opacity:1;transform:none;filter:none}}',
+  '.cm-btn{transition:transform .18s cubic-bezier(.22,.82,.28,1),box-shadow .2s ease,filter .18s ease,background-color .18s ease}',
+  '.cm-btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.1)}',
+  '.cm-btn-gold{box-shadow:inset 0 1px 0 #ffffff44,0 1px 0 #00000066,0 6px 14px rgba(0,0,0,.28)}',
+  '.cm-btn-gold:hover:not(:disabled){box-shadow:inset 0 1px 0 #ffffff55,0 0 20px var(--cm-glow,#d4af3766),0 8px 18px rgba(0,0,0,.35)}',
+  '.cm-opt{transition:transform .16s cubic-bezier(.22,.82,.28,1),box-shadow .18s ease,background-color .18s ease}',
+  '.cm-hud{transition:box-shadow .35s ease,filter .35s ease;animation:cm-hud-settle .7s cubic-bezier(.22,.82,.28,1) both}',
+  '@keyframes cm-hud-settle{from{opacity:.72;transform:translateY(6px)}to{opacity:1;transform:none}}',
+  '.cm-hud-inst::before{animation:cm-frost-tick 6s ease-in-out infinite}',
+  '@keyframes cm-frost-tick{0%,100%{opacity:.4}50%{opacity:.72}}',
+  '.cm-foil-wrap{box-shadow:0 0 26px rgba(212,175,55,.16),0 16px 36px rgba(0,0,0,.42),0 2px 0 rgba(255,246,212,.08)}',
+  '.cm-contract{box-shadow:inset 0 0 0 1px rgba(255,246,212,.35),inset 0 0 28px rgba(196,148,64,.12),0 4px 0 rgba(255,246,212,.12),0 12px 24px rgba(0,0,0,.22),0 22px 40px rgba(0,0,0,.14);transition:transform .2s ease,box-shadow .25s ease}',
+  '.cm-contract:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(255,246,212,.4),inset 0 0 28px rgba(196,148,64,.14),0 6px 0 rgba(255,246,212,.14),0 16px 28px rgba(0,0,0,.28),0 28px 48px rgba(0,0,0,.16)}',
+  '.cm-nav{box-shadow:inset 0 0 0 3px #0a0907,0 10px 24px rgba(0,0,0,.35),0 2px 0 rgba(255,246,212,.05)}',
+  '.cm-nav button{transition:color .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .15s ease}',
+  '.cm-nav button:hover{color:var(--cm-gold-soft,#e8d48b);transform:translateY(-1px)}',
+  '@media(prefers-reduced-motion:reduce){.cm-yule-garland::after,.cm-yule-ember,.cm-parch-drift::before,.cm-light-drift,.cm-view,.cm-hud,.cm-hud-inst::before,.cm-contract{animation:none !important;transition:none !important;transform:none !important;filter:none !important}.cm-yule-garland::after{opacity:.5 !important}.cm-yule-ember{opacity:.7 !important}.cm-parch-drift::before{opacity:.85 !important;transform:none !important}.cm-light-drift{opacity:.65 !important}.cm-btn,.cm-opt,.cm-nav button{transition:none !important}}',
+  '.cm-reduce .cm-yule-garland::after,.cm-reduce .cm-yule-ember,.cm-reduce .cm-parch-drift::before,.cm-reduce .cm-light-drift,.cm-reduce .cm-view,.cm-reduce .cm-hud,.cm-reduce .cm-hud-inst::before,.cm-reduce .cm-contract{animation:none !important;transition:none !important;transform:none !important;filter:none !important}',
+  '.cm-reduce .cm-yule-garland::after{opacity:.5 !important}',
+  '.cm-reduce .cm-yule-ember{opacity:.7 !important}',
+  '.cm-reduce .cm-parch-drift::before{opacity:.85 !important}',
+  '.cm-reduce .cm-light-drift{opacity:.65 !important}',
+  '.cm-reduce .cm-btn,.cm-reduce .cm-opt,.cm-reduce .cm-nav button{transition:none !important}',
+  '@media(max-width:560px){.cm-yule-holly{width:48px;height:48px;opacity:.65}.cm-yule-holly-tl,.cm-yule-holly-tr{top:28px}.cm-yule-garland{height:40px}}',
+].join('');
+
 type SkillId =
   | 'conc'
   | 'mas'
@@ -1813,10 +1864,18 @@ function GoldRule() {
   return (
     <div aria-hidden="true" style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '10px 0 18px', width: '100%' }}>
       <div style={{ flex: 1, height: 1, background: 'linear-gradient(90deg, transparent, ' + C.goldDim + ', ' + C.gold + ')' }} />
-      <svg width="28" height="14" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7 H8 L11 3 L14 7 L17 3 L20 7 H27" fill="none" stroke={C.gold} strokeWidth="1.2" /><circle cx="14" cy="7" r="1.6" fill={C.goldSoft} /></svg>
+      <svg width="28" height="14" viewBox="0 0 28 14" aria-hidden="true">
+        <path d="M1 7 H8 L11 3 L14 7 L17 3 L20 7 H27" fill="none" stroke={C.gold} strokeWidth="1.2" />
+        <circle cx="14" cy="7" r="1.6" fill={C.goldSoft} />
+        <circle cx="10.5" cy="9.5" r="1.1" fill="#6a201c" opacity="0.85" />
+        <circle cx="17.5" cy="9.5" r="1.1" fill="#6a201c" opacity="0.85" />
+      </svg>
       <div style={{ flex: 1, height: 1, background: 'linear-gradient(90deg, ' + C.gold + ', ' + C.goldDim + ', transparent)' }} />
     </div>
   );
+}
+function ParchFiber() {
+  return <span className="cm-parch-drift" aria-hidden="true" />;
 }
 function Meter(props: { value: number; max: number; color?: string; label?: string; compact?: boolean }) {
   const pct = Math.max(0, Math.min(100, props.max <= 0 ? 100 : (props.value / props.max) * 100));
@@ -1861,7 +1920,7 @@ function RelicHud(props: {
   const s = props.save;
   return (
     <Foil style={{ flex: '1 1 280px', minWidth: 0, display: 'flex' }}>
-      <div className="cm-hud" style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 10, padding: '10px 12px', background: 'linear-gradient(180deg, #1e1a14 0%, #0e0c09 100%)', border: '1px solid ' + C.goldDim, boxShadow: 'inset 0 1px 0 #fff6d433, inset 0 0 24px #00000066' }}>
+      <div className="cm-hud cm-depth-stone" style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 10, padding: '10px 12px', background: 'linear-gradient(180deg, #1e1a14 0%, #0e0c09 100%)', border: '1px solid ' + C.goldDim, boxShadow: 'inset 0 1px 0 #fff6d433, inset 0 0 24px #00000066' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
           <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.14em', textTransform: 'uppercase', fontSize: 11, color: C.goldSoft }}>Relic HUD</div>
           <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: 11, color: C.frost }}>{L.confidence}  {conf.score}</div>
@@ -1924,6 +1983,44 @@ function Foil(props: { children: ReactNode; sheen?: boolean; style?: CSSProperti
     </div>
   );
 }
+function HollySprig(props: { className: string }) {
+  return (
+    <svg className={'cm-yule-holly ' + props.className} viewBox="0 0 72 72" aria-hidden="true">
+      <path d="M18 40 C10 28 16 16 28 18 C22 10 34 6 40 14 C46 6 58 12 52 22 C62 20 66 34 56 40 C64 48 54 60 44 54 C40 64 26 60 28 48 C18 54 12 48 18 40 Z" fill="#1f3a22" stroke="#0e1c12" strokeWidth="1" />
+      <path d="M26 36 C22 28 28 22 34 24 C30 18 38 16 42 22 C48 18 54 26 48 32 C54 38 46 46 40 42 C36 48 26 44 28 36 Z" fill="#2d5230" opacity="0.9" />
+      <circle cx="38" cy="36" r="3.2" fill="#8a2018" />
+      <circle cx="44" cy="40" r="2.6" fill="#6a201c" />
+      <circle cx="34" cy="42" r="2.4" fill="#a03028" />
+      <circle cx="40" cy="44" r="1.8" fill="#d4af37" opacity="0.7" />
+    </svg>
+  );
+}
+function FestiveSnow(props: { reduce: boolean }) {
+  const flakeLeft = [8, 22, 36, 50, 64, 78, 88, 14, 42, 70];
+  if (!isWinterMonth()) return null;
+  return (
+    <>
+      <div className="cm-snow-dust" aria-hidden="true" />
+      {!props.reduce
+        ? flakeLeft.map((left, i) => (
+            <span
+              key={'snow-' + i}
+              className="cm-snow"
+              aria-hidden="true"
+              style={{
+                left: left + '%',
+                width: 2 + (i % 3),
+                height: 2 + (i % 3),
+                animationDuration: 10 + (i % 7) + 's',
+                animationDelay: (i * 0.55) + 's',
+                opacity: 0.35 + (i % 4) * 0.08,
+              }}
+            />
+          ))
+        : null}
+    </>
+  );
+}
 function Atmosphere() {
   const stars = [
     { x: '11%', y: '22%', d: '0s', n: 2 },
@@ -1940,6 +2037,11 @@ function Atmosphere() {
       <div className="cm-atmosphere cm-lightshaft" aria-hidden="true" />
       <div className="cm-atmosphere cm-lamp cm-lamp-hearth" aria-hidden="true" />
       <div className="cm-atmosphere cm-lamp cm-lamp-sconce" aria-hidden="true" />
+      <div className="cm-atmosphere cm-yule-ember" aria-hidden="true" />
+      <div className="cm-atmosphere cm-light-drift" aria-hidden="true" />
+      <div className="cm-yule-garland" aria-hidden="true" />
+      <HollySprig className="cm-yule-holly-tl" />
+      <HollySprig className="cm-yule-holly-tr" />
       <div className="cm-atmosphere cm-guild-sky" aria-hidden="true">
         <svg className="cm-guild-arc" viewBox="0 0 800 160" preserveAspectRatio="none" aria-hidden="true">
           <path d="M88 52 L168 26 L248 54 L352 20 L456 48 L568 18 L672 46" fill="none" stroke="#e8d48b" strokeWidth="0.8" />
@@ -3128,8 +3230,8 @@ export default function App() {
   const hauntDueN = hauntDueList(save).length;
   const conf = confidenceOf(save);
 
-  const parch: CSSProperties = { background: 'radial-gradient(ellipse at 8% 0%, rgba(255,214,150,.42), transparent 42%), radial-gradient(ellipse at 100% 100%, rgba(196,120,48,.12), transparent 46%), linear-gradient(180deg, #f3e6c4 0%, #dcc8a0 52%, #c9b488 100%)', color: C.parchInk, border: '1px solid var(--cm-gold-dim, ' + C.goldDim + ')', boxShadow: 'inset 0 0 0 1px #7a6230, inset 0 0 0 5px #b89d68, inset 0 0 36px rgba(212,175,55,.12), 0 10px 28px #00000066', padding: '22px 20px 20px', borderRadius: 2, overflowWrap: 'break-word', position: 'relative' };
-  const stoneBox: CSSProperties = { background: 'linear-gradient(180deg, #2c281f 0%, #16130d 100%)', color: C.ink, border: '1px solid var(--cm-gold-dim, ' + C.goldDim + ')', boxShadow: 'inset 0 0 0 1px var(--cm-gold, ' + C.gold + '), inset 0 0 0 4px #0a0907, inset 0 0 40px #00000088, 0 10px 24px #00000055', padding: 20, borderRadius: 2, overflowWrap: 'break-word', position: 'relative' };
+  const parch: CSSProperties = { background: 'radial-gradient(ellipse at 8% 0%, rgba(255,214,150,.42), transparent 42%), radial-gradient(ellipse at 100% 100%, rgba(196,120,48,.12), transparent 46%), linear-gradient(180deg, #f3e6c4 0%, #dcc8a0 52%, #c9b488 100%)', color: C.parchInk, border: '1px solid var(--cm-gold-dim, ' + C.goldDim + ')', boxShadow: 'inset 0 0 0 1px #7a6230, inset 0 0 0 5px #b89d68, inset 0 0 40px rgba(212,175,55,.14), inset 0 -24px 48px rgba(138,72,28,.08), 0 2px 0 rgba(255,246,212,.18), 0 14px 32px rgba(0,0,0,.42), 0 28px 56px rgba(0,0,0,.28)', padding: '22px 20px 20px', borderRadius: 2, overflowWrap: 'break-word', position: 'relative', overflow: 'hidden' };
+  const stoneBox: CSSProperties = { background: 'linear-gradient(180deg, #2c281f 0%, #16130d 100%)', color: C.ink, border: '1px solid var(--cm-gold-dim, ' + C.goldDim + ')', boxShadow: 'inset 0 0 0 1px var(--cm-gold, ' + C.gold + '), inset 0 0 0 4px #0a0907, inset 0 1px 0 rgba(255,246,212,.12), inset 0 0 48px #00000099, 0 2px 0 rgba(255,246,212,.06), 0 12px 28px rgba(0,0,0,.55), 0 28px 48px rgba(0,0,0,.35)', padding: 20, borderRadius: 2, overflowWrap: 'break-word', position: 'relative' };
   const navBtn = (id: View, label: string) => (
     <button type="button" onClick={() => goView(id)} style={{ fontFamily: FONT_DISPLAY, background: view === id ? 'linear-gradient(180deg, #3a3224, #1b1813)' : 'transparent', color: view === id ? C.goldSoft : C.inkDim, border: '1px solid ' + (view === id ? C.gold : 'transparent'), borderBottom: '2px solid ' + (view === id ? C.gold : 'transparent'), letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 12, padding: '10px 12px', minHeight: 44, cursor: 'pointer', boxShadow: view === id ? 'inset 0 1px 0 #ffffff22' : undefined }}>{label}</button>
   );
@@ -3143,7 +3245,7 @@ export default function App() {
   const last = session && session.items.length ? session.items[session.items.length - 1] : undefined;
 
   const retiredCss = '@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"); .cm-root { font-family: ' + FONT_BODY + '; overflow-x: hidden; overflow-wrap: break-word; } .cm-root button { font-family: ' + FONT_DISPLAY + '; } .cm-noise { pointer-events: none; position: fixed; inset: 0; opacity: 0.07; z-index: 2; background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27180%27 height=%27180%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.8%27 numOctaves=%274%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27180%27 height=%27180%27 filter=%27url(%23n)%27 opacity=%270.9%27/%3E%3C/svg%3E"); } @media (max-width: 560px) { .cm-root { font-size: 15px; } .cm-nav button { letter-spacing: 0.06em !important; font-size: 11px !important; padding: 10px 8px !important; } } .cm-root button:focus-visible { outline: 2px solid ' + C.gold + '; outline-offset: 2px; } @keyframes cm-skillup { 0% { opacity: 0; transform: translateY(10px); } 18% { opacity: 1; transform: none; } 75% { opacity: 1; } 100% { opacity: 0; } } @keyframes cm-pulse { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.28; } } @keyframes cm-shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } } @keyframes cm-pop { 0% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -70px) scale(0.3); } } @keyframes cm-glowpulse { 0%,100% { box-shadow: none; } 40% { box-shadow: inset 0 0 80px #d4b46a44, 0 0 40px #d4b46a55; } } .cm-skillup { animation: cm-skillup 2.6s ease forwards; } .cm-pulse { animation: cm-pulse 2.2s ease-in-out infinite; } .cm-bar { transition: width 0.55s ease; } .cm-shake { animation: cm-shake 0.4s ease; } .cm-glow { animation: cm-glowpulse 0.5s ease; } .cm-bit { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #e8d5a3; pointer-events: none; animation: cm-pop 0.8s ease forwards; z-index: 30; } @keyframes cm-twinkle { 0%,100% { opacity: 0.18; } 50% { opacity: 0.9; } } @keyframes cm-draw { from { stroke-dashoffset: 90; } to { stroke-dashoffset: 0; } } .cm-twinkle { animation: cm-twinkle 3.1s ease-in-out infinite; } .cm-draw { stroke-dasharray: 90; animation: cm-draw 0.95s ease-out forwards; } @media (prefers-reduced-motion: reduce) { .cm-skillup, .cm-pulse, .cm-shake, .cm-bit, .cm-glow, .cm-twinkle, .cm-draw { animation: none !important; } .cm-bar { transition: none !important; } } .cm-reduce .cm-skillup, .cm-reduce .cm-pulse, .cm-reduce .cm-shake, .cm-reduce .cm-bit, .cm-reduce .cm-glow, .cm-reduce .cm-twinkle, .cm-reduce .cm-draw { animation: none !important; } .cm-reduce .cm-bar { transition: none !important; } @keyframes cm-snow { 0% { transform: translateY(-12px); opacity: 0; } 12% { opacity: 0.7; } 100% { transform: translateY(110vh); opacity: 0; } } @keyframes cm-flicker { 0%,100% { opacity: 0.4; } 40% { opacity: 0.82; } 72% { opacity: 0.32; } } @keyframes cm-aurora { 0%,100% { opacity: 0.2; transform: translateX(0); } 50% { opacity: 0.46; transform: translateX(10px); } } @keyframes cm-discover { 0% { opacity: 0; letter-spacing: 0.42em; } 14% { opacity: 1; letter-spacing: 0.18em; } 78% { opacity: 1; } 100% { opacity: 0; } } @keyframes cm-cinema { from { opacity: 0; } to { opacity: 1; } } @keyframes cm-slowveil { 0%,100% { opacity: 0.08; } 50% { opacity: 0.18; } } .cm-snow { position: fixed; top: -8px; border-radius: 50%; background: #e8f0ff; pointer-events: none; z-index: 3; animation: cm-snow linear infinite; } .cm-flicker { animation: cm-flicker 2.8s ease-in-out infinite; } .cm-aurora { animation: cm-aurora 7s ease-in-out infinite; } .cm-discover { animation: cm-discover 4.1s ease forwards; } .cm-cinema-line { animation: cm-cinema 0.9s ease both; } .cm-slowveil { animation: cm-slowveil 2.4s ease-in-out infinite; } @media (prefers-reduced-motion: reduce) { .cm-snow, .cm-flicker, .cm-aurora, .cm-discover, .cm-cinema-line, .cm-slowveil { animation: none !important; } } .cm-reduce .cm-snow, .cm-reduce .cm-flicker, .cm-reduce .cm-aurora, .cm-reduce .cm-discover, .cm-reduce .cm-cinema-line, .cm-reduce .cm-slowveil { animation: none !important; }';
-  const css = (HALL_CSS || retiredCss) + SPECTACLE_CSS;
+  const css = (HALL_CSS || retiredCss) + SPECTACLE_CSS + YULE_CSS;
     const preferReduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const reduceMotion = !!(save.settings && (save.settings.motion === 'reduce' || (save.settings.motion !== 'full' && preferReduce)));
   const textPx = save.settings && save.settings.text === 'sm' ? 15 : save.settings && save.settings.text === 'lg' ? 19 : 17;
@@ -3155,7 +3257,6 @@ export default function App() {
   const phase = dayPhase();
   const showAurora = (phase === 'night' || (save.cosmetics && save.cosmetics.theme === 'theme-aurora'));
   const mentorText = mentorMood || (view === 'hall' ? 'The hall is open, estimator. Walk a weak path, or spend a Relic Seal at the merchant if you have one to spare.' : view === 'quests' ? 'Daily work first. A traveling encounter may appear beside the standing challenges.' : view === 'shop' ? 'Relic Seals buy ceremony, not answers. Titles and themes are vanity — and vanity has its place.' : '');
-  const flakeLeft = [8, 22, 36, 50, 64, 78, 88, 14];
   if (!ready) {
     return (
       <div className={'cm-root' + (reduceMotion ? ' cm-reduce' : '')} style={{ ...shell, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, textAlign: 'center' }}>
@@ -3177,7 +3278,8 @@ export default function App() {
       <div className={'cm-root' + (reduceMotion ? ' cm-reduce' : '')} style={{ ...shell, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, textAlign: 'center' }}>
         <style>{css}</style>
         <div className="cm-noise" aria-hidden="true" />
-        {isWinterMonth() && !reduceMotion ? flakeLeft.map((left, i) => <span key={i} className="cm-snow" aria-hidden="true" style={{ left: left + '%', width: 3 + (i % 3), height: 3 + (i % 3), animationDuration: 8 + (i % 6) + 's', animationDelay: (i * 0.45) + 's' }} />) : null}
+        <div className="cm-yule-garland" aria-hidden="true" />
+        <FestiveSnow reduce={reduceMotion} />
         <div style={{ maxWidth: 640, width: '100%' }}>
           <div style={{ color: C.goldDim, letterSpacing: '0.32em', textTransform: 'uppercase', fontSize: 11, fontFamily: FONT_DISPLAY }} className="cm-cinema-line">{beat.kicker}</div>
           <GoldRule />
@@ -3198,6 +3300,7 @@ export default function App() {
         <style>{css}</style>
         <div className="cm-noise" aria-hidden="true" />
         <Atmosphere />
+        <FestiveSnow reduce={reduceMotion} />
         <div style={{ maxWidth: 560, width: '100%', position: 'relative', zIndex: 3 }}>
           <div style={{ display: 'flex', justifyContent: 'center' }}><HallCrest /></div>
           <div className="cm-rune-row" style={{ color: C.goldSoft, letterSpacing: '0.4em', fontSize: 11, fontFamily: FONT_DECO, marginTop: 8 }}>ᚠ  ᚢ  ᚴ  ᚷ  ᛚ</div>
@@ -3207,7 +3310,7 @@ export default function App() {
           <p style={{ margin: '6px 0 0', letterSpacing: '0.18em', textTransform: 'uppercase', color: C.inkDim, fontSize: 13 }}>The Estimator’s Quest</p>
           <GoldRule />
           <Foil sheen>
-          <div style={{ ...stoneBox, textAlign: 'left', marginTop: 0, background: 'linear-gradient(165deg, #2e281f 0%, #14110c 55%, #1a1610 100%)' }}>
+          <div className="cm-pine-edge" style={{ ...stoneBox, textAlign: 'left', marginTop: 0, background: 'linear-gradient(165deg, #2e281f 0%, #14110c 55%, #1a1610 100%)' }}>
             <Corners />
             <span className="cm-hearth-corner" aria-hidden="true" />
             <div style={headingStyle(theme, 12, C.goldDim)}>Continue  ·  save slot I</div>
@@ -3241,7 +3344,7 @@ export default function App() {
       <style>{css}</style>
       <div className="cm-noise" aria-hidden="true" />
       <Atmosphere />
-      {isWinterMonth() && !reduceMotion ? flakeLeft.map((left, i) => <span key={'snow-' + i} className="cm-snow" aria-hidden="true" style={{ left: left + '%', width: 3 + (i % 3), height: 3 + (i % 3), animationDuration: 8 + (i % 6) + 's', animationDelay: (i * 0.45) + 's' }} />) : null}
+      <FestiveSnow reduce={reduceMotion} />
       {showAurora ? <div className="cm-aurora" aria-hidden="true" style={{ pointerEvents: 'none', position: 'fixed', left: 0, right: 0, top: 0, height: 140, zIndex: 2, background: 'linear-gradient(180deg, #d4af3728 0%, #7aa0b812 46%, transparent 100%)', opacity: reduceMotion ? 0.22 : undefined }} /> : null}
       {session && session.shoutSlow && !session.show ? <div className="cm-slowveil" aria-hidden="true" style={{ pointerEvents: 'none', position: 'fixed', inset: 0, zIndex: 4, background: 'radial-gradient(ellipse at 50% 40%, #9ad4ff22 0%, #00000033 100%)' }} /> : null}
       {discoverBanner ? <div role="status" className="cm-discover" style={{ position: 'fixed', left: 0, right: 0, top: '22%', zIndex: 45, textAlign: 'center', pointerEvents: 'none', color: C.goldSoft, fontFamily: FONT_DISPLAY, fontSize: 28, letterSpacing: '0.18em', textTransform: 'uppercase', textShadow: '0 0 22px ' + C.gold + '99, 0 2px 10px #000' }}>{discoverBanner}</div> : null}
@@ -3371,9 +3474,10 @@ export default function App() {
           </div>
         ) : null}
         {mentorText && view !== 'hall' ? (
-          <div style={{ ...parch, marginBottom: 18, display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-            <div aria-hidden="true" style={{ width: 52, height: 52, flexShrink: 0, borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%, #6a5a3a, #2a2216)', border: '2px solid ' + C.goldDim, display: 'flex', alignItems: 'center', justifyContent: 'center', color: C.goldSoft, fontFamily: FONT_DECO, fontSize: 22 }}>H</div>
-            <div style={{ minWidth: 0, flex: 1 }}>
+          <div className="cm-pine-edge" style={{ ...parch, marginBottom: 18, display: 'flex', gap: 14, alignItems: 'flex-start' }}>
+            <ParchFiber />
+            <div aria-hidden="true" style={{ position: 'relative', zIndex: 1, width: 52, height: 52, flexShrink: 0, borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%, #6a5a3a, #2a2216)', border: '2px solid ' + C.goldDim, display: 'flex', alignItems: 'center', justifyContent: 'center', color: C.goldSoft, fontFamily: FONT_DECO, fontSize: 22 }}>H</div>
+            <div style={{ minWidth: 0, flex: 1, position: 'relative', zIndex: 1 }}>
               <div style={{ color: C.goldDim, letterSpacing: '0.14em', textTransform: 'uppercase', fontSize: 12 }}>Haldor Ironline  ·  Master Builder</div>
               <p style={{ margin: '6px 0 0' }}>{mentorText}</p>
             </div>
@@ -3406,7 +3510,7 @@ export default function App() {
         {view === 'hall' ? (
           <div>
             <Foil style={{ marginBottom: 18 }}>
-            <div style={{ ...stoneBox, marginBottom: 0, boxShadow: '0 0 22px var(--cm-glow, ' + C.gold + '33)' }}>
+            <div className="cm-pine-edge" style={{ ...stoneBox, marginBottom: 0, boxShadow: '0 0 22px var(--cm-glow, ' + C.gold + '33), inset 0 0 0 1px var(--cm-gold, ' + C.gold + '), inset 0 0 0 4px #0a0907, inset 0 1px 0 rgba(255,246,212,.12), inset 0 0 48px #00000099, 0 2px 0 rgba(255,246,212,.06), 0 12px 28px rgba(0,0,0,.55), 0 28px 48px rgba(0,0,0,.35)' }}>
               <Corners />
               <span className="cm-hearth-corner" aria-hidden="true" />
               <div style={headingStyle(theme, 13, C.gold)}>Continue</div>
@@ -3433,9 +3537,10 @@ export default function App() {
                 <Btn label={encKind === 'sub' ? 'Level the traveling bid' : 'Face the cursed RFI'} kind={encKind === 'rfi' ? 'danger' : 'stone'} onClick={() => startEncounter(encKind)} />
               </div>
             ) : null}
-            <details className="cm-fold" style={{ ...parch, marginBottom: 12, padding: '12px 14px' }}>
-              <summary style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.12em', textTransform: 'uppercase', fontSize: 12, color: C.goldDim }}>Today’s leaf  ·  {tome.title}{save.dailyDone.indexOf('tome') >= 0 ? '  ·  read' : ''}</summary>
-              <p style={{ margin: '12px 0 0' }}>{tome.text}</p>
+            <details className="cm-fold cm-pine-edge" style={{ ...parch, marginBottom: 12, padding: '12px 14px' }}>
+              <ParchFiber />
+              <summary style={{ position: 'relative', zIndex: 1, fontFamily: FONT_DISPLAY, letterSpacing: '0.12em', textTransform: 'uppercase', fontSize: 12, color: C.goldDim }}>Today’s leaf  ·  {tome.title}{save.dailyDone.indexOf('tome') >= 0 ? '  ·  read' : ''}</summary>
+              <p style={{ position: 'relative', zIndex: 1, margin: '12px 0 0' }}>{tome.text}</p>
               <div style={{ marginTop: 12, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 <Btn label={save.dailyDone.indexOf('tome') >= 0 ? 'Leaf already read' : 'Inscribe this leaf'} kind="stone" disabled={save.dailyDone.indexOf('tome') >= 0} onClick={readTome} />
                 <Btn label={'Trial of ' + skillById(tome.skill).name} kind="quiet" onClick={() => startSkillQuiz(tome.skill)} />
@@ -3530,7 +3635,7 @@ export default function App() {
         {view === 'sheet' ? (
           <div>
             <Foil sheen>
-            <div style={{ ...stoneBox, display: 'flex', flexWrap: 'wrap', gap: 18, alignItems: 'center', background: 'linear-gradient(165deg, #2e281f 0%, #14110c 100%)' }}>
+            <div className="cm-pine-edge" style={{ ...stoneBox, display: 'flex', flexWrap: 'wrap', gap: 18, alignItems: 'center', background: 'linear-gradient(165deg, #2e281f 0%, #14110c 100%)' }}>
               <Corners />
               <span className="cm-sheet-lamp" aria-hidden="true" />
               <div className="cm-portrait-mat">

@@ -3683,6 +3683,19 @@ tr.my-open>td{border-bottom-color:transparent}
 .scn-stand .scn-lead{font-size:15px;line-height:1.45;color:var(--ink-2)}
 .scn-stand .scn-lead b{color:var(--ink)}
 .scn-stand .scn-left{margin-top:3px;font-size:12px;line-height:1.35;color:var(--ink-3);white-space:normal}
+/* 12-01 committee view */
+.cm-how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:4px 0 14px}
+.cm-how>div{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:13px;line-height:1.4;color:var(--ink-2)}
+.cm-how b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink,#fff);font-size:12.5px}
+.cm-how em{font-style:normal;font-weight:700;color:var(--ink)}
+.cm-tbl td{vertical-align:top;white-space:normal}.cm-tbl td:nth-child(2){min-width:170px}.cm-tbl td:nth-child(3),.cm-tbl td:nth-child(4){white-space:nowrap}.cm-sub{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.cm-why{display:inline-block;margin-top:4px;padding:3px 8px;border-radius:8px;line-height:1.3;font-size:11.5px;font-weight:700;background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--ink)}
+.cm-why.co{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.cm-mv{display:inline-flex;flex-direction:column;align-items:center;font-weight:800;font-size:12.5px;line-height:1.15;color:var(--ink-3)}.cm-mv small{font-weight:600;font-size:10.5px;color:var(--ink-3)}
+.cm-mv.up{color:var(--good)}.cm-mv.dn{color:var(--bad)}.cm-mv.nr{font-size:11px}
+.cm-w,.cm-l{font-size:12.5px;line-height:1.4;min-width:140px}.cm-l{color:var(--ink-2)}
+.cm-close>div{padding:6px 0;border-bottom:1px solid var(--line-2);font-size:13.5px}.cm-close>div:last-child{border-bottom:0}
+@media (max-width:640px){.cm-tbl th:nth-child(5),.cm-tbl td:nth-child(5){display:none}.cm-tbl td:nth-child(2){min-width:0}.cm-l{min-width:0;font-size:12px}.cm-tbl th,.cm-tbl td{padding-left:5px;padding-right:5px}}
 </style>
 
 <header class="top">
@@ -3698,6 +3711,7 @@ tr.my-open>td{border-bottom-color:transparent}
       <a href="#/previews" data-r="previews">Previews</a>
       <a href="#/board" data-r="board" title="Every game on one screen, for a TV">Big board</a>
       <a href="#/rankings" data-r="rankings">Rankings</a>
+      <a href="#/committee" data-r="committee" title="A Top 25 built with the CFP committee’s four principles">Committee view</a>
       <a href="#/standings" data-r="standings">Standings</a>
       <a href="#/playoff" data-r="playoff">Playoffs</a>
       <a href="#/bowls" data-r="bowls">Bowls</a>
@@ -15536,7 +15550,7 @@ jfHTML = function(g){ const a=team(g.away), h=team(g.home); const ca=lesColor(a)
     +'<div class="les-legs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'
     +'<div class="jt-ribbon les-rib" aria-hidden="true"><div class="jt-marq"><span>'+esc(ribbon)+'</span><span>'+esc(ribbon)+'</span></div></div></section>'; };
 /* patch110: bottom tab bar on phones (see patch110.pl) */
-const BT_GROUP = r => (['','week','scores','gameday','schedule','tv','lines','previews','board','game'].indexOf(r)>=0?'scores':['rankings','standings','playoff','scenarios'].indexOf(r)>=0?'standings':['players','leaders','injuries','transfers','recruiting','draft','player'].indexOf(r)>=0?'players':['teams','compare'].indexOf(r)>=0?'teams':r==='team'?'team':'more');
+const BT_GROUP = r => (['','week','scores','gameday','schedule','tv','lines','previews','board','game'].indexOf(r)>=0?'scores':['rankings','standings','playoff','scenarios','committee'].indexOf(r)>=0?'standings':['players','leaders','injuries','transfers','recruiting','draft','player'].indexOf(r)>=0?'players':['teams','compare'].indexOf(r)>=0?'teams':r==='team'?'team':'more');
 const BT_ICON = {
   scores:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="6" transform="rotate(-35 12 12)"/><path d="M9 15l6-6M10.5 10.5l1.5 1.5M12 9l1.5 1.5M9 12l1.5 1.5"/></svg>',
   standings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>',
@@ -16941,6 +16955,57 @@ function rgTeaser127(){ const t=T[cfpFocus()]; if(!t||t.level!=='FBS') return ''
     const c=coHTML127(g); if(c){ const sec=[...view.querySelectorAll('.sec')].find(s=>/Projected starters/i.test(s.textContent)), bot=view.querySelector('.gbot'); if(sec) sec.insertAdjacentHTML('beforebegin', c); else if(bot) bot.insertAdjacentHTML('beforebegin', c); else view.insertAdjacentHTML('beforeend', c); } }; }
 { const _rgd127=renderGameday; renderGameday=function(id){ _rgd127(id); const m=(location.hash||'').match(/^#\/gameday\/([^\/#?]+)/); let g=(id&&GI[id])||(m&&GI[dec(m[1])]); if(!g){ const a=view.querySelector('a[href^="#/game/"]'); g=a&&GI[dec(a.getAttribute('href').slice(7))]; } if(!g) return; const w=wxCardHTML127(g); if(!w||view.querySelector('.wx127')) return; const at=view.querySelector('.rv-card')||view.querySelector('.gd-links'); if(at) at.insertAdjacentHTML('afterend', w); }; }
 { const _rw127=renderWeek; renderWeek=function(w, filter){ _rw127(w, filter); if((filter&&filter!=='all')||(w&&WEEKS.includes(w)&&w!==CUR_WEEK)) return; if(view.querySelector('.pw-card .pw-row')) return; /* 11-29: the playoff watch above already lists these games and links to the guide */ const c=rgTeaser127(); if(!c) return; const at=[...view.querySelectorAll('.sec')].find(s=>/Games to watch/i.test(s.textContent))||view.querySelector('.daygrp'); if(at) at.insertAdjacentHTML('beforebegin', c); }; }
+/* ---------- Committee view (2026-12-01, Jamo: "Using this criteria, build the college football top 25", then "Add it to the site as a
+   page") - #/committee: a Top 25 built the way the CFP selection committee says it compares teams, from this page's own data:
+   1. strength of schedule - every team starts from its strength of record (sorAll: wins above what a Top-25-level team would expect
+      against the same schedule - who you played, not just whether you won);
+   2. head-to-head - between teams whose records are close (within CM_BAND wins), the winner moves up to just ahead of the team it beat,
+      past the teams between only if it is close to each of them and none of them beat it (a three-way circle stays on the record);
+   3. common opponents - side-by-side close teams that did not meet: more wins against shared opponents, or the same wins and 14+
+      points better, with each game's margin capped at 17 so running up the score earns nothing;
+   4. other factors (injuries, a coach's absence) are NOT applied: this page only has hand-checked injury news for BYU, and the
+      rules say never to fill that gap by guessing.
+   Recomputed from the data on every visit, so it follows each refresh. No ESPN FPI, BPI or strength of record. */
+const CM_BAND=0.5, CM_CAP=17;
+function cmCompute(){ const S=sorAll(); const by=S.by; const pool=S.order.slice(0,40);
+  const res=n=>(teamGames[n]||[]).filter(g=>g.played&&g.as!=null).map(g=>{ const home=team(g.home).name===n, o=team(home?g.away:g.home), us=home?g.hs:g.as, them=home?g.as:g.hs; return {o:o.name, us, them, w:us>them, g}; });
+  const R={}; pool.forEach(n=>R[n]=res(n)); const wa=n=>by[n].wa;
+  const met=(x,y)=>R[x].filter(r=>r.o===y); const beat=(x,y)=>{ const m=met(x,y); return m.length&&m.every(r=>r.w); };
+  const order=pool.slice(), why={};
+  for(let it=0;it<80;it++){ let moved=false;
+    for(let i=0;i<order.length&&!moved;i++) for(let j=i+1;j<order.length;j++){ const hi=order[i], lo=order[j];
+      if(Math.abs(wa(hi)-wa(lo))>CM_BAND||!beat(lo,hi)) continue; const btw=order.slice(i,j);
+      if(btw.some(k=>beat(k,lo)||Math.abs(wa(k)-wa(lo))>CM_BAND)) continue;
+      order.splice(j,1); order.splice(i,0,lo); const m=met(lo,hi)[0]; (why[lo]=why[lo]||[]).push({k:'h2h', o:hi, txt:'beat '+tshort(hi)+' '+m.us+'-'+m.them}); moved=true; break; }
+    if(!moved) break; }
+  const cap=m=>Math.max(-CM_CAP,Math.min(CM_CAP,m));
+  for(let it=0;it<40;it++){ let moved=false;
+    for(let i=0;i<order.length-1;i++){ const a=order[i], b=order[i+1]; if(Math.abs(wa(a)-wa(b))>CM_BAND||met(a,b).length) continue;
+      const ob={}; R[b].forEach(r=>{ (ob[r.o]=ob[r.o]||[]).push(r); }); let n=0, wb=0, wA=0, mg=0;
+      R[a].forEach(ra=>{ (ob[ra.o]||[]).forEach(rb=>{ if(ra.o===a||ra.o===b) return; n++; wA+=ra.w?1:0; wb+=rb.w?1:0; mg+=cap(rb.us-rb.them)-cap(ra.us-ra.them); }); });
+      if(n>=2&&(wb>wA||(wb===wA&&mg>=14))){ order[i]=b; order[i+1]=a; (why[b]=why[b]||[]).push({k:'co', o:a, txt:(wb>wA?'went '+wb+'-'+(n-wb)+' against '+n+' shared opponents, '+tshort(a)+' '+wA+'-'+(n-wA):'same '+wb+'-'+(n-wb)+' as '+tshort(a)+' against '+n+' shared opponents, by '+mg+' more points (each game capped at '+CM_CAP+')')}); moved=true; } }
+    if(!moved) break; }
+  /* close calls the principles did not move: a head-to-head winner left behind because the records are too far apart, or a circle */
+  const close=[]; order.slice(0,25).forEach((lo,j)=>{ order.slice(0,j).forEach(hi=>{ if(beat(lo,hi)&&!(why[lo]||[]).some(x=>x.o===hi)) close.push({lo,hi,m:met(lo,hi)[0], gap:wa(hi)-wa(lo)}); }); });
+  return {order, why, close, R, by}; }
+function renderCommittee(){ setNav('committee'); let C; try{ C=cmCompute(); }catch(e){ view.innerHTML='<div class="note">The committee view could not be worked out from the data.</div>'; return; }
+  const P=(POLLS.CFP&&POLLS.CFP.ranks)||{}, cfpWk=POLLS.CFP&&POLLS.CFP.week; const open=G.some(g=>g.level==='FBS'&&!g.played&&g.week<=13&&g.status!=='CANCELED'&&g.status!=='POSTPONED');
+  const srank={}; C.order.forEach((n,i)=>srank[n]=i+1); const sorR=n=>C.by[n]&&C.by[n].rank;
+  const wins=n=>C.R[n].filter(r=>r.w&&sorR(r.o)&&sorR(r.o)<=25).sort((a,b)=>sorR(a.o)-sorR(b.o)).map(r=>tshort(r.o));
+  const losses=n=>C.R[n].filter(r=>!r.w).map(r=>tshort(r.o)+' '+r.us+'-'+r.them);
+  const mv=n=>{ const c=P[n], m=srank[n]; if(!c) return '<span class="cm-mv nr">NR</span>'; const d=c-m; return '<span class="cm-mv'+(d>0?' up':d<0?' dn':'')+'" title="College Football Playoff ranking: '+c+'">'+(d>0?'▲'+d:d<0?'▼'+(-d):'=')+'<small>CFP '+c+'</small></span>'; };
+  let html='<div class="page-head"><div><div class="eyebrow">Rankings · committee view</div><h1>The committee’s way</h1><div class="sub">A Top 25 built with the four principles the College Football Playoff selection committee says it uses to compare teams, from this page’s own numbers. It updates with every refresh'+(open?'; some regular-season games are still to play':'')+'.</div></div></div>';
+  html+='<div class="cm-how"><div><b>1</b><span><em>Strength of schedule.</em> Every team starts from its strength of record: wins above what a Top 25 team would expect against the same schedule.</span></div><div><b>2</b><span><em>Head-to-head.</em> When two records are close (within half a win), the winner of their game moves ahead.</span></div><div><b>3</b><span><em>Common opponents.</em> Close teams that did not play: results against shared opponents, margins capped at 17 so running it up earns nothing.</span></div><div><b>4</b><span><em>Other factors.</em> Not applied: this page only has checked injury news for BYU, and it does not guess for anyone else.</span></div></div>';
+  html+='<div class="tblwrap"><table class="tbl cm-tbl"><thead><tr><th class="rk">#</th><th>Team</th><th class="c">Record</th><th class="c">vs CFP</th><th>Wins over the Top 25</th><th>Losses</th></tr></thead><tbody>';
+  C.order.slice(0,25).forEach((n,i)=>{ const s=stats(n), t=team(n), w=wins(n), l=losses(n), y=(C.why[n]||[]).map(x=>'<span class="cm-why '+x.k+'">'+(x.k==='h2h'?'Head-to-head: ':'Common opponents: ')+esc(x.txt)+'</span>').join('');
+    html+='<tr class="click'+(t.featured?' hl':'')+'" data-href="#/team/'+enc(n)+'"><td class="rk">'+(i+1)+'</td><td>'+chip(n,{norank:true})+'<div class="cm-sub">'+esc(t.conf)+' · strength of record #'+(sorR(n)||'—')+'</div>'+y+'</td><td class="c"><b>'+s.w+'-'+s.l+'</b></td><td class="c">'+mv(n)+'</td><td class="cm-w">'+(w.length?esc(w.join(', ')):'<span class="dim">none</span>')+'</td><td class="cm-l">'+(l.length?esc(l.join('; ')):'<span class="dim">none</span>')+'</td></tr>'; });
+  html+='</tbody></table></div>';
+  const miss=C.order.slice(25,30).map(n=>chip(n,{short:true,norank:true})+' <span class="dim">'+recStr(n)+'</span>').join(' · ');
+  if(miss) html+='<div class="mini" style="margin:8px 0 0"><b>Just missed:</b> '+miss+'</div>';
+  if(C.close.length) html+='<div class="sec"><h2>Close calls left on the record</h2><span class="muted">a head-to-head winner still behind the team it beat, because the records are more than half a win apart or the teams beat each other in a circle</span></div><div class="card"><div class="bd cm-close">'+C.close.slice(0,8).map(x=>'<div>'+chip(x.lo,{short:true,norank:true})+' <span class="dim">(#'+srank[x.lo]+')</span> beat '+chip(x.hi,{short:true,norank:true})+' <span class="dim">(#'+srank[x.hi]+')</span> '+x.m.us+'-'+x.m.them+' <span class="mini">· records '+num1(Math.abs(x.gap))+' wins apart</span></div>').join('')+'</div></div>';
+  html+='<div class="mini dim" style="margin-top:12px">“vs CFP” compares this order with the committee’s own ranking'+(cfpWk?' ('+esc(cfpWk)+')':'')+'. Wins over the Top 25 use the strength-of-record order. <a href="#/rankings/cfp">The real CFP ranking ›</a></div>';
+  view.innerHTML=html; }
+{ const _rcm=routeInner; routeInner=function(){ const h=location.hash||'#/'; const p=h.replace(/^#\/?/,'').split('#')[0].split('/'); if(p[0]==='committee'){ if(!QUIET) window.scrollTo(0,0); renderCommittee(); return; } _rcm(); }; }
 { const _ri127=routeInner; routeInner=function(){ const h=location.hash||'#/'; const p=h.replace(/^#\/?/,'').split('#')[0].split('/').map(dec); if(p[0]==='rooting'){ if(!QUIET) window.scrollTo(0,0); renderRooting(p[1], p[2]); return; } _ri127(); }; }
 /* patch128 (2026-11-07, Jamo: "Add average yards per play in the college football and NFL hubs. Include it in a live
    game."): yards per play = total yards / offensive plays (passes + runs; in college a sack already counts as a run).
@@ -17145,7 +17210,7 @@ connectDb();
   const college = has('playoff');
   const SECTIONS = [
     { g: 'scores', label: 'Scores', r: ['week', 'scores', 'gameday', 'gamenight', 'schedule', 'tv', 'lines', 'previews', 'board'] },
-    { g: 'standings', label: college ? 'Rankings' : 'Standings', r: college ? ['rankings', 'standings', 'playoff', 'scenarios', 'rooting'] : ['standings', 'rankings', 'playoffs', 'predict', 'root', 'cup', 'bracket'] },
+    { g: 'standings', label: college ? 'Rankings' : 'Standings', r: college ? ['rankings', 'committee', 'standings', 'playoff', 'scenarios', 'rooting'] : ['standings', 'rankings', 'playoffs', 'predict', 'root', 'cup', 'bracket'] },
     { g: 'players', label: 'Players', r: ['players', 'leaders', 'rookies', 'injuries', 'transfers', 'recruiting', 'draft'] },
     { g: 'teams', label: 'Teams', r: ['teams', 'compare', 'cap', 'trade', 'uniforms'] },
     { g: 'more', label: 'More', r: ['my', 'digest', 'review', 'settings'] },

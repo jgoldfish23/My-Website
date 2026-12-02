@@ -175,10 +175,14 @@
     + 'html.jsh-xmas.jsh-sky.jsh-sky body{background:none!important;background-color:transparent!important}'
     /* 12-02 "more magical": tap sparkles, and in the dark theme a slow northern-lights glow across the top of the field */
     + '.jsh-spk{position:fixed;z-index:2147483000;pointer-events:none;margin:-.5em 0 0 -.4em;line-height:1;text-shadow:0 0 6px rgba(255,214,102,.8);animation:jsh-spk .62s ease-out both}@keyframes jsh-spk{0%{transform:translate(0,0) scale(.3) rotate(0);opacity:0}20%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(120deg);opacity:0}}'
-    + 'html.jsh-xmas:not(.jsh-lt):not([data-theme="light"]) .jsh-hol-wash::after{content:"";position:absolute;left:-30%;right:-30%;top:-8%;height:52vh;background:radial-gradient(55% 85% at 28% 0%,rgba(46,214,146,.3),transparent 70%),radial-gradient(48% 75% at 72% 0%,rgba(124,92,255,.2),transparent 70%),radial-gradient(40% 60% at 50% 8%,rgba(255,214,120,.08),transparent 70%);animation:jsh-aur 28s ease-in-out infinite alternate;will-change:transform,opacity}'
-    + '@keyframes jsh-aur{0%{transform:translate3d(-5%,0,0);opacity:.65}50%{opacity:1}100%{transform:translate3d(5%,0,0);opacity:.8}}'
+    + 'html.jsh-xmas:not(.jsh-lt):not([data-theme="light"]) .jsh-hol-wash::after{content:"";position:absolute;left:-30%;right:-30%;top:-8%;height:52vh;background:radial-gradient(55% 85% at 28% 0%,rgba(46,214,146,.3),transparent 70%),radial-gradient(48% 75% at 72% 0%,rgba(124,92,255,.2),transparent 70%),radial-gradient(40% 60% at 50% 8%,rgba(255,214,120,.08),transparent 70%);opacity:.85}'
     + '@media (prefers-color-scheme:light){html.jsh-xmas:not([data-theme="dark"]):not(.jsh-dk) .jsh-hol-wash::after{display:none}}'
-    + '@media (prefers-reduced-motion:reduce){html.jsh-xmas .jsh-hol-wash::after{animation:none}}' 
+    /* 12-02 speed pass: the top bar, bottom tabs and ticker are solid colors in this theme, so their blur-what-is-behind effect
+       did nothing except make the phone re-blur the moving sky under them on every frame */
+    + 'html.jsh-xmas :is(.top,.btab,.jbl,.jsh-dock,#jsh-mini){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' 
+    /* the lights (and the treeline's) blink in steps instead of fading every frame, and the title's sheen stands still on league pages
+       and on phones, so the page is not asked to redraw sixty times a second while nothing is happening */
+    + '.jsh-xmas-l i{animation-timing-function:steps(3,end)}.jsh-xmas-trees .tw{animation-timing-function:steps(2,end)}.jsh-hol-slim .jsh-xmas-k{animation:none}@media (max-width:700px){.jsh-xmas-k{animation:none}}' 
     /* ---------- 11-29 round 3 (Jamo: "enhance the Christmas design and make it more Christmas. Have it blended well") ----------
        - the band under the top bar fades into the page instead of ending on a hard edge
        - on the league pages in dark mode the cards take a faint evergreen tint and the card glass a green-black, so the content
@@ -236,7 +240,10 @@
        stars and, now and then, a shooting star. 30 frames a second, paused while the tab is hidden, off for reduced motion. */
     function snow(lite) { try { if (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
       if (D.querySelector('.jsh-snow')) return; var cv = D.createElement('canvas'); cv.className = 'jsh-snow'; cv.setAttribute('aria-hidden', 'true'); D.body.appendChild(cv);
-      var x = cv.getContext('2d'), dpr = Math.min(2, W.devicePixelRatio || 1), w = 0, h = 0, flakes = [], stars = [], shoot = null, nextShoot = 0, last = 0, on = true;
+      /* 12-02 speed pass (Jamo: "the app feels slower"): the canvas is drawn at 1x on phones (a quarter of the pixels; soft dots do not need more), it
+         skips its frames while the page is being scrolled, and the league pages run it at 20 frames a second instead of 30 */
+      var x = cv.getContext('2d'), dpr = (W.innerWidth || 390) < 700 ? 1 : Math.min(1.5, W.devicePixelRatio || 1), w = 0, h = 0, flakes = [], stars = [], shoot = null, nextShoot = 0, last = 0, on = true, GAP = lite ? 50 : 33, scrolled = 0;
+      W.addEventListener('scroll', function () { scrolled = Date.now(); }, { passive: true });
       function size() { w = W.innerWidth; h = W.innerHeight; cv.width = w * dpr; cv.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
       size(); W.addEventListener('resize', size);
       var phone = w < 700, N = lite ? (phone ? 20 : 34) : (phone ? 40 : 70), i, z;
@@ -246,26 +253,26 @@
       for (i = 0; i < NS; i++) stars.push({ x: Math.random(), y: Math.pow(Math.random(), 1.5) * .64, r: .5 + Math.random() * 1.1, p: Math.random() * 6.28, sp: .5 + Math.random() * 1.5, gold: Math.random() < .25 });
       var lt = function () { return /light|jsh-lt/.test(H.className) || H.getAttribute('data-theme') === 'light'; };
       D.addEventListener('visibilitychange', function () { on = !D.hidden; if (on) requestAnimationFrame(step); });
-      function step(t) { if (!on) return; if (t - last < 33) { requestAnimationFrame(step); return; } last = t; x.clearRect(0, 0, w, h); var light = lt(), i, f, a;
+      function step(t) { if (!on) return; if (t - last < GAP || Date.now() - scrolled < 160) { requestAnimationFrame(step); return; } var mv = Math.min(2, (t - last) / 33); last = t; x.clearRect(0, 0, w, h); var light = lt(), i, f, a;
         if (!light) {
           for (i = 0; i < stars.length; i++) { var st = stars[i], sx = st.x * w, sy = st.y * h; a = .2 + .6 * (.5 + .5 * Math.sin(t / 1000 * st.sp + st.p)); x.globalAlpha = a; x.fillStyle = st.gold ? '#ffe7a8' : '#ffffff'; x.beginPath(); x.arc(sx, sy, st.r, 0, 6.283); x.fill();
             if (st.r > 1.25 && a > .62) { x.globalAlpha = (a - .62) * 1.6; x.strokeStyle = x.fillStyle; x.lineWidth = .6; x.beginPath(); x.moveTo(sx - 4, sy); x.lineTo(sx + 4, sy); x.moveTo(sx, sy - 4); x.lineTo(sx, sy + 4); x.stroke(); } }
           if (!nextShoot) nextShoot = t + 4000 + Math.random() * 7000;
           if (!shoot && t > nextShoot) { var dir = Math.random() < .5 ? 1 : -1; shoot = { x: w * (dir > 0 ? .08 + Math.random() * .45 : .47 + Math.random() * .45), y: h * (.05 + Math.random() * .16), vx: (phone ? 6 : 10) * dir, vy: 2 + Math.random() * 1.6, n: 0 }; nextShoot = t + 16000 + Math.random() * 24000; }
-          if (shoot) { shoot.n++; shoot.x += shoot.vx; shoot.y += shoot.vy; var k = 1 - shoot.n / 36;
+          if (shoot) { shoot.n += mv; shoot.x += shoot.vx * mv; shoot.y += shoot.vy * mv; var k = 1 - shoot.n / 36;
             if (k <= 0) shoot = null; else { var tx = shoot.x - shoot.vx * 10, ty = shoot.y - shoot.vy * 10, gr = x.createLinearGradient(shoot.x, shoot.y, tx, ty); gr.addColorStop(0, 'rgba(255,246,220,' + (.95 * k).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(255,246,220,0)');
               x.globalAlpha = 1; x.strokeStyle = gr; x.lineWidth = 1.7; x.lineCap = 'round'; x.beginPath(); x.moveTo(shoot.x, shoot.y); x.lineTo(tx, ty); x.stroke(); x.fillStyle = 'rgba(255,255,255,' + k.toFixed(3) + ')'; x.beginPath(); x.arc(shoot.x, shoot.y, 1.7, 0, 6.283); x.fill(); } } }
         var col = light ? 'rgb(120,160,190)' : 'rgb(255,255,255)'; x.fillStyle = col; x.strokeStyle = col; x.lineWidth = .9; x.lineCap = 'round';
-        for (i = 0; i < flakes.length; i++) { f = flakes[i]; f.y += f.s; f.d += .012; f.x += Math.sin(f.d) * f.sw; if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+        for (i = 0; i < flakes.length; i++) { f = flakes[i]; f.y += f.s * mv; f.d += .012 * mv; f.x += Math.sin(f.d) * f.sw * mv; if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
           a = f.a * (light ? .85 : 1); if (f.z === 2) a *= .72 + .28 * Math.sin(t / 620 + f.g); x.globalAlpha = a;
           if (f.six) { f.rot += .004; x.beginPath(); for (var q = 0; q < 3; q++) { var an = f.rot + q * 1.0472, dx = Math.cos(an) * f.r * 1.9, dy = Math.sin(an) * f.r * 1.9; x.moveTo(f.x - dx, f.y - dy); x.lineTo(f.x + dx, f.y + dy); } x.stroke(); }
           else { x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283); x.fill(); } }
         x.globalAlpha = 1; requestAnimationFrame(step); }
       requestAnimationFrame(step); }
-    /* a tap leaves a small burst of gold sparkles (not for reduced motion; at most a few a second) */
+    /* a tap on a button or link leaves a small burst of gold sparkles (not for reduced motion) */
     function sparkles() { try { if (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {} if (W.__jshSpk) return; W.__jshSpk = 1; var lastT = 0, C = ['#ffd166', '#fff4d6', '#ffffff', '#ff6b7a', '#5fe0a0'];
-      D.addEventListener('pointerdown', function (e) { var now = Date.now(); if (now - lastT < 260 || e.button > 0) return; lastT = now;
-        for (var i = 0; i < 7; i++) { var sp = D.createElement('span'), an = Math.random() * 6.283, ds = 16 + Math.random() * 26; sp.className = 'jsh-spk'; sp.textContent = '✦'; sp.setAttribute('aria-hidden', 'true');
+      D.addEventListener('click', function (e) { var now = Date.now(); if (now - lastT < 400 || e.button > 0 || !e.clientX) return; lastT = now;   /* a click, not pointerdown: touching the screen to scroll must not set them off */
+        for (var i = 0; i < 5; i++) { var sp = D.createElement('span'), an = Math.random() * 6.283, ds = 16 + Math.random() * 26; sp.className = 'jsh-spk'; sp.textContent = '✦'; sp.setAttribute('aria-hidden', 'true');
           sp.style.cssText = 'left:' + e.clientX + 'px;top:' + e.clientY + 'px;color:' + C[i % C.length] + ';font-size:' + (8 + Math.random() * 8).toFixed(0) + 'px;--dx:' + (Math.cos(an) * ds).toFixed(0) + 'px;--dy:' + (Math.sin(an) * ds - 8).toFixed(0) + 'px;animation-delay:' + (i * 12) + 'ms';
           D.body.appendChild(sp); (function (el) { setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 900); })(sp); } }, { passive: true }); }
     /* snow caps: a soft drift along the top edge of the home team cards and each league page's headline card */

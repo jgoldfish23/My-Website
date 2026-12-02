@@ -180,6 +180,13 @@
     /* 12-02 speed pass: the top bar, bottom tabs and ticker are solid colors in this theme, so their blur-what-is-behind effect
        did nothing except make the phone re-blur the moving sky under them on every frame */
     + 'html.jsh-xmas :is(.top,.btab,.jbl,.jsh-dock,#jsh-mini){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' 
+    /* 12-02 fix (Jamo, iPhone: "When I scroll this bar drags up on screen and gets stuck"): on iOS a fixed piece that is not on its own
+       compositing layer is painted into the page and slides with it until the scroll settles. The blur and the moving glow had been
+       keeping the tab bar and the sky on their own layers; with both gone (speed pass above) they dragged up together, showing the
+       page's repeating background under them as a green band. Promote them explicitly, and give the page itself one solid color so
+       nothing can show a seam even for a frame. (Not the ticker or the mini bar: they slide in and out with transform.) */
+    + 'html.jsh-xmas :is(.btab,.jsh-hol-wash,.jsh-snow,.jsh-hol-frame){-webkit-transform:translateZ(0);transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}'
+    + 'html.jsh-xmas.jsh-sky{background:#040b08!important}html.jsh-xmas.jsh-sky.light,html.jsh-xmas.jsh-sky[data-theme="light"]{background:#e7f3ec!important}' 
     /* the lights (and the treeline's) blink in steps instead of fading every frame, and the title's sheen stands still on league pages
        and on phones, so the page is not asked to redraw sixty times a second while nothing is happening */
     + '.jsh-xmas-l i{animation-timing-function:steps(3,end)}.jsh-xmas-trees .tw{animation-timing-function:steps(2,end)}.jsh-hol-slim .jsh-xmas-k{animation:none}@media (max-width:700px){.jsh-xmas-k{animation:none}}' 

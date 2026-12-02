@@ -5453,13 +5453,17 @@ if (LIVE.on) setTimeout(livePoll, 50);
     +'#asof:not(.asof-open)>:not(.asof-i){display:none!important}#asof:not(.asof-open){display:flex;justify-content:flex-end;min-height:0;padding-top:4px;padding-bottom:0;margin-bottom:0}'
     +'.asof-i{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:11.5px;font-weight:600;color:var(--ink-3);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 7px;cursor:pointer}'
     +'.asof-i b{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1.5px solid currentColor;font-size:10px;font-weight:800;font-style:normal;line-height:1}'
-    +'.asof-i .lv{width:7px;height:7px;border-radius:50%;background:#22c55e}#asof.asof-open .asof-i{margin-left:auto;order:9}';
+    +'.asof-i .lv{width:7px;height:7px;border-radius:50%;background:#22c55e}#asof.asof-open .asof-i{margin-left:auto;order:9}'
+  /* 12-02: on phones the Info button rides in the top bar beside the theme buttons (moved there by asof() below) instead of taking a row of its own above every page */
+    +'#asof.asof-bar:not(.asof-open){display:none}.jsh>.asof-i{margin-left:auto;flex:none;height:30px;padding:0 11px 0 8px;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#dfe6f2}';
   document.head.appendChild(st);
   const quiet=()=>document.body&&document.body.classList.toggle('bg-quiet', !/^#\/(gameday|gamenight)\b/.test(location.hash||''));
   addEventListener('hashchange', quiet); quiet();
-  const asof=()=>{ const a=document.getElementById('asof'); if(!a||a.querySelector(':scope > .asof-i')) return; const live=a.querySelector('#livestamp .ok, #livestamp .livedot');
-    a.insertAdjacentHTML('afterbegin','<button type="button" class="asof-i" aria-expanded="false" title="When the data was updated, time zone, and how the numbers work"><b>i</b>'+(live?'<span class="lv"></span>':'')+'Info</button>');
-    a.querySelector(':scope > .asof-i').addEventListener('click', ()=>{ const on=!a.classList.contains('asof-open'); a.classList.toggle('asof-open', on); a.querySelector(':scope > .asof-i').setAttribute('aria-expanded', on?'true':'false'); }); };
+  let asofBtn=null;
+  const asof=()=>{ const a=document.getElementById('asof'); if(!a||(asofBtn&&asofBtn.isConnected)) return; const old=a.querySelector(':scope > .asof-i'); if(old) old.remove(); const live=a.querySelector('#livestamp .ok, #livestamp .livedot');
+    asofBtn=document.createElement('button'); asofBtn.type='button'; asofBtn.className='asof-i'; asofBtn.setAttribute('aria-expanded','false'); asofBtn.setAttribute('aria-controls','asof'); asofBtn.title='When the data was updated, time zone, and how the numbers work'; asofBtn.innerHTML='<b>i</b>'+(live?'<span class="lv"></span>':'')+'Info';
+    const bar=document.querySelector('.jsh'); const inBar=!!bar&&matchMedia('(max-width:640px)').matches; if(inBar){ bar.appendChild(asofBtn); a.classList.add('asof-bar'); } else a.insertAdjacentElement('afterbegin', asofBtn);
+    asofBtn.addEventListener('click', ()=>{ const on=!a.classList.contains('asof-open'); a.classList.toggle('asof-open', on); asofBtn.setAttribute('aria-expanded', on?'true':'false'); if(on&&inBar) a.scrollIntoView({block:'nearest'}); }); };
   asof(); { const a=document.getElementById('asof'); if(a) new MutationObserver(asof).observe(a,{childList:true}); }
   const HUB=((/^\/(cfb|nfl|nba|cbb)\//.exec(location.pathname)||[])[1])||((/^(CFB|NFL|NBA|CBB)\b/.exec(document.title)||[])[1]||'').toLowerCase();
   const GAME=/^(Game preview|What to watch|How they match up|Series history|Track a bet|Head to head|Form|Projected starters|Draft stock)$/i;

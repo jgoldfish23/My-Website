@@ -458,7 +458,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Shell (polish/shell.js, 2026-11-24): phone dock, home-screen splash, night game pages -->
 <script src="/sports/shell.js?v=20261126h" defer></script>
 <!-- Holiday (polish/holiday.js, 2026-11-26): Thanksgiving for the day, then Christmas through December 26 -->
-<script src="/sports/holiday.js?v=20261129a" defer></script>
+<script src="/sports/holiday.js?v=20261202a" defer></script>
 <!-- Search: one search box for every team, player and page across the three hubs (search/search.js, published by build.sh as /sports/search.js) -->
 <script src="/sports/search.js?v=20261028a" defer></script>
 <!-- TV Guide full-screen TV mode (polish/tvfull.js, 2026-11-28): the "TV mode" button on each hub's TV Guide; /cfb/?tvfull=1#/tv opens straight into it -->
@@ -3698,7 +3698,8 @@ tr.my-open>td{border-bottom-color:transparent}
 @media (max-width:640px){.cm-tbl th:nth-child(5),.cm-tbl td:nth-child(5){display:none}.cm-tbl td:nth-child(2){min-width:0}.cm-l{min-width:0;font-size:12px}.cm-tbl th,.cm-tbl td{padding-left:5px;padding-right:5px}}
 /* 12-02 coaching carousel + portal wire */
 .cc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-.cc-card{position:relative;padding:11px 13px 10px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden;min-width:0}
+.cc-card{position:relative;padding:11px 13px 10px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--tc,var(--accent)) 16%,var(--surface)),var(--surface) 58%);overflow:hidden;min-width:0;box-shadow:0 1px 2px rgba(0,0,0,.06)}.cc-card .sw-logo{width:26px;height:26px}
+.pw-pos{display:inline-block;min-width:30px;margin-right:5px;padding:0 5px;border-radius:5px;background:var(--surface-3);color:var(--ink);font-size:10.5px;font-weight:800;letter-spacing:.03em;text-align:center;vertical-align:1px}
 .cc-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--tc,var(--accent))}
 .cc-top{display:flex;align-items:center;gap:8px;margin-bottom:7px;min-width:0}.cc-top .chip{min-width:0;font-weight:700;font-size:15.5px}.cc-conf{font-size:11.5px;color:var(--ink-3);white-space:nowrap}
 .cc-tag{display:inline-block;margin-left:auto;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;vertical-align:1px}
@@ -17072,7 +17073,7 @@ function pwSrc(e){ const a=e.url?'<a href="'+esc(e.url)+'" target="_blank" rel="
 function pwWho(e){ const pr=pwProd(e); return {pr, name:pr?'<a class="plink" href="'+plHref(pr.p)+'">'+esc(e.name)+'</a>':'<b>'+esc(e.name)+'</b>'}; }
 function pwFrom(e){ return e.t?chip(e.t.name,{norank:true,short:true}):'<span class="chip"><span class="nm">'+esc(e.fromRaw||'')+'</span></span>'; }
 function pwRow(e, noFrom){ const w=pwWho(e); const yrs=e.elig!=null?' · '+ccPl(e.elig,'year')+' left':'';
-  return '<tr><td>'+w.name+'<div class="cm-sub">'+esc(e.pos||'')+yrs+'</div>'+(noFrom?'':'<div class="cm-sub pw-fm">'+esc(e.t?tshort(e.t.name):(e.fromRaw||''))+'</div>')+'</td>'+(noFrom?'':'<td class="pw-fc">'+pwFrom(e)+(e.t?'<div class="cm-sub">'+esc(e.t.conf)+(e.t.level==='FCS'?' (FCS)':'')+'</div>':'<div class="cm-sub">below Division I</div>')+'</td>')+'<td class="pw-prod">'+(w.pr&&w.pr.line?esc(w.pr.line):'<span class="dim">—</span>')+'</td><td>'+pwStat(e)+'<div class="cm-sub">'+esc(ccD(e.status==='in'?e.date:(e.moved||e.date)))+' · '+pwSrc(e)+'</div></td></tr>'; }
+  return '<tr><td>'+w.name+'<div class="cm-sub">'+(e.pos?'<span class="pw-pos">'+esc(e.pos)+'</span>':'')+yrs.replace(/^ · /,'')+'</div>'+(noFrom?'':'<div class="cm-sub pw-fm">'+esc(e.t?tshort(e.t.name):(e.fromRaw||''))+'</div>')+'</td>'+(noFrom?'':'<td class="pw-fc">'+pwFrom(e)+(e.t?'<div class="cm-sub">'+esc(e.t.conf)+(e.t.level==='FCS'?' (FCS)':'')+'</div>':'<div class="cm-sub">below Division I</div>')+'</td>')+'<td class="pw-prod">'+(w.pr&&w.pr.line?esc(w.pr.line):'<span class="dim">—</span>')+'</td><td>'+pwStat(e)+'<div class="cm-sub">'+esc(ccD(e.status==='in'?e.date:(e.moved||e.date)))+' · '+pwSrc(e)+'</div></td></tr>'; }
 function pwWindow(){ if(!PW_WIN) return null; const t=ccIso(), a=PW_WIN[0], b=PW_WIN[1]; const span=ccD(a)+' to '+ccD(b);
   if(t<a){ const d=ccDays(t,a); return {v:d+' day'+(d===1?'':'s'), sub:'until the window opens · '+span, txt:'opens '+ccD(a)}; }
   if(t<=b){ const d=ccDays(a,t)+1, n=ccDays(a,b)+1; return {v:'Day '+d+' of '+n, sub:'window open · closes '+ccD(b), txt:'is open until '+ccD(b)}; }

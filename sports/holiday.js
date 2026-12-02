@@ -169,6 +169,16 @@
     + 'html.jsh-xmas.light .jsh-xmas-trees .tr,html.jsh-xmas[data-theme="light"] .jsh-xmas-trees .tr{fill:#1f6b46}html.jsh-xmas.light .jsh-xmas-trees .tr2,html.jsh-xmas[data-theme="light"] .jsh-xmas-trees .tr2{fill:#2f8a5c}'
     + 'html.jsh-xmas.light .jsh-xmas-trees .gr,html.jsh-xmas[data-theme="light"] .jsh-xmas-trees .gr{fill:#fff}'
     + '@media (prefers-reduced-motion:reduce){.jsh-xmas-trees .tw{animation:none}}'
+    /* 12-02: the page's own background was painted over the sky (snow, stars, glow all sit at z-index -1, and a body background
+       paints above that), so the snow had been invisible since the darker field of 11-29. Once the wash is mounted (it paints the
+       same field) the body goes clear and the sky shows through, still behind the content. */
+    + 'html.jsh-xmas.jsh-sky.jsh-sky body{background:none!important;background-color:transparent!important}'
+    /* 12-02 "more magical": tap sparkles, and in the dark theme a slow northern-lights glow across the top of the field */
+    + '.jsh-spk{position:fixed;z-index:2147483000;pointer-events:none;margin:-.5em 0 0 -.4em;line-height:1;text-shadow:0 0 6px rgba(255,214,102,.8);animation:jsh-spk .62s ease-out both}@keyframes jsh-spk{0%{transform:translate(0,0) scale(.3) rotate(0);opacity:0}20%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(120deg);opacity:0}}'
+    + 'html.jsh-xmas:not(.jsh-lt):not([data-theme="light"]) .jsh-hol-wash::after{content:"";position:absolute;left:-30%;right:-30%;top:-8%;height:52vh;background:radial-gradient(55% 85% at 28% 0%,rgba(46,214,146,.3),transparent 70%),radial-gradient(48% 75% at 72% 0%,rgba(124,92,255,.2),transparent 70%),radial-gradient(40% 60% at 50% 8%,rgba(255,214,120,.08),transparent 70%);animation:jsh-aur 28s ease-in-out infinite alternate;will-change:transform,opacity}'
+    + '@keyframes jsh-aur{0%{transform:translate3d(-5%,0,0);opacity:.65}50%{opacity:1}100%{transform:translate3d(5%,0,0);opacity:.8}}'
+    + '@media (prefers-color-scheme:light){html.jsh-xmas:not([data-theme="dark"]):not(.jsh-dk) .jsh-hol-wash::after{display:none}}'
+    + '@media (prefers-reduced-motion:reduce){html.jsh-xmas .jsh-hol-wash::after{animation:none}}' 
     /* ---------- 11-29 round 3 (Jamo: "enhance the Christmas design and make it more Christmas. Have it blended well") ----------
        - the band under the top bar fades into the page instead of ending on a hard edge
        - on the league pages in dark mode the cards take a faint evergreen tint and the card glass a green-black, so the content
@@ -221,20 +231,43 @@
     function ornaments() { return orn('#c8102e', '#ffd166', '3%', 6, '-1s') + orn('#0b8a4e', '#ffe9b0', '11%', 16, '-2.2s') + orn('#d4a73a', '#fff', 'calc(89% - 22px)', 12, '-.4s') + orn('#1f5fbf', '#ffd166', 'calc(97% - 22px)', 4, '-3s'); }
     function hat() { var b = D.querySelector('.jsh-brand'); if (!b || b.querySelector('.jsh-hat')) return;
       b.insertAdjacentHTML('afterbegin', '<svg class="jsh-hat" viewBox="0 0 30 24" aria-hidden="true"><path d="M4 18C6 8 13 2 21 4c3 .8 5 3 5.5 6l-2.5 1c-.6-2-1.8-3.2-3.6-3.4C15 7.300 12 12 11 18Z" fill="#d42335"/><path d="M8.6 9.400C12 5 17 3.600 21 4" stroke="#ff6b7a" stroke-width="1.2" fill="none" opacity=".7"/><rect x="2" y="16.5" width="12" height="5" rx="2.5" fill="#fff"/><circle cx="26.3" cy="11.6" r="3" fill="#fff"/></svg>'); }
+    /* 12-02 (Jamo: "enhance the Christmas theme to be more magical"): the sky is one canvas behind the page. Snow has three depths
+       (far: small, slow, faint; near: big, and some are real six-arm flakes that glint); the dark theme adds a field of twinkling
+       stars and, now and then, a shooting star. 30 frames a second, paused while the tab is hidden, off for reduced motion. */
     function snow(lite) { try { if (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
       if (D.querySelector('.jsh-snow')) return; var cv = D.createElement('canvas'); cv.className = 'jsh-snow'; cv.setAttribute('aria-hidden', 'true'); D.body.appendChild(cv);
-      var x = cv.getContext('2d'), dpr = Math.min(2, W.devicePixelRatio || 1), w = 0, h = 0, flakes = [], last = 0, on = true;
+      var x = cv.getContext('2d'), dpr = Math.min(2, W.devicePixelRatio || 1), w = 0, h = 0, flakes = [], stars = [], shoot = null, nextShoot = 0, last = 0, on = true;
       function size() { w = W.innerWidth; h = W.innerHeight; cv.width = w * dpr; cv.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
       size(); W.addEventListener('resize', size);
-      /* home: a proper flurry; the league pages (11-27 round 2): a light one, smaller and slower, behind the content */
-      var N = lite ? (w < 700 ? 12 : 22) : (w < 700 ? 26 : 46); for (var i = 0; i < N; i++) flakes.push({ x: Math.random() * w, y: Math.random() * h, r: lite ? .7 + Math.random() * 1.6 : .8 + Math.random() * 2.2, s: lite ? .18 + Math.random() * .35 : .25 + Math.random() * .55, d: Math.random() * 6.28 });
-      var lt = function () { return /light/.test(H.className) || H.getAttribute('data-theme') === 'light'; };
+      var phone = w < 700, N = lite ? (phone ? 20 : 34) : (phone ? 40 : 70), i, z;
+      for (i = 0; i < N; i++) { z = Math.random(); z = z < .5 ? 0 : z < .85 ? 1 : 2;
+        flakes.push({ x: Math.random() * w, y: Math.random() * h, z: z, r: [.6, 1.2, 2.1][z] + Math.random() * [.6, .9, 1.3][z], s: ([.12, .28, .5][z] + Math.random() * [.12, .2, .3][z]) * (lite ? .8 : 1), d: Math.random() * 6.28, sw: [.15, .3, .55][z], a: [.3, .52, .8][z], six: z === 2 && Math.random() < .5, rot: Math.random() * 6.28, g: Math.random() * 6.28 }); }
+      var NS = lite ? (phone ? 16 : 28) : (phone ? 28 : 50);
+      for (i = 0; i < NS; i++) stars.push({ x: Math.random(), y: Math.pow(Math.random(), 1.5) * .64, r: .5 + Math.random() * 1.1, p: Math.random() * 6.28, sp: .5 + Math.random() * 1.5, gold: Math.random() < .25 });
+      var lt = function () { return /light|jsh-lt/.test(H.className) || H.getAttribute('data-theme') === 'light'; };
       D.addEventListener('visibilitychange', function () { on = !D.hidden; if (on) requestAnimationFrame(step); });
-      function step(t) { if (!on) return; if (t - last < 33) { requestAnimationFrame(step); return; } last = t; x.clearRect(0, 0, w, h);
-        x.fillStyle = lt() ? 'rgba(120,160,190,.55)' : 'rgba(255,255,255,.7)';
-        for (var i = 0; i < flakes.length; i++) { var f = flakes[i]; f.y += f.s; f.d += .012; f.x += Math.sin(f.d) * .35; if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; } x.globalAlpha = .35 + f.r / 5; x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283); x.fill(); }
-        requestAnimationFrame(step); }
+      function step(t) { if (!on) return; if (t - last < 33) { requestAnimationFrame(step); return; } last = t; x.clearRect(0, 0, w, h); var light = lt(), i, f, a;
+        if (!light) {
+          for (i = 0; i < stars.length; i++) { var st = stars[i], sx = st.x * w, sy = st.y * h; a = .2 + .6 * (.5 + .5 * Math.sin(t / 1000 * st.sp + st.p)); x.globalAlpha = a; x.fillStyle = st.gold ? '#ffe7a8' : '#ffffff'; x.beginPath(); x.arc(sx, sy, st.r, 0, 6.283); x.fill();
+            if (st.r > 1.25 && a > .62) { x.globalAlpha = (a - .62) * 1.6; x.strokeStyle = x.fillStyle; x.lineWidth = .6; x.beginPath(); x.moveTo(sx - 4, sy); x.lineTo(sx + 4, sy); x.moveTo(sx, sy - 4); x.lineTo(sx, sy + 4); x.stroke(); } }
+          if (!nextShoot) nextShoot = t + 4000 + Math.random() * 7000;
+          if (!shoot && t > nextShoot) { var dir = Math.random() < .5 ? 1 : -1; shoot = { x: w * (dir > 0 ? .08 + Math.random() * .45 : .47 + Math.random() * .45), y: h * (.05 + Math.random() * .16), vx: (phone ? 6 : 10) * dir, vy: 2 + Math.random() * 1.6, n: 0 }; nextShoot = t + 16000 + Math.random() * 24000; }
+          if (shoot) { shoot.n++; shoot.x += shoot.vx; shoot.y += shoot.vy; var k = 1 - shoot.n / 36;
+            if (k <= 0) shoot = null; else { var tx = shoot.x - shoot.vx * 10, ty = shoot.y - shoot.vy * 10, gr = x.createLinearGradient(shoot.x, shoot.y, tx, ty); gr.addColorStop(0, 'rgba(255,246,220,' + (.95 * k).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(255,246,220,0)');
+              x.globalAlpha = 1; x.strokeStyle = gr; x.lineWidth = 1.7; x.lineCap = 'round'; x.beginPath(); x.moveTo(shoot.x, shoot.y); x.lineTo(tx, ty); x.stroke(); x.fillStyle = 'rgba(255,255,255,' + k.toFixed(3) + ')'; x.beginPath(); x.arc(shoot.x, shoot.y, 1.7, 0, 6.283); x.fill(); } } }
+        var col = light ? 'rgb(120,160,190)' : 'rgb(255,255,255)'; x.fillStyle = col; x.strokeStyle = col; x.lineWidth = .9; x.lineCap = 'round';
+        for (i = 0; i < flakes.length; i++) { f = flakes[i]; f.y += f.s; f.d += .012; f.x += Math.sin(f.d) * f.sw; if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+          a = f.a * (light ? .85 : 1); if (f.z === 2) a *= .72 + .28 * Math.sin(t / 620 + f.g); x.globalAlpha = a;
+          if (f.six) { f.rot += .004; x.beginPath(); for (var q = 0; q < 3; q++) { var an = f.rot + q * 1.0472, dx = Math.cos(an) * f.r * 1.9, dy = Math.sin(an) * f.r * 1.9; x.moveTo(f.x - dx, f.y - dy); x.lineTo(f.x + dx, f.y + dy); } x.stroke(); }
+          else { x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283); x.fill(); } }
+        x.globalAlpha = 1; requestAnimationFrame(step); }
       requestAnimationFrame(step); }
+    /* a tap leaves a small burst of gold sparkles (not for reduced motion; at most a few a second) */
+    function sparkles() { try { if (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {} if (W.__jshSpk) return; W.__jshSpk = 1; var lastT = 0, C = ['#ffd166', '#fff4d6', '#ffffff', '#ff6b7a', '#5fe0a0'];
+      D.addEventListener('pointerdown', function (e) { var now = Date.now(); if (now - lastT < 260 || e.button > 0) return; lastT = now;
+        for (var i = 0; i < 7; i++) { var sp = D.createElement('span'), an = Math.random() * 6.283, ds = 16 + Math.random() * 26; sp.className = 'jsh-spk'; sp.textContent = '✦'; sp.setAttribute('aria-hidden', 'true');
+          sp.style.cssText = 'left:' + e.clientX + 'px;top:' + e.clientY + 'px;color:' + C[i % C.length] + ';font-size:' + (8 + Math.random() * 8).toFixed(0) + 'px;--dx:' + (Math.cos(an) * ds).toFixed(0) + 'px;--dy:' + (Math.sin(an) * ds - 8).toFixed(0) + 'px;animation-delay:' + (i * 12) + 'ms';
+          D.body.appendChild(sp); (function (el) { setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 900); })(sp); } }, { passive: true }); }
     /* snow caps: a soft drift along the top edge of the home team cards and each league page's headline card */
     function caps() { var sel = '#teams a.tc, #view > .sbh, #view > .thead, #view > .ghead', due = 0;
       function run() { due = 0; D.querySelectorAll(sel).forEach(function (el) { if (el.querySelector(':scope > .jsh-cap')) return; var cs = getComputedStyle(el); if (cs.position === 'static') el.style.position = 'relative';
@@ -263,7 +296,7 @@
     } else {
       var holly = function (m) { return '<svg class="jsh-xmas-h' + (m ? ' m' : '') + '" viewBox="0 0 28 18" aria-hidden="true"><path fill="#1f9a5a" d="M13 9C9 3 4 2 1 4c2 1 2 3 1 4 2 0 3 1 3 3 2-1 4-1 5 1 1-1 2-2 3-3Z"/><path fill="#157a48" d="M15 9c4-6 9-7 12-5-2 1-2 3-1 4-2 0-3 1-3 3-2-1-4-1-5 1-1-1-2-2-3-3Z"/><circle cx="13" cy="11" r="2.2" fill="#e63946"/><circle cx="16.2" cy="12" r="2" fill="#ff4d5e"/><circle cx="14.5" cy="14.5" r="1.9" fill="#c8102e"/></svg>'; }, slim0 = /jsh-hol-slim/.test(strip.className);
       strip.innerHTML = (slim0 ? holly(0) : '') + '<span class="jsh-xmas-k">Merry Christmas</span><span class="jsh-xmas-c">' + xmasCount(slim0) + '</span>' + (slim0 ? holly(1) : '') + lights() + (slim0 ? '' : ornaments());
-      hat(); var slim = /jsh-hol-slim/.test(strip.className);
+      hat(); sparkles(); if (D.querySelector('.jsh-hol-wash')) H.classList.add('jsh-sky'); var slim = /jsh-hol-slim/.test(strip.className);
       if (!slim) { snow(); treeline(); }
       else if (!/^\/sports\/live/.test(location.pathname)) setTimeout(function () { snow(true); }, 1200);   /* after the page has drawn */
       caps();

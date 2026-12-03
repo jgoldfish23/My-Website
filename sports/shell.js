@@ -51,6 +51,8 @@
     +   'linear-gradient(#fff,#fff) top right/18px 2px no-repeat,linear-gradient(#fff,#fff) top right/2px 18px no-repeat,'
     +   'linear-gradient(#fff,#fff) bottom left/18px 2px no-repeat,linear-gradient(#fff,#fff) bottom left/2px 18px no-repeat,'
     +   'linear-gradient(#fff,#fff) bottom right/18px 2px no-repeat,linear-gradient(#fff,#fff) bottom right/2px 18px no-repeat;opacity:.55}'
+    /* one set of corner marks: the holo layer (holo.js) draws its own a few pixels further in - hidden on framed game headers (2026-12-03, Jamo saw both on desktop) */
+    + 'html.jsh-game #view>.ghead.jsh-framed>.holo-frame::after{display:none!important}'
     + '';
 
   var st = D.createElement('style'); st.id = 'jsh-shell-css'; st.textContent = css; (D.head || H).appendChild(st);

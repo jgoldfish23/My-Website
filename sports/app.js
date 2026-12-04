@@ -28,7 +28,7 @@
     + '@keyframes jshSpin{to{transform:rotate(360deg)}}';
   function start(){
     var s = D.createElement('style'); s.id = 'jsh-app'; s.textContent = css; (D.head || D.documentElement).appendChild(s);
-    savedNote(); if (standalone) pull();
+    savedNote(); jshSignal(); if (standalone) pull();
   }
 
   /* ---------- saved copies (the service worker) ---------- */
@@ -47,11 +47,31 @@
     var when = t.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
     if (t.toDateString() !== now.toDateString()) when = t.toLocaleDateString([], {weekday: 'short', month: 'short', day: 'numeric'}) + ', ' + when;
     var n = D.createElement('div'); n.className = 'jsh-saved'; n.setAttribute('role', 'status');
-    n.innerHTML = '<span>No connection. Showing the copy saved ' + when + '.</span><button type="button">Try again</button>';
+    n.innerHTML = '<span>No signal. Showing this page as of ' + when + ' (' + ago(ts) + ').</span><button type="button">Try again</button>';
+    setInterval(function(){ var sp = n.querySelector('span'); if (sp && /^No signal/.test(sp.textContent)) sp.textContent = 'No signal. Showing this page as of ' + when + ' (' + ago(ts) + ').'; }, 30000);
     n.querySelector('button').addEventListener('click', function(){ location.reload(); });
     D.body.insertBefore(n, D.body.firstChild);
     W.addEventListener('online', function(){ n.firstChild.textContent = 'Back online.'; n.querySelector('button').textContent = 'Get the latest'; });
   }
+
+  /* ---------- bad signal (2026-12-03, Jamo picked "Works on bad signal"): when the live scores cannot come through, sw.js
+     hands the page the last copy it had and says how old it is; this note says so and keeps counting. It goes away by
+     itself as soon as fresh scores arrive. ---------- */
+  function ago(ts){ var m = Math.max(0, Math.round((Date.now() - ts) / 60000)); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.floor(m / 60) + ' hr' + (m % 60 ? ' ' + (m % 60) + ' min' : '') + ' ago' : Math.floor(m / 1440) + ' day' + (m >= 2880 ? 's' : '') + ' ago'; }
+  function jshSignal(){
+    var el = null, lastTs = 0, offline = false, tick = null;
+    var draw = function(){
+      if (!el) { el = D.createElement('div'); el.className = 'jsh-saved jsh-sig'; el.setAttribute('role', 'status'); el.innerHTML = '<span></span><button type="button">Try again</button>';
+        el.querySelector('button').addEventListener('click', function(){ location.reload(); }); D.body.insertBefore(el, D.body.firstChild); }
+      var t = lastTs ? new Date(lastTs).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}) : '';
+      el.querySelector('span').textContent = (offline ? 'You’re offline. ' : 'No signal. ') + (lastTs ? 'Scores as of ' + t + ' (' + ago(lastTs) + ').' : 'Live scores will update when the signal is back.');
+      el.hidden = false; if (!tick) tick = setInterval(draw, 30000); };
+    var clear = function(){ if (el) el.hidden = true; if (tick) { clearInterval(tick); tick = null; } offline = false; };
+    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function(e){ var m = e.data || {}; if (m.type !== 'jsh-live') return;
+      if (m.ok) { lastTs = m.ts; if (!navigator.onLine) return; clear(); } else { if (m.ts) lastTs = Math.max(lastTs, m.ts); draw(); } });
+    W.addEventListener('offline', function(){ offline = true; draw(); });
+    W.addEventListener('online', function(){ if (el && !el.hidden) { el.querySelector('span').textContent = 'Back online. Catching up…'; offline = false; } });
+    if (navigator.onLine === false && !W.__jshSaved) { offline = true; draw(); } }
 
   /* ---------- pull down to refresh (home-screen app only) ---------- */
   function pull(){

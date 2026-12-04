@@ -8,13 +8,19 @@
      change; a new version has a new address). The older version of the same file is dropped when a new one is saved.
    - Logos and icons: the saved copy at once, refreshed in the background.
    - Everything else (data .json files and the like): the network first, the saved copy only when offline.
+   - Live scores (2026-12-03, Jamo picked "Works on bad signal"): the score feeds (/api/cfb|nfl|nba|cbb scoreboard and
+     game) come from the network first; with no answer in 6 seconds, or no connection, the last copy that came through is
+     used and every open sports page is told how old it is (message 'jsh-live'), so app.js can say "scores from 5 min ago".
+     With no signal at all (the phone says offline) a page opens from its saved copy at once instead of waiting.
    To switch it off for everyone: set OFF = true below and publish. It then deletes its saved copies, removes itself and
    reloads any open sports page. (One phone only: localStorage "jsh-sw" = "off", which app.js honors.) */
 const OFF = false;
 const V = 'jsh-2';
 const PAGES = V + '-pages', FILES = V + '-files';
 const HUB = /^\/(sports|cfb|nfl|nba|cbb)(\/|$)/;
-const WAIT_MS = 4000;
+const WAIT_MS = 2500;
+const API = V + '-api', API_WAIT = 6000, API_KEEP = 80;
+const LIVEAPI = /^\/api\/(cfb|nfl|nba|cbb)\/(scoreboard|game)$/;
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil((async () => {
@@ -35,6 +41,7 @@ self.addEventListener('fetch', (e) => {
   if (r.method !== 'GET') return;
   let u;
   try { u = new URL(r.url); } catch (x) { return; }
+  if (u.origin === self.location.origin && LIVEAPI.test(u.pathname)) { e.respondWith(live(e, r, u)); return; }
   if (u.origin !== self.location.origin || u.pathname.startsWith('/api/') || !HUB.test(u.pathname)) return;
   if (r.mode === 'navigate') { e.respondWith(page(e, u)); return; }
   if (u.searchParams.has('v') || /^\/(cfb|nfl|nba|cbb)\/d\//.test(u.pathname)) { e.respondWith(kept(e, r, u)); return; }
@@ -56,6 +63,8 @@ async function page(e, u) {
     return res;
   });
   e.waitUntil(net.catch(() => {}));
+  /* the phone says there is no connection: the saved copy at once */
+  if (self.navigator && self.navigator.onLine === false) { const s0 = await cache.match(key); if (s0) return marked(s0); }
   let timer;
   const slow = new Promise((ok) => { timer = setTimeout(ok, WAIT_MS, 'slow'); });
   let first = null;
@@ -118,3 +127,23 @@ async function netFirst(r) {
     throw x;
   }
 }
+
+/* live scores: the network first; slow or offline, the last copy that came through, and the open pages are told its age */
+async function tell(msg) { try { const all = await self.clients.matchAll({ type: 'window' }); all.forEach((c) => c.postMessage(msg)); } catch (x) {} }
+async function live(e, r, u) {
+  const cache = await caches.open(API); const key = u.origin + u.pathname + u.search;
+  const net = fetch(r).then(async (res) => {
+    if (res && res.ok) { const body = await res.clone().arrayBuffer(); const h = new Headers(res.headers); h.set('x-jsh-saved', String(Date.now()));
+      await cache.put(key, new Response(body, { status: 200, headers: h }));
+      const ks = await cache.keys(); if (ks.length > API_KEEP) await Promise.all(ks.slice(0, ks.length - API_KEEP).map((k) => cache.delete(k)));
+      tell({ type: 'jsh-live', ok: true, ts: Date.now() }); }
+    return res; });
+  e.waitUntil(net.catch(() => {}));
+  let timer; const slow = new Promise((ok) => { timer = setTimeout(ok, API_WAIT, 'slow'); });
+  let first = null; try { first = await Promise.race([net, slow]); } catch (x) { first = null; } clearTimeout(timer);
+  if (first && first !== 'slow' && first.ok) return first;
+  const saved = await cache.match(key);
+  if (saved) { const ts = +saved.headers.get('x-jsh-saved') || 0; tell({ type: 'jsh-live', ok: false, ts }); return saved; }
+  tell({ type: 'jsh-live', ok: false, ts: 0 });
+  if (first && first !== 'slow') return first;
+  return net; }

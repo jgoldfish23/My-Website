@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Health check · Jamo Sports Hub</title><meta name="theme-color" content="#060814">
+<!-- The nightly health check's results (2026-12-03, Jamo picked "Nightly health check"). .github/workflows/health.yml runs
+     scripts/health_check.mjs twice a day and publishes /sports/health.json; this page lists it. -->
+<style>
+:root{color-scheme:dark;--bg:#060814;--card:#0f1424;--line:rgba(255,255,255,.1);--ink:#eef2f8;--ink2:#aab4c5;--ink3:#7f8aa0;--ok:#34d399;--warn:#f5b544;--bad:#f87171;--info:#8fa3c8}
+@media (prefers-color-scheme:light){:root{color-scheme:light;--bg:#f4f6fb;--card:#fff;--line:rgba(10,20,40,.12);--ink:#111827;--ink2:#465166;--ink3:#6b7488;--ok:#047857;--warn:#b45309;--bad:#b91c1c;--info:#3b5b8c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:880px;margin:0 auto;padding:18px 16px 60px}
+a{color:#7cb6ff}.back{display:inline-flex;align-items:center;min-height:40px;font-weight:700;text-decoration:none}
+h1{margin:6px 0 4px;font-size:28px;letter-spacing:-.02em}.sub{color:var(--ink2);margin:0 0 16px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.sum b{display:block;font-size:26px;line-height:1.1}.sum span{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.hub{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.hub h2{margin:0;padding:12px 16px;font-size:16px;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:10px 16px;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.tag{align-self:start;display:inline-flex;justify-content:center;padding:3px 0;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.04em}
+.ok .tag{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.warn .tag{color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.bad .tag{color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,transparent)}.info .tag{color:var(--info);background:color-mix(in srgb,var(--info) 14%,transparent)}
+.nm{font-weight:700}.dt{color:var(--ink2);font-size:13.5px}.fx{color:var(--ink3);font-size:12.5px;margin-top:2px}
+.note{color:var(--ink3);font-size:13px}
+</style></head><body><main>
+<a class="back" href="/sports/">‹ Jamo Sports Hub</a>
+<h1>Health check</h1>
+<p class="sub" id="when">Loading…</p>
+<div class="sum" id="sum"></div>
+<div id="list"></div>
+<p class="note">The hub checks itself twice a day (about 4:30 AM and 2:30 PM): how long ago each page was rebuilt, whether the live-score feeds answer, whether the polls match ESPN’s latest, how fresh the injury lists and stats are, and how old the data saved by hand is. Anything a fresh data pull can fix is refreshed right away by itself.</p>
+</main>
+<script>
+(function(){
+  var NAMES = {cfb: 'College football', nfl: 'NFL', nba: 'NBA', cbb: 'College basketball'}, TAG = {ok: 'OK', warn: 'Check', bad: 'Problem', info: 'Info'};
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
+  fetch('/sports/health.json', {cache: 'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+    if (!j || !j.checks) { document.getElementById('when').textContent = 'No results yet. The first check runs overnight.'; return; }
+    var t = new Date(j.at); document.getElementById('when').textContent = 'Last checked ' + t.toLocaleString([], {weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}) + '.' + (j.started && j.started.length ? ' A fresh data pull was started for: ' + j.started.map(function(h){ return NAMES[h] || h; }).join(', ') + '.' : '');
+    var n = {ok: 0, warn: 0, bad: 0}; j.checks.forEach(function(c){ if (n[c.status] != null) n[c.status]++; });
+    document.getElementById('sum').innerHTML = '<div><b style="color:var(--ok)">' + n.ok + '</b><span>OK</span></div><div><b style="color:var(--warn)">' + n.warn + '</b><span>To check</span></div><div><b style="color:var(--bad)">' + n.bad + '</b><span>Problems</span></div>';
+    var html = ''; Object.keys(NAMES).forEach(function(h){ var cs = j.checks.filter(function(c){ return c.hub === h; }); if (!cs.length) return;
+      var ord = {bad: 0, warn: 1, info: 3, ok: 2}; cs.sort(function(a, b){ return ord[a.status] - ord[b.status]; });
+      html += '<section class="hub"><h2>' + NAMES[h] + '</h2>' + cs.map(function(c){ return '<div class="row ' + c.status + '"><span class="tag">' + TAG[c.status] + '</span><div><div class="nm">' + esc(c.name) + '</div><div class="dt">' + esc(c.detail) + '</div>'
+        + (c.fix === 'refresh' && c.status !== 'ok' ? '<div class="fx">A fresh data pull fixes this; one was started.</div>' : c.fix === 'source' ? '<div class="fx">The source itself has stopped updating; nothing on our side to fix.</div>' : '') + '</div></div>'; }).join('') + '</section>'; });
+    document.getElementById('list').innerHTML = html;
+  }).catch(function(){ document.getElementById('when').textContent = 'Could not load the results.'; });
+})();
+</script>
+</body></html>

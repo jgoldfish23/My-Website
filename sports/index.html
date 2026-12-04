@@ -1083,7 +1083,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Touch: the phone tune-up on every page - bigger tap areas, nothing under 11 px, names not cut off (polish/touch.js, published by build.sh as /sports/touch.js) -->
 <script src="/sports/touch.js?v=20261109a" defer></script>
 <!-- App: smooth page changes, saved copies for weak signal (registers /sw.js) and pull down to refresh in the home-screen app (polish/app.js, published by build.sh as /sports/app.js) -->
-<script src="/sports/app.js?v=20261126n" defer></script>
+<script src="/sports/app.js?v=20261203b" defer></script>
 <!-- Explain: tap a dotted stat name for what it means; press and hold a column name that sorts (polish/explain.js, published by build.sh as /sports/explain.js) -->
 <script src="/sports/explain.js?v=20261110b" defer></script>
 <!-- Follow: up to two followed games in a slim scoreboard on every page, with the hub's own win chance (polish/winodds.js + polish/follow.js, published by build.sh as /sports/follow.js) -->
@@ -6229,7 +6229,15 @@ function staleHTML(){ const el = $('#stale'); if (!el) return; const MON = {Jan:
   const ms = s => { const m = /^[A-Z][a-z]{2} ([A-Z][a-z]{2}) (\d+), (\d{4}) · (\d{1,2}):(\d{2}) (AM|PM) ET$/.exec(s || ''); if (!m) return null; const h = (+m[4]) % 12 + (m[6] === 'PM' ? 12 : 0); const iso = m[3] + '-' + String(MON[m[1]] + 1).padStart(2, '0') + '-' + String(+m[2]).padStart(2, '0'); return kickMs(iso, ((h % 12) || 12) + ':' + m[5] + ' ' + (h >= 12 ? 'PM' : 'AM')); };
   const names = {cfb:'CFB', nfl:'NFL', nba:'NBA'}; const old = [];
   Object.keys(names).forEach(k => { const t = ms(META[k]); if (t && Date.now() - t > 20 * 3600e3) old.push(names[k] + ' (' + Math.round((Date.now() - t) / 3600e3) + ' hours ago)'); });
-  el.hidden = !old.length; if (old.length) el.innerHTML = '<b>Heads up:</b> the data hasn’t refreshed in a while: ' + esc(old.join(', ')) + '. Scores and TV listings may be out of date until the next update goes through.'; }
+  el.hidden = !old.length; if (old.length) el.innerHTML = '<b>Heads up:</b> the data hasn’t refreshed in a while: ' + esc(old.join(', ')) + '. Scores and TV listings may be out of date until the next update goes through.';
+  /* the nightly health check (2026-12-03): a problem it found is listed here too, with a link to the full results */
+  if (staleHTML.line) { el.innerHTML = (el.hidden ? '' : el.innerHTML) + staleHTML.line; el.hidden = false; }
+  if (staleHTML.hc) return; staleHTML.hc = 1;
+  fetch('/sports/health.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(j => { if (!j || !j.checks) return;
+    const HN = {cfb: 'College football', nfl: 'NFL', nba: 'NBA', cbb: 'College basketball'}; const bad = j.checks.filter(c => c.status === 'bad');
+    if (!bad.length || Date.now() - Date.parse(j.at) > 36 * 3600e3) return;
+    const line = '<div style="margin-top:' + (el.hidden ? 0 : 6) + 'px"><b>Nightly check:</b> ' + esc(bad.map(c => HN[c.hub] + ' ' + c.name.toLowerCase()).join(', ')) + (j.started && j.started.length ? ' (a fresh data pull was started)' : '') + '. <a href="/sports/health/">Details ›</a></div>';
+    staleHTML.line = line; el.innerHTML = (el.hidden ? '' : el.innerHTML) + line; el.hidden = false; }).catch(() => {}); }
 /* scorecard / Mark it down / Latest-from-Jamo home blocks removed 2026-11-24 (Jamo: does not use the prediction card; articles already retired). Engine files stay under sports-hub/scorecard/. */
 /* ---------- morning recap (2026-11-19, Jamo picked "Morning recap": a "while you were asleep" card at the top) ----------
    For each of your teams whose last game finished in the last 36 hours: the result, the record now, the top performers

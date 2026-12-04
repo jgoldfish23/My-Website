@@ -62,6 +62,22 @@ function pbpOf(j, homeId) {
       tx: String(p.text || "").slice(0, 200), as: p.awayScore, hs: p.homeScore,
       pt: p.scoringPlay ? (p.scoreValue || 0) : 0, mi: p.shootingPlay && !p.scoringPlay ? 1 : 0 }; });
 }
+// shot charts (2026-12-03): every field-goal try as [side, athlete id, x, y, made, points, half, game seconds].
+// ESPN's spots are in feet with the rim at (25, 0); halves are 20 minutes, overtimes 5.
+function shotsOf(j, homeId) {
+  const out = [];
+  (j.plays || []).forEach((p) => {
+    const pn = (p.period && p.period.number) || 0; const pts = +p.pointsAttempted || 0;
+    if (!pn || !p.shootingPlay || (pts !== 2 && pts !== 3)) return;
+    const left = clockSecs(p.clock && p.clock.displayValue);
+    const t = pn <= 2 ? pn * 1200 - left : 2400 + (pn - 2) * 300 - left;
+    const c = p.coordinate || {};
+    const ok = Number.isFinite(c.x) && Number.isFinite(c.y) && c.x >= -5 && c.x <= 55 && c.y >= -10 && c.y <= 100 && !(c.x === 0 && c.y === 0);
+    const who = (p.participants || [])[0];
+    out.push([p.team && String(p.team.id) === String(homeId) ? "h" : "a", (who && who.athlete && who.athlete.id) || "", ok ? c.x : null, ok ? c.y : null, p.scoringPlay ? 1 : 0, pts, pn, Math.max(0, Math.round(t))]);
+  });
+  return out;
+}
 function slimSummary(j) {
   const bs = j.boxscore || {};
   const line = {};
@@ -87,7 +103,8 @@ function slimSummary(j) {
   const v = j.gameInfo && j.gameInfo.venue || {};
   const venue = v.fullName ? { n: v.fullName, c: [v.address && v.address.city, v.address && v.address.state].filter(Boolean).join(", ") } : null;
   return { t: Date.now(), tl: scoreLine(j.plays, (p) => p.scoringPlay), pc: nowAt(st), st: (st.type && st.type.name || "").replace("STATUS_", "").replace("FINAL_OT", "FINAL"), det: st.type && st.type.shortDetail || "", per: st.period || 0, clk: st.displayClock || "", teams, ls, ts, plays, venue,
-    pbp: pbpOf(j, ((hdr.competitors || []).find((x) => x.homeAway === "home") || {}).id) };
+    pbp: pbpOf(j, ((hdr.competitors || []).find((x) => x.homeAway === "home") || {}).id),
+    shots: shotsOf(j, ((hdr.competitors || []).find((x) => x.homeAway === "home") || {}).id) };
 }
 // one team's roster for the team page (jersey, position, height, class, hometown, injuries); rosters change rarely
 function slimRoster(j) {

@@ -722,6 +722,28 @@ html.jsh-xmas .jsh{background:#05130d!important}
 html.jsh-thanks :is(.jsh-dock,.btab,.jbl){background:#2a160c!important;border-color:rgba(240,186,96,.55)!important;color:#f6e2b8}
 html.jsh-xmas :is(.jsh-dock,.btab,.jbl){background:#081b12!important;border-color:rgba(232,190,96,.42)!important;color:#e7f6ee}
 </style>
+<!-- Text size (2026-12-03, Jamo picked "Larger text option"): Normal / Larger / Largest, chosen in the Info panel and saved per
+     phone (localStorage jsh-text). The class is set here, before the page draws; the page content is scaled with CSS zoom so
+     every size on the page grows together (the hubs set sizes in px). The top bar and bottom menu stay the same size.
+     polish/prefs.js adds the chooser and the team-page calendar buttons. -->
+<script>(function(){ try { var v = localStorage.getItem('jsh-text'); if (v === '1' || v === '2') document.documentElement.classList.add('jsh-t' + v); } catch (e) {} })();</script>
+<style>
+html.jsh-t1 :is(#view,#fd,#lv){zoom:1.12}
+html.jsh-t2 :is(#view,#fd,#lv){zoom:1.25}
+.jts{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.jts-l{font-weight:600;margin-right:2px}
+:is(#asof,.foot) .jts button,.jts button{font:inherit;font-size:12.5px;font-weight:600;line-height:1.2;color:var(--ink-2,#c9d2e3);background:transparent;border:1px solid var(--line,rgba(255,255,255,.18));border-radius:999px;padding:5px 11px;margin:0;text-decoration:none;cursor:pointer;min-height:30px}
+:is(#asof,.foot) .jts button.jts-1,.jts button.jts-1{font-size:14px}:is(#asof,.foot) .jts button.jts-2,.jts button.jts-2{font-size:15.5px}
+:is(#asof,.foot) .jts button[aria-pressed="true"],.jts button[aria-pressed="true"]{background:var(--accent,#3b82f6);border-color:transparent;color:#fff}
+.jts button:focus-visible{outline:2px solid #7cb6ff;outline-offset:2px}
+.jcal-btn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink-2,#c9d2e3);background:transparent;border:1px solid var(--line,rgba(255,255,255,.18));border-radius:999px;padding:5px 12px;cursor:pointer;min-height:32px;white-space:nowrap}
+.jcal-btn[aria-expanded="true"]{background:var(--accent,#3b82f6);border-color:transparent;color:#fff}
+.jcal-pan{border:1px solid var(--line,rgba(255,255,255,.14));border-radius:12px;background:var(--surface,rgba(255,255,255,.04));padding:10px 14px 12px;margin:0 0 12px}
+.jcal-pan p{margin:0 0 8px;font-size:13px;color:var(--ink-2,#c9d2e3)}
+.jcal-row{display:flex;gap:8px;flex-wrap:wrap}
+.jcal-row a,.jcal-row button{font:inherit;font-size:13px;font-weight:600;color:var(--ink,#eef2f8);background:var(--surface-2,rgba(255,255,255,.07));border:1px solid var(--line,rgba(255,255,255,.16));border-radius:999px;padding:6px 13px;text-decoration:none;cursor:pointer;min-height:32px;display:inline-flex;align-items:center}
+</style>
+<script src="/sports/prefs.js?v=20261203a" defer></script>
 <!-- Glance mode and page-shaped placeholders (2026-11-19, Jamo picked "Compact glance mode" and "Smoother loading").
      - Glance: the switch next to light/dark (.jsh-gl) tightens spacing, trims subtitles and shrinks big numbers so more fits
        on a phone. Saved per browser (localStorage jsh-glance); the class is set here, before the page draws, so it never jumps.

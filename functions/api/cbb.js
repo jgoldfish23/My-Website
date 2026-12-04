@@ -62,7 +62,7 @@ function pbpOf(j, homeId) {
       tx: String(p.text || "").slice(0, 200), as: p.awayScore, hs: p.homeScore,
       pt: p.scoringPlay ? (p.scoreValue || 0) : 0, mi: p.shootingPlay && !p.scoringPlay ? 1 : 0 }; });
 }
-// shot charts (2026-12-03): every field-goal try as [side, athlete id, x, y, made, points, half, game seconds].
+// shot charts (2026-12-03): every field-goal try as [side, athlete id, x, y, made, points, half, game seconds, rim try (layup, dunk or tip: 1)].
 // ESPN's spots are in feet with the rim at (25, 0); halves are 20 minutes, overtimes 5.
 function shotsOf(j, homeId) {
   const out = [];
@@ -74,7 +74,7 @@ function shotsOf(j, homeId) {
     const c = p.coordinate || {};
     const ok = Number.isFinite(c.x) && Number.isFinite(c.y) && c.x >= -5 && c.x <= 55 && c.y >= -10 && c.y <= 100 && !(c.x === 0 && c.y === 0);
     const who = (p.participants || [])[0];
-    out.push([p.team && String(p.team.id) === String(homeId) ? "h" : "a", (who && who.athlete && who.athlete.id) || "", ok ? c.x : null, ok ? c.y : null, p.scoringPlay ? 1 : 0, pts, pn, Math.max(0, Math.round(t))]);
+    out.push([p.team && String(p.team.id) === String(homeId) ? "h" : "a", (who && who.athlete && who.athlete.id) || "", ok ? c.x : null, ok ? c.y : null, p.scoringPlay ? 1 : 0, pts, pn, Math.max(0, Math.round(t)), pts === 2 && /layup|dunk|tip(-| )?in|tip shot|putback/i.test(p.text || "") ? 1 : 0]);
   });
   return out;
 }

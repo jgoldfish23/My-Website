@@ -1,12 +1,12 @@
 {
- "at": "2026-12-04T01:37:55.435Z",
+ "at": "2026-12-04T11:35:51.823Z",
  "checks": [
   {
    "id": "build",
    "hub": "cfb",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Thu Dec 3, 2026 · 4:07 PM ET (5 hours ago)",
+   "detail": "Fri Dec 4, 2026 · 1:47 AM ET (5 hours ago)",
    "fix": ""
   },
   {
@@ -14,7 +14,7 @@
    "hub": "nfl",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Thu Dec 3, 2026 · 8:15 AM ET (12 hours ago)",
+   "detail": "Fri Dec 4, 2026 · 1:48 AM ET (5 hours ago)",
    "fix": ""
   },
   {
@@ -22,7 +22,7 @@
    "hub": "nba",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Thu Dec 3, 2026 · 7:03 PM ET (2 hours ago)",
+   "detail": "Fri Dec 4, 2026 · 1:49 AM ET (5 hours ago)",
    "fix": ""
   },
   {
@@ -30,7 +30,7 @@
    "hub": "cbb",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Thu Dec 3, 2026 · 7:04 PM ET (2 hours ago)",
+   "detail": "Fri Dec 4, 2026 · 1:49 AM ET (5 hours ago)",
    "fix": ""
   },
   {
@@ -54,7 +54,7 @@
    "hub": "nba",
    "name": "Live-score feed",
    "status": "ok",
-   "detail": "answering (3 games in the test day)",
+   "detail": "answering (2 games in the test day)",
    "fix": ""
   },
   {
@@ -62,7 +62,7 @@
    "hub": "cbb",
    "name": "Live-score feed",
    "status": "ok",
-   "detail": "answering (29 games in the test day)",
+   "detail": "answering (21 games in the test day)",
    "fix": ""
   },
   {
@@ -118,7 +118,7 @@
    "hub": "nfl",
    "name": "Injury list",
    "status": "ok",
-   "detail": "newest update 2026-12-03",
+   "detail": "newest update 2026-12-04",
    "fix": ""
   },
   {
@@ -134,7 +134,7 @@
    "hub": "nba",
    "name": "Draft picks (trade machine, saved by hand)",
    "status": "info",
-   "detail": "last saved 2026-11-04 (29 days ago)",
+   "detail": "last saved 2026-11-04 (30 days ago)",
    "fix": ""
   },
   {
@@ -142,7 +142,7 @@
    "hub": "cfb",
    "name": "NFL Draft consensus board (saved by hand)",
    "status": "info",
-   "detail": "last saved 2026-09-13 (81 days ago)",
+   "detail": "last saved 2026-10-09 (56 days ago)",
    "fix": ""
   },
   {
@@ -150,7 +150,7 @@
    "hub": "cfb",
    "name": "Depth charts (fetch_depth.pl, run by hand)",
    "status": "info",
-   "detail": "last saved 2026-11-23 (10 days ago)",
+   "detail": "last saved 2026-11-23 (11 days ago)",
    "fix": ""
   }
  ],

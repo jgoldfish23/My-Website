@@ -3798,6 +3798,16 @@ tr.bh-nat td{background:color-mix(in srgb,#d9a520 12%,transparent)}
 .pb-where .pb-w{padding:5px 0;border-top:1px solid var(--line-2);font-size:13.5px;line-height:1.4}
 .pb-where .pb-w:first-child{border-top:0}
 .pb-prod td.r b.pos{color:var(--good)}.pb-prod td.r b.neg{color:var(--bad)}
+/* Pick your bracket (cfp_pick_block.js, 2026-12-03): the bracket's team rows are buttons here */
+.cfpk .cfpx-t{font:inherit;font-size:14px;width:100%;border:0;border-radius:0;background-color:transparent;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cfpk .cfpx-t+.cfpx-t{border-top:1px solid var(--line-2)}
+.cfpk .cfpx-t:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.cfpk .cfpx-t:disabled{cursor:default}
+.cfpk .cfpx-t.w.auto{font-weight:600;background-image:linear-gradient(90deg,color-mix(in srgb,var(--tc,#888) 9%,transparent),transparent 70%)}
+.cfpk .cfpx-t.w.auto .nm{opacity:.85}
+.cfpk .cfpx-t[aria-pressed="true"] .pw::after{content:" \2713";color:var(--good)}
+.cfpk-reset{margin-left:auto;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink-2);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 12px;min-height:32px;cursor:pointer}
+.cfpk-reset:hover{color:var(--ink);background:var(--surface-2)}
 </style>
 
 <header class="top">
@@ -14580,6 +14590,77 @@ function pbLastHTML(n){ if(!(RCLASS&&RCLASS.team===n&&RCLASS.portal&&RCLASS.port
   const lv=[...view.querySelectorAll('.sec h2')].find(h=>/^Leaving/.test(h.textContent)); const lvBlock=lv&&lv.closest('.sec'); const after=lvBlock&&lvBlock.nextElementSibling;
   if(on3&&after) after.insertAdjacentHTML('afterend', on3);
   const last=pbLastHTML(t.name); const foot=view.querySelector('.pw-foot')||view.lastElementChild; if(last&&foot) foot.insertAdjacentHTML('beforebegin', last); }; }
+/* ---------- Pick your own Playoff bracket (2026-12-03, Jamo picked "Playoff bracket you can click") ----------
+   On #/playoff/fbs, right under "If the season ended today": the same 12-team field (cfpTodayField - the committee's
+   rankings, and once a power league's title game is played, its champion), drawn as the same bracket, but every game
+   is a choice. Tap a team to send it on; the teams the hub favors fill any game you haven't picked (shown fainter).
+   Games already played are locked to the real result. Picks are kept per phone (localStorage cfb-cfp-picks) and reset
+   when the field changes. Below it, each team's chances round by round, worked out exactly from the hub's power ratings
+   (higher seed hosts the first round, the rest neutral) - not from your picks. */
+const CFPK_KEY='cfb-cfp-picks';
+function cfpkP(x, y, adv){ return cdf((x.t.rating-y.t.rating+(adv?HFA:0))/SD); }
+function cfpkLoad(sig){ try{ const o=JSON.parse(localStorage.getItem(CFPK_KEY)||'null'); return o&&o.sig===sig&&o.p?o.p:{}; }catch(e){ return {}; } }
+function cfpkSave(sig, p){ try{ localStorage.setItem(CFPK_KEY, JSON.stringify({sig, p})); }catch(e){} }
+/* the eleven games: id, the two slots (a seed number or the winner of another game), whether the first-named team hosts */
+const CFPK_GAMES=[['r0',8,9,1],['r1',5,12,1],['r2',7,10,1],['r3',6,11,1],['q0',1,'r0',0],['q1',4,'r1',0],['q2',2,'r2',0],['q3',3,'r3',0],['s0','q0','q1',0],['s1','q2','q3',0],['f','s0','s1',0]];
+/* walk the bracket with your picks: each game's two teams, the team that moves on, and whether that was your pick, the real result or the favorite */
+function cfpkWalk(F, picks){ const by={}, out={};
+  CFPK_GAMES.forEach(([id,a,b,adv])=>{ const x=typeof a==='number'?F[a-1]:out[a].w, y=typeof b==='number'?F[b-1]:out[b].w; const p=cfpkP(x,y,adv), real=cfpxReal(x,y);
+    let w, how; if(real){ w=real.xs>real.ys?x:y; how='real'; } else if(picks[id]===x.t.name||picks[id]===y.t.name){ w=picks[id]===x.t.name?x:y; how='pick'; } else { w=p>=0.5?x:y; how='fav'; }
+    out[id]={id, x, y, p, adv, real, w, how}; });
+  return out; }
+/* exact round-by-round chances: for every game, each team's chance to win it (sum over who it would face) */
+function cfpkOdds(F){ const d={};
+  const dist=k=>typeof k==='number'?new Map([[F[k-1],1]]):d[k];
+  CFPK_GAMES.forEach(([id,a,b,adv])=>{ const A=dist(a), B=dist(b), m=new Map();
+    const real=(A.size===1&&B.size===1)?cfpxReal([...A.keys()][0],[...B.keys()][0]):null;
+    A.forEach((pa,x)=>{ let s=0; B.forEach((pb,y)=>{ s+=pb*(real?(real.xs>real.ys?1:0):cfpkP(x,y,adv)); }); m.set(x,(m.get(x)||0)+pa*s); });
+    B.forEach((pb,y)=>{ let s=0; A.forEach((pa,x)=>{ s+=pa*(real?(real.xs>real.ys?0:1):1-cfpkP(x,y,adv)); }); m.set(y,(m.get(y)||0)+pb*s); });
+    d[id]=m; });
+  const g=(id,x)=>(d[id].get(x)||0);
+  return F.map(x=>{ const r1=x.seed<=4?null:g(['r0','r1','r2','r3'][[8,5,7,6,9,12,10,11].indexOf(x.seed)%4],x);
+    const qi=x.seed<=4?[1,4,2,3].indexOf(x.seed):[8,5,7,6,9,12,10,11].indexOf(x.seed)%4; const q='q'+qi, s=qi<2?'s0':'s1';
+    return {x, r1, semi:g(q,x), fin:g(s,x), champ:g('f',x)}; }); }
+function cfpkTeam(z, gid, p, won, how, sc){ const t=z.t, lg=logoOf(t), fav=SETTINGS.fav||'BYU';
+  return '<button type="button" class="cfpx-t '+(won?'w':'l')+(won&&how==='fav'?' auto':'')+(t.name===fav?' fav':'')+'" style="--tc:'+uiColor(t)+'" data-cfpk="'+gid+'" data-tm="'+esc(t.name)+'"'+(how==='real'?' disabled':'')+' aria-pressed="'+(won&&how==='pick')+'" aria-label="'+esc((won?'':'Pick ')+tshort(t.name)+' ('+Math.round(p*100)+'% to win this game)')+'">'
+    +'<span class="sd">'+z.seed+'</span>'+(lg?'<img src="'+lg.icon+'" alt="" loading="lazy">':'<span class="sw" style="background:'+uiColor(t)+'"></span>')+'<span class="nm">'+esc(tshort(t.name))+'<small>'+recStr(t.name)+'</small></span><span class="pw">'+(sc!=null?sc:Math.round(p*100)+'%')+'</span></button>'; }
+function cfpkBracketHTML(F, picks){ const u='cfpx'+(++CFPX_N)+'-', W=cfpkWalk(F, picks);
+  const POS={r0:[1,2,1,'q0:b'],r1:[1,3,1,'q1:b'],r2:[1,4,1,'q2:b'],r3:[1,5,1,'q3:b'],q0:[2,2,1,'s0:a'],q1:[2,3,1,'s0:b'],q2:[2,4,1,'s1:a'],q3:[2,5,1,'s1:b'],s0:[3,2,2,'f:a'],s1:[3,4,2,'f:b'],f:[4,2,4,'c:c']};
+  const host=x=>'at '+esc(x.t.stadium||(tshort(x.t.name)+' home'));
+  const games=CFPK_GAMES.map(([id])=>{ const g=W[id], [col,row,span,to]=POS[id]; const xw=g.w===g.x; const foot=[g.adv?host(g.x):'', id==='f'?'Allegiant Stadium · Las Vegas':'', g.how==='real'?'Final':''].filter(Boolean).join(' · ');
+    return '<div class="cfpx-g'+(id==='f'?' fin':'')+'" id="'+u+id+'" data-to="'+u+to+'" data-c="'+uiColor(g.w.t)+'"'+(g.w.t.name===(SETTINGS.fav||'BYU')?' data-fav="1"':'')+' style="grid-column:'+col+';grid-row:'+row+' / span '+span+'">'
+      +cfpkTeam(g.x,id,g.p,xw,g.how,g.real?g.real.xs:null)+cfpkTeam(g.y,id,1-g.p,!xw,g.how,g.real?g.real.ys:null)+(foot?'<div class="cfpx-f">'+foot+'</div>':'')+'</div>'; }).join('');
+  const ch=W.f.w, lg=logoOf(ch.t), all=CFPK_GAMES.reduce((a,[id])=>{ const g=W[id]; return g.how==='real'?a:a*(g.w===g.x?g.p:1-g.p); },1), n=Object.keys(picks).filter(k=>W[k]&&W[k].how==='pick').length;
+  const oneIn=all>0?Math.round(1/all):0;
+  const champ='<div class="cfpx-champ" id="'+u+'c" style="grid-column:5;grid-row:2 / span 4;--tc:'+uiColor(ch.t)+'"><div class="tr" aria-hidden="true">\u{1F3C6}</div>'+(lg?'<img src="'+lg.icon+'" alt="">':'')+'<b>'+esc(tshort(ch.t.name))+'</b><span class="k">'+(n?'Your champion':'Projected champion')+'</span><small>No. '+ch.seed+' seed · this whole bracket: '+(all>=0.995?'already decided':all>=0.01?Math.round(all*100)+'%':oneIn?'1 in '+oneIn.toLocaleString():'under 1%')+'</small></div>';
+  const hd=(c,h,sub)=>'<div class="cfpx-h" style="grid-column:'+c+'">'+h+'<span>'+sub+'</span></div>';
+  return '<div class="cfpx-hint">Swipe sideways to see the whole bracket ›</div><div class="cfpx-wrap"><div class="cfpx cfpk"><svg class="cfpx-lines" aria-hidden="true"></svg>'
+    +hd(1,'First round','higher seed hosts')+hd(2,'Quarterfinals','seeds 1-4 wait here')+hd(3,'Semifinals','')+hd(4,'Championship','Las Vegas')+hd(5,'Champion',n?n+' pick'+(n>1?'s':'')+' made':'tap teams to pick')
+    +games+champ+'</div></div>'; }
+function cfpkOddsHTML(F){ const R=cfpkOdds(F).sort((a,b)=>b.champ-a.champ||a.x.seed-b.x.seed), fav=SETTINGS.fav||'BYU';
+  const c=v=>v==null?'<span class="dim">bye</span>':cfpPct(v);
+  return '<div class="tblwrap" style="margin-top:12px"><table class="tbl cfpk-odds"><thead><tr><th class="rk">Seed</th><th>Team</th><th class="r">Win 1st round</th><th class="r">Reach semis</th><th class="r">Reach title game</th><th class="r">Champion</th></tr></thead><tbody>'
+    +R.map(r=>'<tr class="click'+(r.x.t.name===fav?' hl':'')+'" data-href="#/team/'+enc(r.x.t.name)+'"><td class="rk num">'+r.x.seed+'</td><td>'+chip(r.x.t.name,{norank:true})+'</td><td class="r">'+c(r.r1)+'</td><td class="r">'+cfpPct(r.semi)+'</td><td class="r">'+cfpPct(r.fin)+'</td><td class="r"><b>'+cfpPct(r.champ)+'</b></td></tr>').join('')
+    +'</tbody></table></div><div class="mini" style="margin-top:6px">Worked out from the hub’s power ratings for every possible path through the bracket: the higher seed gets '+HFA+' points at home in the first round, every later game is neutral. Games already played count as played. These do not change with your picks.</div>'; }
+function cfpkHTML(){ const D=cfpTodayField(); if(D.F.length<12) return ''; const sig=D.F.map(x=>x.t.name).join('|'); const picks=cfpkLoad(sig);
+  return '<section id="cfpk" data-sig="'+esc(sig)+'"><div class="sec"><h2>Pick your bracket</h2><span class="muted">tap a team to send it on · faint = the hub’s pick until you choose</span>'+(Object.keys(picks).length?'<button type="button" class="cfpk-reset">Reset to the favorites</button>':'')+'</div>'
+    +cfpkBracketHTML(D.F, picks)
+    +'<div class="sec" style="margin-top:18px"><h2>Round by round</h2><span class="muted">each team’s chances, from the hub’s ratings</span></div>'+cfpkOddsHTML(D.F)+'</section>'; }
+function cfpkDraw(){ const s=document.getElementById('cfpk'); if(!s) return; const x=window.scrollX, y=window.scrollY; const wrap=s.querySelector('.cfpx-wrap'), sl=wrap?wrap.scrollLeft:0;
+  const tmp=document.createElement('div'); tmp.innerHTML=cfpkHTML(); const n=tmp.firstElementChild; if(!n) return; s.replaceWith(n); const w2=n.querySelector('.cfpx-wrap'); if(w2) w2.scrollLeft=sl; window.scrollTo(x,y); try{ cfpLines(); }catch(e){} }
+document.addEventListener('click', e=>{ const b=e.target.closest&&e.target.closest('#cfpk [data-cfpk]'); const r=e.target.closest&&e.target.closest('#cfpk .cfpk-reset');
+  if(r){ const s=document.getElementById('cfpk'); cfpkSave(s.dataset.sig, {}); cfpkDraw(); return; }
+  if(!b||b.disabled) return; e.preventDefault(); const s=document.getElementById('cfpk'), sig=s.dataset.sig, p=cfpkLoad(sig); p[b.dataset.cfpk]=b.dataset.tm;
+  /* a later pick only stays if that team still reaches that game */
+  const F=cfpTodayField().F, W=cfpkWalk(F, p); Object.keys(p).forEach(k=>{ const g=W[k]; if(!g||(g.x.t.name!==p[k]&&g.y.t.name!==p[k])) delete p[k]; });
+  cfpkSave(sig, p); cfpkDraw(); });
+/* on the Playoff page, right after "If the season ended today" */
+{ const _r=renderCFP; renderCFP=function(){ _r.apply(this, arguments); if(!/^#\/playoff(\/fbs)?\/?$/.test(location.hash||'#/playoff')) return; const v=document.getElementById('view'); if(!v||document.getElementById('cfpk')) return;
+    const at=[...v.querySelectorAll(':scope > .sec')].find(s=>/^Projected at season/.test((s.querySelector('h2')||{}).textContent||'')); const html=cfpkHTML(); if(!html) return;
+    if(!at) return; at.insertAdjacentHTML('beforebegin', html);
+    /* the plain "if the season ended today" bracket would repeat this one with no picks: keep its field table, drop its drawing */
+    const td=[...v.querySelectorAll(':scope > .sec')].find(s=>/^If the season ended today/.test((s.querySelector('h2')||{}).textContent||'')); let n=td&&td.nextElementSibling; while(n&&(n.classList.contains('cfpx-hint')||n.classList.contains('cfpx-wrap')||(n.classList.contains('mini')&&/^Each game shows/.test(n.textContent)))){ const k=n.nextElementSibling; n.remove(); n=k; } try{ cfpLines(); }catch(e){} }; }
+
 function renderInjuries(sel){ setNav('injuries'); const by=INJF.teams&&INJF.teams.BYU;
   let html='<div class="page-head"><div><div class="eyebrow">Injury reports</div><h1>Who’s in, who’s out</h1><div class="sub">BYU first, built from the official Big 12 availability reports and what Kalani Sitake has said, with a source on every line. Every other team comes from Covers’ injury feed, which is unofficial.'+(INJC_STALE?' <b>Covers has not updated its college list since '+esc(INJC_LASTS)+', so treat those lines as out of date.</b>':'')+'</div></div></div>';
   if(by){
@@ -16217,7 +16298,7 @@ function cfpRankTile(t){ if(!t||t.level!=='FBS'||!CFP_ON) return ''; const P=POL
   return tile('Playoff ranking', r?'No. '+r:'Not ranked', [mv, seed].filter(Boolean).join(' · ')||'outside the committee’s top 25'); }
 function cfpTodayField(){ const useCFP=Object.keys(POLLS.CFP.ranks).length>=12; const P=useCFP?POLLS.CFP:POLLS.AP;
   const ranked=Object.entries(P.ranks).map(([n,r])=>({t:T[n],r:+r})).filter(x=>x.t&&x.t.level==='FBS').sort((a,b)=>a.r-b.r); const pick=new Map(), why={};
-  CFP_P4.forEach(c=>{ const x=ranked.find(y=>y.t.conf===c); if(x){ pick.set(x.t.name,x); why[x.t.name]='highest-ranked '+c+' team'; } });
+  CFP_P4.forEach(c=>{ /* 12-03: once the league's title game is played, its champion holds the automatic bid (an unranked champion is seeded last) */ const cg=ccgOf(c), cw=cg&&cg.played&&cg.hs!=null&&cg.as!=null?norm(cg.hs>cg.as?cg.home:cg.away):null; const x=cw?(ranked.find(y=>y.t.name===cw)||(T[cw]?{t:T[cw],r:99}:null)):ranked.find(y=>y.t.conf===c); if(x){ pick.set(x.t.name,x); why[x.t.name]=cw?c+' champion':'highest-ranked '+c+' team'; } });
   const g=ranked.find(y=>CFP_G6.indexOf(y.t.conf)>=0&&!pick.has(y.t.name)); if(g){ pick.set(g.t.name,g); why[g.t.name]='highest-ranked Group of 6 team'; }
   else { /* patch132: nobody from the Group of 6 in this ranking - the bid still goes to one; it takes the 12 seed */
     const g6=Object.values(T).filter(t=>t.level==='FBS'&&CFP_G6.indexOf(t.conf)>=0);

@@ -1276,7 +1276,7 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
   }
   function load(el){ var o = opts(el); if (!o.lg || !o.id) return;
     fetch('/api/' + o.lg + '/game?event=' + encodeURIComponent(o.id), {cache: 'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if (j && el.isConnected) draw(el, j); }).catch(function(){}); }
-  function scan(root){ (root || D).querySelectorAll('.wo[data-lg]:not([data-wo-on])').forEach(function(el){ el.setAttribute('data-wo-on', '1'); el.classList.add('card'); el.hidden = true; css(); load(el); }); }
+  function scan(root){ (root || D).querySelectorAll('.wo[data-lg]:not([data-wo-on])').forEach(function(el){ el.setAttribute('data-wo-on', '1'); el.classList.add('card'); el.hidden = true; css(); load(el); }); sparks(root); }
   /* the slim scoreboard: on a game page, once the big score header has scrolled under the hub header, the teams, score,
      clock and live win chance stay pinned there; tap it to go back to the top. Reads window.JSH_GAME(id). */
   function miniBar(v){
@@ -1296,9 +1296,46 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
     W.addEventListener('scroll', kick, {passive: true}); W.addEventListener('resize', kick); W.addEventListener('hashchange', function(){ sig = ''; setTimeout(kick, 60); });
     setInterval(function(){ if (!D.hidden && bar.classList.contains('on')) upd(); }, 5000);
   }
-  function watch(){ css(); var v = D.getElementById('view'); if (!v) return; scan(v); var q = 0; new MutationObserver(function(){ if (!q) q = setTimeout(function(){ q = 0; scan(v); }, 80); }).observe(v, {childList: true, subtree: true}); miniBar(v); }
+  /* mini win-chance line on live score cards (2026-12-03, Jamo picked "Mini win-chance lines on live score cards").
+     A hub's live card asks JSHOdds.spark(its game id) for a <span class="wo-spark">; this fills it with the game's line
+     so far (home team's chance: up = home, down = away, the dashed line is 50%) and who is favored now. Game facts come
+     from the hub's window.JSH_GAME(id). One fetch per game every 25 s, shared by every card showing it; the last drawing
+     is kept so a card that is redrawn every 30 s does not blink. No text inside the stretched SVG. */
+  var SPK = {}, SBASE = /(^|\.)djgolding\.com$/.test(location.hostname) ? '' : 'https://djgolding.com';
+  function sparkSVG(o, S, uid){ var X = Math.max(S.T, S.endT), x = function(t){ return (t / X * 100).toFixed(2); }, y = function(p){ return ((1 - p) * 24).toFixed(2); };
+    var d = S.pts.map(function(q, i){ return (i ? 'L' : 'M') + x(q.t) + ' ' + y(q.p); }).join(''), area = d + 'L' + x(S.pts[S.pts.length - 1].t) + ' 12L0 12Z';
+    return '<svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="' + uid + 'u"><rect x="0" y="0" width="100" height="12"/></clipPath><clipPath id="' + uid + 'd"><rect x="0" y="12" width="100" height="12"/></clipPath></defs>'
+      + '<path d="' + area + '" fill="' + esc(o.hc || '#5b8cff') + '" opacity=".4" clip-path="url(#' + uid + 'u)"/><path d="' + area + '" fill="' + esc(o.ac || '#ff7a59') + '" opacity=".4" clip-path="url(#' + uid + 'd)"/>'
+      + '<line class="mid" x1="0" x2="100" y1="12" y2="12"/><path class="ln" d="' + d + '"/></svg>'; }
+  function sparkInner(gid, j){ var f = null; try { f = typeof W.JSH_GAME === 'function' ? W.JSH_GAME(gid) : null; } catch (x) {} if (!f || !j) return null;
+    if (!/IN_PROGRESS|HALFTIME|END_PERIOD|DELAYED/.test(String(j.st || ''))) return null;
+    var o = {lg: f.lg, mu: +f.mu || 0, sd: +f.sd || spec(f.lg).sd, ac: f.ac, hc: f.hc};
+    var S = series(o, j.tl || [], {per: (j.pc && j.pc[0]) || 1, sec: (j.pc && j.pc[1]) || 0}); if (S.pts.length < 2) return null;
+    var p = S.pts[S.pts.length - 1].p, who = p >= 0.5 ? f.h : f.a, v = pc(Math.max(p, 1 - p)); var tip = 'Win chance so far: ' + f.h + ' up, ' + f.a + ' down. Now ' + who + ' ' + v;
+    return {html: sparkSVG(o, S, 'wsp' + String(f.eid).replace(/\W/g, '')), label: tip.replace('<', 'under ').replace('>', 'over '), tip: tip}; }
+  function eidOf(gid){ try { var f = typeof W.JSH_GAME === 'function' ? W.JSH_GAME(gid) : null; return f && f.eid ? String(f.eid) : ''; } catch (x) { return ''; } }
+  /* the markup a hub puts in its live card: drawn right away from the last copy, else an empty placeholder until the fetch */
+  function spark(gid){ gid = String(gid); var c = SPK[eidOf(gid)], s = c && c.j ? sparkInner(gid, c.j) : null;
+    return '<span class="wo-spark" role="img" data-gid="' + esc(gid) + '"' + (s ? ' aria-label="' + esc(s.label) + '" title="' + esc(s.tip) + '">' + s.html : ' hidden>') + '</span>'; }
+  function sparkFill(el){ var gid = el.getAttribute('data-gid'), eid = eidOf(gid); if (!eid) return; var f = W.JSH_GAME(gid);
+    var paint = function(j){ if (!el.isConnected) return; var s = sparkInner(gid, j); if (!s) { el.hidden = true; return; } el.hidden = false; el.innerHTML = s.html; el.setAttribute('aria-label', s.label); el.title = s.tip; };
+    var c = SPK[eid]; if (c && c.j) paint(c.j);
+    if (c && c.busy) { c.wait.push(paint); return; } if (c && Date.now() - c.t < 25000) return;
+    c = SPK[eid] = {t: Date.now(), j: c && c.j, busy: true, wait: [paint]};
+    fetch(SBASE + '/api/' + f.lg + '/game?event=' + encodeURIComponent(eid), {cache: 'no-store'}).then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){ c.busy = false; if (j) { c.j = j; c.t = Date.now(); } var w = c.wait; c.wait = []; if (c.j) w.forEach(function(fn){ fn(c.j); }); })
+      .catch(function(){ c.busy = false; c.wait = []; }); }
+  function sparkCss(){ if (D.getElementById('wsp-css')) return; var s = D.createElement('style'); s.id = 'wsp-css';
+    s.textContent = '.wo-spark{display:inline-flex;align-items:center;gap:6px;flex:none}.wo-spark{cursor:help}.wo-spark[hidden]{display:none}.gm.dense .wo-spark{grid-column:1;justify-self:start}'
+      + '.wo-spark svg{width:64px;height:22px;display:block;border-radius:4px;background:color-mix(in srgb,var(--ink,#eef2f8) 5%,transparent)}'
+      + '.wo-spark .mid{stroke:var(--ink-3,#7f8aa0);stroke-width:1;stroke-dasharray:2 2;vector-effect:non-scaling-stroke;opacity:.8}'
+      + '.wo-spark .ln{fill:none;stroke:var(--ink,#eef2f8);stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}'
+      + '.wo-spark .wsp-t{font-size:12px;font-weight:600;color:var(--ink-2,#aab4c5);white-space:nowrap;font-variant-numeric:tabular-nums}.wo-spark .wsp-t b{color:var(--ink,#eef2f8);font-weight:800}';
+    (D.head || D.documentElement).appendChild(s); }
+  function sparks(root){ (root || D).querySelectorAll('.wo-spark:not([data-sp-on])').forEach(function(el){ el.setAttribute('data-sp-on', '1'); sparkCss(); sparkFill(el); }); }
+  function watch(){ css(); var v = D.getElementById('view'); if (!v) return; scan(v); var q = 0; new MutationObserver(function(){ if (!q) q = setTimeout(function(){ q = 0; scan(v); }, 80); }).observe(v, {childList: true, subtree: true}); miniBar(v); setInterval(function(){ if (!D.hidden) D.querySelectorAll('.wo-spark[data-sp-on]').forEach(sparkFill); }, 30000); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', watch); else setTimeout(watch, 0);
-  return {SPEC: SPEC, cdf: cdf, secs: secs, fromDet: fromDet, left: left, prob: prob, now: now, series: series, pc: pc, chart: chart, story: story, scan: scan, css: css, draw: draw};
+  return {spark: spark, sparks: sparks, SPEC: SPEC, cdf: cdf, secs: secs, fromDet: fromDet, left: left, prob: prob, now: now, series: series, pc: pc, chart: chart, story: story, scan: scan, css: css, draw: draw};
 })());
 /* winodds:end */
 </script>

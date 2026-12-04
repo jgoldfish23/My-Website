@@ -3772,6 +3772,10 @@ tr.bh-nat td{background:color-mix(in srgb,#d9a520 12%,transparent)}
 .fl-teaser{display:block;margin-top:14px;color:inherit}
 .fl-teaser:hover{text-decoration:none}
 @media (max-width:520px){.fl-k{grid-template-columns:minmax(0,1fr) 52px}.fl-kb{grid-column:1/-1;grid-row:2}.fl-ext{grid-template-columns:1fr}}
+/* BYU portal tracker (2026-12-03) */
+.pb-where .pb-w{padding:5px 0;border-top:1px solid var(--line-2);font-size:13.5px;line-height:1.4}
+.pb-where .pb-w:first-child{border-top:0}
+.pb-prod td.r b.pos{color:var(--good)}.pb-prod td.r b.neg{color:var(--bad)}
 </style>
 
 <header class="top">
@@ -14383,6 +14387,62 @@ function renderFlags(){ setNav('flags'); const L = flLeague(); const me = L.by['
 /* the BYU team page links here */
 function flTeaserHTML(name){ if (name !== 'BYU') return ''; const L = flLeague(); const me = L.by.BYU; const cur = flSeason(BYUF); if (!me || !cur.g) return '';
   return '<a class="card fl-teaser" href="#/flags"><div class="bd"><div class="eyebrow">Penalty tracker</div><div><b>' + flN2(cur.pg) + '</b> flags a game · ' + flOrd(me.pgR) + ' fewest in FBS · opponents ' + flN2(cur.opg) + '</div><div class="rc-go">Every flag, by kind and situation, since 2016 ›</div></div></a>'; }
+/* ---------- BYU portal tracker (2026-12-03, Jamo picked "Transfer portal tracker for BYU": who's in, who's out and where
+   they went, with last season's stats). Adds to the team portal page (#/portal/team/BYU) for the hub's recruiting team:
+   - On3's list for the current cycle (RCLASS.portal.years[cycle], fetch_recruiting.pl) is merged with the wire, so a move
+     On3 has that the reporters' posts missed still shows (and the other way round);
+   - Production on the move: last season's yards, touchdowns, tackles, sacks and interceptions leaving against arriving;
+   - Where they went: every departure that has picked a school, grouped Power 4 / Group of 5 / FCS / below D-I;
+   - Last year's class, one season later: the previous cycle's arrivals with their season at BYU, and its departures with
+     where they ended up and how they played there.
+   Stats are the hub's own box-score totals (plData), never estimates. */
+function pbKey(team, name){ return (team || '') + '|' + dkey(name || ''); }
+function pbStats(team, name){ let D; try{ D=plData(); }catch(x){ return null; } const p=D&&D.byId&&D.byId[pbKey(team, name)]; return p ? p.s || null : null; }
+function pbLevel(t){ if(!t) return 'Below Division I'; if(t.level==='FCS') return 'FCS'; return (P4.has(t.conf)||t.conf==='Ind') ? 'Power 4' : 'Group of 5'; }
+/* the current cycle for one team: the wire plus On3's list, one row per player */
+function pbCycle(n){ const P=pwTeam(n); const out=P.out.map(e=>({name:e.name, pos:e.pos, status:e.status, to:e.tt?e.tt.name:null, from:n, date:e.status==='in'?e.date:(e.moved||e.date), src:e, oteam:n}));
+  const inn=P.inn.map(e=>({name:e.name, pos:e.pos, status:'committed', to:n, from:e.t?e.t.name:(e.fromRaw||''), date:e.moved||e.date, src:e, oteam:e.t?e.t.name:null}));
+  const cyc=String(PWIRE.cycle||''); const O=RCLASS&&RCLASS.team===n&&RCLASS.portal&&RCLASS.portal.years&&RCLASS.portal.years[cyc];
+  if(O){ const has=(L,nm)=>L.some(x=>dkey(x.name)===dkey(nm));
+    (O.out||[]).forEach(p=>{ if(has(out,p.name)) return; const tt=p.to?(ccHub(p.to)||T[norm(p.to)]||null):null; out.push({name:p.name, pos:p.pos, status:p.withdrawn?'back':(p.to?'committed':'in'), to:tt?tt.name:(p.to||null), from:n, date:p.withdrawn||p.committed||p.entered, on3:p, oteam:n}); });
+    (O.in||[]).forEach(p=>{ if(has(inn,p.name)) return; const ft=p.from?(ccHub(p.from)||T[norm(p.from)]||null):null; inn.push({name:p.name, pos:p.pos, status:'committed', to:n, from:ft?ft.name:(p.from||''), date:p.committed, on3:p, oteam:ft?ft.name:null}); }); }
+  return {out, inn, cyc}; }
+const PB_CATS=[['Pass yards','py'],['Rush yards','ry'],['Receiving yards','xy'],['Touchdowns',s=>(s.ptd||0)+(s.rtd||0)+(s.xtd||0)],['Tackles','tkl'],['Sacks','dsk'],['Interceptions','dint']];
+function pbSum(L, cat){ return L.reduce((a,r)=>{ const s=pbStats(r.oteam, r.name); if(!s) return a; const v=typeof cat==='function'?cat(s):(s[cat]||0); return a+(+v||0); }, 0); }
+function pbProdHTML(C){ const out=C.out.filter(r=>r.status!=='back'), inn=C.inn; if(!out.length&&!inn.length) return '';
+  const rows=PB_CATS.map(([l,k])=>({l, o:pbSum(out,k), i:pbSum(inn,k)})).filter(r=>r.o||r.i); if(!rows.length) return '';
+  const f=v=>Math.round(v*10)%10?(Math.round(v*10)/10).toFixed(1):String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  return '<div class="sec"><h2>Production on the move</h2><span class="muted">last season, from the box scores · leaving against arriving</span></div><div class="tblwrap"><table class="tbl pb-prod"><thead><tr><th>Stat</th><th class="r">Leaving</th><th class="r">Arriving</th><th class="r">Net</th></tr></thead><tbody>'
+    +rows.map(r=>{ const d=r.i-r.o; return '<tr><td>'+esc(r.l)+'</td><td class="r">'+f(r.o)+'</td><td class="r">'+f(r.i)+'</td><td class="r"><b class="'+(d>0?'pos':d<0?'neg':'')+'">'+(d>0?'+':'')+f(d)+'</b></td></tr>'; }).join('')+'</tbody></table></div><div class="mini" style="margin-top:6px">Arrivals count what they did at their old school. Players who are staying put after entering are left out.</div>'; }
+function pbWhereHTML(C){ const went=C.out.filter(r=>r.status==='committed'&&r.to); const back=C.out.filter(r=>r.status==='back'); const open=C.out.filter(r=>r.status==='in');
+  if(!C.out.length) return ''; const by={}; went.forEach(r=>{ const lv=pbLevel(T[r.to]); (by[lv]=by[lv]||[]).push(r); });
+  const ORD=['Power 4','Group of 5','FCS','Below Division I'];
+  return '<div class="sec"><h2>Where they went</h2><span class="muted">'+went.length+' picked a new school · '+open.length+' still looking'+(back.length?' · '+back.length+' staying':'')+'</span></div><div class="grid g4 pb-where">'
+    +ORD.filter(k=>by[k]).map(k=>'<div class="card"><div class="hd"><h3>'+k+'</h3><span class="mini">'+by[k].length+'</span></div><div class="bd">'+by[k].map(r=>'<div class="pb-w">'+(T[r.to]?chip(r.to,{norank:true,short:true}):esc(r.to))+' <span class="dim">'+esc(r.name)+(r.pos?' · '+esc(r.pos):'')+'</span></div>').join('')+'</div></div>').join('')
+    +(open.length?'<div class="card"><div class="hd"><h3>Still looking</h3><span class="mini">'+open.length+'</span></div><div class="bd">'+open.map(r=>'<div class="pb-w"><b>'+esc(r.name)+'</b> <span class="dim">'+esc(r.pos||'')+'</span></div>').join('')+'</div></div>':'')+'</div>'; }
+/* last cycle, one season later */
+function pbLastHTML(n){ if(!(RCLASS&&RCLASS.team===n&&RCLASS.portal&&RCLASS.portal.years)) return ''; const cyc=+(PWIRE.cycle||0)-1; const D=RCLASS.portal.years[String(cyc)]; if(!D) return '';
+  const line=(team,name)=>{ const s=pbStats(team,name); if(!s) return ''; const b=[]; if((s.pa||0)>=20) b.push(ccN(s.py)+' pass yds, '+(s.ptd||0)+' TD'); if((s.rc||0)>=15) b.push(ccN(s.ry)+' rush yds'+(s.rtd?', '+s.rtd+' TD':'')); if((s.xr||0)>=5) b.push(s.xr+' catches, '+ccN(s.xy)+' yds'+(s.xtd?', '+s.xtd+' TD':''));
+    if((s.tkl||0)>=5) b.push(Math.round(s.tkl)+' tackles'+(s.dsk?', '+(Math.round(s.dsk*10)/10)+' sacks':'')+(s.dint?', '+s.dint+' INT':'')); return b.slice(0,2).join(' · '); };
+  const role=(name)=>{ const d=DEPTH[n]; if(!d) return ''; for(const p of (d.depth||[])) { const i=(p.players||[]).findIndex(pl=>dkey(pl.n)===dkey(name)); if(i>=0) return (i===0?'starter':'backup')+' at '+String(p.pos).replace(/\d+$/,''); } return ''; };
+  const ins=(D.in||[]), outs=(D.out||[]);
+  const rowIn=p=>{ const l=line(n,p.name), r=role(p.name); return '<tr><td>'+playerLink(n,p.name)+'<div class="cm-sub">'+esc(p.pos||'')+(p.from?' · from '+esc(p.from):'')+'</div></td><td class="pw-prod">'+(l?esc(l):'<span class="dim">'+(rcGrp(p.pos)==='OL'?'linemen have no box-score line':'no box-score line')+'</span>')+'</td><td class="pw-prod">'+(r?esc(r):'<span class="dim">not on the two-deep</span>')+'</td></tr>'; };
+  const rowOut=p=>{ const tt=p.to?(ccHub(p.to)||T[norm(p.to)]||null):null; const l=tt?line(tt.name,p.name):''; return '<tr><td><b>'+esc(p.name)+'</b><div class="cm-sub">'+esc(p.pos||'')+'</div></td><td>'+(p.withdrawn?'<span class="pill line">stayed</span>':tt?chip(tt.name,{norank:true,short:true}):p.to?esc(p.to):'<span class="dim">no school</span>')+'</td><td class="pw-prod">'+(l?esc(l):'<span class="dim">'+(tt?'no box-score line':'—')+'</span>')+'</td></tr>'; };
+  return '<div class="sec"><h2>Last year’s class, one season later</h2><span class="muted">the '+cyc+' portal cycle · '+(+cyc)+' season stats from the box scores</span></div><div class="grid g2">'
+    +'<div class="card"><div class="hd"><h3>Came to '+esc(n)+'</h3><span class="mini">'+ins.length+'</span></div><div class="tblwrap" style="border:0"><table class="tbl pw-tbl"><thead><tr><th>Player</th><th>'+cyc+' at '+esc(n)+'</th><th>Depth chart now</th></tr></thead><tbody>'+ins.map(rowIn).join('')+'</tbody></table></div></div>'
+    +'<div class="card"><div class="hd"><h3>Left '+esc(n)+'</h3><span class="mini">'+outs.length+'</span></div><div class="tblwrap" style="border:0"><table class="tbl pw-tbl"><thead><tr><th>Player</th><th>Went to</th><th>'+cyc+' there</th></tr></thead><tbody>'+outs.map(rowOut).join('')+'</tbody></table></div></div></div>'
+    +'<div class="mini" style="margin-top:6px">From On3’s portal list for '+cyc+'; the full ratings are on <a href="#/transfers/byu/'+cyc+'">'+esc(n)+'’s portal history</a>.</div>'; }
+/* the team portal page: add the tracker sections for the hub's recruiting team */
+{ const _rpt=renderPortalTeam; renderPortalTeam=function(name){ _rpt(name); const t=ccHub(name)||T[(SETTINGS.fav&&T[SETTINGS.fav])?SETTINGS.fav:'BYU']; if(!t||!(RCLASS&&RCLASS.team===t.name)) return;
+  const C=pbCycle(t.name); const extra=pbProdHTML(C)+pbWhereHTML(C); const tiles=view.querySelector('.tl-row');
+  /* On3's names this cycle that the wire did not have: listed under the wire's own Leaving table */
+  const on3Out=C.out.filter(r=>r.on3), on3In=C.inn.filter(r=>r.on3);
+  const on3=(on3Out.length||on3In.length)?'<div class="sec"><h2>Also on On3’s '+esc(C.cyc)+' list</h2><span class="muted">moves the reporters’ posts did not cover</span></div><div class="tblwrap"><table class="tbl pw-tbl"><tbody>'
+    +on3Out.concat(on3In).map(r=>'<tr><td><b>'+esc(r.name)+'</b><div class="cm-sub">'+esc(r.pos||'')+'</div></td><td>'+(r.to===t.name?'Coming from '+rcTeam(r.from):r.to?'Committed to '+rcTeam(r.to):r.status==='back'?'Staying':'Entered the portal')+'</td><td class="pw-prod">'+esc(((s=>s?[s.py>=100?ccN(s.py)+' pass yds':'',s.ry>=100?ccN(s.ry)+' rush yds':'',s.xy>=100?ccN(s.xy)+' rec yds':'',s.tkl>=5?Math.round(s.tkl)+' tackles':''].filter(Boolean).slice(0,2).join(' · '):'')(pbStats(r.oteam,r.name)))||'—')+'</td><td class="dim">'+esc(rcDate(r.date))+'</td></tr>').join('')+'</tbody></table></div>':'';
+  if(tiles&&extra) tiles.insertAdjacentHTML('afterend', extra);
+  const lv=[...view.querySelectorAll('.sec h2')].find(h=>/^Leaving/.test(h.textContent)); const lvBlock=lv&&lv.closest('.sec'); const after=lvBlock&&lvBlock.nextElementSibling;
+  if(on3&&after) after.insertAdjacentHTML('afterend', on3);
+  const last=pbLastHTML(t.name); const foot=view.querySelector('.pw-foot')||view.lastElementChild; if(last&&foot) foot.insertAdjacentHTML('beforebegin', last); }; }
 function renderInjuries(sel){ setNav('injuries'); const by=INJF.teams&&INJF.teams.BYU;
   let html='<div class="page-head"><div><div class="eyebrow">Injury reports</div><h1>Who’s in, who’s out</h1><div class="sub">BYU first, built from the official Big 12 availability reports and what Kalani Sitake has said, with a source on every line. Every other team comes from Covers’ injury feed, which is unofficial.'+(INJC_STALE?' <b>Covers has not updated its college list since '+esc(INJC_LASTS)+', so treat those lines as out of date.</b>':'')+'</div></div></div>';
   if(by){

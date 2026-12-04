@@ -3175,6 +3175,71 @@ function gnNowHTML(g){ if(!g) return ''; const a=team(g.away), h=team(g.home);
     else if(wp) wp.insertAdjacentHTML('beforebegin', gnNowHTML(g));
     gnBoxPut(g);
     if((g.live||g.played)&&typeof nlFetch==='function') nlFetch(g).then(()=>{ const el=view.querySelector('.gn-now'); if(el&&el.isConnected) el.outerHTML=gnNowHTML(g); gnBoxPut(g); }); }; }
+
+/* ---------- Game night, livelier (2026-12-04, Jamo: "Improve and lighten up Utah Jazz Gamenight page" then "liven up") ----------
+   - Fewer repeats: the "now" chip strip and the scrolling ribbon said the same score, clock, last play and win chance as the
+     scoreboard and the win card; they stay for TV mode only (gameday.js cycles the strip's panels there).
+   - Two colors that can be told apart: same-colored teams (Suns and Jazz, both purple) give the other team its second color
+     in the win bar, the tale of the tape and the starting fives, as the momentum strip already did.
+   - Before tip-off: a tale of the tape in team colors, players to watch with headshots, both starting fives as a graphic
+     (a player listed Out is skipped for the next healthy one at his spot), and this season's meetings.
+   - After the final: a banner in the winner's colors.
+   No endless animations: bars fill once as the page draws, then everything sits still. */
+function gnPair(a, h, us){ let ca=sbCardColor(a), ch=sbCardColor(h); const x=hexRgb(ca), y=hexRgb(ch);
+  if(!x||!y||Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])<110){ const o=us===h.ab?a:h; const alt=o.alt&&hexRgb(o.alt)?o.alt:'#8a94a6'; if(o===a) ca=alt; else ch=alt; }
+  return [ca, ch]; }
+function gnInk(c){ const r=hexRgb(c); return r&&lum(r)>0.45?'#111':'#fff'; }
+function gnHurt(ab, p){ const i=injOf(ab, p.n); return i&&/^(Out|Out For Season|Doubtful|Suspension)$/i.test(i.status)?i:null; }
+function gnFive(ab){ const d=depthOf(ab); if(!d) return []; const used=new Set(), out=[];
+  d.forEach(x=>{ let pick=null, skipped=null; for(const p of x.players){ if(used.has(p.id)) continue; if(gnHurt(ab,p)){ if(!skipped) skipped=p; continue; } pick=p; break; }
+    if(pick){ used.add(pick.id); out.push(Object.assign({slot:x.pos, for:skipped}, pick)); } });
+  return out; }
+function gnTapeHTML(g, us){ const a=team(g.away), h=team(g.home); if(a.other||h.other) return ''; const sa=stats(a.ab), sh=stats(h.ab); if(!sa.gp&&!sh.gp) return ''; const [ca,ch]=gnPair(a,h,us);
+  const n1=v=>v==null?'—':(Math.round(v*10)/10).toFixed(1), sg=v=>v==null?'—':(v>0?'+':'')+(Math.round(v*10)/10).toFixed(1);
+  const lw=s=>{ const m=/^(\d+)-(\d+)$/.exec(s.l10||''); return m?+m[1]/((+m[1]+ +m[2])||1):null; };
+  const rows=[
+    ['Record', recStr(a.ab), recStr(h.ab), sa.pct, sh.pct, 1],
+    ['Last 10', sa.l10, sh.l10, lw(sa), lw(sh), 1],
+    ['Streak', sa.streak, sh.streak, null, null, 0],
+    ['Points per game', n1(sa.ppg), n1(sh.ppg), sa.ppg, sh.ppg, 1],
+    ['Allowed per game', n1(sa.oppg), n1(sh.oppg), sa.oppg, sh.oppg, -1],
+    ['Point margin', sg(sa.margin), sg(sh.margin), sa.margin, sh.margin, 1],
+    ['On the road / at home', sa.aw+'-'+sa.al, sh.hw+'-'+sh.hl, (sa.aw+sa.al)?sa.aw/(sa.aw+sa.al):null, (sh.hw+sh.hl)?sh.hw/(sh.hw+sh.hl):null, 1],
+    ['Power rating', 'No. '+a.prank, 'No. '+h.prank, -a.prank, -h.prank, 1]];
+  const bar=(va,vh,dir)=>{ if(va==null||vh==null||!dir) return '<div class="gt-bar none"></div>'; let A=va, H=vh; if(dir<0){ A=-va; H=-vh; } const lo=Math.min(A,H), off=lo<0?-lo+1e-9:0; A+=off; H+=off; const tot=(A+H)||1; const fa=Math.max(8,Math.min(92,A/tot*100));
+    return '<div class="gt-bar"><i style="width:'+fa.toFixed(1)+'%;background:'+ca+'"></i><i style="width:'+(100-fa).toFixed(1)+'%;background:'+ch+'"></i></div>'; };
+  const better=(va,vh,dir)=>va==null||vh==null||!dir||va===vh?'':((dir>0?va>vh:va<vh)?'a':'h');
+  return '<section class="gt card" style="--ca:'+ca+';--ch:'+ch+'"><div class="gt-hd"><span>'+sbPlate(a,'gt-lg')+esc(a.disp)+'</span><em>Tale of the tape</em><span>'+esc(h.disp)+sbPlate(h,'gt-lg')+'</span></div>'
+    +rows.map(r=>{ const b=better(r[3],r[4],r[5]); const sk=v=>r[0]==='Streak'?(/^W/.test(v)?' sw':/^L/.test(v)?' sl':''):''; return '<div class="gt-r"><b class="'+(b==='a'?'up':'')+sk(r[1])+'">'+esc(String(r[1]))+'</b><div class="gt-m"><em>'+esc(r[0])+'</em>'+bar(r[3],r[4],r[5])+'</div><b class="'+(b==='h'?'up':'')+sk(r[2])+'">'+esc(String(r[2]))+'</b></div>'; }).join('')+'</section>'; }
+function gnWatchHTML(g, us){ const a=team(g.away), h=team(g.home); if(!HAS_CUR_PS) return ''; const [ca,ch]=gnPair(a,h,us);
+  const pick=t=>(ROST[t.ab]||[]).map(p=>({p, s:psById(p.id)})).filter(x=>x.s&&x.s.gp>=3&&!gnHurt(t.ab,x.p)).sort((x,y)=>y.s.pts-x.s.pts).slice(0,2);
+  const card=(t,x,c)=>{ const i=injOf(t.ab,x.p.n); const face='<span class="gw-no">'+esc(x.p.no||'')+'</span>'+(x.p.hs?'<img src="https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/'+esc(x.p.id)+'.png&w=160&h=116" alt="" loading="lazy">':'');   /* the jersey number sits under the photo, so a missing photo still shows something */
+    return '<a class="gw" href="#/player/'+enc(t.ab)+'/'+enc(x.p.n)+'" style="--tc:'+c+'"><span class="gw-face">'+face+'</span><span class="gw-t"><span class="gw-n">'+esc(x.p.n)+'</span><span class="gw-sub">'+esc(t.disp)+' · '+esc(x.p.pos||'')+(x.p.no?' · #'+esc(x.p.no):'')+(i?' · <i class="gw-q">'+esc(i.status)+'</i>':'')+'</span></span><span class="gw-big"><b>'+num1(x.s.pts)+'</b><small>PPG</small></span><span class="gw-mini">'+num1(x.s.reb)+' reb · '+num1(x.s.ast)+' ast'+(x.s.tpm?' · '+num1(x.s.tpm)+' 3PM':'')+'</span></a>'; };
+  const L=[[a,ca],[h,ch]].flatMap(([t,c])=>t.other?[]:pick(t).map(x=>card(t,x,c))); if(!L.length) return '';
+  return '<div class="sec"><h2>Players to watch</h2><span class="muted">each team’s top scorers who are expected to play</span></div><div class="gw-grid">'+L.join('')+'</div>'; }
+function gnFivesHTML(g, us){ const a=team(g.away), h=team(g.home); const [ca,ch]=gnPair(a,h,us);
+  const side=(t,c)=>{ const F=gnFive(t.ab); if(!F.length) return ''; return '<div class="g5" style="--tc:'+c+';--ti:'+gnInk(c)+'"><div class="g5-hd">'+sbPlate(t,'gt-lg')+'<b>'+esc(t.disp)+'</b><a class="mini" href="#/team/'+enc(t.ab)+'#s-depth">depth chart</a></div><div class="g5-row">'
+    +F.map(p=>{ const s=psById(p.id); const q=injOf(t.ab,p.n); return '<a class="g5-p" href="#/player/'+enc(t.ab)+'/'+enc(p.n)+'"><span class="g5-no">'+esc(p.no||'?')+'</span><span class="g5-n">'+esc(String(p.n).split(' ').slice(-1)[0])+'</span><span class="g5-s">'+esc(p.slot)+(s?' · '+num1(s.pts):'')+'</span>'+(q?'<span class="g5-q">'+esc(q.status)+'</span>':'')+'</a>'; }).join('')+'</div>'
+    +(F.some(p=>p.for)?'<div class="g5-note">'+F.filter(p=>p.for).map(p=>esc(p.n)+' in for '+esc(p.for.n)+' (out)').join(' · ')+'</div>':'')+'</div>'; };
+  const A=side(a,ca), H=side(h,ch); if(!A&&!H) return '';
+  return '<div class="sec"><h2>Starting fives</h2><span class="muted">projected from each depth chart; anyone listed out is skipped</span></div><div class="g5-wrap">'+A+H+'</div>'; }
+function gnSeriesHTML(g){ const a=team(g.away), h=team(g.home); const M=G.filter(x=>x.id!==g.id&&!x.pre&&((x.home===a.ab&&x.away===h.ab)||(x.home===h.ab&&x.away===a.ab))).sort(byTip); if(!M.length) return '';
+  return '<div class="gs"><span class="gs-k">This season</span>'+M.map(x=>{ if(!x.played) return '<a class="gs-g" href="#/game/'+enc(x.id)+'">'+esc(fmtDate(x.date))+' · '+(x.home===h.ab?'at '+esc(h.disp):'at '+esc(a.disp))+'</a>'; const w=x.hs>x.as?x.home:x.away;
+    return '<a class="gs-g" href="#/game/'+enc(x.id)+'"><b>'+esc(team(w).disp)+'</b> '+Math.max(x.hs,x.as)+'-'+Math.min(x.hs,x.as)+' <span class="dim">'+esc(fmtDate(x.date))+'</span></a>'; }).join('')+'</div>'; }
+function gnFinalHTML(g, us){ if(!g.played) return ''; const a=team(g.away), h=team(g.home); const W=g.hs>g.as?h:a, L=W===h?a:h; const won=W.ab===us; const c=sbCardColor(W);
+  return '<div class="gf'+(won?' won':'')+'" style="--tc:'+c+'"><span class="gf-k">Final'+(g.ot?' / '+(g.ot>1?g.ot:'')+'OT':'')+'</span><b>'+(won?esc(W.disp)+' win!':esc(W.disp)+' win')+'</b><span class="gf-s">'+Math.max(g.hs,g.as)+'-'+Math.min(g.hs,g.as)+' over '+esc(L.disp)+'</span></div>'; }
+{ const _gnFun=renderGameNight; renderGameNight=function(id){ _gnFun(id); const m=(location.hash||'').match(/^#\/gamenight\/([^\/#?]+)/); const g=(id&&GI[id])||(m&&GI[dec(m[1])]); if(!g||view.querySelector('.gt, .gf, .gw-grid, .g5-wrap')) return;
+  const a=team(g.away), h=team(g.home); const us=[g.home,g.away].indexOf(favAb())>=0?favAb():g.home; const [ca,ch]=gnPair(a,h,us);
+  try{ /* the win bar in two colors that can be told apart */
+    const spans=view.querySelectorAll('.gn-wp .gn-bar span'); if(spans.length===2){ spans[0].style.background=ca; spans[0].style.color=gnInk(ca); spans[1].style.background=ch; spans[1].style.color=gnInk(ch); }
+    const wp=view.querySelector('.gn-wp'); const links=view.querySelector('.gn-links');
+    if(g.played){ const top=view.querySelector('.jt, .gn-hero'); if(top) top.insertAdjacentHTML('afterend', gnFinalHTML(g, us)); if(wp) wp.hidden=true; }   /* the banner says who won; the win card would say it again */
+    const ser=gnSeriesHTML(g); if(ser&&wp) wp.insertAdjacentHTML('afterend', ser);
+    if(!g.live&&!g.played){ const at=links||wp; const extra=gnTapeHTML(g,us)+gnWatchHTML(g,us); if(at&&extra) at.insertAdjacentHTML('afterend', extra);
+      /* the starting fives graphic replaces the two text cards */
+      const sec=[...view.querySelectorAll('.sec')].find(s=>/Projected starters/.test(s.textContent)); const five=gnFivesHTML(g,us);
+      if(sec&&five){ const grid=sec.nextElementSibling; if(grid&&grid.classList.contains('grid')) grid.remove(); sec.outerHTML=five; } }
+  }catch(e){ console.warn('game night extras', e); } }; }
 /* ---------- NBA layout pass (2026-10-21, Jamo picked 2, 3, 4, 5 and 6 from the list of NBA ideas). This part holds:
    2. a calmer home page: "Games to watch" shows its best three and the rooting guide its top three rows, the rest one tap away
    4. a bottom tab bar on phones (Scores, Jazz, Standings, Players, More) - the top row of section tabs steps aside for it

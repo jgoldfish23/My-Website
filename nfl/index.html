@@ -5923,6 +5923,84 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
 /* winodds:end */
 </script>
 <script type="text/x-jsh-app">
+/* drives:start - the drive chart (2026-12-03, Jamo picked "Drive chart"). Inlined by the CFB and NFL builds next to
+   winodds.js. Every football game page that has the win-chance card (.wo[data-lg=cfb|nfl]) gets a "Drive chart" card
+   right after it: one row per possession, a bar across a small field from where the drive started to where it ended, in
+   the offense's color, with the result (TD, FG, punt, turnover...) at the end; tap a row for plays, yards and time.
+   Above it, per team: touchdowns, field goals, three-and-outs, turnovers and the average starting spot.
+   Data: /api/<lg>/game (functions/api/cfb.js and nfl.js `drives`): sy/ey = ESPN's spots on a 0-100 line where 0 is the
+   home team's goal line; drawn here with the away end zone on the left (x = 100 - spot), so the away team drives right. */
+var JSHDrives = window.JSHDrives || (window.JSHDrives = (function(){
+  var D = document, W = window;
+  var BASE = /(^|\.)djgolding\.com$/.test(location.hostname) ? '' : 'https://djgolding.com';
+  var esc = function(x){ return String(x == null ? '' : x).replace(/[&<>"]/g, function(c){ return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
+  var CSS = '.drv .hd .mini{white-space:normal}'
+    + '.drv-sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}'
+    + '.drv-t{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--surface-3,#1c2333) 70%,transparent);border-left:4px solid var(--dc)}'
+    + '.drv-t b{display:block;font-size:14.5px;margin-bottom:4px}.drv-t span{display:block;font-size:12.5px;color:var(--ink-2,#aab4c5);line-height:1.5}'
+    + '.drv-q{margin:10px 0 4px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3,#8f9aac)}'
+    + '.drv-r{display:grid;grid-template-columns:62px minmax(0,1fr) 58px;gap:8px;align-items:center;width:100%;padding:4px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}'
+    + '.drv-r:focus-visible{outline:2px solid var(--accent,#5b8cff);outline-offset:2px;border-radius:6px}'
+    + '.drv-n{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+    + '.drv-f{position:relative;height:16px;border-radius:4px;background:color-mix(in srgb,var(--surface-3,#1c2333) 80%,transparent);'
+    + 'background-image:repeating-linear-gradient(90deg,transparent 0,transparent calc(10% - 1px),color-mix(in srgb,var(--line,#2a3448) 90%,transparent) calc(10% - 1px),color-mix(in srgb,var(--line,#2a3448) 90%,transparent) 10%)}'
+    + '.drv-f .ez{position:absolute;top:0;bottom:0;width:6%;opacity:.55}.drv-f .ez.a{left:0;border-radius:4px 0 0 4px}.drv-f .ez.h{right:0;border-radius:0 4px 4px 0}'
+    + '.drv-f .br{position:absolute;top:3px;bottom:3px;border-radius:3px;min-width:3px}'
+    + '.drv-f .ar{position:absolute;top:50%;width:0;height:0;margin-top:-5px;border:5px solid transparent}'
+    + '.drv-tag{justify-self:end;font-size:11px;font-weight:800;letter-spacing:.03em;padding:2px 7px;border-radius:999px;white-space:nowrap;background:color-mix(in srgb,var(--ink-3,#8f9aac) 18%,transparent);color:var(--ink-2,#aab4c5)}'
+    + '.drv-tag.td{background:color-mix(in srgb,#e0a100 24%,transparent);color:#f5c84b}.drv-tag.fg{background:color-mix(in srgb,#5b8cff 22%,transparent);color:#8fb2ff}'
+    + '.drv-tag.to{background:color-mix(in srgb,#f87171 22%,transparent);color:#fca5a5}.drv-tag.cur{background:color-mix(in srgb,#34d399 22%,transparent);color:#6ee7b7}'
+    + '.drv-d{grid-column:1/-1;font-size:12.5px;color:var(--ink-2,#aab4c5);padding:0 0 4px 70px}'
+    + 'html.jsh-lt .drv-tag.td,[data-theme=light] .drv-tag.td{color:#8a5a00}[data-theme=light] .drv-tag.fg{color:#1d4ed8}[data-theme=light] .drv-tag.to{color:#b91c1c}[data-theme=light] .drv-tag.cur{color:#047857}'
+    + '@media (max-width:420px){.drv-r{grid-template-columns:52px minmax(0,1fr) 50px;gap:6px}.drv-d{padding-left:58px}.drv-sum{grid-template-columns:1fr}}';
+  function css(){ if (D.getElementById('drv-css')) return; var s = D.createElement('style'); s.id = 'drv-css'; s.textContent = CSS; (D.head || D.documentElement).appendChild(s); }
+  function kind(d){ var r = String(d.res || '').toLowerCase();
+    if (d.cur) return ['cur', 'Now'];
+    if (/touchdown|^td$/.test(r)) return ['td', 'TD'];
+    if (/field goal|^fg$/.test(r) && !/miss|block/.test(r)) return ['fg', 'FG'];
+    if (/interception|int|fumble|safety|blocked|downs/.test(r)) return ['to', /downs/.test(r) ? 'Downs' : /safety/.test(r) ? 'Safety' : /fumble/.test(r) ? 'Fumble' : /block/.test(r) ? 'Blocked' : 'INT'];
+    if (/missed fg|missed field|fg miss/.test(r)) return ['', 'Missed FG'];
+    if (/punt/.test(r)) return ['', 'Punt'];
+    if (/half|game/.test(r)) return ['', 'End'];
+    return ['', (d.res || '').replace(/^End of /, 'End ') || '—']; }
+  var per = function(lg, p){ return p > 4 ? (p - 4 > 1 ? (p - 4) + 'OT' : 'OT') : ['1st quarter', '2nd quarter', '3rd quarter', '4th quarter'][p - 1] || ''; };
+  function sumHTML(ds, side, name, color){ var mine = ds.filter(function(d){ return d.ha === side && !d.cur; }); if (!mine.length) return '';
+    var n = function(k){ return mine.filter(function(d){ return kind(d)[0] === k; }).length; };
+    var three = mine.filter(function(d){ return (d.pl || 0) <= 3 && /punt/i.test(d.res || ''); }).length;
+    var st = mine.filter(function(d){ return d.sy != null; }).map(function(d){ return side === 'h' ? d.sy : 100 - d.sy; });   /* yards from his own goal line */
+    var avg = st.length ? st.reduce(function(a, b){ return a + b; }, 0) / st.length : null;
+    var spot = avg == null ? '' : (avg <= 50 ? 'own ' + Math.round(avg) : 'opp ' + Math.round(100 - avg));
+    return '<div class="drv-t" style="--dc:' + esc(color) + '"><b>' + esc(name) + '</b><span>' + mine.length + ' drives · ' + n('td') + ' TD · ' + n('fg') + ' FG</span><span>' + three + ' three-and-out' + (three === 1 ? '' : 's') + ' · ' + n('to') + ' turnover' + (n('to') === 1 ? '' : 's') + ' (incl. downs)</span>' + (spot ? '<span>average start: ' + spot + '</span>' : '') + '</div>'; }
+  function rowHTML(d, o, i){ var k = kind(d); var away = d.ha === 'a', col = away ? o.ac : o.hc, nm = away ? o.an : o.hn;
+    var x1 = d.sy == null ? null : 100 - d.sy, x2 = d.ey == null ? x1 : 100 - d.ey;
+    if (k[0] === 'td') x2 = away ? 100 : 0;
+    var bar = ''; if (x1 != null) { var l = Math.max(0, Math.min(x1, x2)), w = Math.max(1, Math.abs(x2 - x1)); var right = x2 >= x1;
+      bar = '<i class="br" style="left:' + l + '%;width:' + w + '%;background:' + esc(col) + '"></i><i class="ar" style="left:calc(' + x2 + '% ' + (right ? '- 1px' : '- 9px') + ');border-' + (right ? 'left' : 'right') + '-color:' + esc(col) + '"></i>'; }
+    var label = per(o.lg, d.per) + ' ' + (d.clk || '') + ' · ' + (d.desc || '') + (d.res ? ' · ' + d.res : '');
+    return '<button type="button" class="drv-r" data-drv="' + i + '" aria-label="' + esc(nm + ': ' + label) + '" aria-expanded="false"><span class="drv-n" style="color:' + esc(col) + '">' + esc(nm) + '</span><span class="drv-f"><i class="ez a" style="background:' + esc(o.ac) + '"></i><i class="ez h" style="background:' + esc(o.hc) + '"></i>' + bar + '</span><span class="drv-tag ' + k[0] + '">' + esc(k[1]) + '</span></button>'; }
+  function draw(card, o, j){ var ds = (j.drives || []).filter(function(d){ return d && (d.desc || d.res || d.cur); }); if (ds.length < 2) { card.hidden = true; return; }
+    var open = {}; card.querySelectorAll('.drv-d').forEach(function(x){ open[x.getAttribute('data-for')] = 1; });
+    var html = '<div class="hd"><h3>Drive chart</h3><span class="mini">every possession · ' + esc(o.an) + ' drives right, ' + esc(o.hn) + ' left · tap one for the details</span></div><div class="bd">';
+    html += '<div class="drv-sum">' + sumHTML(ds, 'a', o.an, o.ac) + sumHTML(ds, 'h', o.hn, o.hc) + '</div>';
+    var q = null; ds.forEach(function(d, i){ if (d.per !== q) { q = d.per; html += '<div class="drv-q">' + esc(per(o.lg, d.per)) + '</div>'; } html += rowHTML(d, o, i);
+      if (open[i]) html += '<div class="drv-d" data-for="' + i + '">' + esc((d.clk ? d.clk + ' · ' : '') + (d.desc || '') + (d.res ? ' · ' + d.res : '')) + '</div>'; });
+    html += '<div class="mini" style="margin-top:8px">From the league’s play-by-play feed via ESPN. A touchdown bar runs to the goal line; other bars end where the drive’s last play started.</div></div>';
+    card.innerHTML = html; card.hidden = false; card._ds = ds; }
+  function load(card){ var o = card._o; fetch(BASE + '/api/' + o.lg + '/game?event=' + encodeURIComponent(o.id), {cache: 'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if (!j || !card.isConnected) return; draw(card, o, j);
+      var live = /IN_PROGRESS|HALFTIME|END_PERIOD/.test(String(j.st || '')); if (live && !card._t) card._t = setInterval(function(){ if (!card.isConnected) { clearInterval(card._t); return; } if (!D.hidden) load(card); }, 45000); if (!live && card._t) { clearInterval(card._t); card._t = 0; } }).catch(function(){}); }
+  function scan(root){ (root || D).querySelectorAll('.wo[data-lg="cfb"]:not([data-drv-on]),.wo[data-lg="nfl"]:not([data-drv-on])').forEach(function(wo){ wo.setAttribute('data-drv-on', '1'); css();
+      var d = wo.dataset, card = D.createElement('div'); card.className = 'card drv'; card.hidden = true; card._o = {lg: d.lg, id: d.id, an: d.an || d.a, hn: d.hn || d.h, ac: d.ac || '#8fa3c8', hc: d.hc || '#e0a100'};
+      wo.insertAdjacentElement('afterend', card); load(card); }); }
+  D.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('.drv-r'); if (!b) return; var card = b.closest('.drv'), i = b.getAttribute('data-drv'); var nx = b.nextElementSibling;
+    if (nx && nx.classList.contains('drv-d')) { nx.remove(); b.setAttribute('aria-expanded', 'false'); return; }
+    var d = card && card._ds && card._ds[+i]; if (!d) return; var x = D.createElement('div'); x.className = 'drv-d'; x.setAttribute('data-for', i); x.textContent = (d.clk ? d.clk + ' · ' : '') + (d.desc || '') + (d.res ? ' · ' + d.res : ''); b.insertAdjacentElement('afterend', x); b.setAttribute('aria-expanded', 'true'); });
+  function watch(){ var v = D.getElementById('view'); if (!v) return; scan(v); var q = 0; new MutationObserver(function(){ if (!q) q = setTimeout(function(){ q = 0; scan(v); }, 120); }).observe(v, {childList: true, subtree: true}); }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', watch); else setTimeout(watch, 0);
+  return {scan: scan};
+})());
+/* drives:end */
+</script>
+<script type="text/x-jsh-app">
 /* trend:start - player trends (2026-11-10, Jamo picked "Player trends"). Inlined by the CFB, NFL and NBA builds (in
    front of the app) so their player pages can show, from the box scores already on the page:
    - a last-10-games line for the three stats that matter for the player's role (bars, newest on the right, with a

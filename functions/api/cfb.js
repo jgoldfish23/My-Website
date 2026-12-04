@@ -93,6 +93,7 @@ function slimSummary(j) {
   }));
   const hdr = (j.header && j.header.competitions && j.header.competitions[0]) || {};
   const st = hdr.status || {};
+  const homeTeamId = ((hdr.competitors || []).find((x) => x.homeAway === "home") || {}).id;
   const cur = j.drives && j.drives.current;
   const drive = cur ? { desc: cur.description || "", plays: (cur.plays || []).slice(-4).map((p) => String(p.text || "").slice(0, 180)) } : null;
   // every possession for the game-day screen (2026-10-16): who had it, how it ended, when and where it started
@@ -103,6 +104,9 @@ function slimSummary(j) {
       team: d.team && d.team.id, desc: d.description || "", res: d.displayResult || d.result || "", sc: !!d.isScore,
       per: d.start && d.start.period && d.start.period.number, clk: (d.start && d.start.clock && d.start.clock.displayValue) || "",
       from: (d.start && d.start.text) || "", cur: !!(cur && d.id === cur.id),
+      // drive chart (2026-12-03): spots on ESPN's 0-100 line (0 = the home goal line), plays, yards, time, which side
+      sy: d.start && d.start.yardLine, ey: d.end && d.end.yardLine, yds: d.yards, pl: d.offensivePlays,
+      el: (d.timeElapsed && d.timeElapsed.displayValue) || "", ha: d.team && homeTeamId && String(d.team.id) === String(homeTeamId) ? "h" : "a",
     }));
   // play-by-play (2026-11-21): the last 40 plays, oldest first: who had the ball, the down and spot it started from,
   // how far from the end zone it started and ended, and what happened

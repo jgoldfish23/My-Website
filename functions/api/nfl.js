@@ -102,6 +102,13 @@ function slimSummary(j) {
   const st = hdr.status || {};
   const cur = j.drives && j.drives.current;
   const drive = cur ? { desc: cur.description || "", plays: (cur.plays || []).slice(-4).map((p) => String(p.text || "").slice(0, 180)) } : null;
+  // drive chart (2026-12-03): every possession with its spots on ESPN's 0-100 line (0 = the home goal line)
+  const homeTeamId = ((hdr.competitors || []).find((x) => x.homeAway === "home") || {}).id; const seenD = new Set();
+  const drives = ((j.drives && j.drives.previous) || []).concat(cur ? [cur] : []).filter((d) => d && !seenD.has(d.id) && seenD.add(d.id)).map((d) => ({
+    team: d.team && d.team.id, desc: d.description || "", res: d.displayResult || d.result || "", sc: !!d.isScore,
+    per: d.start && d.start.period && d.start.period.number, clk: (d.start && d.start.clock && d.start.clock.displayValue) || "", cur: !!(cur && d.id === cur.id),
+    sy: d.start && d.start.yardLine, ey: d.end && d.end.yardLine, yds: d.yards, pl: d.offensivePlays,
+    el: (d.timeElapsed && d.timeElapsed.displayValue) || "", ha: d.team && homeTeamId && String(d.team.id) === String(homeTeamId) ? "h" : "a" }));
   // play-by-play (2026-11-22): the last 40 plays, oldest first (same shape as /api/cfb)
   const plays = [], seenPlay = new Set();
   ((j.drives && j.drives.previous) || []).concat(cur ? [cur] : []).forEach((d) => {
@@ -128,7 +135,7 @@ function slimSummary(j) {
     teams,
     players,
     scoring,
-    drive,
+    drive, drives,
     plays: plays.slice(-40),
     wp: wp.length ? Math.round((wp[wp.length - 1].homeWinPercentage || 0) * 100) : null,
   };

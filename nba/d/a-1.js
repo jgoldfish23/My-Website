@@ -2237,7 +2237,7 @@ function renderGameNight(id){ setNav('gamenight'); let g=id&&GI[id];
     html+='<div class="grid g2" style="margin-top:14px"><div class="card"><div class="hd"><h3>Score by quarter</h3></div><div class="bd">'+(linescoreHTML(g, g.live)||'<div class="mini dim">Quarter scores show once the game is under way.</div>')+'</div></div><div class="card"><div class="hd"><h3>Leaders</h3></div><div class="bd grid g2" style="gap:12px">'+lead+'</div></div></div>'; }
   else if(depthOf(a.ab)||depthOf(h.ab)) html+='<div class="sec"><h2>Projected starters</h2><span class="muted">from each depth chart, injuries flagged</span></div><div class="grid g2">'+lineupCard(a)+lineupCard(h)+'</div>';
   if(!g.played) html+='<div style="margin-top:14px">'+gameInjuryHTML(g)+'</div>';
-  view.innerHTML=html; gnWake(!g.played); setTimeout(sbStart,0); }
+  view.innerHTML='<h1 class="jsh-vh">'+esc(team(us).disp)+' game night: '+esc(a.disp)+' at '+esc(h.disp)+'</h1>'+html; gnWake(!g.played); setTimeout(sbStart,0); }
 
 /* Young core: every team page, players 23 and under */
 function ycArrow(cur, prev){ if(cur==null||prev==null) return ''; const d=cur-prev; if(Math.abs(d)<0.3) return ''; return ' <span class="'+(d>0?'pos':'neg')+'">'+(d>0?'▲':'▼')+num1(Math.abs(d))+'</span>'; }

@@ -31,6 +31,13 @@ function etDate(iso) {
   return new Date(new Date(iso).getTime() - off * 3600e3).toISOString().slice(0, 10);
 }
 
+// timeouts left for each team (2026-12-05, BYU Game Day): null when ESPN does not say
+function timeouts(sit) {
+  if (!sit || (sit.homeTimeouts == null && sit.awayTimeouts == null)) return null;
+  const n = (v) => (v == null || !isFinite(+v) ? null : +v);
+  return { home: n(sit.homeTimeouts), away: n(sit.awayTimeouts) };
+}
+
 function slimEvent(e) {
   const cp = e.competitions[0];
   const h = cp.competitors.find((x) => x.homeAway === "home");
@@ -52,6 +59,7 @@ function slimEvent(e) {
     dd: sit.downDistanceText || "",
     last: sit.lastPlay && sit.lastPlay.text ? String(sit.lastPlay.text).slice(0, 180) : "",
     rz: !!sit.isRedZone,
+    to: timeouts(sit),
     odds: o.details ? { det: o.details, ou: o.overUnder } : null,
   };
 }
@@ -71,7 +79,7 @@ function scoreLine(list, isScore) {
 }
 function nowAt(st) { return [(st && st.period) || 0, clockSecs(st && st.displayClock)]; }
 
-function slimSummary(j) {
+function slimSummary(j, full) {
   const bs = j.boxscore || {};
   const teams = (bs.teams || []).map((t) => ({
     id: t.team.id, n: t.team.location, ha: t.homeAway,
@@ -108,7 +116,7 @@ function slimSummary(j) {
       sy: d.start && d.start.yardLine, ey: d.end && d.end.yardLine, yds: d.yards, pl: d.offensivePlays,
       el: (d.timeElapsed && d.timeElapsed.displayValue) || "", ha: d.team && homeTeamId && String(d.team.id) === String(homeTeamId) ? "h" : "a",
     }));
-  // play-by-play (2026-11-21): the last 40 plays, oldest first: who had the ball, the down and spot it started from,
+  // play-by-play (2026-11-21): the last 40 plays (all of them with full=1), oldest first: who had the ball, the down and spot it started from,
   // how far from the end zone it started and ended, and what happened
   const plays = [], seenPlay = new Set();
   ((j.drives && j.drives.previous) || []).concat(cur ? [cur] : []).forEach((d) => {
@@ -125,13 +133,15 @@ function slimSummary(j) {
       });
     });
   });
+  const to = timeouts(hdr.situation || j.situation);
   return {
     t: Date.now(),
     tl: scoreLine(j.scoringPlays), pc: nowAt(st),
+    ...(to ? { to } : {}),
     st: ((st.type && st.type.name) || "").replace("STATUS_", ""),
     det: (st.type && st.type.shortDetail) || "",
     ls: (hdr.competitors || []).map((c) => ({ id: c.id, ha: c.homeAway, s: c.score, ls: (c.linescores || []).map((l) => l.displayValue) })),
-    teams, players, scoring, drive, drives, plays: plays.slice(-40),
+    teams, players, scoring, drive, drives, plays: full ? plays : plays.slice(-40),
     wp: slimWP(j, hdr),
   };
 }
@@ -216,7 +226,8 @@ export async function onRequestGet({ request }) {
       const id = url.searchParams.get("event") || "";
       if (!/^\d{6,12}$/.test(id)) return json(request, { error: "event id" }, 400);
       const j = await upstream(ESPN + "/summary?event=" + id);
-      return json(request, slimSummary(j), 200, true);
+      // full=1 (2026-12-05): every play, for Game Day's Replay Mode
+      return json(request, slimSummary(j, url.searchParams.get("full") === "1"), 200, true);
     }
     return json(request, { error: "not found" }, 404);
   } catch (e) {

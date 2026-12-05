@@ -113,10 +113,9 @@ const PROJ = {}; function recalcProj(){ TEAMS.forEach(t => { PROJ[t.id] = projRe
 const AP = {}, COACH = {}; ((POLLS.ap && POLLS.ap.ranks) || []).forEach(x => { AP[x.id] = x.rk; }); ((POLLS.coaches && POLLS.coaches.ranks) || []).forEach(x => { COACH[x.id] = x.rk; });
 const apRank = id => AP[id] || 0;
 
-/* ---------- favorites: BYU first, then Weber State (Jamo's alma mater) ---------- */
-const FAV2 = '2692';
+/* ---------- favorite: BYU unless changed in Settings (Weber State is never a built-in favorite) ---------- */
 const favId = () => T[SETTINGS.fav] ? SETTINGS.fav : '252';
-const isFavTeam = id => id === favId() || id === FAV2;
+const isFavTeam = id => id === favId();
 const isFav = g => isFavTeam(g.home) || isFavTeam(g.away);
 
 /* ---------- logos (ESPN's) ---------- */
@@ -239,7 +238,7 @@ function renderConfList(){ let html = pageHead('College basketball · standings'
 document.addEventListener('change', e => { if (e.target.id === 'st-conf') location.hash = '#/standings/' + e.target.value; });
 
 /* ---------- teams ---------- */
-function renderTeams(){ setNav('teams'); const fc = team(favId()).conf; const list = CONFS.slice().sort((a, b) => (b.id === fc) - (a.id === fc) || (b.id === team(FAV2).conf) - (a.id === team(FAV2).conf) || a.short.localeCompare(b.short));
+function renderTeams(){ setNav('teams'); const fc = team(favId()).conf; const list = CONFS.slice().sort((a, b) => (b.id === fc) - (a.id === fc) || a.short.localeCompare(b.short));
   let html = pageHead('College basketball', 'Teams', TEAMS.length + ' Division I teams in ' + CONFS.length + ' conferences. Yours first.');
   list.forEach(c => { const ts = confTeams(c.id).sort((a, b) => a.short.localeCompare(b.short)); if (!ts.length) return;
     html += '<div class="sec"><h2>' + esc(c.short) + '</h2><span class="muted">' + ts.length + ' teams · <a href="#/standings/' + c.id + '">standings</a></span></div><div class="tchips">' + ts.map(t => '<a class="tchip' + (isFavTeam(t.id) ? ' me' : '') + '" href="#/team/' + enc(t.id) + '" style="--tc:' + uiColor(t) + '">' + logoImg(t) + '<span><b>' + esc(t.short) + '</b><small>' + recStr(t.id) + ' · #' + t.prank + '</small></span></a>').join('') + '</div>'; });
@@ -307,7 +306,7 @@ function renderSettings(){ setNav('settings'); const segs = (k, opts) => '<div c
   let html = pageHead('CBB Hardwood', 'Settings', 'Saved on this device. Light or dark and the time zone carry over to the college football, NFL and NBA pages too.');
   html += '<div class="card"><div class="bd" style="display:grid;gap:16px">'
     + '<div><div class="lbl" style="margin-bottom:6px">Theme</div>' + segs('theme', [['auto', 'Match my device'], ['light', 'Light'], ['dark', 'Dark']]) + '</div>'
-    + '<div><div class="lbl" style="margin-bottom:6px">Your team</div><select id="set-fav">' + (SETTINGS.fav ? '' : '<option value="" selected>Choose a team</option>') + TEAMS.slice().sort((a, b) => a.short.localeCompare(b.short)).map(t => '<option value="' + t.id + '"' + (SETTINGS.fav && t.id === SETTINGS.fav ? ' selected' : '') + '>' + esc(t.full) + '</option>').join('') + '</select><p class="mini">Weber State always counts as one of your teams too.</p></div>'
+    + '<div><div class="lbl" style="margin-bottom:6px">Your team</div><select id="set-fav">' + (SETTINGS.fav ? '' : '<option value="" selected>Choose a team</option>') + TEAMS.slice().sort((a, b) => a.short.localeCompare(b.short)).map(t => '<option value="' + t.id + '"' + (SETTINGS.fav && t.id === SETTINGS.fav ? ' selected' : '') + '>' + esc(t.full) + '</option>').join('') + '</select></div>'
     + '<div><div class="lbl" style="margin-bottom:6px">Time zone</div>' + segs('tz', [['ET', 'Eastern'], ['CT', 'Central'], ['MT', 'Mountain'], ['PT', 'Pacific']]) + '</div>'
     + '<div><div class="lbl" style="margin-bottom:6px">Score strip under the header</div>' + segs('ticker', [['on', 'On'], ['off', 'Off']]) + '</div>'
     + '<div><div class="lbl" style="margin-bottom:6px">Color pages in your team’s colors</div>' + segs('tint', [['true', 'Yes'], ['false', 'No']]) + '</div></div></div>';
@@ -391,8 +390,8 @@ function renderBracket(tab, sub){ setNav('bracket'); tab = BR_TABS.some(t => t[0
   view.innerHTML = html; }
 const brTeam = (F, id, opts) => { const t = team(id); return '<span class="brt' + (isFavTeam(id) ? ' me' : '') + '">' + logoImg(t) + '<a href="#/team/' + enc(id) + '">' + esc(t.short) + '</a>' + (opts && opts.rec ? ' <span class="dim">' + recStr(id) + '</span>' : '') + (F.autoIds.includes(id) ? ' <span class="aq" title="automatic bid: projected ' + esc(confShort(id)) + ' champion">AQ</span>' : '') + '</span>'; };
 function fieldHTML(F){ let h = '';
-  const mine = [favId(), FAV2].map(id => '<div class="tile"><div class="lbl">' + esc(team(id).short) + '</div><div class="val sm">' + esc(bracketTag(id)) + '</div><div class="sub">#' + team(id).prank + ' in the power rating · ' + recStr(id) + '</div></div>').join('');
-  h += '<div class="grid g2" style="margin-top:14px">' + mine + '</div>';
+  const mine = [favId()].map(id => '<div class="tile"><div class="lbl">' + esc(team(id).short) + '</div><div class="val sm">' + esc(bracketTag(id)) + '</div><div class="sub">#' + team(id).prank + ' in the power rating · ' + recStr(id) + '</div></div>').join('');
+  h += '<div class="grid" style="margin-top:14px">' + mine + '</div>';
   h += '<div class="sec"><h2>Seed list</h2><span class="muted">S-curve · AQ = automatic bid</span></div><div class="tblwrap"><table class="tbl brlines"><thead><tr><th class="r">Seed</th><th>' + REGIONS.join('</th><th>') + '</th></tr></thead><tbody>'
     + F.lines.map((row, li) => '<tr><td class="r"><b>' + (li + 1) + '</b></td>' + REGIONS.map((_, r) => { const x = F.regions[r][li + 1]; return '<td class="nw">' + (x && x.ff ? '<span class="ffpair"><span class="ffl">First Four</span>' + x.ff.map(id => brTeam(F, id)).join('<span class="dim"> / </span>') + '</span>' : x ? brTeam(F, x, {rec: true}) : '') + '</td>'; }).join('') + '</tr>').join('') + '</tbody></table></div>';
   const list = (title, ids, cls) => '<div class="card ' + (cls || '') + '"><div class="hd"><h3>' + title + '</h3></div><div class="bd brlist">' + ids.map(id => '<div>' + brTeam(F, id, {rec: true}) + '<span class="dim">#' + team(id).prank + ' · ' + esc(confShort(id)) + '</span></div>').join('') + '</div></div>';
@@ -406,7 +405,7 @@ function fieldHTML(F){ let h = '';
 function oddsHTML(){ const O = simOdds(); const F = projectField(); const rows = O.rows.slice().sort((a, b) => b.p[6] - a.p[6] || b.p[4] - a.p[4]).slice(0, 40);
   return '<div class="sec"><h2>Title odds</h2><span class="muted">10,000 simulated tournaments of today’s projected field</span></div><div class="tblwrap"><table class="tbl"><thead><tr><th>Team</th><th class="r">Seed</th><th class="r">Round of 32</th><th class="r">Sweet 16</th><th class="r">Elite Eight</th><th class="r">Final Four</th><th class="r">Title game</th><th class="r">Champion</th></tr></thead><tbody>'
     + rows.map(x => '<tr class="click' + (isFavTeam(x.id) ? ' me' : '') + '" data-href="#/team/' + x.id + '"><td class="nw">' + brTeam(F, x.id) + '</td><td class="r">' + seedIn(F, x.id) + ' <span class="dim">' + (seedOf(F, x.id) ? REGIONS[seedOf(F, x.id).r].slice(0, 2) : '') + '</span></td>' + [1, 2, 3, 4, 5, 6].map(k => '<td class="r">' + pct(x.p[k]) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>'
-    + [favId(), FAV2].filter(id => !rows.some(x => x.id === id)).map(id => { const x = O.rows.find(y => y.id === id); return '<p class="mini">' + esc(team(id).short) + ': ' + (x ? pct(x.p[3]) + ' to reach the Sweet 16, ' + pct(x.p[6]) + ' to win it all.' : 'not in today’s projected field.') + '</p>'; }).join(''); }
+    + [favId()].filter(id => !rows.some(x => x.id === id)).map(id => { const x = O.rows.find(y => y.id === id); return '<p class="mini">' + esc(team(id).short) + ': ' + (x ? pct(x.p[3]) + ' to reach the Sweet 16, ' + pct(x.p[6]) + ' to win it all.' : 'not in today’s projected field.') + '</p>'; }).join(''); }
 
 let BR_REG = 0;
 function mineHTML(sub){ const F = myField(); const GM = bracketGames(F); const picks = MYB.picks; if (sub != null && /^[0-5]$/.test(sub)) BR_REG = +sub;

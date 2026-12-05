@@ -16,7 +16,7 @@
 </head>
 <body>
 <script>/* jsh-speed loader (sports-hub/speed/split.pl) */(function(){
-var URLS=["d/d-headlines.txt?v=b6083776a6","d/d-wk1lead.txt?v=673f62f115","d/d-byuflagsh.txt?v=5dc07f8349","d/d-box.0.txt?v=76ca2ea333","d/d-box.1.txt?v=a74544b9dd","d/d-box.2.txt?v=f5bb18768e","d/d-box.3.txt?v=6740714c19","d/d-box.4.txt?v=c6d44f7bf1","d/d-box.5.txt?v=5cf568770c","d/d-box.6.txt?v=ba4138a192","d/d-box.7.txt?v=1d4480de7f","d/d-box.8.txt?v=a3bd3983ca","d/d-box.9.txt?v=cf9f23b9ae","d/d-box.10.txt?v=d60ec1c40a","d/d-box.11.txt?v=5bcfb0e9b4","d/d-box.12.txt?v=d00d25b63e","d/d-box.13.txt?v=db56310a49","d/d-box.14.txt?v=097f168f01","d/d-box.15.txt?v=83e4eab763","d/d-box.16.txt?v=04763dde0e","d/d-box.17.txt?v=a82ff1b5b8","d/d-box.18.txt?v=d67132d199","d/d-box.19.txt?v=51639bbf79","d/d-box.20.txt?v=26553d4c84","d/d-box.21.txt?v=be99363ce9","d/d-box.22.txt?v=d5ee9d9923","d/d-box.23.txt?v=16ebbd755f","d/d-box.24.txt?v=8e1b54af05","d/d-logos.txt?v=9877424133","d/d-history.txt?v=d75945be3e","d/d-depth.0.txt?v=25d6d11bec","d/a-0.js?v=6d0936c663","d/a-1.js?v=1975140c4f"], P={};
+var URLS=["d/d-headlines.txt?v=b6083776a6","d/d-wk1lead.txt?v=673f62f115","d/d-byuflagsh.txt?v=5dc07f8349","d/d-box.0.txt?v=76ca2ea333","d/d-box.1.txt?v=a74544b9dd","d/d-box.2.txt?v=f5bb18768e","d/d-box.3.txt?v=6740714c19","d/d-box.4.txt?v=c6d44f7bf1","d/d-box.5.txt?v=5cf568770c","d/d-box.6.txt?v=ba4138a192","d/d-box.7.txt?v=1d4480de7f","d/d-box.8.txt?v=a3bd3983ca","d/d-box.9.txt?v=cf9f23b9ae","d/d-box.10.txt?v=d60ec1c40a","d/d-box.11.txt?v=5bcfb0e9b4","d/d-box.12.txt?v=d00d25b63e","d/d-box.13.txt?v=db56310a49","d/d-box.14.txt?v=097f168f01","d/d-box.15.txt?v=83e4eab763","d/d-box.16.txt?v=04763dde0e","d/d-box.17.txt?v=a82ff1b5b8","d/d-box.18.txt?v=d67132d199","d/d-box.19.txt?v=51639bbf79","d/d-box.20.txt?v=26553d4c84","d/d-box.21.txt?v=be99363ce9","d/d-box.22.txt?v=d5ee9d9923","d/d-box.23.txt?v=16ebbd755f","d/d-box.24.txt?v=8e1b54af05","d/d-logos.txt?v=9877424133","d/d-history.txt?v=d75945be3e","d/d-depth.0.txt?v=25d6d11bec","d/a-0.js?v=6d0936c663","d/a-1.js?v=8a585fd0e4"], P={};
 function one(u,tries){ return fetch(u).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); }).catch(function(err){ if(tries>0) return one(u,tries-1); throw err; }); }
 /* a block may come in pieces (space-separated, in order): fetched together, joined back exactly */
 /* every file starts downloading right away (2026-12-03: the loader sits at the top of the page), each fetched once */
@@ -318,7 +318,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 </style>
 <!-- 11-27 (accessibility): the first Tab stop skips the top bar and lands on the page's own content -->
 <a class="jsh-skip" href="#content">Skip to content</a>
-<style>.jsh-skip{position:absolute;left:12px;top:-60px;z-index:2147483600;padding:10px 16px;border-radius:12px;background:#fff;color:#0f172a;font:700 15px/1.2 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}.jsh-skip:focus{top:10px;outline:3px solid #5b8cff;outline-offset:2px}</style>
+<style>/* a11y 12-05: on touch screens, links in tables get a taller tap area; the negative margin keeps every row the same height */@media (pointer:coarse){table td a{display:inline-block;padding-top:5px;padding-bottom:5px;margin-top:-5px;margin-bottom:-5px}}.jsh-vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}.jsh-skip{position:absolute;left:12px;top:-60px;z-index:2147483600;padding:10px 16px;border-radius:12px;background:#fff;color:#0f172a;font:700 15px/1.2 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}.jsh-skip:focus{top:10px;outline:3px solid #5b8cff;outline-offset:2px}</style>
 <script>(function(){ var a = document.currentScript && document.currentScript.previousElementSibling && document.currentScript.previousElementSibling.previousElementSibling; if (!a || !a.classList.contains('jsh-skip')) return;
   a.addEventListener('click', function(e){ var t = document.getElementById('view') || document.getElementById('fd') || document.querySelector('.lv, main'); if (!t) return; e.preventDefault();
     if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'start' }); }); })();</script>
@@ -482,7 +482,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Touch: the phone tune-up on every page - bigger tap areas, nothing under 11 px, names not cut off (polish/touch.js, published by build.sh as /sports/touch.js) -->
 <script src="/sports/touch.js?v=20261109a" defer></script>
 <!-- App: smooth page changes, saved copies for weak signal (registers /sw.js) and pull down to refresh in the home-screen app (polish/app.js, published by build.sh as /sports/app.js) -->
-<script src="/sports/app.js?v=20261203b" defer></script>
+<script src="/sports/app.js?v=20261205a" defer></script>
 <!-- Explain: tap a dotted stat name for what it means; press and hold a column name that sorts (polish/explain.js, published by build.sh as /sports/explain.js) -->
 <script src="/sports/explain.js?v=20261110b" defer></script>
 <!-- Follow: up to two followed games in a slim scoreboard on every page, with the hub's own win chance (polish/winodds.js + polish/follow.js, published by build.sh as /sports/follow.js) -->
@@ -1001,33 +1001,33 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 24|Idaho State|78|0|25
 25|Dayton|58|0|NR
 ORV|Bryant 38, East Tennessee State 16, Abilene Christian 16, Alabama A&M 14, Butler 13, Jackson State 9, North Alabama 7, Holy Cross 6, Western Illinois 5, Chattanooga 3, Yale 1
-FCSMEDIA|Week 10
-1|Tarleton State|1397|39|1
-2|Stephen F. Austin|1337|7|2
-3|Montana State|1308|7|3
-4|Youngstown State|1257|3|4
-5|South Dakota State|1233|1|5
-6|Northern Arizona|1118|0|7
-7|Austin Peay|1011|0|8
-8|South Dakota|999|0|6
-9|Tennessee Tech|960|0|11
-10|Illinois State|941|0|10
-11|North Dakota|801|0|9
-12|Montana|794|0|14
-13|Lamar|769|0|15
-14|Mercer|680|0|16
-15|Monmouth|582|0|18
-16|Campbell|458|0|12
-17|Lehigh|418|0|19
-18|Weber State|416|0|22
-19|East Tennessee State|339|0|17
-19|Harvard|339|0|13
-21|UAlbany|326|0|
-22|Idaho State|252|0|23
-23|Abilene Christian|226|0|24
-24|South Carolina State|200|0|25
-25|Chattanooga|73|0|
-ORV|
+FCSMEDIA|Week 13
+1|Tarleton State|1405|43|1
+2|Montana State|1371|12|2
+3|South Dakota State|1325|2|3
+4|Lamar|1209|0|4
+5|Stephen F. Austin|1164|0|5
+6|South Dakota|1121|0|7
+7|Youngstown State|1118|0|6
+8|Mercer|993|0|9
+9|North Dakota|972|0|10
+10|Northern Arizona|914|0|12
+11|Montana|781|0|8
+12|Illinois State|729|0|11
+13|Tennessee Tech|722|0|13
+14|Weber State|721|0|15
+15|Lehigh|692|0|16
+16|Monmouth|555|0|18
+17|Incarnate Word|415|0|21
+18|Austin Peay|412|0|14
+19|South Carolina State|400|0|20
+20|Harvard|298|0|17
+21|UC Davis|265|0|23
+22|Idaho State|194|0|25
+23|Dayton|177|0|24
+24|UAlbany|138|0|
+25|Western Illinois|104|0|
+ORV|Bryant 94, Campbell 66, Abilene Christian 45, Alabama A&M 36, East Tennessee State 29, Chattanooga 26, North Alabama 19, Holy Cross 11
 </script>
 <script type="text/plain" id="d-polls">AP|Week 14
 1|Georgia|1738|58|1
@@ -9896,7 +9896,7 @@ var JSHTrend = window.JSHTrend || (window.JSHTrend = (function(){
 })());
 /* trend:end */
 </script>
-<script type="text/x-jsh-app" data-src="d/a-1.js?v=1975140c4f"></script>
+<script type="text/x-jsh-app" data-src="d/a-1.js?v=8a585fd0e4"></script>
 <script type="text/x-jsh-app">
 /* Jamo Sports Hub grouped navigation (2026-10-07): the long row of tabs on the college, NFL and NBA pages becomes four or
    five sections (Scores, Standings, Players, Teams, More), with the section's pages as small tabs underneath. Nothing is
@@ -10021,6 +10021,9 @@ var JSHTrend = window.JSHTrend || (window.JSHTrend = (function(){
     const bar=document.querySelector('.jsh'); const inBar=!!bar&&matchMedia('(max-width:640px)').matches; if(inBar){ bar.appendChild(asofBtn); a.classList.add('asof-bar'); } else a.insertAdjacentElement('afterbegin', asofBtn);
     asofBtn.addEventListener('click', ()=>{ const on=!a.classList.contains('asof-open'); a.classList.toggle('asof-open', on); asofBtn.setAttribute('aria-expanded', on?'true':'false'); if(on&&inBar) a.scrollIntoView({block:'nearest'}); }); };
   asof(); { const a=document.getElementById('asof'); if(a) new MutationObserver(asof).observe(a,{childList:true}); }
+  /* a11y 12-05: when the How-the-numbers-work dialog closes and focus has nowhere to go (the info bar redraws or folds while it is open),
+     put it back on that button, or on the Info button when the bar is folded, instead of dropping it at the top of the page */
+  document.addEventListener('close', e=>{ const d=e.target; if(!d||d.id!=='dlg') return; setTimeout(()=>{ const f=document.activeElement; if(f&&f!==document.body&&f.isConnected) return; const ab=document.getElementById('about'); if(ab&&ab.offsetParent) ab.focus(); else if(asofBtn&&asofBtn.isConnected) asofBtn.focus(); },0); }, true);
   const HUB=((/^\/(cfb|nfl|nba|cbb)\//.exec(location.pathname)||[])[1])||((/^(CFB|NFL|NBA|CBB)\b/.exec(document.title)||[])[1]||'').toLowerCase();
   const GAME=/^(Game preview|What to watch|How they match up|Series history|Track a bet|Head to head|Form|Projected starters|Draft stock)$/i;
   const CFG={

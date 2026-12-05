@@ -50,19 +50,21 @@
     n.innerHTML = '<span>No signal. Showing this page as of ' + when + ' (' + ago(ts) + ').</span><button type="button">Try again</button>';
     setInterval(function(){ var sp = n.querySelector('span'); if (sp && /^No signal/.test(sp.textContent)) sp.textContent = 'No signal. Showing this page as of ' + when + ' (' + ago(ts) + ').'; }, 30000);
     n.querySelector('button').addEventListener('click', function(){ location.reload(); });
-    D.body.insertBefore(n, D.body.firstChild);
+    atTop(n);
     W.addEventListener('online', function(){ n.firstChild.textContent = 'Back online.'; n.querySelector('button').textContent = 'Get the latest'; });
   }
 
   /* ---------- bad signal (2026-12-03, Jamo picked "Works on bad signal"): when the live scores cannot come through, sw.js
      hands the page the last copy it had and says how old it is; this note says so and keeps counting. It goes away by
      itself as soon as fresh scores arrive. ---------- */
+  /* the notes go right after the skip link, so the skip link stays the first thing Tab reaches (2026-12-05) */
+  function atTop(node){ var sk = D.querySelector('.jsh-skip'); if (sk && sk.parentNode) sk.parentNode.insertBefore(node, sk.nextSibling); else D.body.insertBefore(node, D.body.firstChild); }
   function ago(ts){ var m = Math.max(0, Math.round((Date.now() - ts) / 60000)); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.floor(m / 60) + ' hr' + (m % 60 ? ' ' + (m % 60) + ' min' : '') + ' ago' : Math.floor(m / 1440) + ' day' + (m >= 2880 ? 's' : '') + ' ago'; }
   function jshSignal(){
     var el = null, lastTs = 0, offline = false, tick = null;
     var draw = function(){
       if (!el) { el = D.createElement('div'); el.className = 'jsh-saved jsh-sig'; el.setAttribute('role', 'status'); el.innerHTML = '<span></span><button type="button">Try again</button>';
-        el.querySelector('button').addEventListener('click', function(){ location.reload(); }); D.body.insertBefore(el, D.body.firstChild); }
+        el.querySelector('button').addEventListener('click', function(){ location.reload(); }); atTop(el); }
       var t = lastTs ? new Date(lastTs).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}) : '';
       el.querySelector('span').textContent = (offline ? 'You’re offline. ' : 'No signal. ') + (lastTs ? 'Scores as of ' + t + ' (' + ago(lastTs) + ').' : 'Live scores will update when the signal is back.');
       el.hidden = false; if (!tick) tick = setInterval(draw, 30000); };

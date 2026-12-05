@@ -941,7 +941,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 </style>
 <!-- 11-27 (accessibility): the first Tab stop skips the top bar and lands on the page's own content -->
 <a class="jsh-skip" href="#content">Skip to content</a>
-<style>.jsh-skip{position:absolute;left:12px;top:-60px;z-index:2147483600;padding:10px 16px;border-radius:12px;background:#fff;color:#0f172a;font:700 15px/1.2 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}.jsh-skip:focus{top:10px;outline:3px solid #5b8cff;outline-offset:2px}</style>
+<style>/* a11y 12-05: on touch screens, links in tables get a taller tap area; the negative margin keeps every row the same height */@media (pointer:coarse){table td a{display:inline-block;padding-top:5px;padding-bottom:5px;margin-top:-5px;margin-bottom:-5px}}.jsh-vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}.jsh-skip{position:absolute;left:12px;top:-60px;z-index:2147483600;padding:10px 16px;border-radius:12px;background:#fff;color:#0f172a;font:700 15px/1.2 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}.jsh-skip:focus{top:10px;outline:3px solid #5b8cff;outline-offset:2px}</style>
 <script>(function(){ var a = document.currentScript && document.currentScript.previousElementSibling && document.currentScript.previousElementSibling.previousElementSibling; if (!a || !a.classList.contains('jsh-skip')) return;
   a.addEventListener('click', function(e){ var t = document.getElementById('view') || document.getElementById('fd') || document.querySelector('.lv, main'); if (!t) return; e.preventDefault();
     if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'start' }); }); })();</script>
@@ -1105,7 +1105,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Touch: the phone tune-up on every page - bigger tap areas, nothing under 11 px, names not cut off (polish/touch.js, published by build.sh as /sports/touch.js) -->
 <script src="/sports/touch.js?v=20261109a" defer></script>
 <!-- App: smooth page changes, saved copies for weak signal (registers /sw.js) and pull down to refresh in the home-screen app (polish/app.js, published by build.sh as /sports/app.js) -->
-<script src="/sports/app.js?v=20261203b" defer></script>
+<script src="/sports/app.js?v=20261205a" defer></script>
 <!-- Explain: tap a dotted stat name for what it means; press and hold a column name that sorts (polish/explain.js, published by build.sh as /sports/explain.js) -->
 <script src="/sports/explain.js?v=20261110b" defer></script>
 <!-- Follow: up to two followed games in a slim scoreboard on every page, with the hub's own win chance (polish/winodds.js + polish/follow.js, published by build.sh as /sports/follow.js) -->

@@ -215,6 +215,11 @@ export async function onRequestGet({ request }) {
   const url = new URL(request.url);
   const p = url.pathname;
   try {
+    if (p === "/api/cfb/scoreboard" && url.searchParams.get("stype") === "3") {
+      // postseason (2026-12-05, BYU Game Day): ESPN keeps every bowl and Playoff game in postseason week 1
+      const j = await upstream(ESPN + "/scoreboard?dates=2026&seasontype=3&week=1&limit=200");
+      return json(request, { t: Date.now(), week: "post", groups: "80", games: (j.events || []).map(slimEvent) }, 200, true);
+    }
     if (p === "/api/cfb/scoreboard") {
       const week = parseInt(url.searchParams.get("week"), 10);
       const groups = url.searchParams.get("groups") === "81" ? "81" : "80";

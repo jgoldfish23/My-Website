@@ -15,12 +15,12 @@
 (function(){ if (window.JSH_TABS) return;
   var HUB = (/^\/(cfb|nfl|nba|cbb)(\/|$)/.exec(location.pathname) || [])[1]; if (!HUB) return;
   var D = document, H = D.documentElement, view = null, busy = false, cur = { key: '', tab: 'ov' }, want = '';
-  var TABS = [['ov', 'Overview'], ['sch', 'Schedule'], ['st', 'Stats'], ['pl', 'Players'], ['hist', 'History'], ['more', 'More']];   /* History: BYU's all-time page (12-02), only where a page has one */
+  var TABS = [['ov', 'Overview'], ['sch', 'Schedule'], ['st', 'Stats'], ['pl', 'Players'], ['news', 'Articles'], ['hist', 'History'], ['more', 'More']];   /* Articles: BYU's articles (12-05) */   /* History: BYU's all-time page (12-02), only where a page has one */
   /* section id or heading words -> tab (players first, so "Player stats" is not Stats) */
   var BY_ID = { 's-read': 'ov', 's-over': 'ov', 's-wi': 'ov', 's-lad': 'ov', 's-conf': 'ov', 'conf-race': 'ov', 's-sched': 'sch',
     's-analytics': 'st', 's-odds': 'st', 's-stats': 'st', 's-ranks': 'st', 's-ypp': 'st',
     's-cards': 'pl', 's-pstats': 'pl', 's-trends': 'pl', 's-players': 'pl', 's-pm': 'pl', 's-money': 'pl', 's-inj': 'pl', 's-depth': 'pl', 's-roster': 'pl', 's-draft': 'pl', 's-young': 'pl',
-    'uw': 'more', 's-scrap': 'more', 'pk-season': 'more', 's-hist': 'hist' };
+    'uw': 'more', 's-scrap': 'more', 'pk-season': 'more', 's-hist': 'hist', 's-news': 'news' };
   var WORDS = [[/player|roster|depth|injur|draft|salary|\bcap\b|recruit|transfer|young core|plus-minus/i, 'pl'], [/schedule|results/i, 'sch'],
     [/analytic|projection|odds|stat|yards per play|rank|rating|efficien|four factors/i, 'st'], [/uni watch|scrapbook|prediction|rooting|history|series/i, 'more']];
   function tabOf(sec){ if (BY_ID[sec.id]) return BY_ID[sec.id]; var h = sec.querySelector('h2'); var t = (h ? h.textContent : sec.textContent) || '';

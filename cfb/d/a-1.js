@@ -51,10 +51,7 @@ function loadText(id){ const el=document.getElementById(id); return el ? el.text
 loadText('d-fcsteams').split('\n').forEach(l => { const p = l.trim().split('|'); if(p.length<8) return; const name = norm(p[1]); if(T[name]) return; T[name] = {name, disp: DISP[name]||name, level:'FCS', fcs:true, conf:p[3], fconf:p[3], div:null, coach:'', mascot:p[2], color:'#'+p[4], alt:'#'+(p[5]||'8A94A0'), stadium:p[6], city:p[7], rec2025:'', fpi:null, rating:0, prior:0}; });
 const FEATURED = loadJSON('d-featured') || {};
 Object.values(FEATURED).forEach(f => { const name = norm(f.name); T[name] = Object.assign({}, T[name]||{}, f, {name, disp: DISP[name]||name, level:'FCS', fcs:true, featured:false, conf:f.conf, fconf:f.conf, fpi:null, rating:0, prior:0}); });
-loadText('d-fpi').split('\n').forEach(l => { const p=l.trim().split('|'); if(p.length<5) return; const t=T[norm(p[0])]; if(!t) return; t.fpi=+p[1]; t.fpiW=+p[2]; t.fpiL=+p[3]; t.fpiPO=+p[4]; });
-/* ESPN's preseason FPI, frozen. Today's FPI already contains this season's games, so starting the ratings from it
-   and then adding the same games again would count every result twice. */
-loadText('d-fpipre').split('\n').forEach(l => { const p=l.trim().split('|'); if(p.length<2||p[1]==='') return; const t=T[norm(p[0])]; if(t) t.fpiPre=+p[1]; });
+/* ESPN FPI is not loaded at all (data check 2026-12-05): it was fetched and embedded but never used. Jamo's rule: no FPI anywhere. */
 { const HEAD={'CFP|':'CFP','AP|':'AP','COACHES|':'COACHES','FCSCOACHES|':'FCSC','FCSMEDIA|':'FCSM'}; ['d-polls','d-pollsfcs'].forEach(blk=>{ let cur=null; loadText(blk).split('\n').forEach(l=>{ l=l.trim(); if(!l) return; const key=Object.keys(HEAD).find(k=>l.startsWith(k)); if(key){ cur=POLLS[HEAD[key]]; cur.week=l.slice(key.length); return; } if(!cur) return; if(l.startsWith('ORV|')){cur.orv=l.slice(4);return;} const p=l.split('|'); const n=norm(p[1]); cur.ranks[n]=+p[0]; cur.pts[n]=+p[2]; if(p[3]&&+p[3]>0) cur.fpv[n]=+p[3]; if(p[4]) cur.prev[n]=p[4]; }); }); }
 /* the small rank next to a team name: the CFP committee's rank once it has ranked teams, the AP poll before that (Jamo, 2026-11-10); t.apPoll is always the AP poll */ var CFP_ON=Object.keys(POLLS.CFP.ranks).length>=10; Object.values(T).forEach(t=>{ t.fcsC=POLLS.FCSC.ranks[t.name]||null; t.fcsM=POLLS.FCSM.ranks[t.name]||null; t.ap=POLLS.AP.ranks[t.name]||null; t.apPts=POLLS.AP.pts[t.name]||0; t.coaches=POLLS.COACHES.ranks[t.name]||null; t.coachesPts=POLLS.COACHES.pts[t.name]||0; t.cfp=POLLS.CFP.ranks[t.name]||null; t.apPoll=t.ap; if(CFP_ON) t.ap=t.cfp; });
 { const parseORV = s => { const m={}; s.split(',').forEach(x=>{ const mm=x.trim().match(/^(.+?)\s+(\d+)$/); if(mm) m[norm(mm[1])]=+mm[2]; }); return m; }; const a=parseORV(POLLS.AP.orv), c=parseORV(POLLS.COACHES.orv); Object.values(T).forEach(t=>{ t.apORV=a[t.name]||0; t.coachesORV=c[t.name]||0; }); }
@@ -125,7 +122,7 @@ function capMargin(m){ const s=Math.sign(m), a=Math.abs(m); return s*(a<=CAP ? a
     g.tbdR = avg(pool) ?? avg(mates) ?? (n.level==='FBS' ? avg(Object.values(T).filter(t=>t.level==='FBS')) : n.level==='FCS' ? (TIER[n.conf] ?? -30) : OTHER_R); }); }
 const FBS = Object.values(T).filter(t=>t.level==='FBS').sort((a,b)=>b.rating-a.rating); FBS.forEach((t,i)=>t.prank=i+1);
 const FCSD1 = Object.values(T).filter(t=>t.level==='FCS').sort((a,b)=>b.rating-a.rating); FCSD1.forEach((t,i)=>t.frank=i+1);
-const FPI_RANK = {}; Object.values(T).filter(t=>t.fpi!=null).sort((a,b)=>b.fpi-a.fpi).forEach((t,i)=>FPI_RANK[t.name]=i+1);
+
 
 function sideRating(g, side){ return g.tbd===side ? g.tbdR : team(side==='home'?g.home:g.away).rating; }
 /* 2026-11-30 (Jamo: "Make all the stats, analytics, and app smarter"): a walk-forward test of this season (every game scored with

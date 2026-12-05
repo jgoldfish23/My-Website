@@ -696,8 +696,8 @@ function injCls(s){ s=s||''; return /out|suspend|season/i.test(s)?'out':/doubt/i
 function injRank(s,c){ return ({out:0,doubt:1,quest:2,info:3,likely:4})[c||injCls(s)]; }
 function injPill(st,cls){ return '<span class="ij-st ij-'+(cls||injCls(st))+'">'+esc(st||'—')+'</span>'; }
 function injSrc(list){ return (list||[]).map(s=>(s.u?'<a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.t)+'</a>':esc(s.t))+(s.d?' <span class="dim">'+esc(s.d)+'</span>':'')).join(' · '); }
-function injFeatRows(F,full){ return (F.players||[]).slice().sort((a,b)=>injRank(a.status,a.cls)-injRank(b.status,b.cls)).map(p=>'<div class="ij-p"><div class="ij-h">'+injPill(p.status,p.cls)+'<span class="ij-who"><b>'+esc(p.name)+'</b><span class="dim">'+(p.num?'#'+esc(p.num)+' ':'')+esc(p.pos||'')+'</span></span></div>'
-  +(full?(p.note?'<div class="ij-n">'+esc(p.note)+'</div>':'')+(p.history?'<div class="ij-hist">Official report: '+esc(p.history)+'</div>':'')+(p.src&&p.src.length?'<div class="ij-src">Source: '+injSrc(p.src)+'</div>':''):'')+'</div>').join(''); }
+function injFeatRows(F,full){ return (F.players||[]).slice().sort((a,b)=>injRank(a.status,a.cls)-injRank(b.status,b.cls)).map(p=>{ const sp=String(p.status||'').split(/\s+[-\u2013]\s+/); const head=sp[0], more=sp.slice(1).join(' - '); /* 12-05: "Unclear - out on the last report" made a tall, cramped pill: the pill keeps the first word, the rest goes under the name */ return '<div class="ij-p"><div class="ij-h">'+injPill(head,p.cls||injCls(p.status))+'<span class="ij-who"><b>'+esc(p.name)+'</b><span class="dim">'+(p.num?'#'+esc(p.num)+' ':'')+esc(p.pos||'')+'</span>'+(more?'<span class="ij-more">'+esc(more.charAt(0).toUpperCase()+more.slice(1))+'</span>':'')+'</span></div>'
+  +(full?(p.note?'<div class="ij-n">'+esc(p.note)+'</div>':'')+(p.history?'<div class="ij-hist">Official report: '+esc(p.history)+'</div>':'')+(p.src&&p.src.length?'<div class="ij-src">Source: '+injSrc(p.src)+'</div>':''):'')+'</div>'; }).join(''); }
 function injCoversRows(name,max){ const L=(INJC[name]||[]).slice().sort((a,b)=>injRank(a.st)-injRank(b.st)); return L.slice(0,max||999).map(x=>'<div class="ij-p ij-c"><div class="ij-h">'+injPill(x.st+(x.det&&!/^undisclosed$/i.test(x.det)?' · '+x.det:''),injCls(x.st))+'<span class="ij-who"><b>'+esc(x.n)+'</b><span class="dim">'+esc(x.pos)+(x.d?' · listed '+esc(x.d):'')+'</span></span></div></div>').join(''); }
 function injuryCardHTML(g){ const sides=[team(g.away),team(g.home)].filter(t=>t&&!t.other&&!t.tbd).sort((x,y)=>(y.name==='BYU')-(x.name==='BYU')); const feat=t=>INJF.teams&&INJF.teams[t.name];
   const parts=sides.map(t=>{ const F=feat(t); if(F) return '<div class="dteam">'+chip(t.name,{norank:true})+' <span class="ij-tag ok">verified</span></div>'+(F.summary?'<p class="ij-sum">'+esc(F.summary)+'</p>':'')+injFeatRows(F,false);
@@ -2026,7 +2026,7 @@ function gd2MatterHTML(g, us){ if(!g||g.post||g.rp) return ''; let s=null; try{ 
 function gd2Clock(g){ if(g.played) return {q:'Final',t:''}; const c=String(g.clk||''); const m=c.match(/^([\d:]+)\s*-\s*(.+)$/); return m?{q:m[2],t:m[1]}:{q:c||'In progress',t:''}; }
 function gd2TopHTML(g, S, us){ const a=team(g.away), h=team(g.home); const ca=gd2Col(a), ch=gd2Col(h); const on=g.live||g.played; const usH=us===g.home;
   const meta=[g.tv?esc(tvShort(g.tv)):'', !on&&g.spread!=null?esc(spreadStr(g,{short:true})):''].filter(Boolean).join(' · ');
-  const top='<div class="gd2-line">'+(g.rp?'<span class="gd2-on rp">&#9654; REPLAY</span>':g.live?'<span class="gd2-on"><span class="livedot"></span> LIVE</span>':g.played?'<span>Final</span>':'<span>'+esc(fmtDate(g.date,true))+'</span>')+(meta?'<span>'+meta+'</span>':'')+'</div>';
+  const top='<div class="gd2-line">'+(g.rp?'<span class="gd2-on rp">&#9654; REPLAY</span>':g.live?'<span class="gd2-on"><span class="livedot"></span> LIVE</span>':'<span>'+esc(fmtDate(g.date,true))+'</span>')+(meta?'<span>'+meta+'</span>':'')+'</div>';
   const side=(t,ha,c)=>{ const lg=logoOf(t); return '<a class="gd2-team" href="#/team/'+enc(t.name)+'" style="--tc:'+c+'">'+(lg?'<img src="'+lg.icon+'" alt="">':'<span class="sw" style="background:'+c+'">'+esc(String((ha==='home'?g.abH:g.abA)||tshort(t.name)).slice(0,4).toUpperCase())+'</span>')+'<span class="gd2-nm">'+(t.ap?'<small>#'+t.ap+'</small> ':'')+esc(tshort(t.name))+(g.live&&g.pos===ha?' <i class="gd2-ball" title="has the ball">●</i>':'')+'</span><small>'+(t.other?'':recStr(t.name))+'</small></a>'; };
   const lead=on&&g.as!==g.hs?(g.as>g.hs?'a':'h'):''; const pts=(k,v)=>'<span class="gd2-pts'+(lead?(lead===k?' lead':' trail'):'')+'">'+(on?esc(String(v)):'')+'</span>';
   let mid; if(on){ const C=gd2Clock(g); mid='<div class="gd2-clock"><span class="q">'+esc(C.q)+'</span>'+(C.t?'<b class="t">'+esc(C.t)+'</b>':'')+'</div>'; }
@@ -4435,6 +4435,86 @@ function byuDepthHTML(){ const name='BYU'; const t=T[name]; if(!t) return ''; co
 { const _byuGame=renderGame; renderGame=function(id){ _byuGame(id); const g=GI[id]; if(!g||(g.home!=='BYU'&&g.away!=='BYU')) return; const h=view.querySelector('.ghead'); if(h) h.classList.add('byu-deep'); }; }
 /* as-of + about */
 function asofBar(){ const el=$('#asof'); const played=G.filter(g=>g.played).length; const ageDays=Math.max(0,Math.round((new Date(todayStr)-new Date(AS_OF_DATE))/86400000)); el.innerHTML='<span><i class="dot '+(ageDays<=1?'ok':'warn')+'" title="'+(ageDays===0?'built today':ageDays===1?'built yesterday':'built '+ageDays+' days ago')+' · '+played+' finals · '+G.filter(g=>g.spread!=null).length+' games with lines"></i>Updated <b>'+esc(asOfDisp())+'</b> · times in '+tzInfo().name+' <a href="#/settings">change</a><span class="asof-x"> · '+played+' finals · '+G.filter(g=>g.spread!=null).length+' games with lines · '+Object.keys(DEPTH).filter(k=>DEPTH[k].depth&&DEPTH[k].depth.length).length+' depth charts</span>'+(ageDays>=2?' · <b class="stale">'+ageDays+' days old</b>':'')+'</span><button id="about">How the numbers work</button> <span id="livestamp"></span>'; $('#about').onclick=()=>{ const d=$('#dlg'); d.innerHTML=aboutHTML(); d.showModal(); $('#dlg-close').onclick=()=>d.close(); }; } asofBar();
+/* ---------- BYU game day, livelier (2026-12-05, Jamo: "Apply the same game night upgrades to BYU game day") ----------
+   The Jazz game-night pass brought over: fewer repeats (the "now" chip strip is for TV mode only), two team colors that can be
+   told apart, a tale of the tape, players to watch as cards, both starting lineups as jersey badges, the all-time series from
+   BYU's history file, and a banner in the winner's colors after the final. Injury skips in the lineup: BYU only from the
+   verified list (house rule), the opponent from Covers' unofficial feed, and the note says which. */
+function gdxLift(c){ const r=hexRgb(String(c)); if(!r||!isDarkMode()||lum(r)>0.03) return c; const m=mix(r,[255,255,255],0.3); return '#'+m.map(v=>('0'+Math.round(v).toString(16)).slice(-2)).join(''); }   /* a near-black team color would vanish on the dark page */
+function gdxLast(n){ const w=String(n||'').trim().split(/\s+/); while(w.length>1&&/^(jr\.?|sr\.?|ii|iii|iv|v)$/i.test(w[w.length-1])) w.pop(); return w[w.length-1]||''; }
+function gdxBase(t){ if(t&&t.name==='BYU') return '#0062B8'; const c=hexRgb((t&&t.color)||''); return c?rgbHex(c):'#5B6573'; }   /* gd2Col lightens anything near BYU blue, which turned navy teams grey here */
+function gdxPair(a, h, us){ let ca=gdxLift(gdxBase(a)), ch=gdxLift(gdxBase(h)); const x=hexRgb(String(ca)), y=hexRgb(String(ch)); const far=(p,q)=>p&&q&&Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])>=95;
+  if(x&&y&&!far(x,y)){ const o=us===h.name?a:h, keep=hexRgb(String(o===a?ch:ca)); const alt=hexRgb(o.alt||''); let nc;
+    if(alt&&lum(alt)>0.04&&lum(alt)<0.85&&far(alt,keep)) nc=o.alt;   /* the other team's second color, unless it is black, white or close too */
+    else { const base=hexRgb(String(o===a?ca:ch)); const m=mix(base,[255,255,255],0.45); nc='#'+m.map(v=>('0'+Math.round(v).toString(16)).slice(-2)).join(''); }
+    if(o===a) ca=nc; else ch=nc; }
+  return [ca, ch]; }
+function gdxInk(c){ const r=hexRgb(String(c)); return r&&lum(r)>0.45?'#111':'#fff'; }
+function gdxForm(name){ return (teamGames[name]||[]).filter(g=>g.played).sort((x,y)=>x.date<y.date?-1:1).slice(-5).map(g=>{ const us=g.home===name?g.hs:g.as, th=g.home===name?g.as:g.hs; return us>th?'W':us<th?'L':'T'; }); }
+function gdxTapeHTML(g, us){ const a=team(g.away), h=team(g.home); if(a.other||h.other||a.tbd||h.tbd) return ''; const [ca,ch]=gdxPair(a,h,us);
+  const S=n=>{ const s=stats(n), P=playPack(n); const gp=s.w+s.l; return {s, P, gp, ppg:gp?s.pf/gp:null, opp:gp?s.pa/gp:null, ypg:P.g?P.yds/P.g:null, aypg:P.g?P.aYds/P.g:null, tom:P.g?(P.take-P.to)/P.g:null}; }; const A=S(a.name), H=S(h.name); if(!A.gp&&!H.gp) return '';
+  const n1=v=>v==null?'—':(Math.round(v*10)/10).toFixed(1), sg=v=>v==null?'—':(v>0?'+':'')+(Math.round(v*10)/10).toFixed(1);
+  const rk=t=>t.cfp?'No. '+t.cfp:t.ap?'No. '+t.ap:'NR'; const pr=t=>t.prank?'No. '+t.prank:'—'; const so=n=>{ const r=sorRank(n); return r?'No. '+r:'—'; };
+  const fa=gdxForm(a.name), fh=gdxForm(h.name), fw=f=>f.length?f.filter(x=>x==='W').length/f.length:null;
+  const rows=[['Record', recStr(a.name), recStr(h.name), A.gp?A.s.w/A.gp:null, H.gp?H.s.w/H.gp:null, 1],
+    ['Conference', A.s.cw+'-'+A.s.cl, H.s.cw+'-'+H.s.cl, (A.s.cw+A.s.cl)?A.s.cw/(A.s.cw+A.s.cl):null, (H.s.cw+H.s.cl)?H.s.cw/(H.s.cw+H.s.cl):null, 1],
+    ['Last 5', fa.join(''), fh.join(''), fw(fa), fw(fh), 1],
+    ['Points per game', n1(A.ppg), n1(H.ppg), A.ppg, H.ppg, 1], ['Allowed per game', n1(A.opp), n1(H.opp), A.opp, H.opp, -1],
+    ['Yards per game', n1(A.ypg), n1(H.ypg), A.ypg, H.ypg, 1], ['Yards allowed', n1(A.aypg), n1(H.aypg), A.aypg, H.aypg, -1],
+    ['Turnover margin', sg(A.tom), sg(H.tom), A.tom, H.tom, 1],
+    ['Ranking', rk(a), rk(h), a.cfp||a.ap?-(a.cfp||a.ap):-40, h.cfp||h.ap?-(h.cfp||h.ap):-40, 1],
+    ['Power rating', pr(a), pr(h), a.prank?-a.prank:null, h.prank?-h.prank:null, 1], ['Strength of record', so(a.name), so(h.name), sorRank(a.name)?-sorRank(a.name):null, sorRank(h.name)?-sorRank(h.name):null, 1]];
+  const bar=(va,vh,dir)=>{ if(va==null||vh==null||!dir) return '<div class="gt-bar none"></div>'; let X=dir<0?-va:va, Y=dir<0?-vh:vh; const lo=Math.min(X,Y), off=lo<0?-lo+1e-9:0; X+=off; Y+=off; const t=(X+Y)||1; const f=Math.max(8,Math.min(92,X/t*100));
+    return '<div class="gt-bar"><i style="width:'+f.toFixed(1)+'%;background:'+ca+'"></i><i style="width:'+(100-f).toFixed(1)+'%;background:'+ch+'"></i></div>'; };
+  const better=(va,vh,dir)=>va==null||vh==null||!dir||va===vh?'':((dir>0?va>vh:va<vh)?'a':'h');
+  const form=s=>s.split('').map(x=>'<i class="gx-f '+(x==='W'?'w':x==='L'?'l':'')+'">'+x+'</i>').join('');
+  const lg=t=>{ const l=logoOf(t); return l?'<img class="gt-li" src="'+l.icon+'" alt="">':''; };
+  return '<section class="gt card" style="--ca:'+ca+';--ch:'+ch+'"><div class="gt-hd"><span>'+lg(a)+esc(tshort(a.name))+'</span><em>Tale of the tape</em><span>'+esc(tshort(h.name))+lg(h)+'</span></div>'
+    +rows.map(r=>{ const b=better(r[3],r[4],r[5]); const v=(x,k)=>r[0]==='Last 5'?'<span class="gx-fr">'+form(x)+'</span>':esc(String(x)); return '<div class="gt-r"><b class="'+(b==='a'?'up':'')+'">'+v(r[1])+'</b><div class="gt-m"><em>'+esc(r[0])+'</em>'+bar(r[3],r[4],r[5])+'</div><b class="'+(b==='h'?'up':'')+'">'+v(r[2])+'</b></div>'; }).join('')+'</section>'; }
+function gdxNo(name, pn){ const d=DEPTH[name]; if(!d||!d.depth) return ''; const k=dkey(pn); for(const p of d.depth) for(const x of (p.players||[])) if(x.n&&dkey(x.n)===k) return x.no||''; return ''; }
+function gdxHurt(name, pn){ const k=dkey(pn); const F=INJF.teams&&INJF.teams[name];
+  if(F){ const p=(F.players||[]).find(x=>dkey(x.name)===k); if(!p) return null; const c=p.cls||injCls(p.status); return {st:String(p.status||'').split(/\s+[-–]\s+/)[0], out:/^out/i.test(p.status||'')||c==='out', ver:1}; }
+  if(name==='BYU') return null;   /* BYU: verified list only */
+  const L=INJC_STALE?null:INJC[name]; const x=L&&L.find(y=>dkey(y.n)===k); return x?{st:x.st, out:/^out/i.test(x.st||''), ver:0}:null; }
+function gdxWatchHTML(g, us){ const a=team(g.away), h=team(g.home); const [ca,ch]=gdxPair(a,h,us);
+  const cards=[[a,ca],[h,ch]].flatMap(([t,c])=>{ if(t.other||t.tbd) return []; const sb=seasonBox(t.name); if(!sb.g) return [];
+    const best=(cat,lab)=>{ const i=(BOXL[cat]||[]).indexOf(lab); if(i<0) return null; let b=null; Object.values(sb.players).forEach(e=>{ if(e.cat===cat&&(!b||e.s[i]>b.s[i])) b=e; }); return b?{e:b, v:b.s[i]}:null; };
+    return [['passing','YDS','Passer','pass yds'],['rushing','YDS','Runner','rush yds'],['receiving','YDS','Receiver','rec yds'],['defensive','TOT','Tackler','tackles']].map(([cat,lab,role,unit])=>{ const x=best(cat,lab); if(!x||!x.v) return '';
+      const no=gdxNo(t.name,x.e.n), hu=gdxHurt(t.name,x.e.n); const line=seasonStatLine(x.e).replace(/ · .*$/,'');
+      return '<a class="gw gx" href="#/player/'+enc(t.name)+'/'+enc(x.e.n)+'" style="--tc:'+c+'"><span class="gw-face"><span class="gw-no">'+esc(no||role[0])+'</span></span><span class="gw-t"><span class="gw-n">'+esc(x.e.n)+'</span><span class="gw-sub">'+esc(tshort(t.name))+' · '+role+(hu?' · <i class="gw-q">'+esc(hu.st)+(hu.ver?'':' (unofficial)')+'</i>':'')+'</span></span><span class="gw-big"><b>'+Math.round(x.v).toLocaleString('en-US')+'</b><small>'+esc(unit.toUpperCase())+'</small></span><span class="gw-mini">'+esc(line)+'</span></a>'; }).filter(Boolean); });
+  if(!cards.length) return ''; return '<div class="sec"><h2>Players to watch</h2><span class="muted">season leaders</span></div><div class="gw-grid">'+cards.join('')+'</div>'; }
+const GDX_ORD={QB:1,RB:2,FB:3,'WR-X':4,WR1:4,'WR-Z':5,WR2:5,'WR-SL':6,'WR-H':6,'WR-F':6,'WR-Y':6,WR3:6,TE:7,LT:8,OL1:8,LG:9,OL2:9,C:10,OL3:10,RG:11,OL4:11,RT:12,OL5:12};
+function gdxUnit(name, sec){ const d=DEPTH[name]; if(!d||!d.depth) return {list:[], subs:[]}; const used=new Set(), list=[], subs=[];
+  d.depth.filter(p=>p.sec===sec).forEach(p=>{ let pick=null, skipped=null; for(const x of (p.players||[])){ if(!x.n||used.has(dkey(x.n))) continue; const hu=gdxHurt(name,x.n); if(hu&&hu.out){ if(!skipped) skipped={x,hu}; continue; } pick=x; break; }
+    if(pick){ used.add(dkey(pick.n)); list.push({p:pick, pos:String(p.pos).replace(/^WR-?(SL|X|Z|H|F|Y|\d)?$/,'WR').replace(/^OL\d$/,'OL').replace(/^DE\d$/,'DE').replace(/^DT\d$/,'DT').replace(/^(LB|CB|S)\d$/,'$1'), o:GDX_ORD[p.pos]||50, hu:gdxHurt(name,pick.n)}); if(skipped) subs.push({in:pick, out:skipped}); } });
+  if(sec==='O') list.sort((x,y)=>x.o-y.o); return {list, subs}; }
+function gdxLineupHTML(g, us){ const a=team(g.away), h=team(g.home); const [ca,ch]=gdxPair(a,h,us);
+  const side=(t,c)=>{ if(t.other||t.tbd) return ''; const O=gdxUnit(t.name,'O'), D=gdxUnit(t.name,'D'); if(!O.list.length&&!D.list.length) return '';
+    const row=(lab,U)=>U.list.length?'<div class="gx-u"><span class="gx-ul">'+lab+'</span><div class="gx-row">'+U.list.map(x=>'<a class="g5-p" href="#/player/'+enc(t.name)+'/'+enc(x.p.n)+'"><span class="g5-no">'+esc(x.p.no||'?')+'</span><span class="g5-n">'+esc(gdxLast(x.p.n))+'</span><span class="g5-s">'+esc(x.pos)+'</span>'+(x.hu?'<span class="g5-q">'+esc(x.hu.st)+'</span>':'')+'</a>').join('')+'</div></div>':'';
+    const subs=O.subs.concat(D.subs); const ver=!!(INJF.teams&&INJF.teams[t.name]);
+    return '<div class="g5 gx5" style="--tc:'+c+';--ti:'+gdxInk(c)+'"><div class="g5-hd">'+chip(t.name,{norank:true})+'<a class="mini" href="#/team/'+enc(t.name)+'#s-depth">depth chart</a></div>'+row('Offense',O)+row('Defense',D)
+      +(subs.length?'<div class="g5-note">'+subs.map(s=>esc(s.in.n)+' in for '+esc(s.out.x.n)+' ('+esc(s.out.hu.st.toLowerCase())+')').join(' · ')+(ver?' · from the verified injury report':' · per Covers, unofficial')+'</div>':'')+'</div>'; };
+  const A=side(a,ca), H=side(h,ch); if(!A&&!H) return '';
+  return '<div class="sec"><h2>Starting lineups</h2><span class="muted">from each depth chart; anyone ruled out is skipped</span></div><div class="g5-wrap gx-wrap">'+A+H+'</div>'; }
+function gdxFinalHTML(g, us){ if(!g.played) return ''; const a=team(g.away), h=team(g.home); if(g.hs===g.as) return ''; const W=g.hs>g.as?h:a, L=W===h?a:h; const won=W.name===us; const c=gd2Col(W);
+  return '<div class="gf'+(won?' won':'')+'" style="--tc:'+c+'"><span class="gf-k">Final</span><b>'+esc(tshort(W.name))+' win'+(won?'s!':'s')+'</b><span class="gf-s">'+Math.max(g.hs,g.as)+'-'+Math.min(g.hs,g.as)+' over '+esc(tshort(L.name))+'</span></div>'; }
+function gdxSeries(g, us){ const a=team(g.away), h=team(g.home); if(us!=='BYU') return; const opp=us===g.home?a:h; const box=view.querySelector('.gx-ser'); if(!box||typeof bhLoad!=='function') return;
+  bhLoad().then(H=>{ if(!box.isConnected) return; const G=[]; H.S.forEach(s=>s.games.forEach(x=>{ if(x.o===opp.name&&x.res&&x.res!=='C'&&x.d!==g.date) G.push(x); })); if(!G.length){ box.remove(); return; }
+    let w=0,l=0,t=0; G.forEach(x=>{ if(x.res==='W') w++; else if(x.res==='L') l++; else t++; }); const last=G.slice(-3).reverse();
+    box.innerHTML='<span class="gs-k">All-time vs '+esc(tshort(opp.name))+'</span><a class="gs-g" href="#/history/BYU/vs/'+enc(opp.name)+'"><b>BYU '+w+'-'+l+(t?'-'+t:'')+'</b> in '+G.length+' meetings &rsaquo;</a>'+last.map(x=>'<span class="gs-g"><b class="'+(x.res==='W'?'gx-w':'gx-l')+'">'+x.res+'</b> '+x.us+'-'+x.them+' <span class="dim">'+esc(String(x.d||'').slice(0,4))+'</span></span>').join(''); }).catch(()=>box.remove()); }
+{ const _gdx=renderGameday; renderGameday=function(id){ _gdx(id); if(typeof gd2RpRoute==='function'&&gd2RpRoute()) return; const m=(location.hash||'').match(/^#\/gameday\/([^\/#?]+)/); const g=(id&&gd2Game(id))||(m&&gd2Game(dec(m[1]))); if(!g||view.querySelector('.gt, .gx-wrap, .gf')) return;
+  const us=[g.home,g.away].indexOf('BYU')>=0?'BYU':(SETTINGS.fav&&[g.home,g.away].indexOf(SETTINGS.fav)>=0?SETTINGS.fav:g.home);
+  try{
+    const hero=view.querySelector('.gd2-hero, .gd2, .gd-hero'); if(g.played&&hero) hero.insertAdjacentHTML('afterend', gdxFinalHTML(g,us));
+    /* a drive chart that is not there is not worth a card */
+    view.querySelectorAll('.card').forEach(c=>{ if((/drive chart is not available/i.test(c.textContent)||(!g.live&&!g.played&&/^\s*Drive by drive/.test(c.textContent)))&&c.textContent.length<160) (c.parentElement&&c.parentElement.children.length===1&&!c.parentElement.classList.contains('gmain')?c.parentElement:c).remove(); });
+    const links=view.querySelector('.gd-links'); if(links) links.insertAdjacentHTML('afterend', '<div class="gs gx-ser"></div>'); gdxSeries(g,us);
+    /* players to watch as cards, then the tale of the tape and the lineups before kickoff */
+    const pw=[...view.querySelectorAll('.card')].find(c=>{ const t=c.querySelector('.hd h3'); return t&&/Players to watch/.test(t.textContent); }); const watch=gdxWatchHTML(g,us);
+    if(pw&&watch){ const cell=pw; const grid=cell.parentElement; cell.remove(); grid.insertAdjacentHTML('afterend', watch); if(grid.children.length===1) grid.classList.remove('g2'); }
+    if(!g.live&&!g.played){ const ser=view.querySelector('.gx-ser'); const at=ser||links; const t=gdxTapeHTML(g,us); if(at&&t) at.insertAdjacentHTML('afterend', t);
+      const lu=gdxLineupHTML(g,us); const inj=[...view.querySelectorAll('.card')].find(c=>{ const t2=c.querySelector('.hd h3'); return t2&&/Injury report/.test(t2.textContent); }); if(lu){ if(inj) (inj.parentElement&&inj.parentElement!==view?inj.parentElement:inj).insertAdjacentHTML('beforebegin', lu); else view.insertAdjacentHTML('beforeend', lu); } }
+  }catch(e){ console.warn('game day extras', e); } }; }
 route();
 if(LIVE.on){ setTimeout(()=>{ livePoll(true).then(liveSchedule); }, 30); }
 connectDb();

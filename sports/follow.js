@@ -339,7 +339,10 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
     rs = rs.filter(function(r){ return r.top < W.innerHeight - 4; });
     for (var moved = true; moved; ) { moved = false; rs.forEach(function(r){ if (r.bottom >= top - 18 && r.top < top - 1) { top = r.top; moved = true; } }); }
     bar.style.bottom = Math.max(0, Math.round(W.innerHeight - top)) + 'px';
-    if (spacer) spacer.style.height = bar.offsetHeight + 'px'; }
+    if (spacer) spacer.style.height = bar.offsetHeight + 'px';
+    /* how much of the screen bottom the bar covers, for panes that scroll on their own (the Live Center's phone full
+       screen, 2026-12-04: its last games and ticker sat under the bar), where the spacer at the end of the page can't help */
+    D.documentElement.style.setProperty('--jsh-fw-h', (Math.max(0, Math.round(W.innerHeight - top)) + bar.offsetHeight) + 'px'); }
   /* "11/22 - 1:00 PM EST" (the feeds' pregame detail) or the saved kickoff -> "Sun 11:00 AM" in the viewer's own time zone */
   function preKick(f, det){ var t = f.k ? +f.k : NaN;
     if (!(t > 0)) { var m = /(\d{1,2})\/(\d{1,2})\s*-\s*(\d{1,2}):(\d{2})\s*(AM|PM)\s*(EDT|EST|ET)?/i.exec(det || ''); if (!m) return det || 'Not started';
@@ -359,7 +362,7 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
   function draw(flash){
     if (!bar) return;
     var now = Date.now(), gone = get('jsh-follow-off', {}); LIST = LIST.filter(function(f){ var s = ST[key(f)], old = s && s.fin && now - s.fin > KEEP; if (old && f.auto) { gone[key(f)] = now; put('jsh-follow-off', gone); } return !old; }); put(KEY, LIST);
-    if (!LIST.length) { bar.hidden = true; if (spacer) spacer.style.height = '0px'; return; }
+    if (!LIST.length) { bar.hidden = true; if (spacer) spacer.style.height = '0px'; D.documentElement.style.setProperty('--jsh-fw-h', '0px'); return; }
     bar.hidden = false; bar.innerHTML = LIST.map(row).join('');
     (flash || []).forEach(function(x){ var b = bar.querySelector('.fw-g[data-k="' + x.k + '"] b[data-s="' + x.side + '"]'); if (b) { b.classList.add('hit'); setTimeout(function(){ b.classList.remove('hit'); }, 2400);
       var r = b.closest('div.fw-g'); if (r) { r.style.setProperty('--fc', b.style.getPropertyValue('--fc')); r.classList.remove('pulse'); void r.offsetWidth; r.classList.add('pulse'); } } });

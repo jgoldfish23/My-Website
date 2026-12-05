@@ -450,8 +450,8 @@ body.livetv .tvd:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);
 /* Mobile / Safari full screen: CSS fill when the Fullscreen API is missing or blocked.
    Scroll the .lv pane (not body) — fixed body.scrollTop is unreliable on phones. */
 html.livetv-fs,html.livetv-fs body{height:100%;overflow:hidden}
-body.livetv.livetv-fs{position:fixed;inset:0;width:100%;height:100%;height:100dvh;overflow:hidden;z-index:200;background:var(--bg,#03050a);padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) 0 env(safe-area-inset-left,0);overscroll-behavior:none}
-body.livetv.livetv-fs .lv{height:100%;height:100dvh;max-width:none;margin:0;padding:8px 12px calc(18px + env(safe-area-inset-bottom,0));display:block;box-sizing:border-box;overflow:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+body.livetv.livetv-fs{position:fixed;inset:0;width:100%;height:100%;height:100dvh;overflow:hidden;box-sizing:border-box;z-index:200;background:var(--bg,#03050a);padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) 0 env(safe-area-inset-left,0);overscroll-behavior:none}
+body.livetv.livetv-fs .lv{height:100%;max-width:none;margin:0;padding:8px 12px calc(18px + var(--jsh-fw-h,0px) + env(safe-area-inset-bottom,0px));display:block;box-sizing:border-box;overflow:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 body.livetv.livetv-fs .tvbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 8px;padding:8px 10px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 body.livetv.livetv-fs .tvbar .t{font-size:17px}
 body.livetv.livetv-fs .tvbar .clock{font-size:16px}
@@ -535,7 +535,7 @@ body.livetv.tv-idle,body.livetv.tv-idle *{cursor:none!important}
 /* a phone on its side: one tight screen - slim bar and note, the spotlight full width with the scoreboard, clock and win
    chance in view (the extras are a tap away on the game page), then the other games below */
 @media (orientation:landscape) and (max-height:520px){
-  body.livetv .lv,body.livetv.livetv-fs .lv{padding:max(6px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left))}
+  body.livetv .lv,body.livetv.livetv-fs .lv{padding:max(6px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(10px + var(--jsh-fw-h,0px)) max(14px,env(safe-area-inset-left))}
   body.livetv .tvbar,body.livetv.livetv-fs .tvbar{display:flex;flex-wrap:nowrap;gap:10px;padding:5px 10px;margin:0 0 6px;border-radius:12px}
   body.livetv .tvbar .t,body.livetv.livetv-fs .tvbar .t{font-size:15px}
   body.livetv .tvbar .clock,body.livetv.livetv-fs .tvbar .clock{font-size:14px}
@@ -1016,7 +1016,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Explain: tap a dotted stat name for what it means; press and hold a column name that sorts (polish/explain.js, published by build.sh as /sports/explain.js) -->
 <script src="/sports/explain.js?v=20261110b" defer></script>
 <!-- Follow: up to two followed games in a slim scoreboard on every page, with the hub's own win chance (polish/winodds.js + polish/follow.js, published by build.sh as /sports/follow.js) -->
-<script src="/sports/follow.js?v=20261129a" defer></script>
+<script src="/sports/follow.js?v=20261204a" defer></script>
 <!-- Fluid: page changes inside view transitions (rows grow into headers, highlights slide, days and weeks slide sideways), swiping between days and weeks, rolling scores (polish/fluid.js, published by build.sh as /sports/fluid.js) -->
 <script src="/sports/fluid.js?v=20261119a" defer></script>
 <!-- Finish: the refined look - floating bottom menu, press feedback, card depth, steadier type, blocks that ease in as you scroll (polish/finish.js, published by build.sh as /sports/finish.js) -->

@@ -4236,7 +4236,9 @@ function baList(){ const out=[]; Object.keys(ARTICLES).forEach(k=>{ const A=ARTI
     if(/^byu-\d{4}-\d\d-\d\d-/.test(k)){ const a=A.preview; if(a&&a.body) out.push({id:k,a:a,date:k.slice(4,14),cat:BA_LBL[a.cat]?a.cat:'offseason',href:'#/article/'+enc(k)}); return; }
     const g=GI[k]; if(!g||[g.home,g.away].indexOf('BYU')<0) return;
     ['recap','preview'].forEach(kind=>{ const a=A[kind]; if(a&&a.body) out.push({id:k,kind:kind,a:a,date:g.date,cat:'game',href:'#/game/'+enc(k)}); }); });
-  return out.sort((x,y)=>x.date<y.date?1:x.date>y.date?-1:(x.kind==='recap'?-1:y.kind==='recap'?1:0)); }
+  /* same date: a later "posted" time first (12-05, Jamo: "newest on top"); pieces without one keep their old order after those with it */
+  const pt=x=>{ const t=Date.parse(x.a&&x.a.posted||''); return isNaN(t)?-Infinity:t; };
+  return out.sort((x,y)=>x.date<y.date?1:x.date>y.date?-1:(pt(y)-pt(x))||(x.kind==='recap'?-1:y.kind==='recap'?1:0)); }
 function baItemHTML(x){ const tag=x.cat==='game'?(x.kind==='recap'?'Recap':'Preview'):BA_LBL[x.cat];
   return '<a class="ba-it" href="'+x.href+'"><span class="ba-cat ba-'+esc(x.cat)+'">'+esc(tag)+'</span><span class="ba-tx"><b>'+esc(x.a.title||'')+'</b>'+(x.a.dek?'<span class="ba-dek">'+esc(x.a.dek)+'</span>':'')+'<span class="mini dim">'+esc(fmtDate(x.date))+'</span></span><span class="ba-go" aria-hidden="true">&rsaquo;</span></a>'; }
 function baListHTML(L,n){ if(!L.length) return '<div class="note">No BYU articles here yet. New ones are added as news breaks.</div>'; return '<div class="card ba-list"><div class="bd">'+L.slice(0,n||L.length).map(baItemHTML).join('')+'</div></div>'; }

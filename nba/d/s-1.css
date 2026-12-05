@@ -2225,7 +2225,7 @@ a.nl-t:hover{border-color:var(--accent)}
 .wr-row{display:grid;grid-template-columns:26px 26px minmax(0,1fr) 54px 54px;align-items:center;gap:6px;padding:6px 6px;border-radius:8px;color:inherit;text-decoration:none;font-size:14px}
 .wr-row:hover{background:rgba(127,127,127,.08)}
 .wr-row.me{background:color-mix(in srgb,var(--accent) 16%,transparent);box-shadow:inset 3px 0 0 var(--accent);font-weight:700}
-.wr-s{font-weight:800;color:var(--ink-3);text-align:center}.wr-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wr-s{font-weight:800;color:var(--ink-2);text-align:center}.wr-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wr-wl,.wr-gb{text-align:right;font-variant-numeric:tabular-nums}.wr-gb{color:var(--ink-2);font-size:12.5px}
 .wr-line{position:relative;margin:6px 0;text-align:center}.wr-line::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed var(--line)}
 .wr-line span{position:relative;padding:0 10px;background:var(--surface);font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}

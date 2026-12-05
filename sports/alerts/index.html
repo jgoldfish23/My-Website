@@ -247,7 +247,7 @@ html.jsh-t2 :is(#view,#fd,#lv){zoom:1.25}
 .jts-l{font-weight:600;margin-right:2px}
 :is(#asof,.foot) .jts button,.jts button{font:inherit;font-size:12.5px;font-weight:600;line-height:1.2;color:var(--ink-2,#c9d2e3);background:transparent;border:1px solid var(--line,rgba(255,255,255,.18));border-radius:999px;padding:5px 11px;margin:0;text-decoration:none;cursor:pointer;min-height:30px}
 :is(#asof,.foot) .jts button.jts-1,.jts button.jts-1{font-size:14px}:is(#asof,.foot) .jts button.jts-2,.jts button.jts-2{font-size:15.5px}
-:is(#asof,.foot) .jts button[aria-pressed="true"],.jts button[aria-pressed="true"]{background:var(--accent,#3b82f6);border-color:transparent;color:#fff}
+:is(#asof,.foot) .jts button[aria-pressed="true"],.jts button[aria-pressed="true"]{background:#2563eb;border-color:transparent;color:#fff}   /* 12-05 accessibility: white on the old #3b82f6 was 3.7:1, this is 5.2:1 */
 .jts button:focus-visible{outline:2px solid #7cb6ff;outline-offset:2px}
 .jcal-btn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink-2,#c9d2e3);background:transparent;border:1px solid var(--line,rgba(255,255,255,.18));border-radius:999px;padding:5px 12px;cursor:pointer;min-height:32px;white-space:nowrap}
 .jcal-btn[aria-expanded="true"]{background:var(--accent,#3b82f6);border-color:transparent;color:#fff}
@@ -640,7 +640,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Holiday (polish/holiday.js, 2026-11-26): Thanksgiving for the day, then Christmas through December 26 -->
 <script src="/sports/holiday.js?v=20261202c" defer></script>
 <!-- Search: one search box for every team, player and page across the three hubs (search/search.js, published by build.sh as /sports/search.js) -->
-<script src="/sports/search.js?v=20261028a" defer></script>
+<script src="/sports/search.js?v=20261205a" defer></script>
 <!-- TV Guide full-screen TV mode (polish/tvfull.js, 2026-11-28): the "TV mode" button on each hub's TV Guide; /cfb/?tvfull=1#/tv opens straight into it -->
 <script src="/sports/tvfull.js?v=20261128a" defer></script>
 <!-- Ask the Hub (the AI analyst, ask/ask.js published as /sports/ask.js) is switched OFF at Jamo's request (2026-10-27, "Hide the AI assistant for now").

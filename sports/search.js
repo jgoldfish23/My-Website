@@ -121,7 +121,10 @@
       q.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!RES.length) return; SEL = (SEL + (e.key === 'ArrowDown' ? 1 : -1) + RES.length) % RES.length; draw(); var s = res.querySelector('.sel'); if (s) s.scrollIntoView({ block:'nearest' }); }
         else if (e.key === 'Enter') { var x = RES[SEL]; if (x) { e.preventDefault(); remember(x); close(); location.href = x.href; } }
-        else if (e.key === 'Escape') { e.preventDefault(); close(); } }); }
+        else if (e.key === 'Escape') { e.preventDefault(); close(); } });
+      /* Tab and Shift+Tab stay inside the open panel; Escape closes it from anywhere in it */
+      ov.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); close(); return; } if (e.key !== 'Tab') return; var f = [].filter.call(ov.querySelectorAll('input, button, a[href]'), function (x) { return x.offsetParent !== null; }); if (!f.length) return;
+        var i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }); }
     lastFocus = document.activeElement; ov.hidden = false; document.documentElement.style.overflow = 'hidden'; q.value = typeof pre === 'string' ? pre : ''; SEL = 0; draw();
     try { q.focus({ preventScroll:true }); } catch (e) { q.focus(); }   /* right away, inside the tap, so phones raise the keyboard */
     if (!IDX) load().then(function () { if (!ov.hidden) draw(); }); }
@@ -131,8 +134,14 @@
      search, not two - the top-bar button steps aside there */
   var hq = here !== 'sports' && document.getElementById('q');
   if (hq) { btn.style.display = 'none'; hq.setAttribute('placeholder', 'Search teams, players, games…'); hq.setAttribute('aria-label', 'Search every sport');
-    hq.addEventListener('pointerdown', function () { load(); }, { passive:true });
-    hq.addEventListener('focus', function () { var v = hq.value; hq.value = ''; var r = document.getElementById('qres'); if (r) r.hidden = true; hq.blur(); open(v); }); }
+    /* 12-05 accessibility: the panel used to open whenever focus landed on this box, so a keyboard user tabbing past it was
+       pulled into the panel, and closing it put focus back here, which opened it again (no way to reach the page). Now a tap
+       or click opens it (inside the same tap, so phones still raise the keyboard), and with a keyboard typing, Enter or the
+       down arrow does. */
+    var hqPtr = false, hqGo = function (v) { hq.value = ''; var r = document.getElementById('qres'); if (r) r.hidden = true; hq.blur(); open(v); lastFocus = hq; };   /* Escape or Close puts focus back on this box (focusing it no longer reopens the panel) */
+    hq.addEventListener('pointerdown', function () { hqPtr = true; load(); }, { passive:true });
+    hq.addEventListener('focus', function () { if (!hqPtr) return; hqPtr = false; hqGo(hq.value); });
+    hq.addEventListener('keydown', function (e) { if (e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); hqGo(hq.value); } else if (e.key.length === 1) { e.preventDefault(); hqGo(hq.value + e.key); } }); }
   /* the hubs have their own Ctrl+K / "/" search (it also finds games), so the shortcut is only claimed off the hubs */
   if (here === 'sports') document.addEventListener('keydown', function (e) { var tg = (e.target.tagName || '').toLowerCase(), typing = tg === 'input' || tg === 'textarea' || tg === 'select' || e.target.isContentEditable;
     if ((e.key === '/' && !typing) || ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey))) { e.preventDefault(); open(); } });

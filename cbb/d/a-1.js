@@ -1187,7 +1187,12 @@ function routeInner(isQuiet){ const h = location.hash || '#/'; const p = h.repla
 function route(){ routeInner(false); applyPageTheme(); renderTicker(); btMark(); btSheet(false); }
 let NAVS = -1;   /* page changes inside the hub this visit: Back steps back through them, else opens the parent page */
 window.addEventListener('hashchange', () => { NAVS++; route(); });
-function asofBar(){ const a = $('#asof'); if (a) a.innerHTML = '<span>Data as of ' + esc(AS_OF) + ' · times ' + tzName() + '</span><span id="livestamp"></span>'; }
+/* 12-05 audit: the stamp is written in Eastern time; show it in the reader's zone like the other hubs ("8:11 AM ET" read as 6:11 MT) */
+function asofLocal(){ const m = /^(.*?)(\d{1,2}):(\d{2}) ([AP]M) ET$/.exec(AS_OF); if (!m || !AS_OF_DATE) return AS_OF; const h = (+m[2]) % 12 + (m[4] === 'PM' ? 12 : 0);
+  const et = new Date(AS_OF_DATE + 'T12:00:00Z'); const off = (new Date(et.toLocaleString('en-US', { timeZone: 'America/New_York' })) - new Date(et.toLocaleString('en-US', { timeZone: 'UTC' }))) / 36e5;
+  const t = Date.UTC(+AS_OF_DATE.slice(0, 4), +AS_OF_DATE.slice(5, 7) - 1, +AS_OF_DATE.slice(8, 10), h - off, +m[3]);
+  return fmtIn({ weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }, t) + ' · ' + fmtIn({ hour: 'numeric', minute: '2-digit' }, t) + ' ' + tzName(); }
+function asofBar(){ const a = $('#asof'); if (a) a.innerHTML = '<span>Updated <b>' + esc(asofLocal()) + '</b> · times in ' + tzName() + '</span><span id="livestamp"></span>'; }
 /* 11-28 (smoothness): the mark goes on before the first paint - it used to arrive with the bar a moment later, so a phone drew the top tab row, then dropped it, and the whole page hopped up */
 document.body.classList.add('has-btab'); asofBar(); route(); setTimeout(btBuild, 0);
 if (LIVE.on) setTimeout(livePoll, 50);

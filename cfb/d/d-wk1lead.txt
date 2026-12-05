@@ -2671,6 +2671,12 @@
 2026-11-28|Sacramento State|Hawai'i|Hawai'i|passingYards|Bjorn Jurgensen|QB|34/50, 288 YDS
 2026-11-28|Sacramento State|Hawai'i|Sacramento State|rushingYards|Isaiah Ene|RB|14 CAR, 70 YDS, 1 TD
 2026-11-28|Sacramento State|Hawai'i|Hawai'i|receivingYards|Titan Lacaden|WR|8 REC, 81 YDS
+2026-12-05|Wake Forest|Miami|Miami|passingYards|Darian Mensah|QB|28/32, 222 YDS, 2 TD
+2026-12-05|Wake Forest|Miami|Wake Forest|rushingYards|Gio Lopez|QB|16 CAR, 82 YDS, 1 TD
+2026-12-05|Wake Forest|Miami|Miami|receivingYards|Malachi Toney|WR|16 REC, 152 YDS
+2026-12-05|Toledo|Buffalo|Toledo|passingYards|John Alan Richter|QB|26/35, 250 YDS, 1 INT
+2026-12-05|Toledo|Buffalo|Toledo|rushingYards|Connor Walendzak|RB|18 CAR, 74 YDS, 1 TD
+2026-12-05|Toledo|Buffalo|Toledo|receivingYards|Daryl Barnett Jr.|WR|9 REC, 108 YDS
 2026-12-04|Texas Tech|Utah|Utah|passingYards|Devon Dampier|QB|23/40, 401 YDS, 4 TD, 1 INT
 2026-12-04|Texas Tech|Utah|Utah|rushingYards|Devon Dampier|QB|25 CAR, 94 YDS, 1 TD
 2026-12-04|Texas Tech|Utah|Utah|receivingYards|Braden Pegan|WR|10 REC, 244 YDS, 2 TD
@@ -3934,7 +3940,7 @@
 2026-10-17|UT Rio Grande Valley|Incarnate Word|UT Rio Grande Valley|passingYards|Aidan Jakobsohn|QB|27/45, 255 YDS, 1 TD, 3 INT
 2026-10-17|UT Rio Grande Valley|Incarnate Word|Incarnate Word|rushingYards|Jayden Hibbler|RB|14 CAR, 95 YDS
 2026-10-17|UT Rio Grande Valley|Incarnate Word|Incarnate Word|receivingYards|Jayden Hibbler|RB|7 REC, 92 YDS, 1 TD
-2026-10-17|Mercer|Samford|Samford|passingYards|Charlie Gilliam|QB|14/23, 123 YDS, 1 INT
+2026-10-17|Mercer|Samford|Mercer|passingYards|JP Pickles|QB|17/23, 137 YDS
 2026-10-17|Mercer|Samford|Mercer|rushingYards|Devon Caldwell|RB|13 CAR, 134 YDS
 2026-10-17|Mercer|Samford|Samford|receivingYards|Marquise Henderson|WR|3 REC, 54 YDS
 2026-10-17|East Texas A&M|Houston Christian|East Texas A&M|passingYards|Luke Glass|QB|19/35, 237 YDS, 1 TD, 2 INT
@@ -4870,3 +4876,23 @@
 2026-11-28|Incarnate Word|Montana|Incarnate Word|passingYards|Emmett Brown|QB|23/51, 494 YDS, 2 TD, 1 INT
 2026-11-28|Incarnate Word|Montana|Incarnate Word|rushingYards|Jayden Hibbler|RB|12 CAR, 136 YDS
 2026-11-28|Incarnate Word|Montana|Incarnate Word|receivingYards|Roy Alexander|WR|8 REC, 194 YDS, 1 TD
+2026-12-05|Alabama A&M|Prairie View A&M|Prairie View A&M|passingYards|Tevin Carter|QB|11/15, 84 YDS, 1 TD, 1 INT
+2026-12-05|Alabama A&M|Prairie View A&M|Alabama A&M|rushingYards|Kolton Nero|RB|7 CAR, 97 YDS, 2 TD
+2026-12-05|Alabama A&M|Prairie View A&M|Prairie View A&M|receivingYards|Damien McDaniel|WR|4 REC, 55 YDS
+2026-12-05|Austin Peay|Lamar|Lamar|passingYards|Aiden McCown|QB|15/18, 232 YDS, 1 TD
+2026-12-05|Austin Peay|Lamar|Lamar|rushingYards|Aiden McCown|QB|11 CAR, 53 YDS, 1 TD
+2026-12-05|Austin Peay|Lamar|Lamar|receivingYards|Blake Thomas|WR|9 REC, 117 YDS, 1 TD
+2026-12-05|Harvard|Montana State|Montana State|passingYards|Justin Lamson|QB|7/9, 92 YDS, 1 TD
+2026-12-05|Harvard|Montana State|Montana State|rushingYards|Dane Steel|WR|1 CAR, 41 YDS, 1 TD
+2026-12-05|Harvard|Montana State|Montana State|receivingYards|Rocky Lencioni|TE|3 REC, 47 YDS
+2026-12-05|Weber State|South Dakota State|Weber State|passingYards|Nate Dahle|QB|8/16, 157 YDS, 1 INT
+2026-12-05|Weber State|South Dakota State|South Dakota State|rushingYards|Josiah Johnson|RB|6 CAR, 53 YDS, 1 TD
+2026-12-05|Weber State|South Dakota State|Weber State|receivingYards|Noah Kjar|WR|5 REC, 122 YDS
+2026-12-05|North Dakota|Mercer|Mercer|passingYards|JP Pickles|QB|15/19, 269 YDS, 3 TD
+2026-12-05|North Dakota|Mercer|Mercer|rushingYards|Zahmari Palode-Gary|RB|14 CAR, 125 YDS, 1 TD
+2026-12-05|North Dakota|Mercer|Mercer|receivingYards|Eric Rasheed|WR|7 REC, 152 YDS, 1 TD
+2026-12-05|Tennessee Tech|Youngstown State|Tennessee Tech|passingYards|Jax Leatherwood|QB|28/37, 346 YDS, 5 TD, 1 INT
+2026-12-05|Tennessee Tech|Youngstown State|Youngstown State|rushingYards|Beau Brungard|QB|15 CAR, 153 YDS, 2 TD
+2026-12-05|Tennessee Tech|Youngstown State|Tennessee Tech|receivingYards|Tre' Holloway|WR|11 REC, 176 YDS, 2 TD
+2026-12-05|Montana|Tarleton State|Tarleton State|passingYards|Kaden Anderson|QB|1/1, 75 YDS, 1 TD
+2026-12-05|Montana|Tarleton State|Tarleton State|receivingYards|B.J. Fleming|WR|1 REC, 75 YDS, 1 TD

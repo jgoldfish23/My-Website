@@ -1,12 +1,12 @@
 {
- "at": "2026-12-06T11:35:00.312Z",
+ "at": "2026-12-06T21:35:00.795Z",
  "checks": [
   {
    "id": "build",
    "hub": "cfb",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Sun Dec 6, 2026 · 1:45 AM ET (5 hours ago)",
+   "detail": "Sun Dec 6, 2026 · 4:07 PM ET (0 hours ago)",
    "fix": ""
   },
   {
@@ -14,7 +14,7 @@
    "hub": "nfl",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Sun Dec 6, 2026 · 1:45 AM ET (5 hours ago)",
+   "detail": "Sun Dec 6, 2026 · 8:10 AM ET (8 hours ago)",
    "fix": ""
   },
   {
@@ -22,7 +22,7 @@
    "hub": "nba",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Sun Dec 6, 2026 · 1:46 AM ET (5 hours ago)",
+   "detail": "Sun Dec 6, 2026 · 8:11 AM ET (8 hours ago)",
    "fix": ""
   },
   {
@@ -30,7 +30,7 @@
    "hub": "cbb",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Sun Dec 6, 2026 · 1:46 AM ET (5 hours ago)",
+   "detail": "Sun Dec 6, 2026 · 8:11 AM ET (8 hours ago)",
    "fix": ""
   },
   {
@@ -70,7 +70,7 @@
    "hub": "cfb",
    "name": "AP poll",
    "status": "ok",
-   "detail": "Week 14, same as ESPN",
+   "detail": "Week 15, same as ESPN",
    "fix": ""
   },
   {
@@ -78,7 +78,7 @@
    "hub": "cfb",
    "name": "Coaches poll",
    "status": "ok",
-   "detail": "Week 14, same as ESPN",
+   "detail": "Week 15, same as ESPN",
    "fix": ""
   },
   {
@@ -86,7 +86,7 @@
    "hub": "cfb",
    "name": "CFP rankings",
    "status": "ok",
-   "detail": "Week 14, same as ESPN",
+   "detail": "Week 15, same as ESPN",
    "fix": ""
   },
   {

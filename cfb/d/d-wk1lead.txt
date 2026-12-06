@@ -2671,21 +2671,6 @@
 2026-11-28|Sacramento State|Hawai'i|Hawai'i|passingYards|Bjorn Jurgensen|QB|34/50, 288 YDS
 2026-11-28|Sacramento State|Hawai'i|Sacramento State|rushingYards|Isaiah Ene|RB|14 CAR, 70 YDS, 1 TD
 2026-11-28|Sacramento State|Hawai'i|Hawai'i|receivingYards|Titan Lacaden|WR|8 REC, 81 YDS
-2026-12-05|UCLA|Indiana|UCLA|passingYards|Ty Dieffenbach|QB|4/6, 17 YDS
-2026-12-05|UCLA|Indiana|Indiana|rushingYards|Turbo Richard|RB|3 CAR, 56 YDS
-2026-12-05|UCLA|Indiana|Indiana|receivingYards|Nick Marsh|WR|1 REC, 12 YDS
-2026-12-05|North Texas|UTSA|UTSA|passingYards|Owen McCown|QB|5/6, 57 YDS, 1 TD
-2026-12-05|North Texas|UTSA|North Texas|rushingYards|Brendon Haygood|RB|2 CAR, 25 YDS, 1 TD
-2026-12-05|North Texas|UTSA|North Texas|receivingYards|Justin Stevenson|WR|2 REC, 46 YDS
-2026-12-05|Texas|Georgia|Georgia|passingYards|Gunner Stockton|QB|20/25, 255 YDS, 1 TD
-2026-12-05|Texas|Georgia|Texas|rushingYards|Derrek Cooper|RB|14 CAR, 62 YDS
-2026-12-05|Texas|Georgia|Texas|receivingYards|Ryan Wingo|WR|8 REC, 93 YDS, 1 TD
-2026-12-05|Wake Forest|Miami|Miami|passingYards|Darian Mensah|QB|28/32, 222 YDS, 2 TD
-2026-12-05|Wake Forest|Miami|Wake Forest|rushingYards|Gio Lopez|QB|16 CAR, 82 YDS, 1 TD
-2026-12-05|Wake Forest|Miami|Miami|receivingYards|Malachi Toney|WR|16 REC, 152 YDS
-2026-12-05|Toledo|Buffalo|Toledo|passingYards|John Alan Richter|QB|26/35, 250 YDS, 1 INT
-2026-12-05|Toledo|Buffalo|Toledo|rushingYards|Connor Walendzak|RB|18 CAR, 74 YDS, 1 TD
-2026-12-05|Toledo|Buffalo|Toledo|receivingYards|Daryl Barnett Jr.|WR|9 REC, 108 YDS
 2026-12-04|Texas Tech|Utah|Utah|passingYards|Devon Dampier|QB|23/40, 401 YDS, 4 TD, 1 INT
 2026-12-04|Texas Tech|Utah|Utah|rushingYards|Devon Dampier|QB|25 CAR, 94 YDS, 1 TD
 2026-12-04|Texas Tech|Utah|Utah|receivingYards|Braden Pegan|WR|10 REC, 244 YDS, 2 TD
@@ -2701,6 +2686,21 @@
 2026-12-04|North Dakota State|New Mexico|New Mexico|passingYards|Luke Moga|QB|23/44, 232 YDS, 1 TD, 1 INT
 2026-12-04|North Dakota State|New Mexico|North Dakota State|rushingYards|Nathan Hayes|QB|15 CAR, 74 YDS, 2 TD
 2026-12-04|North Dakota State|New Mexico|North Dakota State|receivingYards|Mekhi Collins|WR|6 REC, 158 YDS, 1 TD
+2026-12-05|Texas|Georgia|Georgia|passingYards|Gunner Stockton|QB|20/25, 255 YDS, 1 TD
+2026-12-05|Texas|Georgia|Texas|rushingYards|Derrek Cooper|RB|14 CAR, 62 YDS
+2026-12-05|Texas|Georgia|Texas|receivingYards|Ryan Wingo|WR|8 REC, 93 YDS, 1 TD
+2026-12-05|Wake Forest|Miami|Miami|passingYards|Darian Mensah|QB|28/32, 222 YDS, 2 TD
+2026-12-05|Wake Forest|Miami|Wake Forest|rushingYards|Gio Lopez|QB|16 CAR, 82 YDS, 1 TD
+2026-12-05|Wake Forest|Miami|Miami|receivingYards|Malachi Toney|WR|16 REC, 152 YDS
+2026-12-05|UCLA|Indiana|UCLA|passingYards|Ty Dieffenbach|QB|23/44, 169 YDS, 1 TD, 1 INT
+2026-12-05|UCLA|Indiana|UCLA|rushingYards|Wayne Knight|RB|15 CAR, 116 YDS, 1 TD
+2026-12-05|UCLA|Indiana|UCLA|receivingYards|Semaj Morgan|WR|8 REC, 57 YDS
+2026-12-05|Toledo|Buffalo|Toledo|passingYards|John Alan Richter|QB|26/35, 250 YDS, 1 INT
+2026-12-05|Toledo|Buffalo|Toledo|rushingYards|Connor Walendzak|RB|18 CAR, 74 YDS, 1 TD
+2026-12-05|Toledo|Buffalo|Toledo|receivingYards|Daryl Barnett Jr.|WR|9 REC, 108 YDS
+2026-12-05|North Texas|UTSA|UTSA|passingYards|Owen McCown|QB|22/33, 169 YDS, 3 TD, 1 INT
+2026-12-05|North Texas|UTSA|North Texas|rushingYards|James Tyre|QB|18 CAR, 109 YDS
+2026-12-05|North Texas|UTSA|North Texas|receivingYards|Justin Stevenson|WR|4 REC, 75 YDS
 2026-08-27|Maine|Towson|Towson|passingYards|Andrew Indorf|QB|15/21, 267 YDS, 2 TD, 1 INT
 2026-08-27|Maine|Towson|Towson|rushingYards|Kemarrion Battles|RB|18 CAR, 89 YDS
 2026-08-27|Maine|Towson|Towson|receivingYards|Cleveland Charlton|WR|4 REC, 136 YDS, 1 TD
@@ -4909,3 +4909,6 @@
 2026-12-05|Montana|Tarleton State|Tarleton State|passingYards|Kaden Anderson|QB|14/25, 235 YDS, 3 TD
 2026-12-05|Montana|Tarleton State|Tarleton State|rushingYards|Miequle Brock|RB|14 CAR, 96 YDS, 1 TD
 2026-12-05|Montana|Tarleton State|Tarleton State|receivingYards|B.J. Fleming|WR|3 REC, 91 YDS, 1 TD
+2026-12-05|Northern Arizona|South Dakota|Northern Arizona|passingYards|Ty Pennington|QB|16/29, 236 YDS, 2 TD
+2026-12-05|Northern Arizona|South Dakota|Northern Arizona|rushingYards|Quran Gossett|RB|13 CAR, 88 YDS, 1 TD
+2026-12-05|Northern Arizona|South Dakota|Northern Arizona|receivingYards|Myseth Currie|WR|6 REC, 98 YDS, 1 TD

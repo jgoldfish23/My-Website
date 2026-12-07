@@ -18,7 +18,7 @@
 </head>
 <body>
 <script>/* jsh-speed loader (sports-hub/speed/split.pl) */(function(){
-var URLS=["d/d-injuries.txt?v=ba4e2edb23","d/d-rosters.txt?v=30b8a8baee","d/d-teamstats.txt?v=6812fc9f95","d/d-box.0.txt?v=4d774dbb41","d/d-box.1.txt?v=d343bd62c5","d/d-box.2.txt?v=9b0980efb1","d/d-box.3.txt?v=6c8d939f79","d/a-0.js?v=6d0936c663","d/a-1.js?v=68f735fb5c"], P={};
+var URLS=["d/d-injuries.txt?v=ba4e2edb23","d/d-rosters.txt?v=30b8a8baee","d/d-teamstats.txt?v=6812fc9f95","d/d-box.0.txt?v=4d774dbb41","d/d-box.1.txt?v=d343bd62c5","d/d-box.2.txt?v=9b0980efb1","d/d-box.3.txt?v=6c8d939f79","d/a-0.js?v=6d0936c663","d/a-1.js?v=b352357d79"], P={};
 function one(u,tries){ return fetch(u).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); }).catch(function(err){ if(tries>0) return one(u,tries-1); throw err; }); }
 /* a block may come in pieces (space-separated, in order): fetched together, joined back exactly */
 /* every file starts downloading right away (2026-12-03: the loader sits at the top of the page), each fetched once */
@@ -494,7 +494,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Finish: the refined look - floating bottom menu, press feedback, card depth, steadier type, blocks that ease in as you scroll (polish/finish.js, published by build.sh as /sports/finish.js) -->
 <script src="/sports/finish.js?v=20261206a" defer></script>
 <!-- Team pages in tabs: Overview, Schedule, Stats, Players, More (polish/tabs.js, published by build.sh as /sports/tabs.js, 2026-11-18) -->
-<script src="/sports/tabs.js?v=20261205a" defer></script>
+<script src="/sports/tabs.js?v=20261206a" defer></script>
 <!-- Moments (polish/moments.js, 2026-11-19): win celebrations, upset ribbons, league-best glow, loading bars, chart draw-in and tap tips -->
 <script src="/sports/moments.js?v=20261127a" defer></script>
 <!-- Night (polish/night.js, 2026-11-24): Live night feel + heat motion on Live Center and home; still backdrop, no beams/grids -->
@@ -517,7 +517,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Inter+Tight:wght@500..800&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="d/s-0.css?v=5f217d8802">
 
-<link rel="stylesheet" href="d/s-1.css?v=7d231c4bf8">
+<link rel="stylesheet" href="d/s-1.css?v=1fb86953af">
 
 <header class="top">
   <div class="top-in">
@@ -3934,7 +3934,7 @@ var JSHTrend = window.JSHTrend || (window.JSHTrend = (function(){
 })());
 /* trend:end */
 </script>
-<script type="text/x-jsh-app" data-src="d/a-1.js?v=68f735fb5c"></script>
+<script type="text/x-jsh-app" data-src="d/a-1.js?v=b352357d79"></script>
 <script type="text/x-jsh-app">
 /* Jamo Sports Hub grouped navigation (2026-10-07): the long row of tabs on the college, NFL and NBA pages becomes four or
    five sections (Scores, Standings, Players, Teams, More), with the section's pages as small tabs underneath. Nothing is

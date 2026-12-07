@@ -1682,14 +1682,15 @@ body:has(.tvframe) header.top.top{top:0}
 /* 12-06 matchup by the ranks + biggest games left (p2deep.js) */
 .mu-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 .mu-blk{border:1px solid var(--line);border-radius:12px;padding:8px 10px}
-.mu-h{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:8px;padding-bottom:6px;border-bottom:1px solid var(--line-2);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
-.mu-h b{text-align:center;font-size:12px;letter-spacing:.02em;text-transform:none;color:var(--ink)}
+.mu-h{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:2px 8px;padding-bottom:6px;border-bottom:1px solid var(--line-2);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.mu-h b{grid-column:1/-1;order:-1;text-align:center;font-size:13px;margin-bottom:2px;letter-spacing:.02em;text-transform:none;color:var(--ink)}
+.mu-h span:last-of-type{text-align:right}
 .mu-row{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;column-gap:8px;padding:6px 0;border-bottom:1px solid var(--line-2)}
 .mu-row:last-child{border-bottom:0}
 .mu-row .dd-rk:first-child{justify-self:start}
 .mu-l{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:14px;line-height:1.2}
 .mu-e{font-size:11px;font-weight:700;color:var(--ink-3);margin-top:2px}
-.mu-e.o,.mu-e.d{color:var(--ink)}
+.mu-e.o,.mu-e.d{color:var(--ink)}.mu-e.me{color:var(--good)}.mu-e.them{color:var(--bad)}
 .mu-inj{margin-top:12px;font-size:13px;line-height:1.5;color:var(--ink-2)}
 .card.mu .rc-go{display:inline-block;margin-top:10px;font-weight:700}
 .card.wi a.lv-r{display:grid!important;grid-template-columns:44px minmax(0,auto) 1fr auto;align-items:center;gap:10px;padding:7px 4px;border-top:1px solid var(--line);color:inherit}
@@ -1699,6 +1700,15 @@ body:has(.tvframe) header.top.top{top:0}
 .lv-b i{display:block;height:100%;background:var(--accent,#5b8cff);border-radius:6px}
 .lv-v{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;display:flex;flex-direction:column;line-height:1.1}
 .lv-v small{font-size:11px;font-weight:600;color:var(--ink-3)}
+/* 12-06 tighten the team page: edges-only matchups, More numbers fold */
+.card.mu:not(.mu-all) .mu-row.ev{display:none}
+.card.mu.mu-all .mu-none{display:none}
+.mu-none{padding:10px 0 4px;font-size:13px;color:var(--ink-3);text-align:center}
+.mu-tog,.nd-more>summary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0 2px;padding:10px 14px;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);background:rgba(127,127,127,.08);border:1px solid var(--line);border-radius:12px;cursor:pointer;list-style:none}
+.nd-more>summary::-webkit-details-marker{display:none}
+.nd-more>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-3px;transition:transform .2s}
+.nd-more[open]>summary::after{transform:rotate(-135deg);margin-top:3px}
+.nd-more{margin:4px 0 6px}
 /* 12-06 game in numbers (p2deep.js) */
 .gn-row{display:grid;grid-template-columns:minmax(64px,1fr) auto minmax(64px,1fr);align-items:center;column-gap:10px;padding:6px 0 4px}
 .gn-row>b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-2)}

@@ -3325,6 +3325,53 @@ tr.bh-nat td{background:color-mix(in srgb,#d9a520 12%,transparent)}
 .fl-read a{display:block;margin:6px 0;font-weight:700}
 .fl-teaser{display:block;margin-top:14px;color:inherit}
 .fl-teaser:hover{text-decoration:none}
+/* the real Playoff bracket, game list, path card and team-page card (2026-12-06) */
+.cfpx-t.auto{opacity:.62}
+.cfpx-t.u{color:var(--ink);font-weight:600}
+.cfpx-t.u.up .pw{color:var(--good)}
+.cfpx-g.cfpo-on{box-shadow:0 0 0 2px var(--live,#ff4d6a),0 0 18px color-mix(in srgb,var(--live,#ff4d6a) 35%,transparent)}
+.cfpo-live{color:var(--live,#ff4d6a);font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:11.5px}
+.cfpo-games{display:flex;flex-direction:column;gap:8px}
+.cfpo-row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:14px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:16px;background:linear-gradient(100deg,var(--gold-soft),var(--surface) 55%)}
+.cfpo-row.on{box-shadow:inset 0 0 0 2px var(--live,#ff4d6a)}
+.cfpo-when{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--ink-2)}
+.cfpo-when b{font-size:13.5px;color:var(--ink)}
+.cfpo-site{font-size:12.5px;color:var(--ink-3)}
+.cfpo-teams{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px}
+.cfpo-tm{display:inline-flex;align-items:center;gap:6px}
+.cfpo-tm i,.cfpo-sd{font-style:normal;font-size:11.5px;font-weight:800;color:var(--ink-3)}
+.cfpo-tm b{margin-left:4px;font-size:16px}
+.cfpo-tm.w b{color:var(--good)}
+.cfpo-tm.fav .chip{box-shadow:0 0 0 2px var(--gold)}
+.cfpo-cal{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;font-size:13px;color:var(--ink-2)}
+.cfpo-cal a{padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:700;font-size:13px}
+.cfpo-cal a:hover{text-decoration:none;border-color:var(--accent)}
+.cfpo-path .bd{display:flex;flex-direction:column;gap:0}
+.cfpo-step{padding:10px 0;border-top:1px solid var(--line-2)}
+.cfpo-step:first-child{border-top:0;padding-top:2px}
+.cfpo-st{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.cfpo-st b{font-size:14px}
+.cfpo-st span{font-size:12.5px;color:var(--ink-3)}
+.cfpo-vs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:5px;font-size:13px;color:var(--ink-2)}
+.cfpo-opp{display:inline-flex;align-items:center;gap:5px}
+.cfpo-opp i{font-style:normal;font-size:11.5px;color:var(--ink-3)}
+.cfpo-opp em{font-style:normal;font-weight:700;color:var(--ink)}
+.cfpo-odds{margin-top:4px;font-size:12.5px;color:var(--ink-3)}
+.cfpo-step.won .cfpo-res{color:var(--good);font-weight:700;margin-top:4px}
+.cfpo-step.lost .cfpo-res{color:var(--bad);font-weight:700;margin-top:4px}
+.cfpo-out{font-size:14px;line-height:1.5}
+.cfpo-bowl{margin-top:10px;font-size:13.5px}
+.cfpo-score{margin-bottom:12px}
+.cfpo-card{display:block;margin-top:14px;color:inherit;border-left:4px solid var(--tc,var(--gold));background:linear-gradient(100deg,var(--gold-soft),var(--surface) 60%)}
+.cfpo-card:hover{text-decoration:none}
+.cfpo-card .bd{display:flex;flex-direction:column;gap:6px}
+.cfpo-next{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.cfpo-rd{font-weight:800;font-size:16px}
+.cfpo-vsl{display:inline-flex;align-items:center;gap:6px;font-size:15px}
+.cfpo-meta{flex-basis:100%;font-size:13px;color:var(--ink-2)}
+.cfpo-big{font-weight:800;font-size:18px}
+.cfpo-win{font-size:13px;color:var(--ink-2)}
+@media (max-width:560px){.cfpo-row{grid-template-columns:1fr;gap:6px}.cfpo-when{flex-direction:row;flex-wrap:wrap;gap:4px 10px;align-items:baseline}}
 /* BYU field position #/field (2026-12-03) */
 .fp-strip{padding:2px 0}
 .fp-ends{display:flex;justify-content:space-between;margin:0 0 2px;font-size:11.5px;color:var(--ink-3)}

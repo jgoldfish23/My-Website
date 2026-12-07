@@ -425,7 +425,7 @@ const BOWL_SLOTS = BOWLS.filter(b=>!/Playoff|Celebration/i.test(b.name)).length*
 function bowlWhen(iso){ const t=Date.parse(iso); if(isNaN(t)) return {d:'', tm:''}; const z=tzInfo(), d=new Date(t+(-5+z.off)*3600e3); const DW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   let h=d.getUTCHours(), m=d.getUTCMinutes(); const ap=h>=12?'PM':'AM'; h=h%12||12; return {d:DW[d.getUTCDay()]+', '+MN[d.getUTCMonth()]+' '+d.getUTCDate(), tm:h+':'+String(m).padStart(2,'0')+' '+ap+' '+z.lbl, key:d.toISOString().slice(0,10)}; }
 const bowlShort = n => String(n).replace(/^College Football Playoff /,'CFP ').replace(/ Presented by .*$/,'').replace(/^(Cricket|IS4S|TransPerfect|Union Home Mortgage|StaffDNA|Radiance Technologies|Lockheed Martin|San Diego County Credit Union|Isleta|Sheraton|Bad Boy Mowers|Wasabi|Freedom Mortgage|JLab|Valero|TaxSlayer|Liberty Mutual|Tony the Tiger|Kinder's|SERVPRO|Snoop Dogg|AutoZone) /,'');
-function bowlPickHTML(b){ const A=b.away&&T[b.away], H=b.home&&T[b.home]; if(!A||!H) return ''; const p=cdf((H.rating-A.rating)/SD); const fav=p>=0.5?H:A, pp=Math.max(p,1-p);
+function bowlPickHTML(b){ const A=b.away&&T[b.away], H=b.home&&T[b.home]; if(!A||!H) return ''; const p=cdf((H.rating-A.rating+(/Playoff/.test(b.name)&&/First Round/i.test(b.name)?HFA:0))/SD); const fav=p>=0.5?H:A, pp=Math.max(p,1-p);
   return '<span class="bw-pick">Hub pick: <b>'+esc(tshort(fav.name))+'</b> '+Math.round(pp*100)+'%</span>'; }
 function bowlRowHTML(b){ const w=bowlWhen(b.iso), cfp=/Playoff/.test(b.name), set=b.away&&b.home, done=b.st==='FINAL';
   const side=(n,r,s,won)=>'<span class="bw-t'+(won?' w':'')+'">'+(n?(r?'<i>'+r+'</i> ':'')+(T[n]?chip(n,{norank:true}):esc(n)):'<span class="dim">TBD</span>')+(s!=null?'<b>'+s+'</b>':'')+'</span>';
@@ -913,6 +913,228 @@ document.addEventListener('click', e=>{ const b=e.target.closest&&e.target.close
     if(!at) return; at.insertAdjacentHTML('beforebegin', html);
     /* the plain "if the season ended today" bracket would repeat this one with no picks: keep its field table, drop its drawing */
     const td=[...v.querySelectorAll(':scope > .sec')].find(s=>/^If the season ended today/.test((s.querySelector('h2')||{}).textContent||'')); let n=td&&td.nextElementSibling; while(n&&(n.classList.contains('cfpx-hint')||n.classList.contains('cfpx-wrap')||(n.classList.contains('mini')&&/^Each game shows/.test(n.textContent)))){ const k=n.nextElementSibling; n.remove(); n=k; } try{ cfpLines(); }catch(e){} }; }
+
+/* ---------- The real Playoff bracket (2026-12-06, Selection Sunday; Jamo picked "Real bracket", "Hub odds every round",
+   "Your team's path" and "Bracket challenge + calendar") ----------
+   Until the field is announced the Playoff page stays the projection. Once ESPN's postseason schedule (bowls.txt, refreshed
+   with every data run) has teams in all four first-round games, the page becomes the official bracket:
+   - seeds come from ESPN's playoff listing (its rank on a Playoff game is the seed); they are checked (first round 5-12
+     paired 5v12, 6v11, 7v10, 8v9, higher seed at home; 1-4 waiting in the quarterfinals) and, if that check fails, taken
+     from the committee's final ranking instead. If neither works the page keeps the projection.
+   - every game carries its real date, time (in the time zone picked in Settings), TV and site; finals and live scores move
+     teams on. While a Playoff game is on, the page asks /api/cfb/scoreboard?post=1 for scores every 30 seconds.
+   - the hub's chance for every team in every round (cfpkOdds, exact over every path), a hub line on every matchup next to
+     the posted line, and a path card for your team (BYU unless Settings names another).
+   - "Your bracket" (the picker from 12-03) locks when the first game kicks off and is scored as games finish:
+     1 point a first-round game, 2 a quarterfinal, 4 a semifinal, 8 the title game, against the hub's own picks.
+   - every Playoff game on your calendar: /sports/cal/cfp-playoff.ics (sports-hub/cal/make_cal.pl).
+   cfpTodayField() returns the official field once it is set, so team pages and the picker follow it. */
+const CFPO_ROUND={r:'First round', q:'Quarterfinal', s:'Semifinal', f:'National championship'};
+const CFPO_PTS={r:1, q:2, s:4, f:8};
+const cfpoLive=st=>/IN_PROGRESS|HALFTIME|END_PERIOD/.test(st||'');
+function cfpoGames(){ return BOWLS.filter(b=>/College Football Playoff/i.test(b.name)); }
+function cfpoKind(b){ const n=b.name; return /First Round/i.test(n)?'r':/Quarterfinal/i.test(n)?'q':/Semifinal/i.test(n)?'s':/Championship/i.test(n)?'f':''; }
+let CFPO_C=null, CFPO_K='';
+function cfpOfficial(){ const G=cfpoGames(); const key=G.map(b=>[b.id,b.away,b.home,b.ar,b.hr,b.st,b.as,b.hs].join(',')).join(';')+'|'+Object.keys(POLLS.CFP.ranks).length;
+  if(key===CFPO_K) return CFPO_C; CFPO_K=key; CFPO_C=null;
+  const r1=G.filter(b=>cfpoKind(b)==='r'); if(r1.length!==4||r1.some(b=>!b.away||!b.home)) return null;
+  const tm=n=>{ const k=norm(n); return T[k]&&T[k].level==='FBS'?T[k]:null; };
+  const seeds={}; let ok=true;
+  r1.forEach(b=>{ const a=tm(b.away), h=tm(b.home); if(!a||!h){ ok=false; return; } if(b.hr>=5&&b.hr<=8&&b.ar===17-b.hr){ seeds[h.name]=b.hr; seeds[a.name]=b.ar; } else ok=false; });
+  const qs=G.filter(b=>cfpoKind(b)==='q');
+  qs.forEach(b=>{ [[b.home,b.hr],[b.away,b.ar]].forEach(([n,r])=>{ const t=n&&tm(n); if(t&&r>=1&&r<=4&&!(t.name in seeds)) seeds[t.name]=r; }); });
+  let F=null;
+  const vals=Object.values(seeds).sort((a,b)=>a-b);
+  if(ok&&vals.length===12&&vals.every((v,i)=>v===i+1)) F=Object.keys(seeds).map(n=>({t:T[n], seed:seeds[n]})).sort((a,b)=>a.seed-b.seed);
+  if(!F){ /* the check failed: the eight first-round teams are certain, so seed the field by the committee's ranking */
+    const eight=new Set(); r1.forEach(b=>{ const a=tm(b.away), h=tm(b.home); if(a) eight.add(a.name); if(h) eight.add(h.name); }); if(eight.size!==8) return null;
+    const four=new Set(); qs.forEach(b=>[b.home,b.away].forEach(n=>{ const t=n&&tm(n); if(t&&!eight.has(t.name)) four.add(t.name); }));
+    const P=POLLS.CFP.ranks, rk=n=>+P[n]||99;
+    if(four.size<4){ /* the quarterfinal hosts are not listed yet: take them from the projection of the same field if it agrees */
+      const D=cfpTodayFieldBase(); D.F.filter(x=>x.seed<=4&&!eight.has(x.t.name)).forEach(x=>four.add(x.t.name)); }
+    if(four.size!==4) return null;
+    const top=[...four].sort((a,b)=>rk(a)-rk(b)), low=[...eight].sort((a,b)=>rk(a)-rk(b));
+    F=top.concat(low).map((n,i)=>({t:T[n], seed:i+1}));
+    /* the seeds must reproduce ESPN's first-round pairs, or the ranking does not explain the bracket */
+    const pairOk=r1.every(b=>{ const a=tm(b.away), h=tm(b.home); const sa=F.find(x=>x.t===a).seed, sh=F.find(x=>x.t===h).seed; return sa+sh===17; });
+    if(!pairOk) return null; }
+  F.forEach(x=>{ x.rk=+POLLS.CFP.ranks[x.t.name]||null; x.why='in the field'; });
+  /* which ESPN game is which slot */
+  const has=(b,n)=>b&&(norm(b.away)===n||norm(b.home)===n); const S=k=>F[k-1].t.name; const slot={};
+  [['r0',8],['r1',5],['r2',7],['r3',6]].forEach(([id,k])=>{ slot[id]=r1.find(b=>has(b,S(k)))||null; });
+  [['q0',1],['q1',4],['q2',2],['q3',3]].forEach(([id,k])=>{ slot[id]=qs.find(b=>has(b,S(k)))||null; });
+  const half={s0:[1,8,9,4,5,12], s1:[2,7,10,3,6,11]}; const ss=G.filter(b=>cfpoKind(b)==='s');
+  ['s0','s1'].forEach(id=>{ slot[id]=ss.find(b=>half[id].some(k=>has(b,S(k))))||null; });
+  if(!slot.s0&&slot.s1&&ss.length===2) slot.s0=ss.find(b=>b!==slot.s1); if(!slot.s1&&slot.s0&&ss.length===2) slot.s1=ss.find(b=>b!==slot.s0);
+  slot.f=G.find(b=>cfpoKind(b)==='f')||null;
+  const firstKick=Math.min(...r1.map(b=>Date.parse(b.iso)).filter(x=>!isNaN(x)));
+  return CFPO_C={F, slot, semis:ss, quarters:qs, firstKick, sig:F.map(x=>x.t.name).join('|')}; }
+/* the field: official once set, the projection until then */
+const cfpTodayFieldBase=cfpTodayField;
+cfpTodayField=function(){ const O=cfpOfficial(); if(!O) return cfpTodayFieldBase(); const D=cfpTodayFieldBase(); const inF=new Set(O.F.map(x=>x.t.name));
+  return {F:O.F, cfp:true, official:true, week:POLLS.CFP.week, out:D.out.concat(D.F.filter(x=>!inF.has(x.t.name)).map(x=>({t:x.t, r:x.rk||99}))).filter(y=>!inF.has(y.t.name)).sort((a,b)=>a.r-b.r).slice(0,4)}; };
+/* the slot a bracket game id is in, its time and place */
+function cfpoWhen(b){ if(!b) return ''; const w=bowlWhen(b.iso); return w.d?w.d+' · '+w.tm:''; }
+function cfpoSite(b, id){ if(!b) return id[0]==='s'?'Orange or Sugar Bowl':''; const bowl=(b.name.match(/at the (.+?)(?: Presented by .*)?$/)||[])[1];
+  return (bowl?bowl.replace(/^(Goodyear|Vrbo|Capital One|Allstate|Chick-fil-A) /,'')+' · ':'')+[b.venue,b.city].filter(Boolean).join(', '); }
+function cfpoDists(F){ const d={}; const dist=k=>typeof k==='number'?new Map([[F[k-1],1]]):d[k].W;
+  CFPK_GAMES.forEach(([id,a,b,adv])=>{ const A=dist(a), B=dist(b), m=new Map(); const real=(A.size===1&&B.size===1)?cfpxReal([...A.keys()][0],[...B.keys()][0]):null;
+    A.forEach((pa,x)=>{ let s=0; B.forEach((pb,y)=>{ s+=pb*(real?(real.xs>real.ys?1:0):cfpkP(x,y,adv)); }); m.set(x,(m.get(x)||0)+pa*s); });
+    B.forEach((pb,y)=>{ let s=0; A.forEach((pa,x)=>{ s+=pa*(real?(real.xs>real.ys?0:1):1-cfpkP(x,y,adv)); }); m.set(y,(m.get(y)||0)+pb*s); });
+    d[id]={A, B, W:m}; });
+  return d; }
+/* hub line for a matchup: points, home edge in the first round only */
+function cfpoLine(x, y, adv){ const m=x.t.rating-y.t.rating+(adv?HFA:0); const r=Math.round(Math.abs(m)*2)/2; return r<0.5?'even':esc(tshort((m>=0?x:y).t.name))+' by '+num1(r); }
+function cfpoPosted(b){ if(!b||b.spread==null) return ''; return b.spread===0?'even':esc(b.spread<0?tshort(norm(b.home))+' '+b.spread:tshort(norm(b.away))+' -'+b.spread); }
+
+/* ---------- the official bracket ---------- */
+function cfpoTeam(z, p, won, sc, decided, live){ const t=z.t, lg=logoOf(t), fav=SETTINGS.fav||'BYU';
+  return '<a class="cfpx-t '+(sc==null&&decided?'u'+(won?' up':''):won?'w':'l')+(decided?'':' auto')+(t.name===fav?' fav':'')+'" style="--tc:'+uiColor(t)+'" href="#/team/'+enc(t.name)+'"><span class="sd">'+z.seed+'</span>'+(lg?'<img src="'+lg.icon+'" alt="" loading="lazy">':'<span class="sw" style="background:'+uiColor(t)+'"></span>')+'<span class="nm">'+esc(tshort(t.name))+'<small>'+recStr(t.name)+'</small></span><span class="pw"'+(sc!=null?' style="color:var(--ink);font-weight:800"':'')+'>'+(sc!=null?sc:Math.round(p*100)+'%')+'</span></a>'; }
+function cfpoBracketHTML(O){ const F=O.F, u='cfpx'+(++CFPX_N)+'-', W=cfpkWalk(F, {}), fav=SETTINGS.fav||'BYU';
+  const POS={r0:[1,2,1,'q0:b'],r1:[1,3,1,'q1:b'],r2:[1,4,1,'q2:b'],r3:[1,5,1,'q3:b'],q0:[2,2,1,'s0:a'],q1:[2,3,1,'s0:b'],q2:[2,4,1,'s1:a'],q3:[2,5,1,'s1:b'],s0:[3,2,2,'f:a'],s1:[3,4,2,'f:b'],f:[4,2,4,'c:c']};
+  /* a game's two teams are real once both games that feed it are final */
+  const fed={q0:['r0'],q1:['r1'],q2:['r2'],q3:['r3'],s0:['q0','q1','r0','r1'],s1:['q2','q3','r2','r3'],f:['s0','s1','q0','q1','q2','q3','r0','r1','r2','r3']};
+  const set=id=>(fed[id]||[]).every(k=>W[k].how==='real');
+  const games=CFPK_GAMES.map(([id])=>{ const g=W[id], [col,row,span,to]=POS[id], b=O.slot[id]; const xw=g.w===g.x; const real=g.how==='real', on=b&&cfpoLive(b.st)&&set(id);
+    const sx=real?g.real.xs:on&&b.as!=null?(norm(b.away)===g.x.t.name?b.as:b.hs):null, sy=real?g.real.ys:on&&b.as!=null?(norm(b.away)===g.x.t.name?b.hs:b.as):null;
+    const foot=real?'Final'+(b?' · '+esc(cfpoSite(b,id).split(' · ')[0]):''):on?'<b class="cfpo-live">Live</b>':[esc(cfpoWhen(b)), b&&b.tv?esc(b.tv.split('/')[0]):'', g.adv?'at '+esc(g.x.t.stadium||(tshort(g.x.t.name)+' home')):esc(cfpoSite(b,id))].filter(Boolean).join(' · ');
+    return '<div class="cfpx-g'+(id==='f'?' fin':'')+(on?' cfpo-on':'')+'" id="'+u+id+'" data-to="'+u+to+'" data-c="'+uiColor(g.w.t)+'"'+(g.w.t.name===fav?' data-fav="1"':'')+' style="grid-column:'+col+';grid-row:'+row+' / span '+span+'">'
+      +cfpoTeam(g.x,g.p,real?xw:on?sx>sy:xw,sx,set(id)||id[0]==='q'&&g.x.seed<=4)+cfpoTeam(g.y,1-g.p,real?!xw:on?sy>sx:!xw,sy,set(id)||id[0]==='q'&&g.y.seed<=4)+(foot?'<div class="cfpx-f">'+foot+'</div>':'')+'</div>'; }).join('');
+  const done=W.f.how==='real', ch=W.f.w, lg=logoOf(ch.t), D=cfpoDists(F), cp=D.f.W.get(ch)||0;
+  const champ='<div class="cfpx-champ" id="'+u+'c" style="grid-column:5;grid-row:2 / span 4;--tc:'+uiColor(ch.t)+'"><div class="tr" aria-hidden="true">\u{1F3C6}</div>'+(lg?'<img src="'+lg.icon+'" alt="">':'')+'<b>'+esc(tshort(ch.t.name))+'</b><span class="k">'+(done?'National champion':'Hub favorite')+'</span><small>'+(done?'No. '+ch.seed+' seed':'No. '+ch.seed+' seed · '+cfpPct(cp)+' to win it all')+'</small></div>';
+  const rd=k=>{ const ids=CFPK_GAMES.map(g=>g[0]).filter(i=>i[0]===k); const ts=ids.map(i=>O.slot[i]&&Date.parse(O.slot[i].iso)).filter(x=>x>0).sort(); if(!ts.length) return ''; const f=x=>bowlWhen(new Date(x).toISOString()).d.replace(/^\w+, /,''); const a=f(ts[0]), z=f(ts[ts.length-1]); return a===z?a:a+' – '+z.replace(a.split(' ')[0]+' ',''); };
+  const hd=(c,h,sub)=>'<div class="cfpx-h" style="grid-column:'+c+'">'+h+'<span>'+sub+'</span></div>';
+  return '<div class="cfpx-hint">Swipe sideways to see the whole bracket ›</div><div class="cfpx-wrap"><div class="cfpx cfpo"><svg class="cfpx-lines" aria-hidden="true"></svg>'
+    +hd(1,'First round',rd('r')+' · higher seed hosts')+hd(2,'Quarterfinals',rd('q'))+hd(3,'Semifinals',rd('s'))+hd(4,'Championship',rd('f')+' · Las Vegas')+hd(5,done?'Champion':'Favorite','')
+    +games+champ+'</div></div><div class="mini" style="margin-top:8px">Solid teams are in that game for sure; faint ones are the hub’s favorite to get there. Percentages are the hub’s chance to win that game; once a game is played, its score shows and the winner moves on.</div>'; }
+
+/* ---------- every Playoff game, in order ---------- */
+function cfpoGamesHTML(O){ const W=cfpkWalk(O.F, {}); const ids=CFPK_GAMES.map(g=>g[0]).filter(id=>O.slot[id]); const fed={q0:['r0'],q1:['r1'],q2:['r2'],q3:['r3'],s0:['q0','q1','r0','r1'],s1:['q2','q3','r2','r3'],f:['s0','s1','q0','q1','q2','q3','r0','r1','r2','r3']};
+  const later=O.semis.filter(b=>!ids.some(id=>O.slot[id]===b)).map(b=>({b, id:'s?'}));
+  const rows=ids.map(id=>({b:O.slot[id], id})).concat(later).sort((a,b)=>a.b.iso<b.b.iso?-1:1);
+  const fav=SETTINGS.fav||'BYU';
+  return '<div class="cfpo-games">'+rows.map(({b,id})=>{ const g=W[id], real=g&&g.how==='real', set=g&&(fed[id]||[]).every(k=>W[k].how==='real'), on=cfpoLive(b.st);
+    const side=(z, sc, won)=>z?'<span class="cfpo-tm'+(won?' w':'')+(z.t.name===fav?' fav':'')+'"><i>'+z.seed+'</i> '+chip(z.t.name,{norank:true})+(sc!=null?'<b>'+sc+'</b>':'')+'</span>':'<span class="cfpo-tm dim">TBD</span>';
+    let teams, lines='';
+    if(g&&set){ const xs=real?g.real.xs:on&&b.as!=null?(norm(b.away)===g.x.t.name?b.as:b.hs):null, ys=real?g.real.ys:on&&b.as!=null?(norm(b.away)===g.x.t.name?b.hs:b.as):null;
+      teams=side(g.x, xs, real&&xs>ys)+'<span class="dim">vs</span>'+side(g.y, ys, real&&ys>xs);
+      if(!real){ const p=g.p, f=p>=0.5?g.x:g.y; lines='<span>Hub: <b>'+esc(tshort(f.t.name))+'</b> '+Math.round(Math.max(p,1-p)*100)+'% · '+cfpoLine(g.x,g.y,g.adv)+'</span>'+(cfpoPosted(b)?'<span>Line: '+cfpoPosted(b)+'</span>':'')+(b.total!=null?'<span>Total '+b.total+'</span>':''); } }
+    else if(g){ const who=(k)=>{ const s=CFPK_GAMES.find(x=>x[0]===id); const src=s[k]; if(typeof src==='number') return side(O.F[src-1]); const w=W[src]; return w.how==='real'?side(w.w):'<span class="cfpo-tm dim">'+(src[0]==='r'?'Winner '+w.x.seed+'/'+w.y.seed:'Winner of the '+(src[0]==='q'?'quarterfinal':'semifinal'))+'</span>'; };
+      teams=who(1)+'<span class="dim">vs</span>'+who(2); }
+    else teams='<span class="cfpo-tm dim">Two quarterfinal winners</span>';
+    const k=id[0]==='s'&&id.length>2?'s':id[0];
+    return '<div class="cfpo-row'+(on?' on':'')+'"><div class="cfpo-when"><b>'+esc(CFPO_ROUND[k]||'Playoff')+'</b><span>'+esc(cfpoWhen(b))+'</span>'+(b.tv?'<span class="bw-tv">'+esc(b.tv.split('/')[0])+'</span>':'')+'</div>'
+      +'<div class="cfpo-mid"><div class="cfpo-site">'+esc(id==='s?'?cfpoSite(b,'x'):cfpoSite(b,id)||(g&&g.adv?'at '+(g.x.t.stadium||tshort(g.x.t.name)+' home'):''))+(on?' · <b class="cfpo-live">Live</b>':real?' · Final':'')+'</div><div class="cfpo-teams">'+teams+'</div>'+(lines?'<div class="bw-line">'+lines+'</div>':'')+'</div></div>'; }).join('')+'</div>'; }
+
+/* ---------- your team's path ---------- */
+function cfpoPathHTML(O, name){ const t=T[name]; if(!t) return ''; const me=O.F.find(x=>x.t.name===name); const nm=esc(t.disp||tshort(name));
+  if(!me){ const r=+POLLS.CFP.ranks[name]||null, lastIn=O.F.filter(x=>x.rk).map(x=>x.rk).sort((a,b)=>b-a); const atl=O.F.filter(x=>x.rk&&x.seed>4).map(x=>x.rk); const cut=atl.length?Math.max(...atl):null;
+    const bowl=BOWLS.find(b=>!/Playoff/i.test(b.name)&&(norm(b.away)===name||norm(b.home)===name));
+    const opp=bowl&&(norm(bowl.away)===name?bowl.home:bowl.away);
+    return '<div class="card cfpo-path"><div class="hd"><h3>'+nm+' and the Playoff</h3><span class="mini">not in the field</span></div><div class="bd"><div class="cfpo-out">'
+      +'<b>'+nm+' is not in the 12-team field.</b> '+(r?'The committee’s final ranking has it No. '+r+(cut&&r>cut?', and the lowest-ranked team in the field is No. '+cut+'.':'.'):'It finished outside the committee’s top 25.')
+      +'</div>'+(bowl?'<div class="cfpo-bowl">Bowl: <b>'+esc(bowlShort(bowl.name))+'</b>'+(opp?' vs '+chip(norm(opp),{norank:true}):'')+' · '+esc(cfpoWhen(bowl))+(bowl.tv?' · '+esc(bowl.tv.split('/')[0]):'')+'</div>':'')+'</div></div>'; }
+  const D=cfpoDists(O.F), W=cfpkWalk(O.F, {});
+  const chain=CFPK_GAMES.filter(([id])=>{ const d=D[id]; return d.A.has(me)||d.B.has(me); });
+  let alive=true; const rows=chain.map(([id])=>{ const d=D[id], mine=d.A.has(me)?d.A:d.B, opp=d.A.has(me)?d.B:d.A, reach=mine.get(me)||0, win=d.W.get(me)||0, b=O.slot[id], g=W[id], real=g.how==='real'&&(g.x===me||g.y===me);
+    const k=id[0]; const head='<div class="cfpo-st"><b>'+esc(CFPO_ROUND[k])+'</b><span>'+esc([cfpoWhen(b), k==='r'&&g.adv?(g.x===me?'at home':'at '+esc(tshort(g.x.t.name))):cfpoSite(b,id).split(' · ')[0]].filter(Boolean).join(' · '))+'</span></div>';
+    if(!alive) return '';
+    if(real){ const ms=g.x===me?g.real.xs:g.real.ys, os=g.x===me?g.real.ys:g.real.xs, o=g.x===me?g.y:g.x, won=ms>os; if(!won) alive=false;
+      return '<div class="cfpo-step '+(won?'won':'lost')+'">'+head+'<div class="cfpo-res">'+(won?'Won':'Lost')+' '+ms+'-'+os+' vs '+chip(o.t.name,{norank:true})+'</div></div>'; }
+    const os=[...opp.entries()].filter(e=>e[1]>=0.005).sort((a,b)=>b[1]-a[1]).slice(0,3);
+    const vs=os.map(([o,p])=>'<span class="cfpo-opp">'+chip(o.t.name,{norank:true})+' <i>'+o.seed+' seed</i> '+(os.length>1||p<0.995?'<em>'+cfpPct(p)+'</em>':'')+'</span>').join('');
+    return '<div class="cfpo-step">'+head+'<div class="cfpo-vs">'+(os.length===1&&os[0][1]>=0.995?'vs ':'likely ')+vs+'</div><div class="cfpo-odds">'+(reach<0.995?'Gets here '+cfpPct(reach)+' · ':'')+'wins this game '+cfpPct(reach?win/reach:0)+'</div></div>'; }).join('');
+  const champ=D.f.W.get(me)||0;
+  return '<div class="card cfpo-path"><div class="hd"><h3>'+nm+'’s path</h3><span class="mini">No. '+me.seed+' seed'+(me.rk?' · No. '+me.rk+' with the committee':'')+(alive?' · '+cfpPct(champ)+' to win it all':'')+'</span></div><div class="bd">'+rows+'</div></div>'; }
+
+/* ---------- your bracket: locked at the first kickoff, then scored ---------- */
+function cfpoLocked(){ const O=cfpOfficial(); return !!(O&&isFinite(O.firstKick)&&Date.now()>=O.firstKick); }
+function cfpoScoreHTML(F, picks){ const W=cfpkWalk(F, {}); let me=0, hub=0, mx=0, right=0, played=0;
+  const hubW={}; CFPK_GAMES.forEach(([id,a,b,adv])=>{ const x=typeof a==='number'?F[a-1]:hubW[a], y=typeof b==='number'?F[b-1]:hubW[b]; hubW[id]=cfpkP(x,y,adv)>=0.5?x:y; });
+  CFPK_GAMES.forEach(([id])=>{ const g=W[id]; if(g.how!=='real') return; const pts=CFPO_PTS[id[0]]; played++; mx+=pts; if(picks[id]===g.w.t.name){ me+=pts; right++; } if(hubW[id]===g.w) hub+=pts; });
+  const n=Object.keys(picks).length;
+  if(!n) return '<div class="note cfpo-score">You did not pick any games before the first kickoff. The bracket below shows the real results.</div>';
+  if(!played) return '<div class="note cfpo-score">Your '+n+' pick'+(n>1?'s are':' is')+' locked in. Scoring: 1 point a first-round game, 2 a quarterfinal, 4 a semifinal, 8 the title game (28 in all).</div>';
+  return '<div class="grid g3 cfpo-score">'+tile('Your points', me+' of '+mx, right+' of '+played+' played game'+(played>1?'s':'')+' right')+tile('The hub’s picks', hub+' of '+mx, 'always taking the hub’s favorite')+tile('Still possible', String(me+CFPK_GAMES.filter(([id])=>W[id].how!=='real'&&picks[id]&&cfpoAlive(F,W,picks[id])).reduce((a,[id])=>a+CFPO_PTS[id[0]],0)), 'if every pick you have left wins')+'</div>'; }
+function cfpoAlive(F, W, name){ return !CFPK_GAMES.some(([id])=>{ const g=W[id]; return g.how==='real'&&(g.x.t.name===name||g.y.t.name===name)&&g.w.t.name!==name; }); }
+{ const _h=cfpkHTML; cfpkHTML=function(){ const O=cfpOfficial(); let html=_h.apply(this, arguments); if(!O||!html) return html;
+    const picks=cfpkLoad(O.sig), lock=cfpoLocked();
+    html=html.replace('<h2>Pick your bracket</h2>', '<h2>Your bracket</h2>');
+    if(lock){ html=html.replace(/<button type="button" class="cfpk-reset">[^<]*<\/button>/,'').replace(/data-cfpk="/g,'disabled data-cfpk="').replace(/<span class="muted">tap a team[^<]*<\/span>/,'<span class="muted">locked at the first kickoff · scored as games finish</span>');
+      html=html.replace('<div class="cfpx-hint">', cfpoScoreHTML(O.F, picks)+'<div class="cfpx-hint">'); }
+    else html=html.replace(/<span class="muted">tap a team[^<]*<\/span>/,'<span class="muted">tap a team to send it on · locks at the first kickoff'+(isFinite(O.firstKick)?', '+esc(cfpoWhen({iso:new Date(O.firstKick).toISOString()})):'')+' · then it is scored against the hub</span>');
+    return html; }; }
+document.addEventListener('click', e=>{ const b=e.target.closest&&e.target.closest('#cfpk [data-cfpk], #cfpk .cfpk-reset'); if(b&&cfpoLocked()){ e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+
+/* team pages: the Playoff tile says the real seed once the field is set */
+{ const _t=cfpRankTile; cfpRankTile=function(t){ const h=_t.apply(this, arguments); return cfpOfficial()?h.replace(/(\d+) seed if the season ended today/,'No. $1 seed in the Playoff').replace('first four out if the season ended today','not in the Playoff field'):h; }; }
+
+/* ---------- the page once the field is set ---------- */
+function cfpoCalHTML(){ const base='djgolding.com/sports/cal/cfp-playoff.ics', web='webcal://'+base;
+  return '<div class="cfpo-cal"><span>Every Playoff game on your calendar, with teams, times and TV filling in as they are set:</span><a href="'+web+'">iPhone / Outlook</a><a href="https://calendar.google.com/calendar/render?cid='+encodeURIComponent(web)+'" target="_blank" rel="noopener">Google</a></div>'; }
+function cfpoRender(O){ setNav('playoff'); const fav=SETTINGS.fav&&T[SETTINGS.fav]&&T[SETTINGS.fav].level==='FBS'?SETTINGS.fav:'BYU';
+  const D=cfpoDists(O.F), W=cfpkWalk(O.F, {}); const odds=O.F.map(x=>({x, c:D.f.W.get(x)||0})).sort((a,b)=>b.c-a.c);
+  const next=CFPK_GAMES.map(([id])=>({id, b:O.slot[id]})).filter(o=>o.b&&o.b.st!=='FINAL').sort((a,b)=>a.b.iso<b.b.iso?-1:1)[0];
+  const live=CFPK_GAMES.filter(([id])=>O.slot[id]&&cfpoLive(O.slot[id].st)).length;
+  const champ=W.f.how==='real'?W.f.w:null;
+  let html='<div class="page-head"><div><div class="eyebrow">College Football Playoff</div><h1>Playoff bracket</h1><div class="sub">The 12-team field is set. First-round games are on the higher seed’s campus; seeds 1-4 wait in the quarterfinals, which are bowl games like the semifinals; the title game is in Las Vegas. Times are '+esc(tzInfo().name)+'.</div></div></div>';
+  html+='<div class="grid g3">'+(champ?tile('National champion', esc(tshort(champ.t.name)), 'No. '+champ.seed+' seed'):tile('Hub favorite', esc(tshort(odds[0].x.t.name)), cfpPct(odds[0].c)+' to win it all · No. '+odds[0].x.seed+' seed'))
+    +(live?tile('On now', live+' Playoff game'+(live>1?'s':''), 'scores update every 30 seconds'):next?tile('Next game', esc(CFPO_ROUND[next.id[0]]), esc(cfpoWhen(next.b))+(next.b.tv?' · '+esc(next.b.tv.split('/')[0]):'')):tile('Next game','—',''))
+    +tile('Longest shot in it', esc(tshort(odds[odds.length-1].x.t.name)), cfpPct(odds[odds.length-1].c)+' to win it all')+'</div>';
+  html+='<div class="sec"><h2>The bracket</h2><span class="muted">'+(live?'live':'official field')+' · tap a team for its page</span></div><section id="cfpo-b">'+cfpoBracketHTML(O)+'</section>';
+  html+='<div class="grid g2" style="margin-top:14px">'+cfpoPathHTML(O, fav)+'<div class="card"><div class="hd"><h3>First four out</h3><span class="mini">next in the committee’s final ranking</span></div><div class="bd">'+(cfpTodayField().out.map(y=>'<div class="cfp-out">'+chip(y.t.name,{norank:true})+' <span class="dim">'+(y.r<99?'No. '+y.r+' · ':'')+recStr(y.t.name)+'</span></div>').join('')||'<div class="mini">—</div>')+'</div></div></div>';
+  html+='<div class="sec"><h2>Every Playoff game</h2><span class="muted">dates, TV and sites from ESPN · hub chance and hub line on each matchup</span></div><section id="cfpo-g">'+cfpoGamesHTML(O)+'</section>'+cfpoCalHTML();
+  html+=cfpkHTML();
+  html+='<div class="note" style="margin-top:14px"><b>How the odds work.</b> Every game uses the hub’s power ratings: the higher seed gets '+HFA+' points at home in the first round, every later game is neutral. The chances add up every possible path through the bracket, and games already played count as played. The hub line is the same rating gap in points; the posted line is the betting line from ESPN when there is one.</div>';
+  view.innerHTML=html; cfpLines(); cfpoPoll(); }
+{ const _r=renderCFP; renderCFP=function(){ const O=cfpOfficial(); if(O&&/^#\/playoff(\/fbs)?\/?$/.test(location.hash||'#/playoff')) return cfpoRender(O); _r.apply(this, arguments);
+    /* before the field is set: the calendar links and your team's path in the "season ended today" field */
+    const v=document.getElementById('view'); if(!v||!/^#\/playoff(\/fbs)?\/?$/.test(location.hash||'#/playoff')) return; const k=document.getElementById('cfpk'); if(k&&!v.querySelector('.cfpo-cal')) k.insertAdjacentHTML('beforebegin', cfpoCalHTML()); }; }
+
+/* ---------- live scores while a Playoff game is on ---------- */
+let CFPO_T=0;
+function cfpoPoll(){ clearTimeout(CFPO_T); const O=cfpOfficial(); if(!O) return; const now=Date.now();
+  const soon=CFPK_GAMES.some(([id])=>{ const b=O.slot[id]; if(!b||b.st==='FINAL') return false; const k=Date.parse(b.iso); return cfpoLive(b.st)||(k&&now>=k-10*60e3&&now<k+6*3600e3); });
+  if(!soon) return;
+  CFPO_T=setTimeout(()=>{ if(!document.getElementById('cfpo-b')||document.hidden){ if(document.getElementById('cfpo-b')) cfpoPoll(); return; }
+    fetch(LIVE_API+'/scoreboard?post=1', {cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.games) return; let ch=false;
+      j.games.forEach(g=>{ const b=BOWLS.find(x=>x.id===String(g.id)); if(!b||!/Playoff/i.test(b.name)) return; const st=String(g.st||'').replace(/^STATUS_/,''); const as=g.away&&g.away.s!==''?+g.away.s:null, hs=g.home&&g.home.s!==''?+g.home.s:null;
+        if(b.st!==st||b.as!==as||b.hs!==hs){ b.st=st; b.as=as; b.hs=hs; ch=true; } });
+      if(ch){ const O2=cfpOfficial(); const sx=window.scrollX, sy=window.scrollY; const bw=document.querySelector('#cfpo-b .cfpx-wrap'), sl=bw?bw.scrollLeft:0;
+        const B=document.getElementById('cfpo-b'), Gs=document.getElementById('cfpo-g'); if(B&&O2) B.innerHTML=cfpoBracketHTML(O2); if(Gs&&O2) Gs.innerHTML=cfpoGamesHTML(O2);
+        const bw2=document.querySelector('#cfpo-b .cfpx-wrap'); if(bw2) bw2.scrollLeft=sl; try{ cfpkDraw(); }catch(e){} window.scrollTo(sx,sy); try{ cfpLines(); }catch(e){} } })
+      .catch(()=>{}).then(()=>cfpoPoll()); }, 30000); }
+
+/* ---------- team pages (2026-12-06, Jamo: "Update the BYU team card and schedule with new playoff information") ----------
+   A team in the field gets a Playoff card at the top of its page (seed, its next Playoff game with time, TV and site, the
+   hub's chance and line, its chance to win it all) and a Postseason part at the end of its schedule: the Playoff games it
+   has, then the rest of its possible path. A team in a bowl instead gets its bowl game there. */
+function cfpoTeamState(O, name){ const me=O.F.find(x=>x.t.name===name); if(!me) return null; const W=cfpkWalk(O.F, {});
+  const fed={r0:[],r1:[],r2:[],r3:[],q0:['r0'],q1:['r1'],q2:['r2'],q3:['r3'],s0:['q0','q1','r0','r1'],s1:['q2','q3','r2','r3'],f:['s0','s1','q0','q1','q2','q3','r0','r1','r2','r3']};
+  let last=null, next=null; for(const [id] of CFPK_GAMES){ const g=W[id]; if(g.x!==me&&g.y!==me) continue; const set=fed[id].every(k=>W[k].how==='real'); if(!set) continue;
+    if(g.how==='real'){ last={id,g}; if(g.w!==me) return {me, W, out:last}; } else if(!next) next={id,g}; }
+  return {me, W, last, next, champ:W.f.how==='real'&&W.f.w===me}; }
+function cfpoTeamCardHTML(name){ const O=cfpOfficial(); if(!O) return ''; const S=cfpoTeamState(O, name); if(!S) return ''; const t=T[name], nm=esc(tshort(name));
+  const D=cfpoDists(O.F), champ=D.f.W.get(S.me)||0; let body='';
+  if(S.champ) body='<div class="cfpo-big">National champion</div><div class="mini">Won the title game '+(S.last?S.last.g.real.xs+'-'+S.last.g.real.ys:'')+'.</div>';
+  else if(S.out){ const g=S.out.g, o=g.x===S.me?g.y:g.x, ms=g.x===S.me?g.real.xs:g.real.ys, os=g.x===S.me?g.real.ys:g.real.xs;
+    body='<div class="cfpo-big">Season over</div><div>Lost '+ms+'-'+os+' to <i class="cfpo-sd">'+o.seed+'</i> '+chip(o.t.name,{norank:true})+' in the '+esc(CFPO_ROUND[S.out.id[0]].toLowerCase())+'.</div>'; }
+  else if(S.next){ const g=S.next.g, o=g.x===S.me?g.y:g.x, b=O.slot[S.next.id], p=g.x===S.me?g.p:1-g.p, on=b&&cfpoLive(b.st);
+    const home=S.next.id[0]==='r'?(g.x===S.me?'at home, '+esc(S.me.t.stadium||nm+' home'):'at '+esc(o.t.stadium||tshort(o.t.name)+' home')):esc(cfpoSite(b,S.next.id));
+    body='<div class="cfpo-next"><span class="cfpo-rd">'+esc(CFPO_ROUND[S.next.id[0]])+(on?' · <b class="cfpo-live">Live</b>':'')+'</span><span class="cfpo-vsl">vs <i class="cfpo-sd">'+o.seed+'</i> '+chip(o.t.name,{norank:true})+'</span>'
+      +'<span class="cfpo-meta">'+[esc(cfpoWhen(b)), b&&b.tv?esc(b.tv.split('/')[0]):'', home].filter(Boolean).join(' · ')+'</span></div>'
+      +'<div class="bw-line"><span>Hub: '+nm+' <b>'+Math.round(p*100)+'%</b> · '+cfpoLine(g.x,g.y,g.adv)+'</span>'+(cfpoPosted(b)?'<span>Line: '+cfpoPosted(b)+'</span>':'')+(b&&b.total!=null?'<span>Total '+b.total+'</span>':'')+'</div>'; }
+  return '<div class="card cfpo-card" style="--tc:'+uiColor(t)+'"><div class="bd"><div class="eyebrow">College Football Playoff · No. '+S.me.seed+' seed'+(S.me.rk?' · No. '+S.me.rk+' in the final ranking':'')+'</div>'+body
+    +(!S.out&&!S.champ?'<div class="cfpo-win">'+cfpPct(champ)+' to win it all, by the hub’s ratings</div>':'')+'<a class="rc-go" href="#/playoff/fbs">The bracket and '+nm+'’s whole path ›</a></div></div>'; }
+function cfpoTeamPostHTML(name){ const O=cfpOfficial(); const mine=BOWLS.filter(b=>norm(b.away)===name||norm(b.home)===name).sort((a,b)=>a.iso<b.iso?-1:1);
+  const S=O&&cfpoTeamState(O, name); if(!mine.length&&!S) return '';
+  let html='<div class="sec" id="s-post"><h2>Postseason</h2><span class="muted">'+(S?'College Football Playoff · No. '+S.me.seed+' seed':'bowl season')+'</span></div>';
+  if(mine.length) html+='<div class="bw-list">'+mine.map(bowlRowHTML).join('')+'</div>';
+  if(S&&!S.out&&!S.champ) html+='<div style="margin-top:12px">'+cfpoPathHTML(O, name)+'</div>';
+  return html; }
+{ const _rt=renderTeam; renderTeam=function(name){ _rt.apply(this, arguments); const tn=norm((name||'').split('#')[0]); if(!T[tn]||!view) return;
+    const card=cfpoTeamCardHTML(tn); if(card){ const ov=document.getElementById('s-over'); const g2=ov&&ov.nextElementSibling&&ov.nextElementSibling.classList.contains('grid')?ov.nextElementSibling:ov; if(g2) g2.insertAdjacentHTML('afterend', card); }
+    const post=cfpoTeamPostHTML(tn); if(post&&!document.getElementById('s-post')){ const an=document.getElementById('s-analytics'); if(an) an.insertAdjacentHTML('beforebegin', post); } }; }
 
 /* ---------- BYU field position #/field (2026-12-03, Jamo picked "Field-position map for BYU's season") ----------
    Every BYU drive and every opponent drive this season from ESPN's drive logs (byu_drives.json, written by

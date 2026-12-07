@@ -1,0 +1,166 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Jamo Sports Hub//Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:College Football Playoff · Jamo Sports Hub
+X-WR-TIMEZONE:America/Denver
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:cfp-401874295@djgolding.com
+DTSTAMP:20261207T031215Z
+DTSTART:20261219T010000Z
+DTEND:20261219T044500Z
+SUMMARY:🏈 CFP First round: (9) Indiana at (8) BYU
+DESCRIPTION:TV: ESPN\nLine: Indiana -1.5 · O/U 43.5\nBracket: https://djgo
+ lding.com/cfb/#/playoff/fbs
+URL:https://djgolding.com/cfb/#/playoff/fbs
+LOCATION:LaVell Edwards Stadium\, Provo
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cfp-401874296@djgolding.com
+DTSTAMP:20261207T031215Z
+DTSTART:20261219T170000Z
+DTEND:20261219T204500Z
+SUMMARY:🏈 CFP First round: (11) Iowa at (6) Tennessee
+DESCRIPTION:TV: ABC/ESPN\nLine: Tennessee -5.5 · O/U 37.5\nBracket: https:
+ //djgolding.com/cfb/#/playoff/fbs
+URL:https://djgolding.com/cfb/#/playoff/fbs
+LOCATION:Neyland Stadium\, Knoxville
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cfp-401874297@djgolding.com
+DTSTAMP:20261207T031215Z
+DTSTART:20261219T203000Z
+DTEND:20261220T001500Z
+SUMMARY:🏈 CFP First round: (12) Boise State at (5) Texas
+DESCRIPTION:TV: TNT/TBS/truTV\nLine: Texas -20.5 · O/U 51.5\nBracket: http
+ s://djgolding.com/cfb/#/playoff/fbs
+URL:https://djgolding.com/cfb/#/playoff/fbs
+LOCATION:DKR-Texas Memorial Stadium\, Austin
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cfp-401874298@djgolding.com
+DTSTAMP:20261207T031215Z
+DTSTART:20261220T003000Z
+DTEND:20261220T041500Z
+SUMMARY:🏈 CFP First round: (10) Texas Tech at (7) Miami
+DESCRIPTION:TV: TNT/TBS/truTV\nLine: Miami -6.5 · O/U 63.5\nBracket: https
+ ://djgolding.com/cfb/#/playoff/fbs
+URL:https://djgolding.com/cfb/#/playoff/fbs
+LOCATION:Hard Rock Stadium\, Miami Gardens
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cfp-401874299@djgolding.com
+DTSTAMP:20261207T031215Z
+DTSTART:20261231T003000Z
+DTEND:20261231T041500Z
+SUMMARY:🏈 CFP Quarterfinal (Fiesta Bowl): TBD vs (2) Utah
+DESCRIPTION:TV: TNT/TBS/truTV\nBracket: https://djgolding.com/cfb/#/playoff
+ /fbs
+URL:https://djgolding.com/cfb/#/playoff/fbs
+LOCATION:State Farm Stadium\, Glendale
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cfp-401874320@djgolding.com
+DTSTAMP:20261207T031215Z
+DTSTART:20270101T170000Z
+DTEND:20270101T204500Z
+SUMMARY:🏈 CFP Quarterfinal (Cotton Bowl Classic): TBD vs (3) Notre Dame
+DESCRIPTION:TV: TNT/TBS/truTV\nBracket: https://djgolding.com/cfb/#/playoff
+ /fbs
+URL:https://djgolding.com/cfb/#/playoff/fbs
+LOCATION:AT&T Stadium\, Arlington
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cfp-401874342@djgolding.com
+DTSTAMP:20261207T031215Z
+DTSTART:20270101T210000Z
+DTEND:20270102T004500Z
+SUMMARY:🏈 CFP Quarterfinal (Peach Bowl): TBD vs (1) Georgia
+DESCRIPTION:TV: ABC/ESPN\nBracket: https://djgolding.com/cfb/#/playoff/fbs
+URL:https://djgolding.com/cfb/#/playoff/fbs
+LOCATION:Mercedes-Benz Stadium\, Atlanta
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cfp-401874321@djgolding.com
+DTSTAMP:20261207T031215Z
+DTSTART:20270102T010000Z
+DTEND:20270102T044500Z
+SUMMARY:🏈 CFP Quarterfinal (Rose Bowl): TBD vs (4) Wake Forest
+DESCRIPTION:TV: ESPN\nBracket: https://djgolding.com/cfb/#/playoff/fbs
+URL:https://djgolding.com/cfb/#/playoff/fbs
+LOCATION:Rose Bowl\, Pasadena
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cfp-401874300@djgolding.com
+DTSTAMP:20261207T031215Z
+DTSTART:20270115T003000Z
+DTEND:20270115T041500Z
+SUMMARY:🏈 CFP Semifinal (Orange Bowl): TBD vs TBD
+DESCRIPTION:TV: TNT/TBS/truTV\nBracket: https://djgolding.com/cfb/#/playoff
+ /fbs
+URL:https://djgolding.com/cfb/#/playoff/fbs
+LOCATION:Hard Rock Stadium\, Miami Gardens
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cfp-401874301@djgolding.com
+DTSTAMP:20261207T031215Z
+DTSTART:20270116T003000Z
+DTEND:20270116T041500Z
+SUMMARY:🏈 CFP Semifinal (Sugar Bowl): TBD vs TBD
+DESCRIPTION:TV: ABC/ESPN\nBracket: https://djgolding.com/cfb/#/playoff/fbs
+URL:https://djgolding.com/cfb/#/playoff/fbs
+LOCATION:Caesars Superdome\, New Orleans
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cfp-401874322@djgolding.com
+DTSTAMP:20261207T031215Z
+DTSTART:20270126T003000Z
+DTEND:20270126T041500Z
+SUMMARY:🏈 CFP National championship: TBD vs TBD
+DESCRIPTION:TV: ABC\nBracket: https://djgolding.com/cfb/#/playoff/fbs
+URL:https://djgolding.com/cfb/#/playoff/fbs
+LOCATION:Allegiant Stadium\, Las Vegas
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

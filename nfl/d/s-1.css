@@ -1679,3 +1679,11 @@ body:has(.tvframe) header.top.top{top:0}
 .dd-lt{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;background:var(--surface-2)}
 .dd-lt b{font-size:20px;font-variant-numeric:tabular-nums}
 .dd-svg{width:100%;height:auto;display:block}
+/* 12-06 game in numbers (p2deep.js) */
+.gn-row{display:grid;grid-template-columns:minmax(64px,1fr) auto minmax(64px,1fr);align-items:center;column-gap:10px;padding:6px 0 4px}
+.gn-row>b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.gn-row>b:last-of-type{text-align:right}
+.gn-row>b.w{font-weight:800;color:var(--ink)}
+.gn-row>span{font-size:13px;color:var(--ink-3);text-align:center}
+.gn-bar{grid-column:1/-1;display:flex;gap:2px;height:4px;margin-top:5px;border-radius:4px;overflow:hidden}
+.gn-bar i{display:block;height:100%;opacity:.85}

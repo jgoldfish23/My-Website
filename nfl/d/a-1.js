@@ -1899,7 +1899,7 @@ const DEEP_KEYS={oAll:0,oPass:0,oRun:0,oEx:0,oSkRate:1,t3:0,rz:0,f4:0,toG:1,dAll
 function deepAll(){ if(DEEP_ALL) return DEEP_ALL; const all={}; TEAMS.forEach(t=>{ all[t.ab]=deepOne(t.ab); });
   Object.entries(DEEP_KEYS).forEach(([k,low])=>{ const list=Object.values(all).filter(o=>o[k]!=null).sort((a,b)=>low?a[k]-b[k]:b[k]-a[k]); list.forEach((o,i)=>{ (o.rk=o.rk||{})[k]=i+1; }); all.n=all.n||{}; all.n[k]=list.length; });
   return (DEEP_ALL=all); }
-const ddEpa=x=>x==null?'—':(x>=0?'+':'−')+Math.abs(x).toFixed(2);
+const ddEpa=x=>x==null?'—':Math.abs(x)<0.005?'0.00':(x>0?'+':'−')+Math.abs(x).toFixed(2);
 const ddPct=x=>x==null?'—':Math.round(x*100)+'%';
 const ddRk=(r,n)=>r?'<span class="dd-rk '+(r<=8?'hi':r>n-8?'lo':'')+'">'+ordinal(r)+'</span>':'<span class="dd-rk">—</span>';
 function ddRow(o, k, label, val, note){ const all=deepAll(); const n=all.n[k]||32; const r=o.rk&&o.rk[k]; const w=r?Math.round((n-r+1)/n*100):0;
@@ -1954,6 +1954,38 @@ function nflDeepHTML(ab){ const all=deepAll(), o=all[ab]; if(!o||(!o.g&&!o.box.g
     +ddRow(o,'takeG','Takeaways',num1(o.takeG),'per game')+ddRow(o,'penG','Penalties',num1(o.penG),num1(o.penY)+' yards a game')+'</div></div>';
   return '<div id="s-deep" class="sec"><h2>Deep dive</h2><span class="muted">ranked against all 32 teams'+(o.wk?' · value per play through week '+o.wk:'')+'</span></div>'+deepShort(o)
     +'<div class="grid g2">'+off+def+'</div><div class="grid g2" style="margin-top:14px">'+deepLuckHTML(ab,o)+deepTrendHTML(ab,o)+'</div>'; }
+/* ---------- Game in numbers (2026-12-06, NFL depth #4): finished games get a side-by-side efficiency card under
+   "How it went", with a plain line on why the winner won. Box score (box.txt) + that game's nflverse line (teamweek.txt). */
+function gniSide(g, ab){ const b=boxFor(g); const s=b&&boxSide(b,ab); const ts=s&&b.team[s]||{}; const w=(TWK[ab]||[]).find(x=>x.wk===g.week&&x.opp===(ab===g.home?g.away:g.home));
+  const t3=bfrac(ts.thirdDownEff), rz=bfrac(ts.redZoneAttempts), pen=bfrac(ts.totalPenaltiesYards), top=String(ts.possessionTime||'').split(':');
+  return {epa:w&&(w.db+w.car)?(w.pe+w.re)/(w.db+w.car):null, pass:w&&w.db?w.pe/w.db:null, run:w&&w.car?w.re/w.car:null, ypp:ts.yardsPerPlay!=null?bnum(ts.yardsPerPlay):null,
+    t3:t3[1]?t3:null, rz:rz[1]?rz:null, big:w?w.p20+w.r20:null, sk:w?w.sk:null, to:ts.turnovers!=null?bnum(ts.turnovers):null, pen:pen[1]||pen[0]?pen:null, top:top.length===2?(+top[0])*60+(+top[1]):null}; }
+function gameNumbersHTML(g){ if(!g||!g.played||!boxFor(g)) return ''; const A=gniSide(g,g.away), H=gniSide(g,g.home); const a=team(g.away), h=team(g.home);
+  const fr=x=>x?x[0]+'/'+x[1]:'—', frp=x=>x&&x[1]?x[0]/x[1]:null, mmss=s=>s==null?'—':Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  /* [label, away text, home text, away value, home value, smaller is better] */
+  const R=[['Value per play',ddEpa(A.epa),ddEpa(H.epa),A.epa,H.epa], ['Per dropback',ddEpa(A.pass),ddEpa(H.pass),A.pass,H.pass], ['Per run',ddEpa(A.run),ddEpa(H.run),A.run,H.run],
+    ['Yards per play',num1(A.ypp),num1(H.ypp),A.ypp,H.ypp], ['Third down',fr(A.t3),fr(H.t3),frp(A.t3),frp(H.t3)], ['Red zone TDs',fr(A.rz),fr(H.rz),frp(A.rz),frp(H.rz)],
+    ['Big plays (20+)',A.big==null?'—':String(A.big),H.big==null?'—':String(H.big),A.big,H.big], ['Sacks taken',A.sk==null?'—':String(A.sk),H.sk==null?'—':String(H.sk),A.sk,H.sk,1],
+    ['Turnovers',A.to==null?'—':String(A.to),H.to==null?'—':String(H.to),A.to,H.to,1], ['Penalties',A.pen?A.pen[0]+' for '+A.pen[1]:'—',H.pen?H.pen[0]+' for '+H.pen[1]:'—',A.pen&&A.pen[1],H.pen&&H.pen[1],1],
+    ['Time of possession',mmss(A.top),mmss(H.top),A.top,H.top]].filter(r=>r[3]!=null||r[4]!=null);
+  if(R.length<4) return '';
+  const ac=uiColor(a), hc=uiColor(h);
+  const rows=R.map(r=>{ const va=r[3], vh=r[4]; let wa=50; if(va!=null&&vh!=null){ const den=Math.abs(va)+Math.abs(vh); wa=den?Math.round(50+(va-vh)/den*50):50; if(r[5]) wa=100-wa; } const better=va==null||vh==null||va===vh?0:((va>vh)!==!!r[5]?-1:1);
+    return '<div class="gn-row"><b class="'+(better<0?'w':'')+'">'+esc(r[1])+'</b><span>'+esc(r[0])+'</span><b class="'+(better>0?'w':'')+'">'+esc(r[2])+'</b><div class="gn-bar"><i style="width:'+wa+'%;background:'+ac+'"></i><i style="width:'+(100-wa)+'%;background:'+hc+'"></i></div></div>'; }).join('');
+  /* why the winner won: the two clearest edges they had, or "despite" when they lost the play-for-play battle */
+  let why=''; if(g.as!==g.hs){ const wH=g.hs>g.as, W=wH?H:A, L=wH?A:H, wn=esc((wH?h:a).disp); const e=[];
+    if(W.to!=null&&L.to!=null&&L.to-W.to>=2) e.push([3,'won the turnover battle '+L.to+'-'+W.to]);
+    if(W.epa!=null&&L.epa!=null&&W.epa-L.epa>=0.12) e.push([2+(W.epa-L.epa),'were better play for play ('+ddEpa(W.epa)+' to '+ddEpa(L.epa)+' per play)']);
+    if(W.big!=null&&L.big!=null&&W.big-L.big>=3) e.push([1.5,'hit '+W.big+' big plays to '+L.big]);
+    if(W.t3&&L.t3&&frp(W.t3)-frp(L.t3)>=0.2) e.push([1.4,'won third down ('+fr(W.t3)+' to '+fr(L.t3)+')']);
+    if(W.rz&&L.rz&&frp(W.rz)-frp(L.rz)>=0.34&&W.rz[1]>=2) e.push([1.3,'finished in the red zone ('+fr(W.rz)+' to '+fr(L.rz)+')']);
+    if(W.sk!=null&&L.sk!=null&&L.sk-W.sk>=3) e.push([1.2,'got home '+L.sk+' times to '+W.sk]);
+    e.sort((x,y)=>y[0]-x[0]); const despite=W.epa!=null&&L.epa!=null&&L.epa-W.epa>=0.08;
+    why=e.length?wn+' '+e.slice(0,2).map(x=>x[1]).join(' and ')+(despite?', even though they were out-played per snap ('+ddEpa(W.epa)+' to '+ddEpa(L.epa)+')':'')+'.'
+      :despite?wn+' won despite losing the play-for-play battle ('+ddEpa(W.epa)+' to '+ddEpa(L.epa)+' per play). A close one that could have gone either way.':'No single edge decided it. '+wn+' just made one more play.'; }
+  return '<div class="card gn" style="margin-top:14px"><div class="hd"><h3>The game in numbers</h3><span class="mini">'+esc(a.disp)+' left · '+esc(h.disp)+' right · better side in bold</span></div><div class="bd">'
+    +(why?'<p class="dd-say" style="margin-top:0">'+why+'</p>':'')+rows+'<div class="mini" style="margin-top:8px">Value per play is expected points added (nflverse); the rest is from the box score.</div></div></div>'; }
+{ const _gnGame=renderGame; renderGame=function(id){ _gnGame(id); const g=GI[id]; if(!g||!g.played) return; const pv=view.querySelector('.card.pv'); const html=gameNumbersHTML(g); if(pv&&html&&!view.querySelector('.card.gn')) pv.insertAdjacentHTML('afterend', html); }; }
 
 /* ---------- logos & team themes ---------- */
 const LOGO_BASE = (/(^|\.)djgolding\.com$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) ? '/nfl/img/logos' : 'https://djgolding.com/nfl/img/logos';

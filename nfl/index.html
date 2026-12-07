@@ -18,7 +18,7 @@
 </head>
 <body>
 <script>/* jsh-speed loader (sports-hub/speed/split.pl) */(function(){
-var URLS=["d/d-injuries.txt?v=ba4e2edb23","d/d-rosters.txt?v=30b8a8baee","d/d-teamstats.txt?v=6812fc9f95","d/d-box.0.txt?v=4d774dbb41","d/d-box.1.txt?v=d343bd62c5","d/d-box.2.txt?v=9b0980efb1","d/d-box.3.txt?v=6c8d939f79","d/a-0.js?v=6d0936c663","d/a-1.js?v=727b76e3a0"], P={};
+var URLS=["d/d-injuries.txt?v=ba4e2edb23","d/d-rosters.txt?v=30b8a8baee","d/d-teamstats.txt?v=6812fc9f95","d/d-box.0.txt?v=4d774dbb41","d/d-box.1.txt?v=d343bd62c5","d/d-box.2.txt?v=9b0980efb1","d/d-box.3.txt?v=6c8d939f79","d/a-0.js?v=6d0936c663","d/a-1.js?v=63beba6501"], P={};
 function one(u,tries){ return fetch(u).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); }).catch(function(err){ if(tries>0) return one(u,tries-1); throw err; }); }
 /* a block may come in pieces (space-separated, in order): fetched together, joined back exactly */
 /* every file starts downloading right away (2026-12-03: the loader sits at the top of the page), each fetched once */
@@ -517,7 +517,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Inter+Tight:wght@500..800&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="d/s-0.css?v=5f217d8802">
 
-<link rel="stylesheet" href="d/s-1.css?v=e44430190e">
+<link rel="stylesheet" href="d/s-1.css?v=86651db480">
 
 <header class="top">
   <div class="top-in">
@@ -3805,6 +3805,10 @@ var JSHDrives = window.JSHDrives || (window.JSHDrives = (function(){
     + '.drv-tag.to{background:color-mix(in srgb,#f87171 22%,transparent);color:#fca5a5}.drv-tag.cur{background:color-mix(in srgb,#34d399 22%,transparent);color:#6ee7b7}'
     + '.drv-d{grid-column:1/-1;font-size:12.5px;color:var(--ink-2,#aab4c5);padding:0 0 4px 70px}'
     + 'html.jsh-lt .drv-tag.td,[data-theme=light] .drv-tag.td{color:#8a5a00}[data-theme=light] .drv-tag.fg{color:#1d4ed8}[data-theme=light] .drv-tag.to{color:#b91c1c}[data-theme=light] .drv-tag.cur{color:#047857}'
+    + '.kp-r{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 10px;padding:9px 0;border-top:1px solid var(--line-2,rgba(255,255,255,.08))}.kp-r:first-of-type{border-top:0}'
+    + '.kp-w{font-size:12px;color:var(--ink-3,#8b95a7);font-variant-numeric:tabular-nums;line-height:1.3}.kp-w b{display:block;font-size:13px;color:var(--ink-2,#c3cad6)}'
+    + '.kp-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px}.kp-h .drv-tag{margin:0}.kp-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}.kp-dd{color:var(--ink-3,#8b95a7);font-size:12px}.kp-tx{grid-column:2;font-size:13.5px;line-height:1.4;color:var(--ink-2,#c3cad6)}'
+    + '.drv-tag.bp{background:color-mix(in srgb,#34d399 20%,transparent);color:#6ee7b7}.drv-tag.st{background:color-mix(in srgb,#e0a100 20%,transparent);color:#f5c84b}[data-theme=light] .drv-tag.bp{color:#047857}[data-theme=light] .drv-tag.st{color:#8a5a00}'
     + '@media (max-width:420px){.drv-r{grid-template-columns:52px minmax(0,1fr) 50px;gap:6px}.drv-d{padding-left:58px}.drv-sum{grid-template-columns:1fr}}';
   function css(){ if (D.getElementById('drv-css')) return; var s = D.createElement('style'); s.id = 'drv-css'; s.textContent = CSS; (D.head || D.documentElement).appendChild(s); }
   function kind(d){ var r = String(d.res || '').toLowerCase();
@@ -3838,7 +3842,18 @@ var JSHDrives = window.JSHDrives || (window.JSHDrives = (function(){
     var q = null; ds.forEach(function(d, i){ if (d.per !== q) { q = d.per; html += '<div class="drv-q">' + esc(per(o.lg, d.per)) + '</div>'; } html += rowHTML(d, o, i);
       if (open[i]) html += '<div class="drv-d" data-for="' + i + '">' + esc((d.clk ? d.clk + ' · ' : '') + (d.desc || '') + (d.res ? ' · ' + d.res : '')) + '</div>'; });
     html += '<div class="mini" style="margin-top:8px">From the league’s play-by-play feed via ESPN. A touchdown bar runs to the goal line; other bars end where the drive’s last play started.</div></div>';
-    card.innerHTML = html; card.hidden = false; card._ds = ds; }
+    card.innerHTML = html; card.hidden = false; card._ds = ds; drawKP(card, o, j); }
+  /* key plays (2026-12-06, NFL depth #4): the whole game's turnovers, big plays, fourth-down tries and missed kicks,
+     from /api/nfl/game `kp`; its own card right after the drive chart */
+  function drawKP(card, o, j){ var kp = j.kp || []; var k = card._kp;
+    if (!kp.length) { if (k) k.hidden = true; return; }
+    if (!k || !k.isConnected) { k = D.createElement('div'); k.className = 'card drv kp'; card.insertAdjacentElement('afterend', k); card._kp = k; }
+    var tidy = function(t){ return String(t || '').replace(/^(\s*\([^)]*\)\s*)+/, '').replace(/\s*The Replay Official[\s\S]*$/, '').replace(/\s*[A-Z][\w.'-]* extra point is[\s\S]*$/, '').replace(/,\s*Center-[\s\S]*$/, '.').trim() + (/REVERSED/.test(t) ? ' Overturned on review.' : ''); };
+    var cls = function(t){ return /^Turnover/.test(t) ? 'to' : /made it|Big play/.test(t) ? 'bp' : 'st'; };
+    var html = '<div class="hd"><h3>Key plays</h3><span class="mini">turnovers, 25+ yard plays, fourth-down tries and missed kicks</span></div><div class="bd">';
+    kp.forEach(function(p){ var nm = p.ha === 'h' ? o.hn : o.an, col = p.ha === 'h' ? o.hc : o.ac;
+      html += '<div class="kp-r"><div class="kp-w"><b>' + esc(p.per > 4 ? 'OT' : 'Q' + p.per) + '</b>' + esc(p.clk || '') + '</div><div class="kp-h"><b><i class="kp-dot" style="background:' + esc(col) + '"></i>' + esc(nm) + '</b><span class="drv-tag ' + cls(p.tag) + '">' + esc(p.tag) + '</span>' + (p.dd ? '<span class="kp-dd">' + esc(p.dd) + '</span>' : '') + '</div><div class="kp-tx">' + esc(tidy(p.tx)) + '</div></div>'; });
+    k.innerHTML = html + '</div>'; k.hidden = false; }
   function load(card){ var o = card._o; fetch(BASE + '/api/' + o.lg + '/game?event=' + encodeURIComponent(o.id), {cache: 'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if (!j || !card.isConnected) return; draw(card, o, j);
       var live = /IN_PROGRESS|HALFTIME|END_PERIOD/.test(String(j.st || '')); if (live && !card._t) card._t = setInterval(function(){ if (!card.isConnected) { clearInterval(card._t); return; } if (!D.hidden) load(card); }, 45000); if (!live && card._t) { clearInterval(card._t); card._t = 0; } }).catch(function(){}); }
   function scan(root){ (root || D).querySelectorAll('.wo[data-lg="cfb"]:not([data-drv-on]),.wo[data-lg="nfl"]:not([data-drv-on])').forEach(function(wo){ wo.setAttribute('data-drv-on', '1'); css();
@@ -3919,7 +3934,7 @@ var JSHTrend = window.JSHTrend || (window.JSHTrend = (function(){
 })());
 /* trend:end */
 </script>
-<script type="text/x-jsh-app" data-src="d/a-1.js?v=727b76e3a0"></script>
+<script type="text/x-jsh-app" data-src="d/a-1.js?v=63beba6501"></script>
 <script type="text/x-jsh-app">
 /* Jamo Sports Hub grouped navigation (2026-10-07): the long row of tabs on the college, NFL and NBA pages becomes four or
    five sections (Scores, Standings, Players, Teams, More), with the section's pages as small tabs underneath. Nothing is

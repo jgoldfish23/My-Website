@@ -221,6 +221,11 @@ export async function onRequestGet({ request }) {
       return json(request, { t: Date.now(), week: "post", groups: "80", games: (j.events || []).map(slimEvent) }, 200, true);
     }
     if (p === "/api/cfb/scoreboard") {
+      // 2026-12-06: ?post=1 is the postseason (bowls and the Playoff), so the Playoff bracket can show live scores
+      if (url.searchParams.get("post") === "1") {
+        const j = await upstream(ESPN + "/scoreboard?dates=2026&seasontype=3&week=1&groups=80&limit=200");
+        return json(request, { t: Date.now(), post: 1, games: (j.events || []).map(slimEvent) }, 200, true);
+      }
       const week = parseInt(url.searchParams.get("week"), 10);
       const groups = url.searchParams.get("groups") === "81" ? "81" : "80";
       if (!(week >= 1 && week <= 16)) return json(request, { error: "week must be 1-16" }, 400);

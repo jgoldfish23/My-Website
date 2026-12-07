@@ -494,7 +494,7 @@ function renderTeam(ab){ setNav('teams'); ab=norm(ab||''); const t=T[ab]; if(!t)
   html+='<div id="s-over" class="grid g6" style="margin-top:8px">'+tile('Record',recStr(ab), divRecStr(ab)+' in the division · '+confRecStr(ab)+' in the '+t.conf)+tile('Against the spread',(s.ats.w+s.ats.l+s.ats.p)?s.ats.w+'-'+s.ats.l+(s.ats.p?'-'+s.ats.p:''):'—', (s.ats.w+s.ats.l)?'covering '+pct(s.ats.w/(s.ats.w+s.ats.l)):'no closing lines yet')+tile('Over / under',(s.ou.o+s.ou.u+s.ou.p)?s.ou.o+'-'+s.ou.u+(s.ou.p?'-'+s.ou.p:''):'—', (s.ou.o+s.ou.u)?'overs to unders':'no totals graded yet')+tile('Points',s.gp?num1(s.pf/s.gp)+' / '+num1(s.pa/s.gp):'—','scored / allowed per game')+tile('Power rating',num1(t.rating), '#'+t.prank+' of 32')+tile('Projected finish',num1(s.projW)+'-'+num1(s.projL),'most likely '+(s.dist?s.dist.slice().sort((a,b)=>b.p-a.p)[0].wins:'—')+' wins')+'</div>';
   html+='<div class="grid g6" style="margin-top:10px">'+tile('Playoff odds',pct1(o.po), pct1(o.div)+' to win the division', o.po>=0.5?'gold':'')+tile('Super Bowl',pct1(o.conf), pct1(o.sb)+' to win it')+tile('Schedule strength',s.sosAll!=null?num1(s.sosAll):'—',(SOS_RANK[ab]?'#'+SOS_RANK[ab]+' hardest · ':'')+'avg opp rating')+tile('Remaining',s.upcoming.length+' games',s.sosRemain!=null?'avg opp '+num1(s.sosRemain)+' · #'+SOS_REMAIN_RANK[ab]+' hardest':'')+tile('Home / road',s.hw+'-'+s.hl+' / '+s.aw+'-'+s.al,'home record / road record')+tile('Streak',s.streak,s.last?('last: '+(s.last.home===ab?'vs ':'at ')+tshort(s.last.home===ab?s.last.away:s.last.home)):'')+'</div>';
   const nxt=s.upcoming[0]; if(nxt){ html+='<div class="sec"><h2>Next up</h2><span class="muted">'+esc(weekLabel(nxt.g.week))+'</span></div><div class="gmlist">'+gameRow(nxt.g)+'</div>'; } else if(s.po.length){ html+='<div class="sec"><h2>Playoffs</h2></div><div class="gmlist">'+s.po.map(gameRow).join('')+'</div>'; }
-  html+=whatIfHTML(ab); html+='<div id="s-sched" class="sec"><h2>2026 schedule</h2><span class="muted">Click a game for the full breakdown.</span></div>'+teamSchedule(ab,false);
+  html+=scoutHTML(ab)+whatIfHTML(ab); html+='<div id="s-sched" class="sec"><h2>2026 schedule</h2><span class="muted">Click a game for the full breakdown.</span></div>'+teamSchedule(ab,false);
   html+='<div id="s-analytics" class="sec"><h2>Analytics</h2><span class="muted">Projections use this page\'s power ratings, not the sportsbook.</span></div>';
   html+='<div class="grid g2"><div class="card"><div class="hd"><h3>Where the season lands</h3><span class="mini">chance of each final win total</span></div><div class="bd">'+winDistChart(s)+'<div class="mini" style="margin-top:6px">Expected wins: <b>'+num1(s.projW)+'</b>. Most likely finish is highlighted in gold.</div></div></div><div class="card"><div class="hd"><h3>Scoring margin by game</h3><span class="mini">green = win, red = loss</span></div><div class="bd">'+marginChart(ab)+'</div></div></div>';
   html+='<div class="grid g2" style="margin-top:14px"><div class="card"><div class="hd"><h3>Rating vs. the '+esc(t.conf)+'</h3><span class="mini">blue dots are the '+esc(divKey(t))+'</span></div><div class="bd">'+divStrip(t)+'</div></div><div class="card"><div class="hd"><h3>Schedule difficulty</h3><span class="mini">bar height = opponent rating · hover for detail</span></div><div class="bd">'+remainStrip(ab)+'<div class="legend" style="margin-top:8px"><span><i style="background:var(--good)"></i>Win</span><span><i style="background:var(--bad)"></i>Loss</span><span><i style="background:var(--s1);opacity:.55"></i>Upcoming</span></div></div></div></div>';
@@ -1829,13 +1829,14 @@ function whatIfHTML(ab){ if(typeof REG_DONE!=='undefined'&&REG_DONE) return ''; 
   const vs=(home?'vs ':'at ')+esc(tshort(opp));
   /* also root for: same week, a team in this conference on either side, a swing of 2+ points */
   const conf=t.conf, wk=ng.week;
-  const root=G.filter(g=>!g.played&&!g.po&&g.week===wk&&g.id!==ng.id&&(T[g.home].conf===conf||T[g.away].conf===conf)).map(g=>{ const x=whatIf(ab,g.id); if(!x||!x.home||!x.away) return null; const d=x.home.po-x.away.po; return {g, d, pick:d>=0?g.home:g.away, over:d>=0?g.away:g.home, hi:Math.max(x.home.po,x.away.po), lo:Math.min(x.home.po,x.away.po)}; })
-    .filter(x=>x&&Math.abs(x.d)>=WI_MIN).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,5);
+  const root=G.filter(g=>!g.played&&!g.po&&g.week===wk&&g.id!==ng.id&&(T[g.home].conf===conf||T[g.away].conf===conf)).map(g=>{ const x=whatIf(ab,g.id); if(!x||!x.home||!x.away) return null; const d=x.home.po-x.away.po, dd=x.home.div-x.away.div; const big=Math.abs(d)>=Math.abs(dd)?d:dd; /* 12-06: division swings count too; the bigger swing picks the side */ const sg=big>=0?1:-1; return {g, m:Math.abs(big), pick:big>=0?g.home:g.away, over:big>=0?g.away:g.home, po:d*sg, dv:dd*sg}; })
+    .filter(x=>x&&x.m>=WI_MIN).sort((a,b)=>b.m-a.m).slice(0,6);
   let html='<div id="s-wi" class="sec"><h2>What if</h2><span class="muted">the next game, and who to root for</span></div><div class="card wi"><div class="hd"><h3>'+vs+'</h3><span class="mini">'+esc(fmtDate(ng.date,true))+' '+vs+' · win chance '+pct1(pw)+'</span></div><div class="bd">'
     +row('If they win', 'beat '+esc(tshort(opp)), win, 'up')+row('If they lose', 'lose to '+esc(tshort(opp)), lose, 'dn')
     +'<div class="mini" style="margin-top:6px">Today: '+pct1(o.po)+' playoffs · '+pct1(o.div)+' division. From '+SIMS.toLocaleString()+' simulated seasons, so these can differ from a pick on the playoff page by a point or two.</div>';
-  if(root.length) html+='<div class="wi-sub">Also root for</div>'+root.map(x=>'<a class="wi-rf" href="#/game/'+x.g.id+'">'+chip(x.pick,{norank:true,nolink:true})+'<span class="wi-o">over '+esc(tshort(x.over))+'</span><span class="wi-d">'+pct1(x.hi)+' <small>vs '+pct1(x.lo)+'</small></span></a>').join('');
+  if(root.length) html+='<div class="wi-sub">Also root for</div>'+root.map(x=>'<a class="wi-rf" href="#/game/'+x.g.id+'">'+chip(x.pick,{norank:true,nolink:true})+'<span class="wi-o">over '+esc(tshort(x.over))+'</span><span class="wi-d">'+[['playoffs',x.po],['division',x.dv]].filter(v=>Math.abs(v[1])>=0.01).map(v=>(v[1]>0?'+':'−')+Math.round(Math.abs(v[1])*100)+' <small>'+v[0]+'</small>').join(' ')+'</span></a>').join('')+'<div class="mini" style="margin-top:4px">Points of playoff and division odds gained if that team wins.</div>';
   else html+='<div class="mini dim" style="margin-top:10px">No other game this week moves the needle by 2 points or more.</div>';
+  html+=(typeof leverageHTML==='function'?leverageHTML(ab):'');
   return html+'</div></div>'; }
 /* the playoff page's picker: this week's and next week's games left to play (chips without links: no link inside a button or link) */
 function whatIfPickerHTML(conf){ if(typeof REG_DONE!=='undefined'&&REG_DONE) return ''; const left=G.filter(g=>!g.played&&!g.po&&g.time!=='Canceled');
@@ -2038,6 +2039,48 @@ function plWeeklyHTML(p){ const W=p.wk||[]; if(W.length<2) return ''; const yds=
   return '<div class="card" style="margin-top:14px"><div class="hd"><h3>Week by week</h3><span class="mini">'+esc(what)+' · green when his plays added value (EPA), red when they cost points</span></div><div class="bd">'+svg
     +'<p class="dd-say">His plays added value in '+good+' of '+W.length+' games.</p></div></div>'; }
 { const _plA=plAnalyticsHTML; plAnalyticsHTML=function(p){ const base=_plA(p); if(!base) return base; let x=''; try{ x=plNgsCardHTML(p)+plUsageHTML(p)+plWeeklyHTML(p); }catch(e){ x=''; } return base+x; }; }
+/* ---------- Matchup by the ranks (2026-12-06, NFL depth #3, "Eagles + playoff race")
+   - Team pages: "Scouting the next opponent" right after Next up: their best and worst units, the two matchups
+     (our offense vs their defense and the reverse) unit by unit, who is on their injury report, and the hub's pick.
+   - Upcoming game pages: the same two matchups as "Matchup by the ranks", after the preview.
+   Ranks are deepAll()'s 1-32 (1 = best). An edge needs a gap of 8+ spots; closer than that is called even. */
+const MU_PAIRS=[['Overall, per play','oAll','dAll'],['Passing','oPass','dPass'],['Running','oRun','dRun'],['Big plays','oEx','dEx'],['Sacks','oSkRate','dSkRate'],['Third down','t3','d3'],['Red zone','rz','drz'],['Turnovers','toG','takeG']];
+const MU_GAP=8;
+function muBlock(off, def){ const all=deepAll(), O=all[off], D=all[def]; if(!O||!D||!O.rk||!D.rk) return null; const edges=[]; const on=tshort(off), dn=tshort(def);
+  const rows=MU_PAIRS.map(([lbl,ko,kd])=>{ const ro=O.rk[ko], rd=D.rk[kd]; if(!ro||!rd) return ''; const sc=rd-ro; /* > 0: the offense has the better rank */
+    if(Math.abs(sc)>=MU_GAP) edges.push({sc, ko, kd, ro, rd, off, def});
+    const tag=sc>=MU_GAP?'<span class="mu-e o">Edge '+esc(on)+'</span>':sc<=-MU_GAP?'<span class="mu-e d">Edge '+esc(dn)+'</span>':'<span class="mu-e">Even</span>';
+    return '<div class="mu-row">'+ddRk(ro,all.n[ko]||32)+'<span class="mu-l">'+esc(lbl)+tag+'</span>'+ddRk(rd,all.n[kd]||32)+'</div>'; }).join('');
+  if(!rows) return null;
+  return {edges, html:'<div class="mu-blk"><div class="mu-h"><span>'+esc(on)+' offense</span><b>When the '+esc(on)+' have the ball</b><span>'+esc(dn)+' defense</span></div>'+rows+'</div>'}; }
+/* the one-line read: each side's biggest edge, in words */
+function muSay(a, b, A, B){ const all=deepAll(); const mine=x=>x.sc>0?x.off:x.def; const word=(x)=>{ const k=x.sc>0?x.ko:x.kd, other=x.sc>0?x.kd:x.ko, who=mine(x), vs=who===x.off?x.def:x.off;
+    return 'the '+esc(tshort(who))+'’ '+esc(DEEP_WORDS[k])+' ('+ordinal(all[who].rk[k])+') against the '+esc(tshort(vs))+'’ '+esc(DEEP_WORDS[other])+' ('+ordinal(all[vs].rk[other])+')'; };
+  const E=A.edges.concat(B.edges).sort((x,y)=>Math.abs(y.sc)-Math.abs(x.sc)); const ea=E.find(x=>mine(x)===a), eb=E.find(x=>mine(x)===b);
+  const na=E.filter(x=>mine(x)===a).length, nb=E.filter(x=>mine(x)===b).length;
+  let s=ea?'<b>Best edge for the '+esc(tshort(a))+':</b> '+word(ea)+'. ':'The '+esc(tshort(a))+' have no clear edge anywhere. ';
+  s+=eb?'<b>Best edge for the '+esc(tshort(b))+':</b> '+word(eb)+'.':'The '+esc(tshort(b))+' have no clear edge anywhere.';
+  if(na+nb) s+=' Clear edges: '+esc(tshort(a))+' '+na+', '+esc(tshort(b))+' '+nb+'.';
+  return '<p class="dd-say" style="margin-top:0">'+s+'</p>'; }
+function matchupRanksHTML(g){ if(!g||g.played||g.live) return ''; const a=g.away, h=g.home; const A=muBlock(a,h), B=muBlock(h,a); if(!A||!B) return '';
+  return '<div class="card mu" style="margin-top:14px"><div class="hd"><h3>Matchup by the ranks</h3><span class="mini">each unit’s rank of 32 · 1st is best</span></div><div class="bd">'+muSay(a,h,A,B)+'<div class="mu-two">'+A.html+B.html+'</div><div class="mini" style="margin-top:8px">An edge means the two ranks are '+MU_GAP+'+ spots apart. Per-play value from nflverse; third down, red zone and turnovers from the box scores.</div></div></div>'; }
+function scoutHTML(ab){ const ng=G.filter(g=>!g.played&&!g.live&&g.time!=='Canceled'&&(g.home===ab||g.away===ab)).sort(byKick)[0]; if(!ng) return ''; const opp=ng.home===ab?ng.away:ng.home; const all=deepAll(); if(!all[opp]||!all[opp].rk) return '';
+  const A=muBlock(ab,opp), B=muBlock(opp,ab); if(!A||!B) return ''; const ot=team(opp); const p=proj(ng); const pw=ng.home===ab?p.pHome:p.pAway; const lead=Math.abs(p.diff);
+  const pick=lead<0.5?'a coin flip':(pw>=0.5?esc(tshort(ab)):esc(tshort(opp)))+' by '+num1(lead);
+  const inj=(INJ[opp]||[]).filter(x=>['Out','Doubtful','Questionable','Suspension','Day-To-Day'].includes(x.status)).slice().sort((x,y)=>(INJ_ORDER[x.status]??9)-(INJ_ORDER[y.status]??9));
+  const by={}; inj.forEach(x=>{ (by[x.status]=by[x.status]||[]).push(x); });
+  const injLine=Object.keys(by).length?Object.entries(by).map(([st,l])=>'<b>'+esc(st)+':</b> '+l.slice(0,5).map(x=>esc(x.n)+' <span class="dim">'+esc(x.pos||'')+'</span>').join(', ')+(l.length>5?' and '+(l.length-5)+' more':'')).join(' · '):'Nobody listed this week (injured reserve left out).';
+  return '<div class="card mu" style="margin-top:14px"><div class="hd"><h3>Scouting the '+esc(ot.disp)+'</h3><span class="mini">'+esc(recStr(opp))+' · power #'+ot.prank+' · hub pick: '+pick+' ('+pct1(pw)+' '+esc(tshort(ab))+')</span></div><div class="bd">'
+    +deepShort(all[opp]).replace('<p class="dd-say">','<p class="dd-say" style="margin-top:0"><b>'+esc(tshort(opp))+'</b> · ')+muSay(ab,opp,A,B)+'<div class="mu-two">'+A.html+B.html+'</div>'
+    +'<div class="mu-inj"><span class="wi-sub" style="margin:0 0 4px;display:block">Their injury report</span>'+injLine+'</div>'
+    +'<a class="rc-go" href="#/game/'+esc(ng.id)+'">The full game page ›</a></div></div>'; }
+{ const _muGame=renderGame; renderGame=function(id){ _muGame(id); const g=GI[id]; if(!g||g.played||g.live) return; const pv=view.querySelector('.card.pv'); const html=matchupRanksHTML(g); if(pv&&html&&!view.querySelector('.card.mu')) pv.insertAdjacentHTML('afterend', html); }; }
+/* ---------- Biggest games left: each remaining game's swing in playoff odds, win vs. lose (whatIf splits) */
+function leverageHTML(ab){ if(typeof REG_DONE!=='undefined'&&REG_DONE) return ''; const gs=G.filter(g=>!g.played&&!g.po&&g.time!=='Canceled'&&(g.home===ab||g.away===ab)).sort(byKick); if(gs.length<2) return '';
+  const L=gs.map(g=>{ const w=whatIf(ab,g.id); if(!w||!w.home||!w.away) return null; const home=g.home===ab; const win=home?w.home:w.away, lose=home?w.away:w.home; return {g, opp:home?g.away:g.home, home, sw:win.po-lose.po, dsw:win.div-lose.div}; }).filter(Boolean);
+  if(L.length<2) return ''; if(Math.max(...L.map(x=>Math.abs(x.sw)))<0.02) return '<div class="wi-sub">Biggest games left</div><div class="mini dim">None of the games left moves their playoff odds by 2 points or more.</div>'; const mx=Math.max(0.02,...L.map(x=>Math.abs(x.sw))); const top=L.slice().sort((a,b)=>b.sw-a.sw)[0];
+  return '<div class="wi-sub">Biggest games left</div><p class="mini" style="margin:0 0 6px">How far the playoff odds swing between winning and losing each one.'+(top.sw>=0.05?' The big one: '+(top.home?'vs ':'at ')+esc(tshort(top.opp))+', worth '+Math.round(top.sw*100)+' points.':'')+'</p>'
+    +L.map(x=>'<a class="lv-r" href="#/game/'+esc(x.g.id)+'"><span class="lv-w">Wk '+x.g.week+'</span><span class="lv-o">'+(x.home?'vs ':'at ')+esc(tshort(x.opp))+'</span><span class="lv-b"><i style="width:'+Math.max(2,Math.round(Math.abs(x.sw)/mx*100))+'%"></i></span><span class="lv-v">'+(x.sw<0.005?'—':Math.round(x.sw*100)+(Math.round(x.sw*100)===1?' pt':' pts'))+(Math.abs(x.dsw)>=0.05?'<small>div '+Math.round(x.dsw*100)+'</small>':'')+'</span></a>').join(''); }
 
 /* ---------- logos & team themes ---------- */
 const LOGO_BASE = (/(^|\.)djgolding\.com$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) ? '/nfl/img/logos' : 'https://djgolding.com/nfl/img/logos';

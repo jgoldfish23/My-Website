@@ -1,12 +1,12 @@
 {
- "at": "2026-12-07T11:35:21.854Z",
+ "at": "2026-12-07T21:35:31.005Z",
  "checks": [
   {
    "id": "build",
    "hub": "cfb",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Mon Dec 7, 2026 · 1:58 AM ET (5 hours ago)",
+   "detail": "Mon Dec 7, 2026 · 4:07 PM ET (0 hours ago)",
    "fix": ""
   },
   {
@@ -14,7 +14,7 @@
    "hub": "nfl",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Mon Dec 7, 2026 · 1:59 AM ET (5 hours ago)",
+   "detail": "Mon Dec 7, 2026 · 8:12 AM ET (8 hours ago)",
    "fix": ""
   },
   {
@@ -22,7 +22,7 @@
    "hub": "nba",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Mon Dec 7, 2026 · 1:59 AM ET (5 hours ago)",
+   "detail": "Mon Dec 7, 2026 · 8:13 AM ET (8 hours ago)",
    "fix": ""
   },
   {
@@ -30,7 +30,7 @@
    "hub": "cbb",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Mon Dec 7, 2026 · 2:00 AM ET (5 hours ago)",
+   "detail": "Mon Dec 7, 2026 · 8:13 AM ET (8 hours ago)",
    "fix": ""
   },
   {
@@ -93,17 +93,17 @@
    "id": "polls-ap",
    "hub": "cbb",
    "name": "AP poll",
-   "status": "ok",
-   "detail": "Week 5, same as ESPN",
-   "fix": ""
+   "status": "bad",
+   "detail": "hub has Week 5, ESPN has Week 6",
+   "fix": "refresh"
   },
   {
    "id": "polls-coaches",
    "hub": "cbb",
    "name": "Coaches poll",
-   "status": "ok",
-   "detail": "Week 5, same as ESPN",
-   "fix": ""
+   "status": "bad",
+   "detail": "hub has Week 5, ESPN has Week 6",
+   "fix": "refresh"
   },
   {
    "id": "injuries",
@@ -154,5 +154,10 @@
    "fix": ""
   }
  ],
- "refresh": []
+ "refresh": [
+  "cbb"
+ ],
+ "started": [
+  "cbb"
+ ]
 }

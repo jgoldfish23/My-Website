@@ -1695,11 +1695,13 @@ document.addEventListener('click', e=>{ const t=e.target.closest&&e.target.close
 function nflThanksgiving(d){ const p=String(d||'').split('-').map(Number); if(p[1]!==11||!p[2]) return false; const dt=new Date(p[0],10,p[2]); return dt.getDay()===4 && p[2]>=22 && p[2]<=28; }
 function nflTodayGames(w){ return G.filter(g=>g.week===w && g.date===todayStr && !g.po).sort((a,b)=>(timeMins(a)-timeMins(b))||interest(b)-interest(a)); }
 function tgCard(g){ const a=team(g.away), h=team(g.home), p=proj(g); const mine=SETTINGS.fav&&(g.home===SETTINGS.fav||g.away===SETTINGS.fav); const lg=t=>{ const L=logoOf(t); return L?'<img src="'+L.icon+'" alt="">':''; };
-  const when=g.live?(g.clk||'Live'):g.played?'Final':esc(kick(g));
-  const score=g.played||g.live?'<b class="tg-sc">'+g.as+'–'+g.hs+'</b>':'';
+  const when=g.live?(g.clk||'Live'):g.played?'Final'+(g.ot?' · OT':''):esc(kick(g));
+  /* 12-06 (Jamo: "The scores are below the teams and you can't tell who won"): each team's score sits on its own row; the winner is bold with a marker, the loser greyed; live games bold the leader */
+  const on=(g.played||g.live)&&g.as!=null&&g.hs!=null; const lead=on&&g.as!==g.hs?(g.as>g.hs?'a':'h'):null;
+  const side=(t,x,v)=>{ const st=!lead?'':lead===x?(g.played?' w':' up'):(g.played?' l':''); return '<div class="tg-side'+st+'">'+lg(t)+'<span><b>'+esc(t.disp)+'</b><small>'+recStr(t.ab)+'</small></span>'+(on?'<b class="tg-ps">'+v+'</b>':'')+(g.played&&lead===x?'<i class="tg-win" aria-label="won">◀</i>':on?'<i class="tg-win"></i>':'')+'</div>'; };
   const line=[g.spread!=null?esc(spreadStr(g,{short:true})):'', g.total!=null?'O/U '+g.total:'', g.div?'Division':''].filter(Boolean).join(' · ');
   const k=kickMs(g); const clock=(!g.played&&!g.live&&k!=null&&k>Date.now())?'<span class="tg-cd" data-sbcd="'+k+'">'+sbCd(k)+'</span>':'';
-  return '<a class="tg-c'+(mine?' mine':'')+'" href="#/game/'+g.id+'"><div class="tg-top"><span>'+when+'</span><span>'+esc(tvShort(g.tv)||'')+'</span></div><div class="tg-side">'+lg(a)+'<span><b>'+esc(a.disp)+'</b><small>'+recStr(a.ab)+'</small></span></div><div class="tg-at">at</div><div class="tg-side">'+lg(h)+'<span><b>'+esc(h.disp)+'</b><small>'+recStr(h.ab)+'</small></span></div>'+score+'<div class="tg-sub">'+line+'</div><div class="tg-mod"><span>Model '+pct(p.pAway)+' '+esc(tshort(a.ab))+'</span><span>'+pct(p.pHome)+' '+esc(tshort(h.ab))+'</span></div>'+clock+'</a>'; }
+  return '<a class="tg-c'+(mine?' mine':'')+'" href="#/game/'+g.id+'"><div class="tg-top"><span>'+when+'</span><span>'+esc(tvShort(g.tv)||'')+'</span></div>'+side(a,'a',g.as)+'<div class="tg-at">'+(g.neutral?'vs':'at')+'</div>'+side(h,'h',g.hs)+'<div class="tg-sub">'+line+'</div><div class="tg-mod"><span>'+(g.played?'Model had ':'Model ')+pct(p.pAway)+' '+esc(tshort(a.ab))+'</span><span>'+pct(p.pHome)+' '+esc(tshort(h.ab))+'</span></div>'+clock+'</a>'; }
 function todayBoardHTML(w){ const gs=nflTodayGames(w); if(!gs.length||w!==CUR_WEEK) return ''; const thanks=nflThanksgiving(todayStr); /* 11-27 fix: say which game the Eagles actually play (it always said "late window") */
   const eg=gs.find(g=>g.away==='PHI'||g.home==='PHI'), ei=eg?gs.indexOf(eg):-1, slot=ei<0?'':gs.length<2?'':ei===0?'the early game':ei===gs.length-1?'the late game':'the middle game';
   const sub=thanks?(eg?'Thursday slate. The Eagles play '+(slot?slot+', ':'')+esc(kick(eg))+'.':'Thursday slate.'):gs.length+' game'+(gs.length===1?'':'s')+' on the board today.';
@@ -1757,7 +1759,12 @@ if(!document.getElementById('nfl-day-css')){ const st=document.createElement('st
   +'.tg-side{display:flex;align-items:center;gap:8px}.tg-side img{width:28px;height:28px;object-fit:contain}'
   +'.tg-side b{display:block;font-size:16px}.tg-side small{color:#c5d0e0}'
   +'.tg-at{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f0c36a}'
-  +'.tg-sc{font-size:22px}.tg-sub{font-size:13px;color:#d7deea}.tg-cd{font-variant-numeric:tabular-nums;font-weight:800}'
+  +'.tg-side>span{flex:1;min-width:0}.tg-side>span b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+  +'.tg-ps{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;min-width:1.6em;text-align:right}'
+  +'.tg-win{width:14px;flex:none;font-style:normal;font-size:12px;color:#f0c36a;text-align:center}'
+  +'.tg-side.l{opacity:.5}.tg-side.l .tg-ps{font-weight:600}'
+  +'.tg-side.w .tg-ps{color:#fff}.tg-side.up .tg-ps{color:#f0c36a}'
+  +'.tg-sub{font-size:13px;color:#d7deea}.tg-cd{font-variant-numeric:tabular-nums;font-weight:800}'
   +'body.themed .thead.phi-deep,.thead.phi-deep{overflow:visible;background:linear-gradient(165deg,#1b9e4a,#0b6e34 52%,#064e28);color:#fff;border-color:rgba(213,221,227,.55);box-shadow:inset 7px 0 0 #d5dde3,inset 0 1px 0 rgba(255,255,255,.28),0 16px 0 -8px rgba(6,60,28,.55)}'
   +'.thead.phi-deep .bar{background:#d5dde3!important;width:8px}'
   +'.thead.phi-deep .ttl h1{color:#fff}.thead.phi-deep .eyebrow,.thead.phi-deep .meta{color:#f3fff6}'

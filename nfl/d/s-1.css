@@ -53,6 +53,8 @@
 .gm .st .kick,.gm .st .net{white-space:nowrap}
 .gm .st .net{overflow:hidden;text-overflow:ellipsis;display:inline-block;max-width:100%}
 .gm.dense .dsc .l{color:var(--ink-3);font-weight:500}
+/* 12-06: the line and the result share the second row on phones; cut long text instead of overlapping */
+.gm.dense .dln,.gm.dense .dst{overflow:hidden;text-overflow:ellipsis}
 .ghead .mid .sc .l{color:var(--ink-3)}
 .ghead .mid .when b{color:var(--ink)}
 .pcard .wm .rl{color:var(--ink-3);font-weight:500}

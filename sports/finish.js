@@ -104,6 +104,14 @@
     if (more && !el.hasAttribute('tabindex') && !el.querySelector('a[href],button,input,select,[tabindex]')) el.setAttribute('tabindex', '0'); }
   /* 11-27 (accessibility): the bottom tab for this page carries aria-current, like the top league switcher */
   function btCur(){ D.querySelectorAll('.btab .bt-i').forEach(function(e){ var on = e.classList.contains('on'); if (on && e.getAttribute('aria-current') !== 'page') e.setAttribute('aria-current', 'page'); else if (!on && e.hasAttribute('aria-current')) e.removeAttribute('aria-current'); }); }
+  /* 12-06 (Jamo: "enhance the design and UI/UX"): tapping the bottom tab for the page you are already on glides back to the
+     top, the way phone apps do. Only when the tab points at this exact page (a game page under the lit Scores tab still
+     goes to the scoreboard) and the page is scrolled down. */
+  D.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('.btab a.bt-i.on'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+    var h = a.getAttribute('href') || '', cur = location.hash || ''; var first = D.querySelector('.btab .bt-i');
+    var same = h === cur || (!cur.replace(/^#\/?/, '') && a === first); if (!same || (window.scrollY || 0) < 120) return;
+    e.preventDefault(); e.stopPropagation(); var rm = false; try { rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (x) {}
+    try { window.scrollTo({ top: 0, behavior: rm ? 'auto' : 'smooth' }); } catch (x) { window.scrollTo(0, 0); } }, true);
   var xsQ = 0; function xsAll(){ if (xsQ) return; xsQ = requestAnimationFrame(function(){ xsQ = 0; D.querySelectorAll(XS).forEach(xsMark); btCur(); }); }
   window.addEventListener('hashchange', function(){ setTimeout(xsAll, 60); });
   D.addEventListener('scroll', function(e){ var t = e.target; if (t && t.nodeType === 1 && t.matches(XS)) xsMark(t); }, true);

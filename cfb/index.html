@@ -16,7 +16,7 @@
 </head>
 <body>
 <script>/* jsh-speed loader (sports-hub/speed/split.pl) */(function(){
-var URLS=["d/d-headlines.txt?v=30c73e9061","d/d-wk1lead.txt?v=fe75cc2f6d","d/d-byuflagsh.txt?v=5dc07f8349","d/d-box.0.txt?v=76ca2ea333","d/d-box.1.txt?v=a74544b9dd","d/d-box.2.txt?v=f5bb18768e","d/d-box.3.txt?v=6740714c19","d/d-box.4.txt?v=c6d44f7bf1","d/d-box.5.txt?v=5cf568770c","d/d-box.6.txt?v=ba4138a192","d/d-box.7.txt?v=1d4480de7f","d/d-box.8.txt?v=a3bd3983ca","d/d-box.9.txt?v=cf9f23b9ae","d/d-box.10.txt?v=d60ec1c40a","d/d-box.11.txt?v=5bcfb0e9b4","d/d-box.12.txt?v=d00d25b63e","d/d-box.13.txt?v=db56310a49","d/d-box.14.txt?v=097f168f01","d/d-box.15.txt?v=83e4eab763","d/d-box.16.txt?v=04763dde0e","d/d-box.17.txt?v=a82ff1b5b8","d/d-box.18.txt?v=d67132d199","d/d-box.19.txt?v=51639bbf79","d/d-box.20.txt?v=26553d4c84","d/d-box.21.txt?v=be99363ce9","d/d-box.22.txt?v=d5ee9d9923","d/d-box.23.txt?v=16ebbd755f","d/d-box.24.txt?v=1b1abd10dd","d/d-logos.txt?v=9877424133","d/d-history.txt?v=d75945be3e","d/d-depth.0.txt?v=25d6d11bec","d/a-0.js?v=6d0936c663","d/a-1.js?v=fc0b114fa4"], P={};
+var URLS=["d/d-headlines.txt?v=30c73e9061","d/d-wk1lead.txt?v=fe75cc2f6d","d/d-byuflagsh.txt?v=5dc07f8349","d/d-box.0.txt?v=76ca2ea333","d/d-box.1.txt?v=a74544b9dd","d/d-box.2.txt?v=f5bb18768e","d/d-box.3.txt?v=6740714c19","d/d-box.4.txt?v=c6d44f7bf1","d/d-box.5.txt?v=5cf568770c","d/d-box.6.txt?v=ba4138a192","d/d-box.7.txt?v=1d4480de7f","d/d-box.8.txt?v=a3bd3983ca","d/d-box.9.txt?v=cf9f23b9ae","d/d-box.10.txt?v=d60ec1c40a","d/d-box.11.txt?v=5bcfb0e9b4","d/d-box.12.txt?v=d00d25b63e","d/d-box.13.txt?v=db56310a49","d/d-box.14.txt?v=097f168f01","d/d-box.15.txt?v=83e4eab763","d/d-box.16.txt?v=04763dde0e","d/d-box.17.txt?v=a82ff1b5b8","d/d-box.18.txt?v=d67132d199","d/d-box.19.txt?v=51639bbf79","d/d-box.20.txt?v=26553d4c84","d/d-box.21.txt?v=be99363ce9","d/d-box.22.txt?v=d5ee9d9923","d/d-box.23.txt?v=16ebbd755f","d/d-box.24.txt?v=1b1abd10dd","d/d-logos.txt?v=9877424133","d/d-history.txt?v=d75945be3e","d/d-depth.0.txt?v=25d6d11bec","d/a-0.js?v=6d0936c663","d/a-1.js?v=646bffed9e"], P={};
 function one(u,tries){ return fetch(u).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); }).catch(function(err){ if(tries>0) return one(u,tries-1); throw err; }); }
 /* a block may come in pieces (space-separated, in order): fetched together, joined back exactly */
 /* every file starts downloading right away (2026-12-03: the loader sits at the top of the page), each fetched once */
@@ -490,7 +490,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Fluid: page changes inside view transitions (rows grow into headers, highlights slide, days and weeks slide sideways), swiping between days and weeks, rolling scores (polish/fluid.js, published by build.sh as /sports/fluid.js) -->
 <script src="/sports/fluid.js?v=20261119a" defer></script>
 <!-- Finish: the refined look - floating bottom menu, press feedback, card depth, steadier type, blocks that ease in as you scroll (polish/finish.js, published by build.sh as /sports/finish.js) -->
-<script src="/sports/finish.js?v=20261128a" defer></script>
+<script src="/sports/finish.js?v=20261206a" defer></script>
 <!-- Team pages in tabs: Overview, Schedule, Stats, Players, More (polish/tabs.js, published by build.sh as /sports/tabs.js, 2026-11-18) -->
 <script src="/sports/tabs.js?v=20261205a" defer></script>
 <!-- Moments (polish/moments.js, 2026-11-19): win celebrations, upset ribbons, league-best glow, loading bars, chart draw-in and tap tips -->
@@ -502,7 +502,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Shell (polish/shell.js, 2026-11-24): phone dock, home-screen splash, night game pages -->
 <script src="/sports/shell.js?v=20261203a" defer></script>
 <!-- Holiday (polish/holiday.js, 2026-11-26): Thanksgiving for the day, then Christmas through December 26 -->
-<script src="/sports/holiday.js?v=20261206a" defer></script>
+<script src="/sports/holiday.js?v=20261206b" defer></script>
 <!-- Search: one search box for every team, player and page across the three hubs (search/search.js, published by build.sh as /sports/search.js) -->
 <script src="/sports/search.js?v=20261205a" defer></script>
 <!-- TV Guide full-screen TV mode (polish/tvfull.js, 2026-11-28): the "TV mode" button on each hub's TV Guide; /cfb/?tvfull=1#/tv opens straight into it -->
@@ -9918,7 +9918,7 @@ var JSHTrend = window.JSHTrend || (window.JSHTrend = (function(){
 })());
 /* trend:end */
 </script>
-<script type="text/x-jsh-app" data-src="d/a-1.js?v=fc0b114fa4"></script>
+<script type="text/x-jsh-app" data-src="d/a-1.js?v=646bffed9e"></script>
 <script type="text/x-jsh-app">
 /* Jamo Sports Hub grouped navigation (2026-10-07): the long row of tabs on the college, NFL and NBA pages becomes four or
    five sections (Scores, Standings, Players, Teams, More), with the section's pages as small tabs underneath. Nothing is

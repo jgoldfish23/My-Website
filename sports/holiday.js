@@ -202,7 +202,7 @@
     + 'html.jsh-xmas .jsh-hol{background:none!important;isolation:isolate}'
     + 'html.jsh-xmas .jsh-hol::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-16px;z-index:0;pointer-events:none;background:linear-gradient(90deg,#0a4a2e,#0b3323 38%,#4e111b 70%,#7c1826);-webkit-mask-image:linear-gradient(180deg,#000 68%,transparent);mask-image:linear-gradient(180deg,#000 68%,transparent)}'
     + 'html.jsh-xmas.jsh-dk body:not(.tvmode):not(.boardmode) :is(#view,.asof){--surface:#0e1512;--surface-2:#141d19;--surface-3:#1e2923;--line:#28332c;--line-2:#212b26}'
-    + 'html.jsh-xmas.jsh-dk.vibe-on body:not(.tvmode):not(.boardmode) #view :is(.card,.tile,.wcard,.gm){background-color:rgba(5,15,11,.56)}'
+    + 'html.jsh-xmas.jsh-dk.vibe-on body:not(.tvmode):not(.boardmode) #view :is(.card,.tile,.wcard,.gm){background-color:rgba(5,15,11,.8)}/* 12-06: was .56; snow and stars showed through behind text, so cards are more solid (the sky still shows between them) */'
     + 'html.jsh-xmas :is(#view,.fd,#fd,.lv) .sec h2::before{width:5px;border-radius:3px;background:repeating-linear-gradient(135deg,#e63946 0 3px,#fff 3px 6px)!important;box-shadow:0 0 0 .5px rgba(0,0,0,.25)}'
     + 'html.jsh-xmas :is(#view,.fd,#fd,.lv) .sec::after{background:linear-gradient(90deg,rgba(240,200,96,.75),rgba(46,160,98,.4) 42%,transparent 88%)!important}'
     + 'html.jsh-xmas #view .thead .mono.logo::after{content:"";position:absolute;inset:-10px;border-radius:50%;pointer-events:none;z-index:1;'

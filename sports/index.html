@@ -351,6 +351,7 @@ a.gm:hover{background:var(--surface-2)}
 /* fd_simplify (2026-10-21): one-tap "show more" buttons; the greeting runs full width now that the Next up box is gone */
 .hero{grid-template-columns:1fr}
 .fd-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0 2px;padding:10px 14px;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);background:rgba(127,127,127,.08);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.tv-done{margin-top:10px;border-top:1px solid var(--line-2)}.tv-done>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 16px;font-size:13.5px;font-weight:700;color:var(--ink-2)}.tv-done>summary::-webkit-details-marker{display:none}.tv-done>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}.tv-done[open]>summary::after{transform:rotate(-135deg)}.tv-done .tv-st{opacity:.85}
 .fd-more:hover{border-color:rgba(127,127,127,.45)}
 .fd-more::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
 .fd-more[aria-expanded="true"]::after{transform:translateY(1px) rotate(-135deg)}
@@ -1113,7 +1114,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Fluid: page changes inside view transitions (rows grow into headers, highlights slide, days and weeks slide sideways), swiping between days and weeks, rolling scores (polish/fluid.js, published by build.sh as /sports/fluid.js) -->
 <script src="/sports/fluid.js?v=20261119a" defer></script>
 <!-- Finish: the refined look - floating bottom menu, press feedback, card depth, steadier type, blocks that ease in as you scroll (polish/finish.js, published by build.sh as /sports/finish.js) -->
-<script src="/sports/finish.js?v=20261128a" defer></script>
+<script src="/sports/finish.js?v=20261206a" defer></script>
 <!-- Team pages in tabs: Overview, Schedule, Stats, Players, More (polish/tabs.js, published by build.sh as /sports/tabs.js, 2026-11-18) -->
 <script src="/sports/tabs.js?v=20261205a" defer></script>
 <!-- Moments (polish/moments.js, 2026-11-19): win celebrations, upset ribbons, league-best glow, loading bars, chart draw-in and tap tips -->
@@ -1125,7 +1126,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Shell (polish/shell.js, 2026-11-24): phone dock, home-screen splash, night game pages -->
 <script src="/sports/shell.js?v=20261203a" defer></script>
 <!-- Holiday (polish/holiday.js, 2026-11-26): Thanksgiving for the day, then Christmas through December 26 -->
-<script src="/sports/holiday.js?v=20261206a" defer></script>
+<script src="/sports/holiday.js?v=20261206b" defer></script>
 <!-- Search: one search box for every team, player and page across the three hubs (search/search.js, published by build.sh as /sports/search.js) -->
 <script src="/sports/search.js?v=20261205a" defer></script>
 <!-- TV Guide full-screen TV mode (polish/tvfull.js, 2026-11-28): the "TV mode" button on each hub's TV Guide; /cfb/?tvfull=1#/tv opens straight into it -->
@@ -6171,18 +6172,20 @@ function tvItems(day){
 /* fd_simplify (2026-10-21): your teams' games first; everything else is one tap away (with no favorite on, the first five) */
 let TV_ALL = false;
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.tv-all'); if (!b) return; TV_ALL = !TV_ALL; tvHTML(); if (!TV_ALL) { const h = document.getElementById('tv-h'); if (h) h.scrollIntoView({block: 'start'}); } });
-function tvHTML(){ const day = tvDay(); const {all: every, total} = tvItems(day);
+function tvHTML(){ const day = tvDay(); const {all: list, total} = tvItems(day);
+  /* 12-06 (Jamo: "enhance the design and UI/UX"): today's finished games fold under "Earlier today", so what is still coming leads */
+  const doneAll = day === TODAY ? list.filter(g => played(g) && !g.live) : []; const every = doneAll.length < list.length ? list.filter(g => !doneAll.includes(g)) : list; const done = every === list ? [] : doneAll;
   const mineOnly = every.filter(g => favGame(g)); const short = mineOnly.length ? mineOnly : every.slice(0, 5); const all = TV_ALL || short.length >= every.length ? every : short;
   const tvMore = every.length > short.length ? '<button type="button" class="fd-more tv-all" aria-expanded="' + (TV_ALL ? 'true' : 'false') + '">' + (TV_ALL ? (mineOnly.length ? 'Show just my teams' : 'Show fewer') : 'Show everything on TV') + '</button>' : '';
   $('#tv-h').textContent = day === TODAY ? 'On TV today' : (day === addDay(TODAY, 1) ? 'On TV tomorrow' : 'Next on TV · ' + fmt({weekday:'long'}, new Date(kickMs(day, '12:00 PM'))));
   $('#tv-note').textContent = (all === short && mineOnly.length && all.length < every.length ? 'your teams · ' : '') + (all.length ? (all.length < total ? all.length + ' of ' + total + ' games' : total + ' game' + (total === 1 ? '' : 's')) : '');
   if (!all.length) { $('#tv').innerHTML = '<div class="empty">Nothing on the schedule this week.</div>'; return; }
-  const slots = []; all.forEach(g => { const k = timed(g) ? kickStr(g) : 'TBA'; let s = slots.find(x => x.k === k); if (!s) slots.push(s = {k, gs:[]}); s.gs.push(g); });
+  const slotsOf = L => { const slots = []; L.forEach(g => { const k = timed(g) ? kickStr(g) : 'TBA'; let s = slots.find(x => x.k === k); if (!s) slots.push(s = {k, gs:[]}); s.gs.push(g); });
   const side = (g, t) => { const rk = g.sport === 'cfb' ? (t === g.away ? g.ar : g.hr) : 0; return (rk ? '<span class="rk">' + rk + '</span>' : '') + '<span class="' + (isFavTeam(g.sport, t) ? 'fav' : '') + '">' + esc(O[g.sport].name(t)) + '</span>'; };
-  const rows = slots.map(s => '<div class="tv-slot"><div class="tv-t">' + esc(s.k) + '<small>' + TZ + '</small></div><div class="tv-gs">' + s.gs.map(g => { const o = O[g.sport], sp = SPORT[g.sport];
+  return slots.map(s => '<div class="tv-slot"><div class="tv-t">' + esc(s.k) + '<small>' + TZ + '</small></div><div class="tv-gs">' + s.gs.map(g => { const o = O[g.sport], sp = SPORT[g.sport];
       const st = g.live ? '<span class="tv-st live"><b>' + g.as + '-' + g.hs + '</b> ' + esc(liveClock(g)) + '</span>' : played(g) ? '<span class="tv-st"><b>' + g.as + '-' + g.hs + '</b> Final</span>' : '<span class="tv-st">' + esc(lineStr(g, o)) + '</span>';
-      return '<a class="tv-g" href="' + o.href(g) + '"><span class="sp-tag" style="--c:' + sp.c + '">' + sp.icon + sp.short + '</span><span class="tv-m">' + logoImg(o.logo(g.away)) + '<span class="nm">' + side(g, g.away) + ' <span class="at">' + (g.neutral ? 'vs' : 'at') + '</span> ' + side(g, g.home) + '</span>' + logoImg(o.logo(g.home)) + '</span><span class="net">' + esc(net(g) || (g.sport === 'nba' ? 'League Pass' : 'TV TBA')) + '</span>' + st + '</a>'; }).join('') + '</div></div>').join('');
-  $('#tv').innerHTML = rows + tvMore + '<div class="tv-foot">Full grids, network by network:<a href="/cfb/#/tv">CFB TV guide</a><a href="/nfl/#/tv">NFL TV guide</a><a href="/nba/#/tv">NBA TV guide</a><a href="/cbb/#/tv">CBB TV guide</a></div>'; }
+      return '<a class="tv-g" href="' + o.href(g) + '"><span class="sp-tag" style="--c:' + sp.c + '">' + sp.icon + sp.short + '</span><span class="tv-m">' + logoImg(o.logo(g.away)) + '<span class="nm">' + side(g, g.away) + ' <span class="at">' + (g.neutral ? 'vs' : 'at') + '</span> ' + side(g, g.home) + '</span>' + logoImg(o.logo(g.home)) + '</span><span class="net">' + esc(net(g) || (g.sport === 'nba' ? 'League Pass' : 'TV TBA')) + '</span>' + st + '</a>'; }).join('') + '</div></div>').join(''); }; const rows = slotsOf(all);
+  $('#tv').innerHTML = rows + tvMore + (done.length ? '<details class="tv-done"><summary>Earlier today · ' + done.length + ' final</summary>' + slotsOf(done) + '</details>' : '') + '<div class="tv-foot">Full grids, network by network:<a href="/cfb/#/tv">CFB TV guide</a><a href="/nfl/#/tv">NFL TV guide</a><a href="/nba/#/tv">NBA TV guide</a><a href="/cbb/#/tv">CBB TV guide</a></div>'; }
 
 /* ---------- around the leagues ---------- */
 function gameRow(g, o){ return '<a class="gm" href="' + o.href(g) + '">' + teamRow(g, 'a', o) + teamRow(g, 'h', o) + '<div class="gm-st">' + statusStr(g, o) + '</div></a>'; }

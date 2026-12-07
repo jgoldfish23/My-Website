@@ -125,6 +125,23 @@ function slimSummary(j) {
       });
     });
   });
+  // key plays (2026-12-06): the whole game's turnovers, 25+ yard plays, fourth-down tries and missed or blocked kicks, oldest first
+  const kp = [];
+  plays.forEach((p) => {
+    const ty = String(p.ty || ""), dd = String(p.dd || "");
+    let tag = "";
+    const notPlay = /kickoff|punt|timeout|field goal|extra point|two-minute|end period|end of|end quarter|end game|coin toss/i;
+    const fourth = /^4th/.test(dd) && !notPlay.test(ty) && !/penalty/i.test(ty) && !p.pen;
+    const isPick = /interception|fumble/i.test(ty + " " + p.tx);
+    if (p.to && (isPick || !fourth)) tag = "Turnover";
+    else if (/missed field goal|blocked/i.test(ty) || /\bno good\b|\bblocked\b/i.test(p.tx)) tag = /block/i.test(ty + p.tx) ? "Blocked kick" : "Missed kick";
+    else if (fourth) {
+      const m = dd.match(/&\s*(\d+|Goal)/i);
+      const need = m ? (/goal/i.test(m[1]) ? (+p.ys || 0) : +m[1]) : 0;
+      tag = p.sc || (!p.to && p.yd != null && need && +p.yd >= need) ? "4th down: made it" : "4th down: stopped";
+    } else if (!p.pen && Math.abs(+p.yd || 0) >= 25 && !notPlay.test(ty)) tag = "Big play";
+    if (tag) kp.push({ per: p.per, clk: p.clk, ha: homeTeamId && String(p.tm) === String(homeTeamId) ? "h" : "a", tag, tx: p.tx, dd: p.dd, sc: p.sc });
+  });
   const wp = j.winprobability || [];
   return {
     t: Date.now(),
@@ -136,7 +153,7 @@ function slimSummary(j) {
     players,
     scoring,
     drive, drives,
-    plays: plays.slice(-40),
+    plays: plays.slice(-40), kp: kp.slice(0, 24),
     wp: wp.length ? Math.round((wp[wp.length - 1].homeWinPercentage || 0) * 100) : null,
   };
 }

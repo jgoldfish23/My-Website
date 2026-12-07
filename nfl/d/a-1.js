@@ -1986,6 +1986,58 @@ function gameNumbersHTML(g){ if(!g||!g.played||!boxFor(g)) return ''; const A=gn
   return '<div class="card gn" style="margin-top:14px"><div class="hd"><h3>The game in numbers</h3><span class="mini">'+esc(a.disp)+' left · '+esc(h.disp)+' right · better side in bold</span></div><div class="bd">'
     +(why?'<p class="dd-say" style="margin-top:0">'+why+'</p>':'')+rows+'<div class="mini" style="margin-top:8px">Value per play is expected points added (nflverse); the rest is from the box score.</div></div></div>'; }
 { const _gnGame=renderGame; renderGame=function(id){ _gnGame(id); const g=GI[id]; if(!g||!g.played) return; const pv=view.querySelector('.card.pv'); const html=gameNumbersHTML(g); if(pv&&html&&!view.querySelector('.card.gn')) pv.insertAdjacentHTML('afterend', html); }; }
+/* ---------- Player depth (2026-12-06, NFL depth #2): three cards after a player's Analytics section
+   - Next Gen Stats: the NFL's player-tracking numbers for his position, each with a percentile among players at it
+   - Role and usage: snap share every week plus target share (receivers), carry share (backs) or value per dropback (QBs)
+   - Week by week: yards every game, green when the plays added value (EPA above zero), red when they cost it
+   Data: players.json (fetch_players.mjs from nflverse): p.ngs.p / .r / .c and the weekly lines p.wk. */
+const NGS_DEF={
+  p:[['ttt','Time to throw',v=>v.toFixed(2)+' s',1,'quicker than','of QBs, from snap to release'],['agg','Tight-window throws',v=>v.toFixed(1)+'%',0,'more than','of QBs: throws into a defender within a yard'],
+     ['iay','Average throw depth',v=>v.toFixed(1)+' yds',0,'deeper than','of QBs: how far downfield he aims'],['ays','Air yards vs. the sticks',v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1)+' yds',0,'more aggressive than','of QBs: past (+) or short of (−) the first-down line'],
+     ['cpoe','Completion % over expected',v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1),0,'better than','of QBs, given how hard each throw was']],
+  r:[['ryoea','Yards over expected per carry',v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2),0,'better than','of backs, given blocking and defenders'],['rpoe','Runs beating expectation',v=>Math.round(v*(v<=1?100:1))+'%',0,'more than','of backs'],
+     ['box8','Facing 8+ in the box',v=>v.toFixed(1)+'%',0,'more often than','of backs: a sign defenses sell out for the run'],['tlos','Time behind the line',v=>v.toFixed(2)+' s',1,'quicker than','of backs to reach the line'],
+     ['eff','Downhill running',v=>v.toFixed(2),1,'more direct than','of backs: distance run per yard gained']],
+  c:[['sep','Separation at the catch',v=>v.toFixed(2)+' yds',0,'more open than','of receivers: distance to the nearest defender'],['cush','Cushion at the snap',v=>v.toFixed(1)+' yds',0,'more room than','of receivers: how far off defenders play him'],
+     ['iay','Average target depth',v=>v.toFixed(1)+' yds',0,'deeper than','of receivers'],['ays','Share of team air yards',v=>v.toFixed(1)+'%',0,'more than','of receivers'],
+     ['yacoe','Yards after catch over expected',v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2),0,'better than','of receivers']]};
+const NGS_Q=['cpoe','ryoea','rpoe','sep','yacoe'];   /* quality numbers get green/red; the rest describe style */
+function plNgsCardHTML(p){ const k=p.g==='QB'?'p':p.g==='RB'?'r':(p.g==='WR'||p.g==='TE')?'c':null; if(!k||!p.ngs||!p.ngs[k]) return ''; const me=p.ngs[k];
+  let pool=PL.raw.players.filter(x=>x.ngs&&x.ngs[k]&&x.g===p.g); if(pool.length<10) pool=PL.raw.players.filter(x=>x.ngs&&x.ngs[k]);
+  const rows=NGS_DEF[k].filter(d=>me[d[0]]!=null).map(d=>{ const vals=pool.map(x=>x.ngs[k][d[0]]).filter(v=>v!=null); const v=me[d[0]]; const below=vals.filter(x=>d[3]?x>v:x<v).length; const pc=vals.length>1?Math.round(below/(vals.length-1)*100):50;
+    return '<div class="dd-row"><div class="dd-l">'+esc(d[1])+'<span class="mini">'+esc(d[4]+' '+pc+'% '+d[5])+'</span></div><div class="dd-v">'+esc(d[2](v))+'</div><span class="dd-rk '+(NGS_Q.includes(d[0])?(pc>=75?'hi':pc<=25?'lo':''):'')+'">'+pc+'</span><div class="dd-bar"><i style="width:'+Math.max(2,pc)+'%"></i></div></div>'; }).join('');
+  if(!rows) return '';
+  return '<div class="card" style="margin-top:14px"><div class="hd"><h3>Next Gen Stats</h3><span class="mini">NFL player tracking · percentile among '+pool.length+' '+(p.g==='QB'?'QBs':p.g==='RB'?'backs':'receivers')+' the league lists</span></div><div class="bd dd-list">'+rows
+    +'<div class="mini" style="margin-top:8px">Percentiles describe style, not just quality: a quick release or a deep average throw can be good or bad depending on the offense. From NFL Next Gen Stats via nflverse.</div></div></div>'; }
+/* small weekly chart: optional bars (0-1) and an optional line (0-1), week numbers underneath */
+function plWeekSVG(W, bar, line, col, opt){ opt=opt||{}; const n=W.length; if(n<2) return ''; const w=360, h=150, pl=38, pr=6, pt=10, pb=20; const bw=(w-pl-pr)/n; const lo=opt.lo!=null?opt.lo:0, hi=opt.hi!=null?opt.hi:1; const Y=v=>pt+(hi-Math.max(lo,Math.min(hi,v)))/(hi-lo)*(h-pt-pb);
+  let s='<svg class="dd-svg" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(opt.label||'weekly chart')+'">';
+  (opt.ticks||[0,0.5,1]).forEach(v=>{ s+='<line x1="'+pl+'" x2="'+(w-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line-2)" stroke-width="1"'+(v===0||v===lo?'':' stroke-dasharray="3 4"')+'/><text x="'+(pl-5)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--ink-3)">'+esc(opt.fmt?opt.fmt(v):Math.round(v*100)+'%')+'</text>'; });
+  W.forEach((x,i)=>{ const cx=pl+bw*i+bw/2; if(bar){ const v=bar(x); if(v!=null){ const y0=Y(Math.max(lo,0)), y1=Y(v); const c=opt.barCol?opt.barCol(x):'var(--surface-3)'; s+='<rect x="'+(cx-bw*0.34).toFixed(1)+'" y="'+Math.min(y0,y1).toFixed(1)+'" width="'+(bw*0.68).toFixed(1)+'" height="'+Math.max(1,Math.abs(y1-y0)).toFixed(1)+'" rx="2" fill="'+c+'"><title>'+esc(opt.tip?opt.tip(x):'')+'</title></rect>'; } }
+    s+='<text x="'+cx.toFixed(1)+'" y="'+(h-6)+'" text-anchor="middle" font-size="11" fill="var(--ink-3)">'+x.k+'</text>'; });
+  if(line){ let d=''; W.forEach((x,i)=>{ const v=line(x); if(v==null) return; d+=(d?'L':'M')+(pl+bw*i+bw/2).toFixed(1)+' '+Y(v).toFixed(1); }); s+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.5"/>'+W.map((x,i)=>{ const v=line(x); return v==null?'':'<circle cx="'+(pl+bw*i+bw/2).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="3" fill="'+col+'"><title>'+esc(opt.tip?opt.tip(x):'')+'</title></circle>'; }).join(''); }
+  return s+'</svg>'; }
+function plUsageHTML(p){ const W=(p.wk||[]).filter(x=>x.tos); if(W.length<2) return ''; const t=T[p.t]; const col=p.t==='PHI'?'#14944A':uiColor(t); const sn=x=>x.tos?x.os/x.tos:null;
+  let line=null, lname='', tip=null, say='';
+  const avg=(a,f)=>{ const v=a.map(f).filter(x=>x!=null); return v.length?v.reduce((q,r)=>q+r,0)/v.length:null; }; const pc=x=>x==null?'—':Math.round(x*100)+'%';
+  if(p.g==='WR'||p.g==='TE'||p.g==='RB'&&W.some(x=>x.tt)){ const tsh=x=>x.tt?x.xt/x.tt:null; line=tsh; lname='Target share';
+    if(p.g==='RB'){ const csh=x=>x.tc?x.rc/x.tc:null; line=csh; lname='Carry share'; tip=x=>'Week '+x.k+' vs '+x.o+': '+pc(sn(x))+' of snaps, '+x.rc+' of '+x.tc+' team carries, '+x.xt+' targets';
+      say='Plays '+pc(avg(W,sn))+' of snaps and gets '+pc(avg(W,csh))+' of the team’s carries'+(W.length>=5?'; last three games: '+pc(avg(W.slice(-3),sn))+' of snaps, '+pc(avg(W.slice(-3),csh))+' of carries':'')+'.'; }
+    else { tip=x=>'Week '+x.k+' vs '+x.o+': '+pc(sn(x))+' of snaps, '+x.xt+' of '+x.tt+' team targets'+(x.tay?', '+pc(x.xay/x.tay)+' of air yards':''); 
+      say='Plays '+pc(avg(W,sn))+' of snaps and draws '+pc(avg(W,tsh))+' of the team’s targets'+(W.length>=5?'; last three games: '+pc(avg(W.slice(-3),tsh))+' of targets':'')+'.'; } }
+  else if(p.g==='QB'){ if(avg(W,sn)>=0.9) return ''; tip=x=>'Week '+x.k+' vs '+x.o+': '+pc(sn(x))+' of snaps'; say='Played '+pc(avg(W,sn))+' of the offense’s snaps in the games he appeared in.'; }
+  else return '';
+  const svg=plWeekSVG(W, sn, line, col, {label:'Snap share by week', tip, barCol:()=>'color-mix(in srgb,var(--ink-3) 35%,transparent)'});
+  return '<div class="card" style="margin-top:14px"><div class="hd"><h3>Role and usage</h3><span class="mini">every game he played</span></div><div class="bd">'+svg
+    +'<div class="legend" style="margin-top:6px"><span><i style="background:color-mix(in srgb,var(--ink-3) 45%,transparent)"></i>Snap share (bars)</span>'+(line?'<span><i style="background:'+col+'"></i>'+esc(lname)+'</span>':'')+'</div><p class="dd-say">'+esc(say)+'</p></div></div>'; }
+function plWeeklyHTML(p){ const W=p.wk||[]; if(W.length<2) return ''; const yds=x=>p.g==='QB'?(x.py||0)+(x.ry||0):p.g==='RB'?(x.ry||0)+(x.xy||0):(p.g==='WR'||p.g==='TE')?(x.xy||0)+(x.ry||0):null; if(yds(W[0])==null) return '';
+  const epa=x=>p.g==='QB'?(x.pep||0)+(x.rep||0):p.g==='RB'?(x.rep||0)+(x.xep||0):(x.xep||0)+(x.rep||0);
+  const mx=Math.max(50,...W.map(yds)); const top=Math.ceil(mx/50)*50; const what=p.g==='QB'?'passing + rushing yards':'yards from scrimmage';
+  const svg=plWeekSVG(W, x=>yds(x)/top, null, '', {label:'Yards by week', ticks:[0,0.5,1], fmt:v=>String(Math.round(v*top)), barCol:x=>epa(x)>=0?'var(--good)':'var(--bad)', tip:x=>'Week '+x.k+' vs '+x.o+': '+yds(x)+' '+what+', value added '+(epa(x)>=0?'+':'−')+Math.abs(epa(x)).toFixed(1)+' points'});
+  const good=W.filter(x=>epa(x)>=0).length;
+  return '<div class="card" style="margin-top:14px"><div class="hd"><h3>Week by week</h3><span class="mini">'+esc(what)+' · green when his plays added value (EPA), red when they cost points</span></div><div class="bd">'+svg
+    +'<p class="dd-say">His plays added value in '+good+' of '+W.length+' games.</p></div></div>'; }
+{ const _plA=plAnalyticsHTML; plAnalyticsHTML=function(p){ const base=_plA(p); if(!base) return base; let x=''; try{ x=plNgsCardHTML(p)+plUsageHTML(p)+plWeeklyHTML(p); }catch(e){ x=''; } return base+x; }; }
 
 /* ---------- logos & team themes ---------- */
 const LOGO_BASE = (/(^|\.)djgolding\.com$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) ? '/nfl/img/logos' : 'https://djgolding.com/nfl/img/logos';

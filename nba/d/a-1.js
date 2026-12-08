@@ -48,7 +48,7 @@ const dkey = n => String(n||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/
 const ALIAS = {UTA:'UTAH', GSW:'GS', NOP:'NO', NOR:'NO', SAS:'SA', NYK:'NY', WAS:'WSH', PHO:'PHX', BRK:'BKN', CHO:'CHA'};
 const norm = ab => ALIAS[ab] || ab;
 const T = {}; const TEAMS = [];
-(loadJSON('d-teams')||[]).forEach(t => { const o = Object.assign({}, t, {disp:t.nick, rating:0, prior:0, bpi:null}); T[o.ab]=o; TEAMS.push(o); });
+(loadJSON('d-teams')||[]).forEach(t => { const o = Object.assign({}, t, {disp:t.nick, rating:0, prior:0}); T[o.ab]=o; TEAMS.push(o); });
 TEAMS.sort((a,b)=>a.ab.localeCompare(b.ab)).forEach((t,i)=>t.idx=i);
 const CONFS = ['East','West'];
 const DIVS = {East:['Atlantic','Central','Southeast'], West:['Northwest','Pacific','Southwest']};
@@ -104,11 +104,6 @@ const HIST = [];
 loadText('d-history').split('\n').forEach(l=>{ const p=l.trim().split('|'); if(p.length<7||!+p[0]) return; HIST.push({season:+p[0], stype:+p[1], date:p[2], away:norm(p[3]), home:norm(p[4]), as:+p[5], hs:+p[6], neutral:p[7]==='N', kind:p[8]||'', note:p[9]||''}); });
 const PREV = HIST.filter(h=>h.season===SEASON-1);
 
-/* ESPN BPI: this season, last season's final, and this season's first numbers (frozen as the preseason prior) */
-function loadBPI(id){ const o={}; const n=v=>(v===''||v==null)?null:+v; loadText(id).split('\n').forEach(l=>{ const p=l.trim().split('|'); if(p.length<10) return; const ab=norm(p[0]); if(!T[ab]) return; o[ab]={bpi:n(p[1]),rank:n(p[2]),off:n(p[3]),def:n(p[4]),projW:n(p[5]),projL:n(p[6]),po:n(p[7]),top6:n(p[8]),playin:n(p[9]),div:n(p[10]),seed:n(p[11]),slot:n(p[12]),no1:n(p[13]),semis:n(p[14]),cf:n(p[15]),finals:n(p[16]),title:n(p[17]),w:n(p[18]),l:n(p[19])}; }); return o; }
-const BPI_CUR = loadBPI('d-bpi'), BPI_PREV = loadBPI('d-bpiprev'), BPI_PRE = loadBPI('d-bpipre');
-const HAS_BPI = Object.keys(BPI_CUR).length>=28;
-TEAMS.forEach(t=>{ const b=BPI_CUR[t.ab]; t.bpi=b?b.bpi:null; t.bpiO=b?b.off:null; t.bpiD=b?b.def:null; t.bpiPrev=BPI_PREV[t.ab]?BPI_PREV[t.ab].bpi:null; t.bpiPre=BPI_PRE[t.ab]?BPI_PRE[t.ab].bpi:null; });
 const ESPN_STAND = loadJSON('d-standings') || {};
 const CUP = loadJSON('d-cup') || {groups:{}};
 const CUP_GROUP = {}; Object.entries(CUP.groups||{}).forEach(([g,list])=>list.forEach(ab=>{ CUP_GROUP[norm(ab)]=g; }));
@@ -125,7 +120,7 @@ function capMargin(m){ const s=Math.sign(m), a=Math.abs(m); return s*(a<=CAP ? a
 /* Last season, fit with the same margin-plus-opponent method (play-in and playoffs included). */
 (function lastSeason(){ const gm={}; PREV.forEach(p=>{ if(!T[p.away]||!T[p.home]) return; (gm[p.away]=gm[p.away]||[]).push(p); (gm[p.home]=gm[p.home]||[]).push(p); }); const names=Object.keys(gm); const r={}; names.forEach(n=>r[n]=0); for(let it=0;it<25;it++){ const next={}; names.forEach(n=>{ let sum=0,cnt=0; gm[n].forEach(p=>{ const home=p.home===n; const opp=home?p.away:p.home; let m=capMargin(home?p.hs-p.as:p.as-p.hs); if(!p.neutral) m += home?-HCA:HCA; sum += m + (r[opp]||0); cnt++; }); next[n]=sum/(cnt+2); }); names.forEach(n=>r[n]=next[n]); } TEAMS.forEach(t=>{ t.rPrev = r[t.ab]!=null ? r[t.ab] : null; }); })();
 /* The preseason prior: last season (this page's own fit), regressed toward the middle, then nudged toward what the
-   betting market says about the opening weeks. ESPN BPI is not used (nobpi.pl, 2026-10-18, Jamo's call). */
+   betting market says about the opening weeks. ESPN BPI is not used (nobpi.pl, 2026-10-18, Jamo's call; its data, loader and fetch were removed 2026-12-08). */
 const MKT = {};
 (function prior(){
   TEAMS.forEach(t=>{ const last = t.rPrev!=null ? t.rPrev : 0; t.base = 0.62*last; });
@@ -140,8 +135,6 @@ TEAMS.forEach(t=>{ t.rating=t.prior; });
 const ratedGames = ab => (teamGames[ab]||[]).filter(g=>g.rated&&g.played);
 (function fit(){ for(let it=0;it<20;it++){ const next={}; TEAMS.forEach(t=>{ let sum=0,n=0; ratedGames(t.ab).forEach(g=>{ const home=g.home===t.ab; const opp=team(home?g.away:g.home); let m=home?(g.hs-g.as):(g.as-g.hs); m=capMargin(m); if(!g.neutral) m += home?-HCA:HCA; sum += m + opp.rating; n++; }); next[t.ab]=(PRIOR_W*t.prior+sum)/(PRIOR_W+n); }); TEAMS.forEach(t=>t.rating=next[t.ab]); } })();
 const POWER = TEAMS.slice().sort((a,b)=>b.rating-a.rating); POWER.forEach((t,i)=>t.prank=i+1);
-const BPI_RANK = {}; TEAMS.filter(t=>t.bpi!=null).sort((a,b)=>b.bpi-a.bpi).forEach((t,i)=>BPI_RANK[t.ab]=i+1);
-const BPI_PREV_RANK = {}; TEAMS.filter(t=>t.bpiPrev!=null).sort((a,b)=>b.bpiPrev-a.bpiPrev).forEach((t,i)=>BPI_PREV_RANK[t.ab]=i+1);
 /* 2026-11-30 (Jamo: "Make all the stats, analytics, and app smarter"): a walk-forward test of this season (218 games, every game
    scored with ratings fit only on the games before it, tuned on alternate dates and checked on the others) showed an even split
    between the hub's rating and the betting line beats either alone on both halves (log loss 0.592 ratings, 0.591 line, 0.587 half and
@@ -585,7 +578,6 @@ function cupHTML(){ const groups=Object.keys(CUP.groups||{}); if(!groups.length)
 
 /* ---------- power rankings ---------- */
 function renderRankings(kind, arg){ setNav('rankings'); const kinds=[['power','Power ratings'],['analytics','Team analytics'],['odds','Title odds']]; kind=kinds.some(k=>k[0]===kind)?kind:'power'; const sm=sim();
-  const bpiSrc = HAS_BPI ? BPI_CUR : BPI_PREV; const bpiLbl = HAS_BPI ? SEASON_LABEL : PREV_LABEL+' final';
   let html='<div class="page-head"><div><div class="eyebrow">Power rankings</div><h1>'+esc(kinds.find(k=>k[0]===kind)[1])+'</h1><div class="sub">'+(kind==='power'?'This page\'s ratings: points better than an average team on a neutral floor. The starting point is last season regressed toward the middle and nudged toward the betting lines for the opening weeks; every '+SEASON_LABEL+' result is blended in with opponent strength and home court accounted for.':kind==='analytics'?'How every team scores and defends, per 100 possessions ('+TSTAT_LABEL+'): offensive and defensive ratings, pace, and Dean Oliver\'s four factors on both ends.':'Chance of reaching each round and winning the title, from '+SIMS.toLocaleString()+' simulations of the rest of the season, the play-in and the playoffs.')+'</div></div></div>';
   html+='<div class="toolbar"><div class="seg">'+kinds.map(k=>'<a href="#/rankings/'+k[0]+'" class="'+(kind===k[0]?'on':'')+'">'+k[1]+'</a>').join('')+'</div></div>';
   if(kind==='analytics'){ html+=leagueAnalyticsHTML(arg); view.innerHTML=html; return; }

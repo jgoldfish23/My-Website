@@ -197,6 +197,17 @@ const YULE_CSS = [
   '.cm-reduce .cm-light-drift{opacity:.65 !important}',
   '.cm-reduce .cm-btn,.cm-reduce .cm-opt,.cm-reduce .cm-nav button{transition:none !important}',
   '@media(max-width:560px){.cm-yule-holly{width:48px;height:48px;opacity:.65}.cm-yule-holly-tl,.cm-yule-holly-tr{top:28px}.cm-yule-garland{height:40px}}',
+  /* —— Badass guildhall presence (still Reliquary, not cartoon) —— */
+  '.cm-hall-pillar{pointer-events:none;position:fixed;top:0;bottom:0;width:min(7vw,56px);z-index:1;opacity:.55;background:linear-gradient(90deg,rgba(0,0,0,.55),transparent 70%),repeating-linear-gradient(180deg,rgba(212,175,55,.07) 0 2px,transparent 2px 18px)}',
+  '.cm-hall-pillar-l{left:0;background:linear-gradient(90deg,rgba(0,0,0,.62),transparent 78%),repeating-linear-gradient(180deg,rgba(212,175,55,.08) 0 2px,transparent 2px 18px)}',
+  '.cm-hall-pillar-r{right:0;background:linear-gradient(270deg,rgba(0,0,0,.62),transparent 78%),repeating-linear-gradient(180deg,rgba(212,175,55,.08) 0 2px,transparent 2px 18px)}',
+  '.cm-hud{box-shadow:inset 0 1px 0 rgba(255,246,212,.1),0 12px 28px rgba(0,0,0,.45),0 0 0 1px rgba(138,112,32,.35)}',
+  '.cm-hud-inst{background-image:linear-gradient(180deg,rgba(255,246,212,.04),transparent 40%)}',
+  '.cm-contract-ribbon{pointer-events:none;position:absolute;left:0;right:54px;top:0;height:4px;background:linear-gradient(90deg,#6a201c,#c45c26 35%,#d4af37 55%,#8a7020);opacity:.85}',
+  '.cm-contract-due{background:radial-gradient(ellipse at 0% 0%,rgba(255,186,120,.4),transparent 46%),linear-gradient(180deg,#f8edd6 0%,#e4cfa0 100%)}',
+  '.cm-map-frame{box-shadow:inset 0 0 0 1px #f3e6c0,inset 0 0 0 6px #8a7020,inset 0 0 40px rgba(0,0,0,.18),0 16px 36px rgba(0,0,0,.4)}',
+  '@media(prefers-reduced-motion:reduce){.cm-hall-pillar{opacity:.4}}',
+  '.cm-reduce .cm-hall-pillar{opacity:.4}',
 ].join('');
 
 type SkillId =
@@ -257,6 +268,9 @@ type Save = {
   sideDone?: string[];
   cinemaSeen?: boolean;
   lastSaved?: string;
+  /** Additive metacognition trail — optional on old saves. */
+  recentAnswers?: { id: string; ok: boolean }[];
+  recentSeen?: string[];
   activeTrial?: {
     view: 'quiz' | 'bid';
     focus?: SkillId;
@@ -1095,14 +1109,62 @@ const MORE6 = parseQ([
   'conc-protect~conc~Curing, blankets, or a curing compound, when specified or when weather requires them, should be:~Ignored because concrete is assumed always to cure itself for free, even in heat, wind, or a freeze~Included or qualified, because finish and weather protection are part of placing the work as specified~The mason’s sealer always, even when the specification calls for curing compound or blankets on the slab~Paid by the testing lab automatically, as if a cylinder test included curing blankets and a curing compound~1~A slab in July and a slab in January are not the same placement cost.',
   'conc-rein2~conc~Rebar, mesh, and fibers are not interchangeable unless:~The fee is large enough to absorb any difference between rebar, mesh, and fibers in the slab or wall~The drawings and the specification allow the substitution and the structural intent is actually met~The truck is already on site with a different product, which is treated as enough reason to swap the reinforcement~ASTM C31 says so, as if a cylinder-testing standard were the same as a substitution approval for the reinforcement~1~A fiber number on a bar-designed slab is a substitution, not a default. Read the structural notes.',
 ]);
-const FULL_BANK = BANK.concat(EST_Q, CAMP_Q, NUM_Q, TF_Q, MORE4, NUM2, TF2, MORE5, MORE6);
-const CHAPTERS: { id: string; name: string; region: string; blurb: string; skills: SkillId[]; boss: string; bossQ: string[] }[] = [
-  { id: 'ch1', name: 'The Apprentice Yard', region: 'Fundamentals', blurb: 'Names, sizes, and divisions. Learn to see the dressed truth in a 2x4 and the map of MasterFormat.', skills: ['wood', 'open', 'est', 'mas', 'qto'], boss: 'The Nominal Liar', bossQ: ['camp-nom', 'wood-24', 'wood-wall', 'qto-24', 'est-08'] },
-  { id: 'ch2', name: 'The Foundation Wastes', region: 'Earth and Concrete', blurb: 'Volume, soils, and the twenty-eighth dawn. What the ground conceals will rewrite a lump sum.', skills: ['conc', 'site', 'qto', 'risk'], boss: 'The Unsuitable Ground', bossQ: ['camp-soil', 'site-soil', 'qto-slab', 'conc-28', 'risk-soil'] },
-  { id: 'ch3', name: 'The Envelope Keep', region: 'Skin of the Building', blurb: 'Flashings, openings, masonry, and steel that must make the pour. Water is a patient enemy.', skills: ['therm', 'open', 'mas', 'met'], boss: 'The Patient Leak', bossQ: ['camp-leak', 'therm-leak', 'therm-flash', 'open-ada', 'met-embed'] },
-  { id: 'ch4', name: 'The Finishing Halls', region: 'What the Owner Touches', blurb: 'Type X in the fire, millwork grades, and the blocking that was never installed.', skills: ['fin', 'wood'], boss: 'The Rated Corridor', bossQ: ['camp-x', 'fin-x', 'wood-block', 'wood-awi', 'fin-l4'] },
-  { id: 'ch5', name: 'The MEP Underforge', region: 'Fire, Water, Air, and Power', blurb: 'Sprinklers, DWV, loads, EMT, and the alarm that must speak to the switches.', skills: ['fire', 'plumb', 'hvac', 'elec', 'fa'], boss: 'The Silent Switch', bossQ: ['camp-sw', 'fire-28', 'elec-emt', 'plumb-dwv', 'hvac-load'] },
-  { id: 'ch6', name: 'The Bid Day Citadel', region: 'The Estimator’s Crown', blurb: 'Level, close, and carry the markups. The cheap number flees a complete one.', skills: ['level', 'gaps', 'markup', 'strategy', 'gc', 'contract', 'risk', 'est'], boss: L.scopeFoe, bossQ: ['camp-gap', 'bid-patch', 'markup-7', 'level-first', 'str-form'] },
+const MORE7 = parseQ([
+  'conc-air~conc~Air entrainment in concrete is primarily used to:~Speed finishing so the crew can leave earlier on a cold day~Improve freeze-thaw durability of exposed concrete~Replace all reinforcing steel in a lightly loaded slab~Raise the water-cement ratio so the mix looks richer~1~Entrained air helps the paste survive freeze-thaw cycles. It is not a substitute for steel or for a sound mix design.',
+  'conc-vap~conc~A vapor barrier under a slab-on-grade is typically there to:~Decorate the subgrade so inspectors can see the poly sheet~Limit moisture vapor rising into the slab and the floor finishes~Replace control joints so the slab never cracks~Cure the concrete from below without blankets or compound~1~Moisture under a slab can ruin floor finishes and confuse moisture testing. Confirm the specified barrier and seams.',
+  'mas-flash2~mas~Through-wall flashing at a masonry veneer base works with:~Paint alone, which is assumed to shed all cavity water~Weeps and a drainage cavity so water that enters can exit~Only the roof membrane, which somehow drains the wall base~Bond beams alone, which replace flashings in commercial walls~1~Flashing without weeps traps water. Weeps without flashing leave the cavity blind. Spec both.',
+  'mas-ctrl~mas~Control joints in masonry are placed mainly to:~Increase mortar strength so the wall never moves~Accommodate shrinkage and movement so cracks occur at planned lines~Replace horizontal reinforcing in every bond beam~Hold insulation in the cavity without ties~1~Masonry moves. Planned joints are cheaper than random cracks through openings and finishes.',
+  'met-moment3~met~A moment connection, compared with a simple shear connection, typically:~Costs the same and uses the same bolts in every case~Needs more detailing, shop work, and often thicker plates or more bolts/welds~Is only a paint detail and never appears on structural drawings~Replaces the need for a foundation under the column~1~Connection type drives hours. Tonnage without connection class is an incomplete steel read.',
+  'met-joist3~met~Open-web steel joists often require coordination for:~Only the carpet color in the rooms below the joists~Openings, bridging, seats, and mechanical/electrical penetrations through the web~The masonry mortar type used on a remote site wall~The bid bond rate on the general contractor’s proposal form~1~Joists are a system. Bridging, seats, and web openings are classic late adds.',
+  'wood-firer~wood~Fire-retardant-treated lumber, when specified, is:~Interchangeable with untreated studs at the same unit price always~A different material and often a different lead time and fastening detail~Only a paint coating applied after framing is complete~Forbidden in commercial work by every building code~1~FRT lumber is specified for a reason. Substituting untreated framing is a listing and inspection risk.',
+  'therm-taper3~therm~Tapered roof insulation is primarily used to:~Decorate the roof so it looks thicker from the street~Create positive drainage to drains and scuppers~Replace the roof membrane so no waterproofing is needed~Hold the parapet flashing without fasteners~1~Ponding starts where taper and drains fail. Level roof bids on taper, crickets, and flashings together.',
+  'therm-air3~therm~An air barrier in the enclosure is meant to:~Replace all thermal insulation in the wall assembly~Control air leakage that carries moisture and energy loss~Paint the exterior so the building looks finished~Hold the brick veneer without ties or anchors~1~Air leakage is a moisture and energy path. Continuity at windows, roofs, and penetrations is the hard part.',
+  'open-leaf~open~When leveling a door package, the leaf count alone is incomplete without:~The paint sheen specified for the corridor walls nearby~Hardware sets, frames, ratings, and any access-control work~Only the room names on the finish schedule~The soils report under the building pad~1~Hardware and electrified openings often cost more than the leaf. Level the full opening.',
+  'open-glaze~open~Storefront and curtain-wall bids should be leveled on:~Only the glass color shown on a marketing rendering~Systems, anchors, flashings, glass type, and interface with adjacent trades~The drywall Level 5 note in a remote interior room~The fee percentage used on the general contractor’s proposal~1~Glass is not the whole envelope opening. Anchors, flashings, and interfaces make or break the number.',
+  'fin-l5b~fin~A Level 5 gypsum finish, compared with Level 4, generally means:~Less work, because Level 5 skips the skim coat~A full skim coat for critical lighting or gloss paint conditions~The same labor hours with a different paint brand name~Only a change in stud spacing, not a finishing change~1~Level 5 is a skim coat for appearance under critical light. Pricing Level 4 for a Level 5 room is a classic miss.',
+  'fin-act3~fin~Acoustic ceiling tile bids should confirm:~Only the paint color of the grid, which sets the tile cost~Tile type, grid, seismic requirements, and whether demolition of existing ceilings is included~That carpet is included, because ACT always includes flooring~That Type X board is included in every tile carton~1~Grid, tile, seismic clips, and demo are separate decisions. A cheap tile number may omit the hard parts.',
+  'fire-ti2~fire~On a TI where walls move, the sprinkler question is often:~Whether the existing heads and branch lines can be reused or must be redesigned~The brand of the fire extinguisher cabinet in the corridor~Whether Type N mortar is specified for a nearby veneer~The color of the ceiling tile above the heads~1~Moved walls mean moved heads. Relocate versus redesign is the leveling question.',
+  'fire-back~fire~A fire pump, when required, typically brings:~No electrical or structural coordination beyond hanging a head~Electrical service, controller, test header, and often structural support questions~Only a paint note for the pump room walls~A landscaping allowance for the yard around the building~1~A pump is a package, not a fixture. Power, structure, and testing ride with it.',
+  'plumb-gas3~plumb~Natural gas piping scope should be checked for:~Only the toilet count, used as a proxy for gas load~Meter location, regulator needs, appliance connections, and who owns the utility side~Whether EMT is used for the gas pipe, as if conduit were fuel piping~The AWI grade of nearby millwork as the gas pressure class~1~Gas is its own path. Utility versus building, regulators, and appliance hooks are frequent splits.',
+  'plumb-grease3~plumb~A grease interceptor for a commercial kitchen is typically:~Optional decoration if the architect drew a sink~Sized and specified work that may sit in plumbing or food-service scope — assign it once~Included automatically in every domestic water heater~Paid by the health department as a free public fixture~1~Kitchens pull interceptors, floor drains, and often bigger water heaters. Find the owner of each.',
+  'hvac-tab7~hvac~TAB (testing, adjusting, and balancing) is:~Always free because the manufacturer adjusts every box at the factory~A separate service often excluded from a cheap mechanical bid~Replaced by painting the grilles after install~Only required on residential work, never commercial~1~A system that is not balanced is not finished. Level mechanical bids for TAB and controls.',
+  'hvac-exhaust~hvac~Kitchen or lab exhaust often requires:~Only a bathroom fan sized by fixture count~Makeup air, duct specialty, and sometimes structural curb or shaft work beyond a standard RTU move~No coordination with fire suppression or fire alarm ever~That the plumber hang the exhaust fan from the domestic main~1~Exhaust without makeup air is a code and comfort failure. Price the paired system.',
+  'elec-panel3~elec~Panelboard and gear bids should be leveled on:~Only the cover color of the panel trim~Ampacity, voltage, AIC rating, breakers, and whether gear is existing or new~The carpet type in the electrical room~The landscaping count outside the building~1~Gear is not a commodity SKU until the ratings match. Existing versus new is a TI classic.',
+  'elec-temp~elec~Temporary power for construction is usually:~Always included in every permanent gear bid at no add~A general-conditions or electrical cost that must be assigned for the camp duration~Furnished free by the utility on every commercial site~Paid from the paint allowance after finish coats~1~Temporary power ends when the camp ends. Confirm who buys it and for how many months.',
+  'fa-path3~fa~Fire-alarm pathway (cable/raceway) responsibility is often:~Always Division 09 finishes, because devices sit on walls~Split or assigned between Division 26 and Division 28 — confirm before you plug a gap~The landscaping contractor’s underground only~Omitted entirely if sprinklers are present, because sprinklers replace alarm~1~Devices without pathway are not a system. Name who pulls the cable.',
+  'fa-voice3~fa~Mass notification or voice evacuation, when required, is:~The same as a single horn-strobe hallway layout in every building~A larger system scope with speakers, messaging, and often more design effort than basic horn/strobe~Optional paint graphics in the lobby with no device impact~Included automatically in every sprinkler head price~1~Voice/MNS is not a sticker on a basic alarm bid. Read the life-safety narrative.',
+  'site-und~site~Underground utilities marked “verify in field” are:~Risk-free because the note removes all quantity uncertainty~A coordination and quantity risk — protect, relocate, or unit-price as the documents allow~Always the architect’s free redesign after award~Included in the millwork package as blocking~1~Existing utilities rewrite site numbers. Carry the right tool for unknown quantity.',
+  'est-plug~est~An unlabeled plug in a bid recap is dangerous because:~It is always illegal in every jurisdiction without exception~It hides risk and can be mistaken for a real quote when the scope is still open~Plugs are forbidden by MasterFormat division titles alone~It automatically becomes a credit to the owner at award~1~Label plugs and allowances. Silent money is how gaps survive into construction.',
+  'est-lead~est~Long-lead equipment should be flagged early because:~Lead time never affects schedule or general conditions on commercial work~It can drive the critical path, temporary work, and when the camp can demobilize~Only the painter cares about lead times for equipment~Bonds expire if any lead exceeds fourteen days by law~1~A late RTU or switchgear is a schedule problem that becomes a money problem.',
+  'qto-net~qto~Net versus gross wall area matters because:~They are always the same number on every commercial takeoff~Openings, deductions, and finishes change what you buy and what you hang~Only painters use net area; estimators always use city blocks~MasterFormat forbids deducting doors from wall quantities~1~Know whether the unit includes openings. Mixing net and gross is a silent over/under buy.',
+  'qto-waste3~qto~A waste factor should be:~Hidden inside fee so nobody can audit the takeoff~Applied after the net quantity, labeled, and matched to the material and method~Always 50 percent on every trade regardless of product~Skipped if the sub’s number looks round enough~1~Waste is real. Unlabeled waste and double-counted waste are both estimating sins.',
+  'unit-burden~unit~Labor burden (taxes, insurance, benefits) on a crew rate is:~Optional decoration on a unit-price sheet~Part of the true cost of an hour and must sit in the rate or a clear markup~Always identical to sales tax on materials~Paid only from the bid bond after award~1~A bare wage is not a billing rate. Burden changes unit prices quietly.',
+  'gc-weather~gc~Weather days and calendar contingency in the schedule affect:~Only the architect’s drawing budget~General conditions duration, temporary protection, and sometimes liquidated-damages exposure~The mortar type used in a veneer sample panel~Whether EMT or MC is allowed in the walls~1~Time is money in the camp. An optimistic calendar underprices the hall’s stay.',
+  'level-add3~level~When leveling after an addendum, you should:~Ignore the addendum if your favorite sub has not read it yet~Confirm every compared bid is on the same document set before you honor a low number~Average old-set and new-set numbers as if they described the same work~Hide the addendum cost only in landscaping~1~Different sets are different jobs. Level the documents, then the money.',
+  'gaps-curb3~gaps~Rooftop unit curbs and structural openings are a classic gap because:~They are always in both steel and mechanical at full price, twice~Mechanical, steel, and roofing can each assume someone else owns the curb and opening~MasterFormat places curbs in Division 03 only, with no other reading allowed~They are decorative and never structural~1~Name the curb owner. A floating RTU is an expensive surprise.',
+  'markup-oh3~markup~Home-office overhead is typically:~The same line as field general conditions and may be buried without note~A company markup distinct from the jobsite camp; know how your firm carries it~Always 1 percent by federal statute on every private job~Paid by the architect from design contingency~1~Do not confuse the trailer on site with the office that supports the company.',
+  'risk-allow2~risk~An allowance should be reconciled when:~The owner asks after final completion only~The defined scope is known and the contract’s allowance rules are followed~You feel the fee is large enough to absorb any outcome silently~The painter finishes the last room, which triggers all allowances~1~Allowances are not free money. Track draws and close them cleanly.',
+  'strategy-seq~strategy~A sound bid-day sequence usually starts with:~Signing the form first and leveling trades afterward~Document control and leveling high-risk trades before you crown a low number~Averaging every trade bid so no judgment is required~Hiding open scopes inside fee until after the deadline~1~Panic skips leveling. Sequence protects the complete number.',
+  'con-change~contract~A change-order price after award should be built from:~A single round percentage with no labor, material, or time backup~Labor, material, markups, and time impacts the contract allows you to claim~Only the original bid unit prices forever, even when scope differs~The lowest sub number found on the internet that day~1~Change work still needs a complete estimate. The contract writes which markups apply.',
+]);
+const BID3 = parseQ([
+  'bid-curb~bid~An RTU is clearly shown, but neither steel nor mechanical carries a curb, and roofing is silent. You should:~Assume the unit sits on the membrane with no curb or opening~Assign the curb and roof opening to a trade or GC line before you close~Hide the miss in the fee and hope the field invents a curb~Delete the RTU from the bid because the curb is missing on paper~1~Equipment without a seat is not installed. Name who builds the curb and flashes the opening.',
+  'bid-tax2~bid~Two mechanical bids differ mainly because one excluded sales tax the form requires. First:~Award the lower taxed-or-untaxed number without reading the form~Normalize tax treatment to the instructions, then compare scope-complete numbers~Average them and call the mean leveled~Move the tax difference into landscaping so the recap looks tidy~1~Tax rules are part of leveling. An untaxed number is not cheaper if the form still wants tax.',
+  'bid-phasing~bid~The schedule shows two mobilizations around an occupied wing. Your GC sheet priced one continuous camp. You should:~Leave the camp as a single mobilization and ignore the occupied constraint~Revisit temporary protection, after-hours work, and duration-driven GC costs for the phasing~Cut fee instead of general conditions, as if fee paid for two camps~Move all phasing cost into the millwork alternate~1~Occupied phasing is a camp problem and a trade-access problem. Price both.',
+  'bid-monitor~bid~Sprinkler flow switches are in Division 21, but no Division 28 bid monitors them. The close should:~Assume monitoring is free from the city water department~Carry fire-alarm monitoring of those switches or get a Division 28 number that does~Ignore the switches because heads are already counted~Put monitoring in the concrete unit price under the riser~1~Unmonitored switches are an incomplete life-safety system. Bridge the CSI split.',
+  'bid-block~bid~Millwork is clean, but in-wall blocking for upper cabinets is in nobody’s number. You should:~Assume the millworker will invent blocking after award at no cost~Assign blocking to framing/drywall or a GC line and carry it before you compare millwork~Delete the cabinets because blocking was omitted~Hide blocking inside the plumbing fixture count~1~Cabinets without blocking become field chaos. Complete beats pretty elevations.',
+  'bid-unitp~bid~Civil invites unit prices for rock, but your preferred site bid is lump-sum only. A sound move is:~Accept the lump sum and stay silent on rock risk the form wanted priced~Obtain compliant unit prices or qualify clearly per the instructions before you submit~Average rock risk into the fee with no unit-price line~Move rock into the door hardware schedule~1~When the form asks for unit prices, a silent lump sum may be non-responsive — and still risky.',
+  'bid-close~bid~Twenty minutes remain: trades look leveled, but insurance, bond, and the signed proposal form are blank. You should:~Submit the trade sheet alone and finish paperwork tomorrow~Complete the form, bond, and insurance lines — the signed offer is the bid~Leave insurance blank because builder’s risk is assumed after award~Sign only the bond and skip the proposal form the instructions require~1~A perfect recap on an incomplete form is still a broken bid day.',
+  'bid-qualify~bid~A structural note conflicts with an architectural dimension an hour before deadline, and the RFI is unanswered. You should:~Guess the larger quantity and stay silent on the conflict~Qualify the assumption on the proposal or carry an allowed allowance; do not bury a silent guess~Withdraw automatically even when a clear qualification would keep you responsive~Hide the conflict inside a drywall unit price~1~Honest qualifications beat silent hope. Know what the procurement rules allow.',
+]);
+const FULL_BANK = BANK.concat(EST_Q, CAMP_Q, NUM_Q, TF_Q, MORE4, NUM2, TF2, MORE5, MORE6, MORE7);
+const CHAPTERS: { id: string; name: string; region: string; blurb: string; stakes: string; lesson: string; skills: SkillId[]; boss: string; bossQ: string[] }[] = [
+  { id: 'ch1', name: 'The Apprentice Yard', region: 'Fundamentals', blurb: 'Names, sizes, and divisions. Learn to see the dressed truth in a 2x4 and the map of MasterFormat.', stakes: 'If nominal sizes and division maps stay fuzzy, every later takeoff inherits the lie.', lesson: 'Trust dressed dimensions and MasterFormat homes before you crown any number.', skills: ['wood', 'open', 'est', 'mas', 'qto'], boss: 'The Nominal Liar', bossQ: ['camp-nom', 'wood-24', 'wood-wall', 'qto-24', 'est-08'] },
+  { id: 'ch2', name: 'The Foundation Wastes', region: 'Earth and Concrete', blurb: 'Volume, soils, and the twenty-eighth dawn. What the ground conceals will rewrite a lump sum.', stakes: 'A silent soils miss here becomes a change order that eats fee before the walls rise.', lesson: 'Carry unit prices, allowances, or clear qualifications when the dirt is uncertain.', skills: ['conc', 'site', 'qto', 'risk'], boss: 'The Unsuitable Ground', bossQ: ['camp-soil', 'site-soil', 'qto-slab', 'conc-28', 'risk-soil'] },
+  { id: 'ch3', name: 'The Envelope Keep', region: 'Skin of the Building', blurb: 'Flashings, openings, masonry, and steel that must make the pour. Water is a patient enemy.', stakes: 'A missed flashing or embed does not shout on bid day — it weeps for years.', lesson: 'Level transitions, embeds, and openings as one enclosure story, not isolated trades.', skills: ['therm', 'open', 'mas', 'met'], boss: 'The Patient Leak', bossQ: ['camp-leak', 'therm-leak', 'therm-flash', 'open-ada', 'met-embed'] },
+  { id: 'ch4', name: 'The Finishing Halls', region: 'What the Owner Touches', blurb: 'Type X in the fire, millwork grades, and the blocking that was never installed.', stakes: 'Owners touch these surfaces daily; a rated miss or missing blocking becomes a field war.', lesson: 'Listings, grades, and in-wall blocking are the true finish bid — not the pretty elevation.', skills: ['fin', 'wood'], boss: 'The Rated Corridor', bossQ: ['camp-x', 'fin-x', 'wood-block', 'wood-awi', 'fin-l4'] },
+  { id: 'ch5', name: 'The MEP Underforge', region: 'Fire, Water, Air, and Power', blurb: 'Sprinklers, DWV, loads, EMT, and the alarm that must speak to the switches.', stakes: 'CSI splits between 21/22/23/26/28 hide dragons that only appear when the inspector asks who monitors what.', lesson: 'Tie-ins are the bid: switches, TAB, pathway, and who owns each interface.', skills: ['fire', 'plumb', 'hvac', 'elec', 'fa'], boss: 'The Silent Switch', bossQ: ['camp-sw', 'fire-28', 'elec-emt', 'plumb-dwv', 'hvac-load'] },
+  { id: 'ch6', name: 'The Bid Day Citadel', region: 'The Estimator’s Crown', blurb: 'Level, close, and carry the markups. The cheap number flees a complete one.', stakes: 'This is the close: incomplete scopes, blank forms, and silent plugs become your name on the proposal.', lesson: 'Level first, name every gap, finish the form — complete always beats cheap.', skills: ['level', 'gaps', 'markup', 'strategy', 'gc', 'contract', 'risk', 'est'], boss: L.scopeFoe, bossQ: ['camp-gap', 'bid-patch', 'markup-7', 'level-first', 'str-form'] },
 ];
 
 const TOMES: { id: string; skill: SkillId; title: string; text: string }[] = [
@@ -1273,6 +1335,8 @@ function makeSeed(): Save {
     discovered: [],
     sideDone: [],
     cinemaSeen: false,
+    recentAnswers: [],
+    recentSeen: [],
     lastSaved: '',
     activeTrial: null,
   };
@@ -1352,6 +1416,10 @@ function normalizeSave(raw: Save): Save {
     sideDone: Array.isArray(raw.sideDone) ? raw.sideDone.slice() : [],
     cinemaSeen: raw.cinemaSeen !== undefined ? !!raw.cinemaSeen : !!raw.introSeen,
     lastSaved: typeof raw.lastSaved === 'string' ? raw.lastSaved : '',
+    recentAnswers: Array.isArray(raw.recentAnswers)
+      ? raw.recentAnswers.filter((r) => r && typeof r.id === 'string').map((r) => ({ id: String(r.id), ok: !!r.ok })).slice(0, 24)
+      : [],
+    recentSeen: Array.isArray(raw.recentSeen) ? raw.recentSeen.filter((id) => typeof id === 'string').map(String).slice(0, 40) : [],
     activeTrial: normalizeActiveTrial(raw.activeTrial),
   };
 }
@@ -1446,13 +1514,117 @@ function formatLedgerDay(iso?: string): string {
   return months[m - 1] + ' ' + d;
 }
 function pickHaunted(save: Save, seed: number, n?: number): string[] {
-  return shuffle(hauntDueList(save), seed).slice(0, n || SESSION_Q);
+  const due = hauntDueList(save).slice();
+  due.sort((a, b) => {
+    const qa = qById(a);
+    const qb = qById(b);
+    const sa = qa ? (qa.skill === 'bid' ? 'est' : qa.skill) as SkillId : SKILL_IDS[0];
+    const sb = qb ? (qb.skill === 'bid' ? 'est' : qb.skill) as SkillId : SKILL_IDS[0];
+    const d = skillPressure(save, sb) - skillPressure(save, sa);
+    if (d !== 0) return d;
+    return a < b ? -1 : a > b ? 1 : 0;
+  });
+  // Light shuffle among top half so order is not fully deterministic, then take n
+  const cut = Math.max(n || SESSION_Q, Math.ceil(due.length * 0.6));
+  const head = shuffle(due.slice(0, cut), seed);
+  const rest = due.slice(cut);
+  return head.concat(rest).slice(0, n || SESSION_Q);
 }
-function pickChapter(ch: (typeof CHAPTERS)[number], answered: Record<string, boolean>, seed: number, n?: number): string[] {
+
+function recordRecent(save: Save, id: string, ok: boolean): Save {
+  const recentAnswers = [{ id, ok }].concat((save.recentAnswers || []).filter((r) => r && r.id !== id)).slice(0, 24);
+  const recentSeen = [id].concat((save.recentSeen || []).filter((x) => x !== id)).slice(0, 40);
+  return { ...save, recentAnswers, recentSeen };
+}
+function recentWindow(save: Save): { id: string; ok: boolean }[] {
+  return (save.recentAnswers || []).slice(0, 12);
+}
+function recentAccuracyOf(save: Save): number | null {
+  const w = recentWindow(save);
+  if (w.length < 3) return null;
+  let ok = 0;
+  for (const r of w) if (r.ok) ok += 1;
+  return ok / w.length;
+}
+/** Light adaptive band from recent window only — never gates content. */
+function adaptiveBand(save: Save): 'ease' | 'steady' | 'push' {
+  const acc = recentAccuracyOf(save);
+  if (acc === null) return 'steady';
+  if (acc < 0.45) return 'ease';
+  if (acc >= 0.8) return 'push';
+  return 'steady';
+}
+function hauntPressureForSkill(save: Save, skill: SkillId): number {
+  let n = 0;
+  for (const id of hauntList(save)) {
+    const q = qById(id);
+    if (!q) continue;
+    const sid = q.skill === 'bid' ? 'est' : q.skill;
+    if (sid === skill) n += hauntDue(save, id) ? 2 : 1;
+  }
+  return n;
+}
+function recentMissPressure(save: Save, skill: SkillId): number {
+  let n = 0;
+  for (const r of recentWindow(save)) {
+    if (r.ok) continue;
+    const q = qById(r.id);
+    if (!q) continue;
+    const sid = q.skill === 'bid' ? 'est' : q.skill;
+    if (sid === skill) n += 1;
+  }
+  return n;
+}
+/** Higher = needs more practice. */
+function skillPressure(save: Save, skill: SkillId): number {
+  const lv = skillInfo(save.skills[skill] ? save.skills[skill].xp : 0).level;
+  const levelGap = Math.max(0, 28 - lv);
+  return levelGap * 1.2 + hauntPressureForSkill(save, skill) * 4 + recentMissPressure(save, skill) * 3 + (WEAK.indexOf(skill) >= 0 ? 2 : 0);
+}
+function trueWeakestSkill(save: Save, pool?: SkillId[]): SkillId {
+  const ids = pool && pool.length ? pool : SKILL_IDS;
+  let best = ids[0];
+  let high = -Infinity;
+  for (const id of ids) {
+    const p = skillPressure(save, id);
+    if (p > high) { high = p; best = id; }
+  }
+  return best;
+}
+function pickFromPool(pool: Question[], answered: Record<string, boolean>, seed: number, n: number, avoid: string[], band: 'ease' | 'steady' | 'push'): string[] {
+  const avoidSet = new Set(avoid);
+  const unseen = pool.filter((q) => answered[q.id] !== true);
+  const seen = pool.filter((q) => answered[q.id] === true);
+  const rank = (list: Question[], preferFresh: boolean) => {
+    const fresh = shuffle(list.filter((q) => !avoidSet.has(q.id)), seed);
+    const stale = shuffle(list.filter((q) => avoidSet.has(q.id)), seed + 11);
+    return preferFresh ? fresh.concat(stale) : fresh.concat(stale);
+  };
+  let ordered: Question[] = [];
+  if (band === 'ease') {
+    // Steady the hand: still teach gaps, but lean on known seals before brand-new stems when the window is cold.
+    ordered = rank(unseen, true).concat(rank(seen, true));
+  } else if (band === 'push') {
+    ordered = rank(unseen, true).concat(rank(seen, true));
+  } else {
+    ordered = rank(unseen, true).concat(rank(seen, true));
+  }
+  // Deduplicate while preserving order
+  const out: string[] = [];
+  const used = new Set<string>();
+  for (const q of ordered) {
+    if (used.has(q.id)) continue;
+    used.add(q.id);
+    out.push(q.id);
+    if (out.length >= n) break;
+  }
+  return out;
+}
+function pickChapter(ch: (typeof CHAPTERS)[number], answered: Record<string, boolean>, seed: number, n?: number, save?: Save): string[] {
   const pool = FULL_BANK.filter((q) => ch.skills.indexOf(q.skill as SkillId) >= 0);
-  const weak = shuffle(pool.filter((q) => answered[q.id] !== true), seed);
-  const rest = shuffle(pool.filter((q) => answered[q.id] === true), seed + 9);
-  return weak.concat(rest).slice(0, n || SESSION_Q).map((q) => q.id);
+  const band = save ? adaptiveBand(save) : 'steady';
+  const avoid = save && save.recentSeen ? save.recentSeen : [];
+  return pickFromPool(pool, answered, seed, n || SESSION_Q, avoid, band);
 }
 function statValue(save: Save, ids: SkillId[]): number {
   if (ids.length === 0) return 1;
@@ -1814,14 +1986,25 @@ function playTone(ctx: AudioContext, freq: number, dur: number, type: Oscillator
   osc.start();
   osc.stop(ctx.currentTime + dur);
 }
-function pickQuiz(skill: SkillId, answered: Record<string, boolean>, seed: number, n?: number): string[] {
+
+function pickQuiz(skill: SkillId, answered: Record<string, boolean>, seed: number, n?: number, save?: Save): string[] {
   const pool = FULL_BANK.filter((q) => q.skill === skill);
-  const weak = shuffle(pool.filter((q) => answered[q.id] !== true), seed);
-  const rest = shuffle(pool.filter((q) => answered[q.id] === true), seed + 17);
-  return weak.concat(rest).slice(0, n || SESSION_Q).map((q) => q.id);
+  const band = save ? adaptiveBand(save) : 'steady';
+  const avoid = save && save.recentSeen ? save.recentSeen : [];
+  return pickFromPool(pool, answered, seed, n || SESSION_Q, avoid, band);
 }
-function pickBid(seed: number): string[] {
-  return shuffle(BID_QS.concat(BID2), seed).slice(0, SESSION_Q).map((q) => q.id);
+function pickBid(seed: number, save?: Save): string[] {
+  const pool = BID_QS.concat(BID2, BID3);
+  const answered: Record<string, boolean> = {};
+  // Bid pool treats "seen recently" as the main freshness signal; lifetime answered still soft-ranks.
+  if (save) {
+    for (const q of pool) {
+      if (save.answered && save.answered[q.id] === true) answered[q.id] = true;
+    }
+  }
+  const band = save ? adaptiveBand(save) : 'steady';
+  const avoid = save && save.recentSeen ? save.recentSeen : [];
+  return pickFromPool(pool, answered, seed, SESSION_Q, avoid, band);
 }
 function ownedCount(save: Save): number {
   let n = 0;
@@ -1889,23 +2072,28 @@ function Meter(props: { value: number; max: number; color?: string; label?: stri
     </div>
   );
 }
-/** Derived only — not persisted. Accuracy, weak-path levels, haunt pressure. */
+
+/** Derived — recent accuracy window when available, else lifetime; haunt + true weak pressure. Not a gate. */
 function confidenceOf(save: Save): { score: number; blurb: string } {
   const ids = Object.keys(save.answered || {});
   let rights = 0;
   for (const id of ids) if (save.answered[id]) rights += 1;
-  const accuracy = ids.length ? rights / ids.length : 0.55;
+  const lifetime = ids.length ? rights / ids.length : 0.55;
+  const recent = recentAccuracyOf(save);
+  const accuracy = recent !== null ? (0.7 * recent + 0.3 * lifetime) : lifetime;
   const due = hauntDueList(save).length;
-  const hauntDrag = Math.min(0.4, due * 0.06);
-  let weakSum = 0;
-  for (const id of WEAK) weakSum += skillInfo(save.skills[id].xp).level;
-  const weakLift = Math.min(1, (weakSum / WEAK.length) / 35);
-  const score = Math.max(8, Math.min(99, Math.round(100 * (0.5 * accuracy + 0.3 * weakLift + 0.2 * (1 - hauntDrag)))));
+  const hauntDrag = Math.min(0.45, due * 0.07);
+  const weakId = trueWeakestSkill(save);
+  const weakLift = Math.min(1, skillInfo(save.skills[weakId].xp).level / 35);
+  const score = Math.max(8, Math.min(99, Math.round(100 * (0.55 * accuracy + 0.25 * weakLift + 0.2 * (1 - hauntDrag)))));
+  const band = adaptiveBand(save);
   const blurb = due > 0
-    ? due + (due === 1 ? ' contract is' : ' contracts are') + ' due — settle them to steady the hand'
-    : score >= 70
-      ? 'The ledger reads clean. Keep walking weak paths so the seal holds.'
-      : 'Train marked weak paths and seal misses to raise confidence.';
+    ? due + (due === 1 ? ' contract is' : ' contracts are') + ' due — hunt them to steady Confidence'
+    : recent !== null
+      ? ('Recent window ' + Math.round(recent * 100) + '%  ·  ' + (band === 'push' ? 'push into fresh stems' : band === 'ease' ? 'reinforce weak paths' : 'keep the seal steady') + '  ·  focus ' + skillById(weakId).name)
+      : score >= 70
+        ? 'The ledger reads clean. Keep walking true weak paths so the seal holds.'
+        : 'Train true weak paths and seal misses to raise confidence.';
   return { score, blurb };
 }
 function RelicHud(props: {
@@ -2309,7 +2497,7 @@ function CampaignMap(props: { save: Save; chapterOpen: (i: number) => boolean; o
         <span style={{ color: C.goldSoft }}>● Cleared</span>
       </div>
       <Foil>
-      <div style={mapFrame}>
+      <div className="cm-map-frame" style={mapFrame}>
         <div style={{ width: zoom * 100 + '%', minWidth: '100%' }}>
           <svg viewBox="0 0 800 420" width="100%" aria-hidden="true" style={{ display: 'block', height: 'auto' }}>
             <defs>
@@ -2417,6 +2605,10 @@ function CampaignMap(props: { save: Save; chapterOpen: (i: number) => boolean; o
           <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 11, color: chosenState === 'cleared' ? C.goldSoft : chosenState === 'awake' ? C.emberSoft : chosenState === 'ready' ? C.parch : C.inkMute, border: '1px solid ' + (chosenState === 'cleared' ? C.gold : chosenState === 'awake' ? C.ember : C.goldDim), padding: '5px 10px', background: '#0e0c09' }}>{campStateLabel(chosenState, chosen.boss)}</div>
         </div>
         <p style={{ margin: '8px 0 10px', color: C.inkDim, fontSize: 14 }}>{chosen.blurb}</p>
+        <div style={{ margin: '0 0 10px', padding: '8px 10px', borderLeft: '3px solid ' + C.ember, background: 'rgba(196,92,38,.1)' }}>
+          <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 11, color: C.emberSoft }}>Stakes</div>
+          <p style={{ margin: '4px 0 0', color: C.inkDim, fontSize: 13 }}>{chosen.stakes}</p>
+        </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
           {skillNames.map((n) => (
             <span key={n} style={{ fontSize: 11, fontFamily: FONT_DISPLAY, letterSpacing: '0.06em', textTransform: 'uppercase', color: C.parch, border: '1px solid ' + C.goldDim, padding: '3px 8px', background: '#0e0c09' }}>{n}</span>
@@ -2549,7 +2741,7 @@ export default function App() {
   const upcoming = nextRank(ch.level);
   const perkPts = Math.max(0, ch.level - 1 - ownedCount(save));
   const tome = TOMES[dayOfYear() % TOMES.length];
-  const weakId = weakestOf(save, WEAK);
+  const weakId = trueWeakestSkill(save, WEAK);
   const weakDef = skillById(weakId);
   const focusDef = skillById(focus);
   const focusRec = save.skills[focus];
@@ -2623,7 +2815,7 @@ export default function App() {
   function startSkillQuiz(id: SkillId, n?: number) {
     if (blockIfOpen()) return;
     trialLockRef.current = false;
-    const ids = pickQuiz(id, save.answered, Date.now() % 100000, n);
+    const ids = pickQuiz(id, save.answered, Date.now() % 100000, n, save);
     if (ids.length === 0) return;
     setFocus(id);
     setSession({ mode: 'skill', skill: id, ids, index: 0, items: [], hint: false, show: false, done: false, order: orderFor(ids[0], Date.now()), numDraft: '', startSouls: save.souls, startCodex: save.codex.slice(), bonusXp: 0, shoutSlow: false });
@@ -2635,13 +2827,13 @@ export default function App() {
   function startBid() {
     if (blockIfOpen()) return;
     trialLockRef.current = false;
-    const ids = pickBid(Date.now() % 100000);
+    const ids = pickBid(Date.now() % 100000, save);
     setSession({ mode: 'bid', skill: 'bid', ids, index: 0, items: [], hint: false, show: false, done: false, order: orderFor(ids[0], Date.now()), numDraft: '', startSouls: save.souls, startCodex: save.codex.slice(), bonusXp: 0, shoutSlow: false });
     setView('bid');
     arrive();
     discoverPlace('bid-day', 'Bid Day Citadel');
-    setMentorMood(whisperFor('bid'));
-    openCurtain();
+    setMentorMood('Bid Day closes soon. Level the dangerous trades before you crown a number.');
+    openCurtain('Bid Day  ·  Complete beats cheap. The form you sign is the bid.');
   }
   function beginHaunt(ids: string[]) {
     if (blockIfOpen()) return;
@@ -2664,13 +2856,13 @@ export default function App() {
     if (boss) { if (blockIfOpen()) return; trialLockRef.current = false; setBossIntro(ch); setView('campaign'); arrive(); return; }
     if (blockIfOpen()) return;
     trialLockRef.current = false;
-    const ids = pickChapter(ch, save.answered, Date.now() % 100000, 5);
+    const ids = pickChapter(ch, save.answered, Date.now() % 100000, 5, save);
     if (ids.length === 0) return;
     setSession({ mode: 'camp', skill: ch.skills[0], chapter: ch.id, ids, index: 0, items: [], hint: false, show: false, done: false, order: orderFor(ids[0], Date.now()), numDraft: '', startSouls: save.souls, startCodex: save.codex.slice(), bonusXp: 0, shoutSlow: false });
     setView('quiz'); arrive();
     discoverPlace(ch.id, ch.region);
-    setMentorMood(ch.blurb);
-    openCurtain();
+    setMentorMood(ch.stakes);
+    openCurtain(ch.name + '  ·  ' + ch.stakes);
   }
   function commitBoss(ch: (typeof CHAPTERS)[number]) {
     if (blockIfOpen()) return;
@@ -2681,8 +2873,8 @@ export default function App() {
     setSession({ mode: 'boss', skill: ch.skills[0], chapter: ch.id, ids, index: 0, items: [], hint: false, show: false, done: false, order: orderFor(ids[0], Date.now()), numDraft: '', startSouls: save.souls, startCodex: save.codex.slice(), bonusXp: 0, shoutSlow: false });
     setView('quiz'); arrive();
     discoverPlace(ch.id + '-boss', ch.boss);
-    setMentorMood('A legendary foe. Spend Relic Seals only if the path is truly dark.');
-    openCurtain();
+    setMentorMood(ch.boss + ' stands. ' + ch.stakes);
+    openCurtain(ch.boss + '  ·  ' + ch.stakes);
   }
   function answer(choice: number) {
     if (!session || session.show || session.done) return;
@@ -2691,17 +2883,18 @@ export default function App() {
     const orig = session.order.length === q.c.length ? session.order[choice] : choice;
     if (orig === undefined) return;
     const correct = orig === q.a;
+    const skillLabel = skillById(q.skill === 'bid' ? 'est' : q.skill);
     if (correct) {
       sfx('ok');
-      setMentorMood(save.streak + 1 >= 3 ? 'The combo holds. Keep your hand steady, lad.' : 'Aye. Write that one in the book.');
+      setMentorMood(save.streak + 1 >= 3 ? 'Concept sealed. The combo holds — keep the hand steady.' : 'Concept sealed. Write it in the Codex.');
     } else {
       sfx('miss');
-      setMentorMood('A miss is a haunt if you leave it. Come back to it.');
+      setMentorMood('Miss · a contract opens on the ledger. Return and banish it.');
     }
     const bid = session.mode === 'bid';
     const streak = correct ? save.streak + 1 : 0;
     const xp = correct ? xpForCorrect(streak, bid) : 0;
-    let next: Save = { ...save, streak, bestStreak: Math.max(save.bestStreak, streak), answered: { ...save.answered, [q.id]: correct || save.answered[q.id] === true }, haunted: { ...save.haunted }, codex: save.codex.slice() };
+    let next: Save = recordRecent({ ...save, streak, bestStreak: Math.max(save.bestStreak, streak), answered: { ...save.answered, [q.id]: correct || save.answered[q.id] === true }, haunted: { ...save.haunted }, codex: save.codex.slice() }, q.id, correct);
     if (correct) {
       if (next.haunted[q.id]) {
         const rec = next.haunted[q.id];
@@ -2709,9 +2902,11 @@ export default function App() {
         next.haunted[q.id] = { misses: rec.misses, rights, due: rights >= 2 ? rec.due : shiftKey(todayKey(), 1) };
       }
       if (next.codex.indexOf(q.id) < 0) next.codex = next.codex.concat(q.id);
+      pushToast('xp', 'Concept sealed  ·  ' + skillLabel.name);
     } else {
       const rec = next.haunted[q.id] || { misses: 0, rights: 0 };
       next.haunted[q.id] = { misses: rec.misses + 1, rights: rec.rights, due: todayKey() };
+      pushToast('discover', 'Contract opened  ·  ' + skillLabel.name + '  ·  CSI ' + skillLabel.csi);
     }
     if (correct && q.skill !== 'bid' && next.skills[q.skill]) {
       const applied = applyXp(next, q.skill, xp);
@@ -2738,17 +2933,18 @@ export default function App() {
     if (!raw) return;
     const val = Number(raw);
     const correct = isFinite(val) && Math.abs(val - q.num.value) <= q.num.tol;
+    const skillLabel = skillById(q.skill === 'bid' ? 'est' : q.skill);
     if (correct) {
       sfx('ok');
-      setMentorMood(save.streak + 1 >= 3 ? 'The combo holds. The number sits within tolerance.' : 'Within tolerance. A close estimate still counts.');
+      setMentorMood(save.streak + 1 >= 3 ? 'Concept sealed. The number sits within tolerance.' : 'Concept sealed. Within tolerance still counts.');
     } else {
       sfx('miss');
-      setMentorMood('Off the mark. Check the unit, the waste, and the dressed size.');
+      setMentorMood('Miss · contract opens. Check the unit, the waste, and the dressed size.');
     }
     const bid = session.mode === 'bid';
     const streak = correct ? save.streak + 1 : 0;
     const xp = correct ? xpForCorrect(streak, bid) : 0;
-    let next: Save = { ...save, streak, bestStreak: Math.max(save.bestStreak, streak), answered: { ...save.answered, [q.id]: correct || save.answered[q.id] === true }, haunted: { ...save.haunted }, codex: save.codex.slice() };
+    let next: Save = recordRecent({ ...save, streak, bestStreak: Math.max(save.bestStreak, streak), answered: { ...save.answered, [q.id]: correct || save.answered[q.id] === true }, haunted: { ...save.haunted }, codex: save.codex.slice() }, q.id, correct);
     if (correct) {
       if (next.haunted[q.id]) {
         const rec = next.haunted[q.id];
@@ -2756,9 +2952,11 @@ export default function App() {
         next.haunted[q.id] = { misses: rec.misses, rights, due: rights >= 2 ? rec.due : shiftKey(todayKey(), 1) };
       }
       if (next.codex.indexOf(q.id) < 0) next.codex = next.codex.concat(q.id);
+      pushToast('xp', 'Concept sealed  ·  ' + skillLabel.name);
     } else {
       const rec = next.haunted[q.id] || { misses: 0, rights: 0 };
       next.haunted[q.id] = { misses: rec.misses + 1, rights: rec.rights, due: todayKey() };
+      pushToast('discover', 'Contract opened  ·  ' + skillLabel.name + '  ·  CSI ' + skillLabel.csi);
     }
     if (correct && q.skill !== 'bid' && next.skills[q.skill]) {
       const applied = applyXp(next, q.skill, xp);
@@ -2877,10 +3075,11 @@ export default function App() {
     else if (kind === 'discover') { playTone(ctx, 392, 0.2, 'triangle', 0.05); playTone(ctx, 587, 0.35, 'sine', 0.04); }
     else playTone(ctx, 659, 0.3, 'triangle', 0.05);
   }
-  function openCurtain() {
-    if (motionReduced()) { setTrialCurtain(''); return; }
-    setTrialCurtain(pickLoreTip(Date.now()));
-    window.setTimeout(() => setTrialCurtain(''), 1200);
+  function openCurtain(message?: string) {
+    const line = (message && message.trim()) || pickLoreTip(Date.now());
+    if (motionReduced()) { setTrialCurtain(line); window.setTimeout(() => setTrialCurtain(''), 900); return; }
+    setTrialCurtain(line);
+    window.setTimeout(() => setTrialCurtain(''), message ? 1600 : 1200);
   }
   function discoverPlace(id: string, label: string) {
     if ((save.discovered || []).indexOf(id) >= 0) return;
@@ -2965,7 +3164,7 @@ export default function App() {
     if ((save.sideDone || []).indexOf(key) >= 0) return;
     trialLockRef.current = false;
     if (kind === 'sub') {
-      const ids = pickQuiz(weakId, save.answered, Date.now() % 100000, 4);
+      const ids = pickQuiz(weakId, save.answered, Date.now() % 100000, 4, save);
       if (ids.length === 0) return;
       setFocus(weakId);
       setSession({ mode: 'skill', skill: weakId, ids, index: 0, items: [], hint: false, show: false, done: false, order: orderFor(ids[0], Date.now()), numDraft: '', startSouls: save.souls, startCodex: save.codex.slice(), bonusXp: 0, shoutSlow: false, encounter: 'sub' });
@@ -3099,31 +3298,29 @@ export default function App() {
     return save.campaignDone.indexOf(CHAPTERS[i - 1].id + '-boss') >= 0;
   }
   function weakestSkillId(): SkillId {
-    let best: SkillId = SKILL_IDS[0];
-    let low = Infinity;
-    for (const id of SKILL_IDS) {
-      const lv = skillInfo(save.skills[id].xp).level;
-      if (lv < low) { low = lv; best = id; }
-    }
-    return best;
+    return trueWeakestSkill(save);
   }
   function recommendedShort(): { label: string; go: () => void; detail: string } | null {
     const due = hauntDueList(save);
     if (due.length > 0) {
       const n = Math.min(3, due.length);
+      const top = pickHaunted(save, Date.now() % 100000, 1)[0];
+      const topQ = top ? qById(top) : undefined;
+      const topSkill = topQ ? skillById(topQ.skill === 'bid' ? 'est' : topQ.skill) : null;
       return {
         label: 'Hunt ' + n + ' due contract' + (n === 1 ? '' : 's'),
         go: () => startHaunted(n),
-        detail: due.length + (due.length === 1 ? ' contract is' : ' contracts are') + ' due today  ·  a short contract first',
+        detail: due.length + (due.length === 1 ? ' contract is' : ' contracts are') + ' due today' + (topSkill ? '  ·  lead with ' + topSkill.name + ' (CSI ' + topSkill.csi + ')' : '  ·  a short contract first'),
       };
     }
     const weak = weakestSkillId();
-    const ids = pickQuiz(weak, save.answered, Date.now() % 100000, 3);
+    const band = adaptiveBand(save);
+    const ids = pickQuiz(weak, save.answered, Date.now() % 100000, 3, save);
     if (ids.length > 0) {
       return {
         label: 'Quick 3  ·  ' + skillById(weak).name,
         go: () => startSkillQuiz(weak, 3),
-        detail: 'Your weakest skill  ·  a 3-question trial on the recommended path',
+        detail: 'True weak path  ·  ' + skillById(weak).name + '  ·  ' + (band === 'ease' ? 'reinforce before you push' : band === 'push' ? 'fresh stems preferred' : 'steady drill'),
       };
     }
     return null;
@@ -3131,8 +3328,8 @@ export default function App() {
   function nextBest(): { label: string; go: () => void; detail: string } {
     const short = recommendedShort();
     if (short) return short;
-    const weakSorted = WEAK.slice().sort((a, b) => skillInfo(save.skills[a].xp).level - skillInfo(save.skills[b].xp).level);
-    if (skillInfo(save.skills[weakSorted[0]].xp).level < 15) return { label: 'Train ' + skillById(weakSorted[0]).name, go: () => startSkillQuiz(weakSorted[0], 3), detail: 'Your weakest marked path  ·  a quick 3-question trial' };
+    const weakSorted = WEAK.slice().sort((a, b) => skillPressure(save, b) - skillPressure(save, a));
+    if (skillInfo(save.skills[weakSorted[0]].xp).level < 15 || skillPressure(save, weakSorted[0]) >= 18) return { label: 'Train ' + skillById(weakSorted[0]).name, go: () => startSkillQuiz(weakSorted[0], 3), detail: 'Marked weak path under pressure  ·  a quick 3-question trial' };
     const openCh = CHAPTERS.find((c, i) => chapterOpen(i) && save.campaignDone.indexOf(c.id + '-boss') < 0) || CHAPTERS[CHAPTERS.length - 1];
     if (save.campaignDone.indexOf(openCh.id + '-boss') < 0) {
       if (save.campaignDone.indexOf(openCh.id + '-trial') < 0) return { label: 'Enter ' + openCh.name, go: () => startChapter(openCh, false), detail: openCh.region + '  ·  chapter trial' };
@@ -3238,9 +3435,9 @@ export default function App() {
   const quizQ = session ? qById(session.ids[session.index]) : undefined;
   const hidden = session && session.hint && quizQ ? [0, 1, 2, 3].filter((i) => i !== quizQ.a).slice(0, 2) : [];
   const daily = [
-    { id: 'weak', title: 'Walk the weak path — ' + weakDef.name, detail: 'Complete a 5-question trial in ' + weakDef.name + ', one of your marked weak spots.', done: save.dailyDone.indexOf('weak') >= 0 },
-    { id: 'drill', title: 'Five trials of the trades', detail: 'Complete any 5-question skill quiz. Short on purpose, so the knowledge can stick.', done: save.dailyDone.indexOf('drill') >= 0 },
-    { id: 'tome', title: "Read today's leaf — " + tome.title, detail: tome.text, done: save.dailyDone.indexOf('tome') >= 0 },
+    { id: 'weak', title: 'Contract: Weak path — ' + weakDef.name, detail: 'CSI ' + weakDef.csi + ' · ' + weakDef.name + '. A marked weak spot on your sheet. Clear a 5-question trial so Bid Day does not collect this miss in silence. Why it matters: ' + (weakDef.id === 'wood' ? 'Nominal sizes and blocking lies rewrite every wall takeoff.' : weakDef.id === 'elec' ? 'Pathway and gear names are how power scope hides.' : 'Rated boards and finish levels are listing questions, not paint trivia.'), done: save.dailyDone.indexOf('weak') >= 0 },
+    { id: 'drill', title: 'Contract: Five trials of the trades', detail: 'Any CSI path · five questions. Short on purpose so a concept can stick before the next dawn. Why it matters: spaced reps beat a heroic cram the night before the bid.', done: save.dailyDone.indexOf('drill') >= 0 },
+    { id: 'tome', title: "Contract: Today's leaf — " + tome.title, detail: 'CSI ' + skillById(tome.skill).csi + ' · ' + skillById(tome.skill).name + '. Inscribe the leaf, then walk the path. Why it matters: ' + tome.text, done: save.dailyDone.indexOf('tome') >= 0 },
   ];
   const last = session && session.items.length ? session.items[session.items.length - 1] : undefined;
 
@@ -3345,6 +3542,8 @@ export default function App() {
       <div className="cm-noise" aria-hidden="true" />
       <Atmosphere />
       <FestiveSnow reduce={reduceMotion} />
+      <div className="cm-hall-pillar cm-hall-pillar-l" aria-hidden="true" />
+      <div className="cm-hall-pillar cm-hall-pillar-r" aria-hidden="true" />
       {showAurora ? <div className="cm-aurora" aria-hidden="true" style={{ pointerEvents: 'none', position: 'fixed', left: 0, right: 0, top: 0, height: 140, zIndex: 2, background: 'linear-gradient(180deg, #d4af3728 0%, #7aa0b812 46%, transparent 100%)', opacity: reduceMotion ? 0.22 : undefined }} /> : null}
       {session && session.shoutSlow && !session.show ? <div className="cm-slowveil" aria-hidden="true" style={{ pointerEvents: 'none', position: 'fixed', inset: 0, zIndex: 4, background: 'radial-gradient(ellipse at 50% 40%, #9ad4ff22 0%, #00000033 100%)' }} /> : null}
       {discoverBanner ? <div role="status" className="cm-discover" style={{ position: 'fixed', left: 0, right: 0, top: '22%', zIndex: 45, textAlign: 'center', pointerEvents: 'none', color: C.goldSoft, fontFamily: FONT_DISPLAY, fontSize: 28, letterSpacing: '0.18em', textTransform: 'uppercase', textShadow: '0 0 22px ' + C.gold + '99, 0 2px 10px #000' }}>{discoverBanner}</div> : null}
@@ -3393,11 +3592,17 @@ export default function App() {
       {bossIntro ? (
         <div role="dialog" aria-label="Boss encounter" style={{ position: 'fixed', inset: 0, background: 'radial-gradient(ellipse at 50% 40%, #4a1c16cc 0%, #000000ee 70%)', zIndex: 55, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
           <div style={{ ...stoneBox, maxWidth: 560, width: '100%', textAlign: 'center', borderColor: C.danger, boxShadow: '0 0 40px #7a2b2b88, inset 0 0 0 3px #0a0907' }}>
-            <div style={{ color: C.emberSoft, letterSpacing: '0.28em', textTransform: 'uppercase', fontSize: 12, fontFamily: FONT_DISPLAY }}>A legendary foe approaches</div>
+            <div style={{ color: C.emberSoft, letterSpacing: '0.28em', textTransform: 'uppercase', fontSize: 12, fontFamily: FONT_DISPLAY }}>Chapter boss  ·  stakes are real</div>
             <GoldRule />
             <h2 style={{ ...headingStyle(theme, 28, C.goldSoft), fontFamily: FONT_DECO, textShadow: '0 0 22px ' + C.ember + '99' }}>{bossIntro.boss}</h2>
             <p style={{ color: C.inkDim, margin: '10px 0 0' }}>{bossIntro.name}  ·  {bossIntro.region}</p>
             <p style={{ color: C.inkMute }}>{bossIntro.blurb}</p>
+            <div style={{ marginTop: 12, padding: '10px 12px', border: '1px solid ' + C.ember, background: 'linear-gradient(180deg, #3a1812, #1a0c0a)', textAlign: 'left' }}>
+              <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.12em', textTransform: 'uppercase', fontSize: 11, color: C.emberSoft }}>Why this fight matters</div>
+              <p style={{ margin: '6px 0 0', color: C.inkDim, fontSize: 14 }}>{bossIntro.stakes}</p>
+              <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.12em', textTransform: 'uppercase', fontSize: 11, color: C.goldDim, marginTop: 10 }}>Lesson if you prevail</div>
+              <p style={{ margin: '6px 0 0', color: C.inkMute, fontSize: 14 }}>{bossIntro.lesson}</p>
+            </div>
             <div style={{ marginTop: 16, display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
               <Btn label={'Face ' + bossIntro.boss} kind="danger" onClick={() => commitBoss(bossIntro)} />
               <Btn label="Withdraw" onClick={() => setBossIntro(null)} />
@@ -3548,16 +3753,17 @@ export default function App() {
             </details>
             <div style={{ ...stoneBox, marginBottom: 0, padding: '12px 14px' }}>
               <div style={headingStyle(theme, 12, C.goldDim)}>Weak paths</div>
-              {WEAK.map((id) => {
+              {WEAK.slice().sort((a, b) => skillPressure(save, b) - skillPressure(save, a)).map((id) => {
                 const d = skillById(id);
                 const lv = skillInfo(save.skills[id].xp);
+                const hot = id === weakId;
                 return (
                   <div key={id} style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', marginTop: 10 }}>
                     <div style={{ flex: '1 1 180px' }}>
-                      <div style={{ color: C.goldSoft, fontSize: 14 }}>{d.name}  ·  CSI {d.csi}  ·  Lv {lv.level}</div>
-                      <div style={{ color: C.inkMute, fontSize: 13 }}>{id === 'wood' ? 'A 2x4 is 1-1/2 × 3-1/2, not 2 × 4.' : id === 'elec' ? 'EMT is Electrical Metallic Tubing, not a transformer.' : 'Type X is the fire-rated board.'}</div>
+                      <div style={{ color: hot ? C.emberSoft : C.goldSoft, fontSize: 14 }}>{hot ? 'Recommended  ·  ' : ''}{d.name}  ·  CSI {d.csi}  ·  Lv {lv.level}</div>
+                      <div style={{ color: C.inkMute, fontSize: 13 }}>{id === 'wood' ? 'A 2x4 is 1-1/2 × 3-1/2, not 2 × 4.' : id === 'elec' ? 'EMT is Electrical Metallic Tubing, not a transformer.' : 'Type X is the fire-rated board.'}{hauntPressureForSkill(save, id) > 0 ? '  ·  contracts open' : ''}</div>
                     </div>
-                    <Btn label="3 trials" kind="quiet" onClick={() => startSkillQuiz(id, 3)} />
+                    <Btn label="3 trials" kind={hot ? 'gold' : 'quiet'} onClick={() => startSkillQuiz(id, 3)} />
                   </div>
                 );
               })}
@@ -3707,6 +3913,7 @@ export default function App() {
                       <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: 11, color: st === 'cleared' ? C.goldSoft : st === 'awake' ? C.emberSoft : C.inkMute }}>{campStateLabel(st, chap.boss)}</div>
                     </div>
                     <div style={{ color: C.inkMute, fontSize: 13, margin: '6px 0 8px' }}>{chap.region}  ·  {chap.boss}</div>
+                    <div style={{ color: C.inkDim, fontSize: 13, margin: '0 0 8px' }}>{chap.stakes}</div>
                     {open ? (
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                         <Btn label={st === 'ready' ? 'Begin the trial' : 'Revisit the trial'} kind="quiet" onClick={() => startChapter(chap, false)} />
@@ -3749,7 +3956,7 @@ export default function App() {
           <div style={parch}>
             <div style={headingStyle(theme, 13, C.goldDim)}>Contract Ledger</div>
             <GoldRule />
-            <p style={{ marginTop: 0, color: C.parchMute }}>A miss becomes a contract. It is due today. A later right rests it until the next dawn. Two later rights banish it. Only due contracts are hunted, so the spacing can do its work.</p>
+            <p style={{ marginTop: 0, color: C.parchMute }}>A miss becomes a Witcher-weight contract on your ledger. Due today it hunts you; a later right rests it until the next dawn; two later rights banish it. Continue and Quick 3 still prefer due contracts so the spacing can teach.</p>
             {hauntDueN > 0 ? (
               <div style={{ marginBottom: 16 }}>
                 <Btn label={'Hunt ' + Math.min(3, hauntDueN) + ' due contract' + (Math.min(3, hauntDueN) === 1 ? '' : 's')} kind="gold" onClick={() => startHaunted(Math.min(3, hauntDueN))} />
@@ -3765,14 +3972,19 @@ export default function App() {
               return (
                 <article key={id} className={'cm-contract' + (due ? ' cm-contract-due' : ' cm-contract-rest')}>
                   <div className="cm-contract-seal" aria-hidden="true">{skill.rune}</div>
+                  <div className="cm-contract-ribbon" aria-hidden="true" />
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', alignItems: 'baseline' }}>
-                    <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.14em', textTransform: 'uppercase', fontSize: 11, color: C.goldDim }}>Contract</div>
-                    <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 11, color: due ? C.parchInk : C.frost }}>{due ? 'Due today' : 'Resting until ' + formatLedgerDay(rec.due)}</div>
+                    <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.14em', textTransform: 'uppercase', fontSize: 11, color: C.goldDim }}>{due ? 'Open contract' : 'Resting contract'}</div>
+                    <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 11, color: due ? C.ember : C.frost }}>{due ? 'Due today' : 'Resting until ' + formatLedgerDay(rec.due)}</div>
                   </div>
-                  <div style={{ marginTop: 6, fontFamily: FONT_DISPLAY, letterSpacing: '0.06em', textTransform: 'uppercase', fontSize: 12, color: C.parchMute }}>{skill.name}  ·  CSI {skill.csi}</div>
+                  <div style={{ marginTop: 6, fontFamily: FONT_DISPLAY, letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: 13, color: C.parchInk }}>{skill.name}  ·  CSI {skill.csi}</div>
                   <div style={{ fontSize: 16, marginTop: 6, color: C.parchInk }}>{q.q}</div>
-                  <div style={{ marginTop: 8, fontFamily: FONT_DISPLAY, letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 11, color: C.goldDim }}>Why it matters</div>
-                  <p style={{ margin: '4px 0 0', color: C.parchMute, fontSize: 14 }}>{q.x}</p>
+                  <div style={{ marginTop: 10, padding: '8px 10px', background: 'rgba(90,48,20,.08)', borderLeft: '3px solid ' + (due ? C.ember : C.frost) }}>
+                    <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 11, color: C.goldDim }}>Why it matters</div>
+                    <p style={{ margin: '4px 0 0', color: C.parchMute, fontSize: 14 }}>{q.x}</p>
+                    <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 11, color: C.goldDim, marginTop: 8 }}>Stakes on Bid Day</div>
+                    <p style={{ margin: '4px 0 0', color: C.parchMute, fontSize: 13 }}>{due ? 'Leave this due and the same miss can walk into a leveled trade unnoticed.' : 'Resting — return after the next dawn so spaced recall can finish the banishing.'}</p>
+                  </div>
                   <div style={{ marginTop: 8, color: C.parchMute, fontSize: 13 }}>Misses {rec.misses}  ·  later rights {rec.rights}/2</div>
                   <div style={{ marginTop: 10 }}>
                     {due ? <Btn label="Take this contract" kind="gold" onClick={() => startHauntContract(id)} /> : <Btn label={'Study ' + skill.name} onClick={() => { setFocus(skill.id); goView('skill'); }} />}
@@ -3799,23 +4011,32 @@ export default function App() {
         ) : null}
         {view === 'quests' ? (
           <div style={parch}>
-            <div style={headingStyle(theme, 13, C.goldDim)}>Quest log · {todayKey()}</div>
+            <div style={headingStyle(theme, 13, C.goldDim)}>Quest log · contracts of the dawn</div>
             <GoldRule />
-            <p style={{ marginTop: 0, color: C.parchMute }}>Daily quests reset at midnight on this device. Finish the three daily trials and a Relic Seal is yours. Bid Day is a standing guild challenge, not a daily burden.</p>
+            <p style={{ marginTop: 0, color: C.parchMute }}>Daily contracts reset at midnight on this device. Finish the three and a Relic Seal is yours. Continue and Quick 3 still hunt due haunts and true weak paths first — these contracts reinforce that targeting, they do not replace it. Bid Day remains a standing guild challenge.</p>
+            {(hauntDueN > 0 || skillPressure(save, weakId) >= 12) ? (
+              <article className="cm-contract cm-contract-due" style={{ paddingRight: 16 }}>
+                <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.12em', textTransform: 'uppercase', fontSize: 11, color: C.ember }}>Suggested  ·  {adaptiveBand(save) === 'ease' ? 'steady the hand' : adaptiveBand(save) === 'push' ? 'push the seal' : 'keep the path'}</div>
+                <div style={{ letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: 14, marginTop: 6, color: C.parchInk }}>{hauntDueN > 0 ? ('Hunt due contracts  ·  ' + hauntDueN + ' waiting') : ('Walk true weak path  ·  ' + weakDef.name + '  ·  CSI ' + weakDef.csi)}</div>
+                <p style={{ margin: '8px 0 10px', color: C.parchMute }}>{hauntDueN > 0 ? 'Spaced contracts teach what a single cram will not. Lead with the hottest miss on your ledger.' : ('Pressure is high on ' + weakDef.name + '. A short trial now keeps Bid Day from collecting this gap.')}</p>
+                {hauntDueN > 0 ? <Btn label={'Hunt ' + Math.min(3, hauntDueN)} kind="gold" onClick={() => startHaunted(Math.min(3, hauntDueN))} /> : <Btn label={'Begin ' + weakDef.name} kind="gold" onClick={() => startSkillQuiz(weakId, 3)} />}
+              </article>
+            ) : null}
             {daily.map((q) => (
-              <div key={q.id} style={{ marginBottom: 14, paddingBottom: 12, borderBottom: '1px solid ' + C.goldDim }}>
-                <div style={{ letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: 13 }}>{q.done ? 'Complete' : 'Open'}  ·  {q.title}</div>
-                <p style={{ margin: '6px 0 10px', color: C.parchMute }}>{q.detail}</p>
+              <article key={q.id} className={'cm-contract' + (q.done ? ' cm-contract-rest' : ' cm-contract-due')} style={{ paddingRight: 16 }}>
+                <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.12em', textTransform: 'uppercase', fontSize: 11, color: q.done ? C.frost : C.ember }}>{q.done ? 'Sealed' : 'Open contract'}  ·  {todayKey()}</div>
+                <div style={{ letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: 14, marginTop: 6, color: C.parchInk }}>{q.title}</div>
+                <p style={{ margin: '8px 0 10px', color: C.parchMute }}>{q.detail}</p>
                 {!q.done && q.id === 'weak' ? <Btn label={'Begin ' + weakDef.name} kind="gold" onClick={() => startSkillQuiz(weakId)} /> : null}
                 {!q.done && q.id === 'drill' ? <Btn label="Choose a guild star" kind="gold" onClick={() => goView('skills')} /> : null}
                 {!q.done && q.id === 'tome' ? <Btn label="Inscribe this leaf" kind="gold" onClick={() => { readTome(); goView('hall'); }} /> : null}
-              </div>
+              </article>
             ))}
             <div style={{ letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: 13 }}>{save.dailyDone.indexOf('bid') >= 0 ? 'Faced today' : 'Standing challenge'}  ·  Bid Day, {L.scopeFoe}</div>
-            <p style={{ margin: '6px 0 10px', color: C.parchMute }}>Five harder, mixed-trade questions. A perfect run yields two Relic Seals. Best result: {save.bidBest}/5.</p>
+            <p style={{ margin: '6px 0 10px', color: C.parchMute }}>Five harder, mixed-trade questions under deadline pressure. Stakes: incomplete scopes and blank forms become your name on the proposal. A perfect run yields two Relic Seals. Best result: {save.bidBest}/5.</p>
             <Btn label="Face Bid Day" kind="danger" onClick={startBid} />
             <div style={{ marginTop: 18, letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: 13 }}>{encOpen ? 'Encounter today' : 'Encounter settled'}  ·  {encKind === 'sub' ? 'The traveling sub' : 'The cursed RFI'}</div>
-            <p style={{ margin: '6px 0 10px', color: C.parchMute }}>{encOpen ? (encKind === 'sub' ? 'A sub wants a clean number in ' + weakDef.name + '. Clear three of four trials for a Relic Seal.' : 'Three RFI questions stand between you and a clean close. Clear them for a Relic Seal.') : 'This dawn’s encounter has already been faced.'}</p>
+            <p style={{ margin: '6px 0 10px', color: C.parchMute }}>{encOpen ? (encKind === 'sub' ? 'A sub wants a clean number in ' + weakDef.name + ' (CSI ' + weakDef.csi + '). Clear three of four trials for a Relic Seal — why it matters: traveling numbers without leveling are how gaps enter the hall.' : 'Three RFI questions stand between you and a clean close. Why it matters: unanswered conflicts become silent guesses on the form. Clear them for a Relic Seal.') : 'This dawn’s encounter has already been faced.'}</p>
             {encOpen ? <Btn label={encKind === 'sub' ? 'Level the traveling bid' : 'Face the cursed RFI'} kind={encKind === 'rfi' ? 'danger' : 'gold'} onClick={() => startEncounter(encKind)} /> : null}
           </div>
         ) : null}
@@ -3926,8 +4147,10 @@ export default function App() {
             </div>
             {session.show && last ? (
               <div style={{ marginTop: 16 }}>
-                <div style={{ color: last.correct ? (session.mode === 'bid' ? C.goldSoft : C.success) : C.danger, letterSpacing: '0.12em', textTransform: 'uppercase', fontSize: 13 }}>{last.correct ? 'Correct  ·  +' + last.xp + ' experience' : 'Incorrect'}</div>
-                <p style={{ margin: '8px 0 14px', color: session.mode === 'bid' ? C.inkDim : C.parchMute }}>{quizQ.x}</p>
+                <div style={{ color: last.correct ? (session.mode === 'bid' ? C.goldSoft : C.success) : C.danger, letterSpacing: '0.12em', textTransform: 'uppercase', fontSize: 13 }}>{last.correct ? ('Concept sealed  ·  +' + last.xp + ' experience') : ('Miss  ·  contract opened on the ledger')}</div>
+                <div style={{ marginTop: 6, fontFamily: FONT_DISPLAY, letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: 11, color: session.mode === 'bid' ? C.inkMute : C.parchMute }}>{skillById(quizQ.skill === 'bid' ? 'est' : quizQ.skill).name}  ·  CSI {skillById(quizQ.skill === 'bid' ? 'est' : quizQ.skill).csi}</div>
+                <p style={{ margin: '8px 0 6px', color: session.mode === 'bid' ? C.inkDim : C.parchMute }}>{quizQ.x}</p>
+                {!last.correct ? <p style={{ margin: '0 0 14px', color: session.mode === 'bid' ? C.emberSoft : C.ember, fontSize: 14 }}>Why the contract matters: leave this miss and Bid Day can collect the same gap in silence. Continue / Quick 3 will prefer it while due.</p> : <p style={{ margin: '0 0 14px', color: session.mode === 'bid' ? C.inkMute : C.parchMute, fontSize: 14 }}>Inscribed for review in the Codex. Fresh stems stay preferred while your recent window is strong.</p>}
                 <Btn label={session.index + 1 >= session.ids.length ? 'Close this trial' : 'Next trial'} kind="gold" onClick={nextQuestion} />
               </div>
             ) : (
@@ -3952,21 +4175,42 @@ export default function App() {
               <span>Relic Seals  ·  {(save.souls - (session.startSouls || 0) >= 0 ? '+' : '') + (save.souls - (session.startSouls || 0))}</span>
               <span>New Codex  ·  {Math.max(0, save.codex.length - (typeof session.startCodex === 'number' ? session.startCodex : (session.startCodex ? session.startCodex.length : 0)))}</span>
             </div>
-            <p style={{ color: C.parchMute }}>{session.items.filter((i) => i.correct).length === session.items.length ? (session.mode === 'bid' ? 'A perfect bid day. Two Relic Seals are yours, and the hall remembers your complete number.' : 'A perfect trial. A Relic Seal is yours, and a bonus of experience has been granted.') : 'Read the misses once more. Concepts learned and misses to review are listed below.'}</p>
-            <div style={{ letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 12, color: C.goldDim, margin: '8px 0' }}>Concepts learned</div>
+            <p style={{ color: C.parchMute }}>{session.items.filter((i) => i.correct).length === session.items.length ? (session.mode === 'bid' ? 'A perfect bid day. Two Relic Seals are yours, and the hall remembers your complete number.' : 'A perfect trial. A Relic Seal is yours, and a bonus of experience has been granted.') : 'Read the misses once more. Concepts sealed and contracts opened are listed below.'}</p>
+            {(() => {
+              const chap = session.chapter ? CHAPTERS.find((c) => c.id === session.chapter) : undefined;
+              const showBid = session.mode === 'bid';
+              const showCamp = (session.mode === 'camp' || session.mode === 'boss') && !!chap;
+              if (!showBid && !showCamp) return null;
+              return (
+                <div style={{ margin: '10px 0 14px', padding: '10px 12px', background: 'rgba(90,48,20,.08)', borderLeft: '3px solid ' + C.goldDim }}>
+                  <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 11, color: C.goldDim }}>End-of-trial learning</div>
+                  <p style={{ margin: '6px 0 0', color: C.parchInk, fontSize: 14 }}>{showBid ? 'Complete beats cheap: level scopes, finish the form, and name every gap before you sign.' : (chap as (typeof CHAPTERS)[number]).lesson}</p>
+                  {showCamp ? <p style={{ margin: '6px 0 0', color: C.parchMute, fontSize: 13 }}>{(chap as (typeof CHAPTERS)[number]).stakes}</p> : <p style={{ margin: '6px 0 0', color: C.parchMute, fontSize: 13 }}>Stakes: incomplete scopes and blank forms become your name on the proposal.</p>}
+                </div>
+              );
+            })()}
+            <div style={{ letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 12, color: C.goldDim, margin: '8px 0' }}>Concepts sealed</div>
             {session.items.filter((i) => i.correct).map((item) => {
               const q = qById(item.id);
               if (!q) return null;
-              return <div key={'ok-' + item.id} style={{ fontSize: 14, marginBottom: 6, color: C.parchInk }}>{q.q}</div>;
+              const skill = skillById(q.skill === 'bid' ? 'est' : (q.skill as SkillId));
+              return (
+                <div key={'ok-' + item.id} style={{ fontSize: 14, marginBottom: 10, color: C.parchInk }}>
+                  <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: 11, color: C.parchMute }}>{skill.name}  ·  CSI {skill.csi}</div>
+                  <div>{q.x}</div>
+                </div>
+              );
             })}
-            {session.items.some((i) => !i.correct) ? <div style={{ letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 12, color: C.goldDim, margin: '12px 0 8px' }}>Misses to review</div> : null}
-            {session.items.map((item) => {
+            {session.items.some((i) => !i.correct) ? <div style={{ letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 12, color: C.goldDim, margin: '12px 0 8px' }}>Misses · contracts opened</div> : null}
+            {session.items.filter((i) => !i.correct).map((item) => {
               const q = qById(item.id);
               if (!q) return null;
+              const skill = skillById(q.skill === 'bid' ? 'est' : (q.skill as SkillId));
               return (
-                <div key={item.id} style={{ marginBottom: 10 }}>
-                  <div style={{ fontSize: 14 }}>{item.correct ? 'Correct' : 'Miss'}  ·  {q.q}</div>
-                  {!item.correct ? <div style={{ color: C.parchMute, fontSize: 14 }}>{q.x}</div> : null}
+                <div key={item.id} style={{ marginBottom: 10, paddingBottom: 8, borderBottom: '1px solid ' + C.goldDim }}>
+                  <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: 11, color: C.ember }}>Miss  ·  {skill.name}  ·  CSI {skill.csi}</div>
+                  <div style={{ fontSize: 14 }}>{q.q}</div>
+                  <div style={{ color: C.parchMute, fontSize: 14, marginTop: 4 }}>{q.x}</div>
                 </div>
               );
             })}

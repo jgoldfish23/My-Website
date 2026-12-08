@@ -133,6 +133,12 @@
     + 'html.jsh-xmas :is(.jsh-dock,.btab,.jbl){background:#081b12!important;border-color:rgba(232,190,96,.42)!important;color:#e7f6ee}'
     + 'html.jsh-thanks:is(.light,.jsh-lt) :is(.jsh-dock,.btab,.jbl),html.jsh-thanks[data-theme="light"] :is(.jsh-dock,.btab,.jbl){background:#f8e8cc!important;color:#3a2412;border-color:rgba(140,70,20,.35)!important}'
     + 'html.jsh-xmas:is(.light,.jsh-lt) :is(.jsh-dock,.btab,.jbl),html.jsh-xmas[data-theme="light"] :is(.jsh-dock,.btab,.jbl){background:#e7f6ee!important;color:#0c3a28;border-color:rgba(140,32,48,.35)!important}'
+    /* 12-08 (Jamo: "Bottom line is hard to read on light mode"): the holiday light ticker is pale, but bl.js's scores, finals and buttons are white for its dark bar; give them the bar's own dark text */
+    + 'html:is(.jsh-xmas,.jsh-thanks):is(.light,.jsh-lt) .jbl :is(.jbl-i .s,.jbl-i .w,.jbl-i .l,.jbl-btn),html:is(.jsh-xmas,.jsh-thanks)[data-theme="light"] .jbl :is(.jbl-i .s,.jbl-i .w,.jbl-i .l,.jbl-btn){color:inherit!important;text-shadow:none!important}'
+    + 'html:is(.jsh-xmas,.jsh-thanks):is(.light,.jsh-lt) .jbl .jbl-i :is(.st,.rk),html:is(.jsh-xmas,.jsh-thanks)[data-theme="light"] .jbl .jbl-i :is(.st,.rk){color:inherit!important;opacity:.72}'
+    + 'html:is(.jsh-xmas,.jsh-thanks):is(.light,.jsh-lt) .jbl .jbl-i .nm.plain,html:is(.jsh-xmas,.jsh-thanks)[data-theme="light"] .jbl .jbl-i .nm.plain{background:rgba(0,0,0,.08);color:inherit}'
+    + 'html:is(.jsh-xmas,.jsh-thanks):is(.light,.jsh-lt) .jbl .jbl-i .nm.w,html:is(.jsh-xmas,.jsh-thanks)[data-theme="light"] .jbl .jbl-i .nm.w{box-shadow:0 0 0 1.5px currentColor}'
+    + 'html:is(.jsh-xmas,.jsh-thanks):is(.light,.jsh-lt) .jbl .jbl-i .lg,html:is(.jsh-xmas,.jsh-thanks)[data-theme="light"] .jbl .jbl-i .lg{filter:none}'
     + 'body.boardmode .jsh-hol,body.boardmode .jsh-hol-frame{display:none}'
     + '@media (max-width:760px){.jsh-hol{font-size:11.5px;letter-spacing:.16em;padding:6px 14px 7px}.jsh-hol-slim .jsh-hol-art img{height:50px}.jsh-hol-slim .jsh-hol-art img:nth-child(1){height:58px}.jsh-hol-slim .jsh-hol-art img:nth-child(2){height:46px}.jsh-hol-slim .jsh-hol-k{font-size:12.5px}html.jsh-thanks .jsh-hol{padding:2px 6px 0}html.jsh-thanks .jsh-hol-k{font-size:14px;letter-spacing:.14em}.jsh-hol-art img{height:76px}.jsh-hol-art img:nth-child(1){height:90px}.jsh-hol-art img:nth-child(2){height:70px}.jsh-hol-marks{gap:14px}.jsh-hol .mark{width:16px;height:16px}}'
     /* ---------- 11-27 (Jamo: "enhance the Christmas theme"): gold title, countdown, string lights, ornaments on home,

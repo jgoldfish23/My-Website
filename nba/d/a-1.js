@@ -3277,7 +3277,7 @@ function btSheet(open){ let s=document.getElementById('bsheet'); const b=documen
   if(!open){ if(s) s.hidden=true; if(b) b.setAttribute('aria-expanded','false'); return; }
   if(!s){ s=document.createElement('div'); s.id='bsheet'; s.className='bsheet'; s.setAttribute('role','dialog'); s.setAttribute('aria-label','All NBA pages'); document.body.appendChild(s); }
   const links=[...document.querySelectorAll('#nav a[data-r]')]; const seen=new Set(); const groups={scores:[],standings:[],players:[],team:[],more:[]}; const GN={scores:'Scores',standings:'Standings',players:'Players',team:'Teams',more:'More'};
-  links.forEach(a=>{ const h=a.getAttribute('href'); if(seen.has(h)) return; seen.add(h); const r=a.dataset.r; const g=['teams','compare','cap','trade','uniforms'].indexOf(r)>=0?'team':BT_GROUP(r); groups[g].push('<a href="'+esc(h)+'">'+esc(a.textContent.replace(/^\W+/,'').trim())+'</a>'); });
+  links.forEach(a=>{ const h=a.getAttribute('href'); if(seen.has(h)) return; seen.add(h); const r=a.dataset.r; const g=['teams','compare','cap','trade','uniforms','articles'].indexOf(r)>=0?'team':BT_GROUP(r); groups[g].push('<a href="'+esc(h)+'">'+esc(a.textContent.replace(/^\W+/,'').trim())+'</a>'); });
   s.innerHTML='<div class="bs-back" data-close="1"></div><div class="bs-panel"><div class="bs-grab"></div><div class="bs-h"><b>All NBA pages</b><button type="button" class="bs-x" data-close="1" aria-label="Close">&times;</button></div>'
     +Object.keys(groups).filter(k=>groups[k].length).map(k=>'<div class="bs-g"><div class="bs-gl">'+GN[k]+'</div><div class="bs-ls">'+groups[k].join('')+'</div></div>').join('')+'</div>';
   s.hidden=false; if(b) b.setAttribute('aria-expanded','true'); }
@@ -3828,6 +3828,37 @@ const BBA = { name: (g, s) => tshort(s === 'a' ? g.away : g.home),
   logo: (g, s) => { const t = team(s === 'a' ? g.away : g.home); const lg = logoOf(t); return lg ? '<img class="pbp-lg" src="' + lg.icon + '" alt="" loading="lazy">' : '<span class="pbp-lg wsw" style="background:' + uiColor(t) + '"></span>'; },
   per: p => p.per <= 4 ? 'Q' + p.per : 'OT' + (p.per > 5 ? p.per - 4 : '') };
 function bbRedraw(){ rerenderQuiet(); }
+/* 12-08 Jazz articles (Jamo: "Write articles for the Jazz again like we are for BYU football"). A port of the college
+   hub's BYU articles (cfb-hub/p2.html, "12-05 BYU articles"). Two kinds of article land here:
+   - game articles: nba-hub/articles/<ESPN game id>.json + .md (preview) and <id>.recap.json + .md (recap) for any
+     Jazz game; they also show on that game's page, as before.
+   - everything else: nba-hub/articles/jazz-YYYY-MM-DD-<slug>.json + .md, with "cat" one of the JA_LBL keys below.
+   Pages: #/articles/jazz[/<cat>] (the list) and #/article/<id> (one story); the Jazz team page gets an Articles
+   section (#s-news, which the shared tabs.js turns into the Articles tab). */
+const JA_TEAM='UTAH';
+const JA_CATS=[['all','All'],['game','Games'],['season','Season'],['development','Player development'],['draft','Draft & lottery'],['trade','Trades & moves']];
+const JA_LBL={game:'Game',season:'Season',development:'Development',draft:'Draft',trade:'Trades'};
+function jaList(){ const out=[]; Object.keys(ARTICLES).forEach(k=>{ const A=ARTICLES[k]||{};
+    if(/^jazz-\d{4}-\d\d-\d\d-/.test(k)){ const a=A.preview; if(a&&a.body) out.push({id:k,a:a,date:k.slice(5,15),cat:JA_LBL[a.cat]?a.cat:'season',href:'#/article/'+enc(k)}); return; }
+    const g=GI[k]; if(!g||[g.home,g.away].indexOf(JA_TEAM)<0) return;
+    ['recap','preview'].forEach(kind=>{ const a=A[kind]; if(a&&a.body) out.push({id:k,kind:kind,a:a,date:g.date,cat:'game',href:'#/game/'+enc(k)}); }); });
+  const pt=x=>{ const t=Date.parse(x.a&&x.a.posted||''); return isNaN(t)?-Infinity:t; };
+  return out.sort((x,y)=>x.date<y.date?1:x.date>y.date?-1:(pt(y)-pt(x))||(x.kind==='recap'?-1:y.kind==='recap'?1:0)); }
+function jaItemHTML(x){ const tag=x.cat==='game'?(x.kind==='recap'?'Recap':'Preview'):JA_LBL[x.cat];
+  return '<a class="ja-it" href="'+x.href+'"><span class="ja-cat ja-'+esc(x.cat)+'">'+esc(tag)+'</span><span class="ja-tx"><b>'+esc(x.a.title||'')+'</b>'+(x.a.dek?'<span class="ja-dek">'+esc(x.a.dek)+'</span>':'')+'<span class="mini dim">'+esc(fmtDate(x.date))+'</span></span><span class="ja-go" aria-hidden="true">&rsaquo;</span></a>'; }
+function jaListHTML(L,n){ if(!L.length) return '<div class="note">No Jazz articles here yet. New ones are added as games and news happen.</div>'; return '<div class="card ja-list"><div class="bd">'+L.slice(0,n||L.length).map(jaItemHTML).join('')+'</div></div>'; }
+function renderJazzArticles(cat){ setNav('articles'); cat=JA_LBL[cat]?cat:'all'; const L=jaList(), F=cat==='all'?L:L.filter(x=>x.cat===cat);
+  view.innerHTML=backBar('#/team/'+JA_TEAM,'<a href="#/team/'+JA_TEAM+'">Jazz</a> &middot; Articles')+'<div class="sec"><h2>Jazz articles</h2><span class="muted">games, the season, player development, the draft and trades &middot; newest first</span></div>'
+    +'<div class="toolbar"><div class="seg ja-seg">'+JA_CATS.filter(([k])=>k==='all'||L.some(x=>x.cat===k)).map(([k,l])=>'<a href="#/articles/jazz'+(k==='all'?'':'/'+k)+'" class="'+(k===cat?'on':'')+'">'+l+'</a>').join('')+'</div></div>'+jaListHTML(F); }
+function renderJazzArticle(id){ setNav('articles'); const A=ARTICLES[id]; const back=backBar('#/articles/jazz','<a href="#/articles/jazz">Jazz articles</a>');
+  if(!A||!A.preview||!/^jazz-/.test(id)){ view.innerHTML=back+'<div class="note">That article was not found. <a href="#/articles/jazz">All Jazz articles</a></div>'; return; }
+  view.innerHTML=back+articleCardHTML(A.preview,'preview').replace('<details class="ar-more">','<details class="ar-more" open>')+'<div class="mini ja-more"><a href="#/articles/jazz">More Jazz articles &rsaquo;</a></div>'; }
+{ const _rja=routeInner; routeInner=function(){ const h=location.hash||'#/'; const p=h.replace(/^#\/?/,'').split('#')[0].split('/').map(dec);
+    if(p[0]==='articles'){ if(!QUIET) window.scrollTo(0,0); renderJazzArticles(p[2]); return; }
+    if(p[0]==='article'){ if(!QUIET) window.scrollTo(0,0); renderJazzArticle(p[1]); return; }
+    _rja(); }; }
+{ const _rtj=renderTeam; renderTeam=function(ab){ _rtj(ab); if(norm(ab||'')!==JA_TEAM) return; const v=document.getElementById('view'); if(!v||v.querySelector('#s-news')) return; const L=jaList(); if(!L.length) return;
+    v.insertAdjacentHTML('beforeend','<div class="sec" id="s-news"><h2>Jazz articles</h2><span class="muted"><a href="#/articles/jazz">All '+L.length+' &rsaquo;</a></span></div>'+jaListHTML(L,8)); }; }
 
 /* ---------- logos & team themes ---------- */
 const LOGO_BASE = (/(^|\.)djgolding\.com$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) ? '/nba/img/logos' : 'https://djgolding.com/nba/img/logos';

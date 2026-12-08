@@ -706,4 +706,18 @@ body.boardmode main{max-width:none;padding:0}
 .ar-recap .ar-body h4{color:var(--accent-text)}
 .ar-folded .ar-dek{margin-bottom:10px}
 @media (max-width:640px){.ar-t{font-size:22px}.ar-body p{font-size:15px}}
+/* 12-08 Jazz articles (the list page and the team-page Articles section; same layout as the college hub's BYU articles) */
+.ja-list .bd{padding:4px 0}
+.ja-it{display:flex;align-items:center;gap:12px;padding:12px 16px;color:var(--ink);text-decoration:none;border-top:1px solid var(--line)}
+.ja-it:first-child{border-top:0}
+.ja-it:hover b{text-decoration:underline}
+.ja-cat{flex:none;min-width:84px;text-align:center;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:#4B2C83;color:#fff}
+.ja-season{background:#002B5C}.ja-development{background:#0E6B3A}.ja-draft{background:#8A4B00}.ja-trade{background:#4B5563}
+.ja-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ja-tx b{font-size:15.5px;line-height:1.3}
+.ja-dek{font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+.ja-go{flex:none;font-size:22px;color:var(--ink-2)}
+.ja-seg{flex-wrap:wrap}
+.ja-more{margin:12px 2px}
+@media (max-width:520px){.ja-it{align-items:flex-start;flex-wrap:wrap;gap:6px 10px;padding:12px}.ja-cat{min-width:0}.ja-tx{flex-basis:100%}.ja-go{display:none}}
 /* ar:end */

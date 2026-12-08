@@ -278,6 +278,89 @@ const WITCHER_CSS = [
   '@media(max-width:560px){.cm-journal{padding:20px 14px 16px}.cm-journal::before{left:6px}.cm-notice-board{padding:14px 12px}.cm-contract{padding-right:56px}.cm-title-inn{padding:18px 12px 16px}.cm-title-cta .cm-btn-gold{font-size:13px;padding:13px 14px}}',
 ].join('');
 
+/** Craft punch — denser parchment grain, gold foil, oil-lamp, seals, buttons, map/sheet/haunt chrome. Motion still dies under .cm-reduce. */
+const CRAFT_CSS = [
+  /* —— Shared grain / foil tokens —— */
+  '.cm-grain::after,.cm-journal>.cm-parch-grain,.cm-title-slot>.cm-parch-grain,.cm-contract>.cm-parch-grain{pointer-events:none}',
+  '.cm-parch-grain{pointer-events:none;position:absolute;inset:0;z-index:0;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27g%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27 numOctaves=%274%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27160%27 height=%27160%27 filter=%27url(%23g)%27 opacity=%270.55%27/%3E%3C/svg%3E")}',
+  '.cm-wood-grain{pointer-events:none;position:absolute;inset:0;z-index:0;opacity:.28;mix-blend-mode:soft-light;background-image:repeating-linear-gradient(92deg,transparent 0 3px,rgba(0,0,0,.08) 3px 4px),repeating-linear-gradient(0deg,transparent 0 11px,rgba(90,60,30,.07) 11px 12px),url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27200%27 height=%27200%27%3E%3Cfilter id=%27w%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.04%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27200%27 height=%27200%27 filter=%27url(%23w)%27 opacity=%270.5%27/%3E%3C/svg%3E")}',
+  /* —— Typography hierarchy —— */
+  '.cm-hero-title{background-image:linear-gradient(188deg,#fffdf0 0%,#fff0c0 18%,#f0d27a 40%,#d4af37 62%,#8a6a1c 88%,#5c4810 100%);filter:drop-shadow(0 1px 0 rgba(255,246,212,.35)) drop-shadow(0 3px 0 rgba(0,0,0,.78)) drop-shadow(0 0 22px rgba(212,175,55,.38))}',
+  '.cm-title-screen .cm-hero-title{letter-spacing:.1em;text-shadow:none}',
+  '.cm-title-board-label{font-size:12px;letter-spacing:.2em;color:#f0dd9a;text-shadow:0 1px 0 rgba(0,0,0,.65),0 0 12px rgba(212,175,55,.25)}',
+  '.cm-title-board-hint{font-size:13px;color:#a09078}',
+  '.cm-journal-kicker{font-size:10px;letter-spacing:.2em;color:#6a5418;opacity:.9}',
+  '.cm-journal-title{font-size:15px;letter-spacing:.14em;color:#3a2e1c;text-shadow:0 1px 0 rgba(255,246,212,.45)}',
+  '.cm-section-label{font-size:10px;letter-spacing:.18em;color:#5c4810}',
+  '.cm-quest-tier-label{font-size:10px;letter-spacing:.16em}',
+  /* —— Gold foil buttons (Continue / Quick 3 heroes) —— */
+  '.cm-btn-gold{position:relative;overflow:hidden;background-image:linear-gradient(180deg,#fff6d4 0%,#f0d27a 22%,#d4af37 52%,#a6842e 78%,#6a5416 100%) !important;color:#1a140c !important;border-color:#fff1c4 !important;text-shadow:0 1px 0 rgba(255,246,212,.45);box-shadow:inset 0 1px 0 #ffffff88,inset 0 -2px 0 rgba(90,72,20,.45),inset 0 0 0 1px rgba(90,72,20,.25),0 1px 0 #00000088,0 8px 18px rgba(0,0,0,.38),0 0 24px rgba(212,175,55,.32) !important}',
+  '.cm-btn-gold::before{content:"";pointer-events:none;position:absolute;inset:0;z-index:0;opacity:.35;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27120%27 height=%27120%27%3E%3Cfilter id=%27f%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.85%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27120%27 height=%27120%27 filter=%27url(%23f)%27/%3E%3C/svg%3E")}',
+  '.cm-btn-gold::after{content:"";pointer-events:none;position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.38) 48%,transparent 66%);transform:translateX(-130%);animation:cm-btn-foil 7.5s ease-in-out infinite}',
+  '@keyframes cm-btn-foil{0%,62%{transform:translateX(-130%)}100%{transform:translateX(130%)}}',
+  '.cm-btn-gold:hover:not(:disabled){filter:brightness(1.08);box-shadow:inset 0 1px 0 #ffffff99,inset 0 -2px 0 rgba(90,72,20,.4),0 0 28px var(--cm-glow,#d4af3766),0 10px 22px rgba(0,0,0,.4) !important}',
+  '.cm-btn-stone{background-image:linear-gradient(180deg,#322c22 0%,#1b1813 55%,#12100c 100%) !important;box-shadow:inset 0 1px 0 rgba(255,246,212,.14),inset 0 -1px 0 rgba(0,0,0,.45),0 1px 0 #00000066,0 6px 14px rgba(0,0,0,.28)}',
+  '.cm-btn-quiet{text-shadow:0 1px 0 rgba(0,0,0,.55)}',
+  '.cm-title-cta .cm-btn-gold{font-size:15px;letter-spacing:.14em;padding:15px 18px;min-height:52px;box-shadow:inset 0 1px 0 #ffffff99,inset 0 -2px 0 rgba(90,72,20,.5),inset 0 0 0 1px rgba(90,72,20,.28),0 1px 0 #00000088,0 10px 22px rgba(0,0,0,.42),0 0 32px rgba(255,186,110,.34) !important}',
+  '.cm-title-cta .cm-btn-gold:first-of-type{box-shadow:inset 0 1px 0 #ffffffaa,inset 0 -2px 0 rgba(90,72,20,.55),0 1px 0 #00000088,0 12px 26px rgba(0,0,0,.48),0 0 36px rgba(255,186,110,.4) !important}',
+  '.cm-continue-hero .cm-btn-gold{box-shadow:inset 0 1px 0 #ffffff88,inset 0 -2px 0 rgba(90,72,20,.45),0 1px 0 #00000088,0 8px 18px rgba(0,0,0,.38),0 0 26px rgba(212,175,55,.36) !important}',
+  /* —— Foil wrap / chrome depth —— */
+  '.cm-foil-wrap{padding:2px;background:linear-gradient(145deg,#fffdf0 0%,#f3e6c0 12%,#d4af37 28%,#8a7020 48%,#fff6d4 58%,#a6842e 72%,#5c4810 88%,#e8d48b 100%);box-shadow:0 0 32px rgba(212,175,55,.2),0 18px 40px rgba(0,0,0,.48),0 2px 0 rgba(255,246,212,.12),inset 0 1px 0 rgba(255,255,255,.25)}',
+  '.cm-foil-wrap::before{opacity:.22}',
+  '.cm-sheen-light{background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.28) 50%,transparent 68%)}',
+  /* —— Title inn / notice board craft —— */
+  '.cm-title-inn{background:linear-gradient(168deg,#4a3a28 0%,#322618 28%,#1e1610 58%,#100c08 100%);box-shadow:inset 0 0 0 1px rgba(243,230,192,.28),inset 0 0 0 7px #0c0906,inset 0 0 56px rgba(0,0,0,.55),0 22px 48px rgba(0,0,0,.55),0 0 72px rgba(196,92,38,.14)}',
+  '.cm-title-inn::before{inset:12px;border:1px dashed rgba(212,175,55,.42);box-shadow:inset 0 0 24px rgba(0,0,0,.25)}',
+  '.cm-title-inn-nail{width:13px;height:13px;background:radial-gradient(circle at 32% 28%,#f0e8d8,#8a7a64 42%,#3a3228 78%);box-shadow:0 2px 4px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.45),0 0 0 1px rgba(212,175,55,.25)}',
+  '.cm-title-slot{padding:16px 16px 14px;background:radial-gradient(ellipse at 10% 0%,rgba(255,220,160,.35),transparent 44%),linear-gradient(180deg,#f8edd4 0%,#e8d4aa 48%,#d2b888 100%);border:1px solid #5c4810;box-shadow:inset 0 0 0 1px rgba(255,246,212,.45),inset 0 0 36px rgba(212,175,55,.12),0 10px 22px rgba(0,0,0,.35),0 3px 0 #2a1e10}',
+  '.cm-title-cta{padding:16px 14px 14px;background:linear-gradient(180deg,rgba(28,22,14,.82),rgba(8,6,4,.94));border:1px solid rgba(243,230,192,.4);box-shadow:inset 0 1px 0 rgba(255,246,212,.16),inset 0 0 28px rgba(0,0,0,.35),0 0 32px rgba(196,92,38,.16);text-align:center}',
+  '.cm-title-cta-stack{width:100%;max-width:100%;align-items:stretch !important;margin:0 auto}',
+  '.cm-title-cta .cm-btn-wide{width:100% !important;max-width:none !important;margin-left:0;margin-right:0;align-self:stretch;box-sizing:border-box}',
+  '.cm-title-cta-secondary{justify-content:center;width:100%}',
+  '.cm-title-cta-secondary .cm-btn{margin-left:0;margin-right:0}',
+  '.cm-notice-board{background:linear-gradient(168deg,#463628 0%,#2a2118 40%,#16110c 100%);box-shadow:inset 0 0 0 1px rgba(243,230,192,.25),inset 0 0 0 6px #0e0a07,inset 0 0 48px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.45)}',
+  /* —— Journal / haunt parchment —— */
+  '.cm-journal{background:radial-gradient(ellipse at 8% 0%,rgba(255,220,160,.55),transparent 42%),radial-gradient(ellipse at 100% 100%,rgba(196,100,40,.16),transparent 50%),linear-gradient(180deg,#faf0d8 0%,#e8d4aa 46%,#cbb689 100%);box-shadow:inset 0 0 0 1px #5c4810,inset 0 0 0 7px #c4a878,inset 0 0 0 8px rgba(42,33,24,.4),inset 0 0 56px rgba(212,175,55,.18),inset 0 -32px 60px rgba(138,72,28,.12),0 2px 0 rgba(255,246,212,.28),0 20px 44px rgba(0,0,0,.5),0 36px 72px rgba(0,0,0,.3)}',
+  '.cm-journal::before{width:4px;background:linear-gradient(180deg,transparent,#8a2018 6%,#c45c26 28%,#8a7020 50%,#c45c26 72%,#8a2018 94%,transparent);opacity:.7;box-shadow:1px 0 0 rgba(255,246,212,.25)}',
+  '.cm-journal::after{width:22px;height:22px;background:radial-gradient(circle at 38% 32%,#e07058,#8a2018 55%,#3a100e 100%);box-shadow:0 3px 6px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35),0 0 10px rgba(196,92,38,.35)}',
+  '.cm-contract{background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27g%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27 numOctaves=%274%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27160%27 height=%27160%27 filter=%27url(%23g)%27 opacity=%270.18%27/%3E%3C/svg%3E"),radial-gradient(ellipse at 0% 0%,rgba(255,220,160,.42),transparent 46%),repeating-linear-gradient(0deg,transparent,transparent 26px,rgba(138,112,32,.09) 27px),linear-gradient(180deg,#faf0d8 0%,#e8d4aa 100%);box-shadow:inset 0 0 0 1px rgba(255,246,212,.5),inset 0 0 32px rgba(196,148,64,.16),0 2px 0 rgba(255,246,212,.25),0 12px 24px rgba(0,0,0,.32),0 3px 0 #2a1e10}',
+  '.cm-contract-seal{width:46px;height:46px;background:radial-gradient(circle at 32% 28%,#e87860,#8a2018 58%,#3a100e 100%);border:1px dashed rgba(246,231,200,.65);box-shadow:0 4px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4),0 0 12px rgba(196,92,38,.3)}',
+  '.cm-quest-tier{background:linear-gradient(180deg,rgba(255,246,212,.32),rgba(196,148,64,.08));box-shadow:inset 0 1px 0 rgba(255,246,212,.4),0 4px 12px rgba(0,0,0,.08)}',
+  '.cm-quest-tier-main{box-shadow:inset 4px 0 0 #c45c26,inset 0 1px 0 rgba(255,246,212,.35),0 0 22px rgba(196,92,38,.16)}',
+  /* —— Seals / medallions —— */
+  '.cm-medallion::after{inset:-10px;border:1px solid rgba(255,246,212,.55);box-shadow:0 0 0 3px rgba(138,112,32,.35),0 0 0 6px rgba(20,16,10,.45),0 0 28px rgba(212,175,55,.5),0 0 48px rgba(196,92,38,.22)}',
+  '.cm-crest{filter:drop-shadow(0 0 12px rgba(212,175,55,.55)) drop-shadow(0 10px 22px rgba(0,0,0,.6))}',
+  '.cm-wax{width:42px;height:42px;background:radial-gradient(circle at 32% 28%,#e07058,#8a2018 62%,#3a100e 100%);box-shadow:0 5px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.4),0 0 16px rgba(196,90,74,.5)}',
+  /* —— Oil lamp / atmosphere —— */
+  '.cm-oil-pool{width:min(96vw,820px);height:min(74vh,560px);background:radial-gradient(ellipse at 50% 42%,rgba(255,200,130,.22),rgba(196,92,38,.1) 38%,transparent 72%)}',
+  '.cm-lamp-hearth{width:380px;height:300px;background:radial-gradient(ellipse at 28% 78%,rgba(255,200,130,.55),rgba(196,92,38,.22) 34%,transparent 72%)}',
+  '.cm-lamp-sconce{width:240px;height:210px;background:radial-gradient(ellipse at 72% 28%,rgba(255,230,180,.4),rgba(212,175,55,.14) 38%,transparent 74%)}',
+  '.cm-ember-mote{pointer-events:none;position:fixed;z-index:2;width:3px;height:3px;border-radius:50%;background:#ffc878;box-shadow:0 0 6px 2px rgba(255,180,90,.55);opacity:.55;animation:cm-ember-rise 9s ease-in infinite}',
+  '@keyframes cm-ember-rise{0%{transform:translateY(0) scale(1);opacity:0}12%{opacity:.7}100%{transform:translateY(-42vh) scale(.4);opacity:0}}',
+  /* —— Map / sheet chrome —— */
+  '.cm-map-frame{position:relative;box-shadow:inset 0 0 0 1px #fff6d4,inset 0 0 0 3px #c4a35a,inset 0 0 0 8px #6a5418,inset 0 0 48px rgba(0,0,0,.22),0 2px 0 rgba(255,246,212,.15),0 18px 42px rgba(0,0,0,.48)}',
+  '.cm-map-frame::before{content:"";pointer-events:none;position:absolute;inset:10px;z-index:1;border:1px dashed rgba(106,84,24,.28);opacity:.7}',
+  '.cm-sheet-lamp{background:radial-gradient(ellipse at 14% 90%,rgba(255,186,110,.32),transparent 48%),radial-gradient(ellipse at 88% 6%,rgba(255,246,212,.18),transparent 44%),radial-gradient(ellipse at 50% 50%,transparent 60%,rgba(0,0,0,.18) 100%)}',
+  '.cm-portrait-mat{padding:10px;background:linear-gradient(165deg,#fff6d4,#e0c36a 40%,#8a7020 100%);box-shadow:inset 0 0 0 1px #fffdf0,inset 0 0 0 5px #6a5418,0 14px 28px rgba(0,0,0,.5),0 0 18px rgba(212,175,55,.2)}',
+  '.cm-hall-hero{position:relative}',
+  '.cm-hall-hero::before{content:"";pointer-events:none;position:absolute;inset:0;z-index:0;opacity:.18;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27180%27 height=%27180%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.7%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27180%27 height=%27180%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")}',
+  '.cm-nav{background-image:linear-gradient(180deg,#2e281f 0%,#18140e 100%);box-shadow:inset 0 0 0 3px #0a0907,inset 0 1px 0 rgba(255,246,212,.12),0 12px 28px rgba(0,0,0,.4),0 2px 0 rgba(255,246,212,.06)}',
+  '.cm-nav:before,.cm-nav:after{width:12px;border-width:1.5px;opacity:.85}',
+  '.cm-stat{box-shadow:inset 0 1px 0 rgba(255,246,212,.1),0 8px 18px rgba(0,0,0,.3)}',
+  '.cm-gold-rule-gem{filter:drop-shadow(0 0 4px rgba(212,175,55,.55))}',
+  /* —— Noise / depth punch —— */
+  '.cm-noise{opacity:.09}',
+  '.cm-hall-pillar{opacity:.62}',
+  '.cm-pine-edge::before{height:4px;opacity:.7}',
+  '.cm-pine-edge::after{content:"";pointer-events:none;position:absolute;left:8px;right:8px;bottom:0;height:3px;opacity:.4;background:repeating-linear-gradient(90deg,#1f3a22 0 10px,transparent 10px 16px,#6a201c 16px 19px,transparent 19px 26px,#d4af37 26px 28px,transparent 28px 36px)}',
+  /* —— Reduced motion —— */
+  '@media(prefers-reduced-motion:reduce){.cm-btn-gold::after,.cm-ember-mote{animation:none !important}.cm-btn-gold::after{opacity:0 !important}.cm-ember-mote{opacity:.35 !important;transform:none !important}}',
+  '.cm-reduce .cm-btn-gold::after,.cm-reduce .cm-ember-mote{animation:none !important}',
+  '.cm-reduce .cm-btn-gold::after{opacity:0 !important}',
+  '.cm-reduce .cm-ember-mote{opacity:.35 !important;transform:none !important}',
+  '@media(max-width:560px){.cm-title-cta .cm-btn-gold{font-size:13px;padding:13px 14px;min-height:48px}.cm-journal-title{font-size:13px}.cm-ember-mote{display:none}}',
+].join('');
+
 type SkillId =
   | 'conc'
   | 'mas'
@@ -2114,14 +2197,16 @@ function headingStyle(_theme: { weight: { semibold: number } }, size: number, co
 function GoldRule() {
   return (
     <div aria-hidden="true" style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '10px 0 18px', width: '100%' }}>
-      <div style={{ flex: 1, height: 1, background: 'linear-gradient(90deg, transparent, ' + C.goldDim + ', ' + C.gold + ')' }} />
-      <svg width="28" height="14" viewBox="0 0 28 14" aria-hidden="true">
-        <path d="M1 7 H8 L11 3 L14 7 L17 3 L20 7 H27" fill="none" stroke={C.gold} strokeWidth="1.2" />
-        <circle cx="14" cy="7" r="1.6" fill={C.goldSoft} />
-        <circle cx="10.5" cy="9.5" r="1.1" fill="#6a201c" opacity="0.85" />
-        <circle cx="17.5" cy="9.5" r="1.1" fill="#6a201c" opacity="0.85" />
+      <div style={{ flex: 1, height: 2, background: 'linear-gradient(90deg, transparent, ' + C.goldDim + ', ' + C.goldSoft + ', ' + C.gold + ')', boxShadow: '0 1px 0 rgba(0,0,0,.35)' }} />
+      <svg className="cm-gold-rule-gem" width="36" height="16" viewBox="0 0 36 16" aria-hidden="true">
+        <path d="M2 8 H10 L14 3 L18 8 L22 3 L26 8 H34" fill="none" stroke={C.gold} strokeWidth="1.3" />
+        <path d="M14 3 L18 8 L22 3 L18 1 Z" fill="#f0d27a" stroke={C.goldSoft} strokeWidth="0.6" />
+        <circle cx="18" cy="8" r="2" fill="#fff6d4" />
+        <circle cx="13.5" cy="11" r="1.2" fill="#8a2018" opacity="0.9" />
+        <circle cx="22.5" cy="11" r="1.2" fill="#8a2018" opacity="0.9" />
+        <circle cx="18" cy="12.5" r="1" fill="#d4af37" opacity="0.75" />
       </svg>
-      <div style={{ flex: 1, height: 1, background: 'linear-gradient(90deg, ' + C.gold + ', ' + C.goldDim + ', transparent)' }} />
+      <div style={{ flex: 1, height: 2, background: 'linear-gradient(90deg, ' + C.gold + ', ' + C.goldSoft + ', ' + C.goldDim + ', transparent)', boxShadow: '0 1px 0 rgba(0,0,0,.35)' }} />
     </div>
   );
 }
@@ -2218,13 +2303,26 @@ function Portrait(props: { rank: (typeof RANKS)[number]; level: number; title: s
   );
 }
 function Seal(props: { rank: (typeof RANKS)[number]; level: number }) {
+  const gid = 'cm-seal-' + props.rank.rune + props.level;
   return (
     <span className="cm-medallion">
-      <svg width="96" height="96" viewBox="0 0 92 92" aria-hidden="true" style={{ display: 'block', filter: 'drop-shadow(0 0 8px ' + props.rank.metal + '55)' }}>
-        <circle cx="46" cy="46" r="44" fill="#0c0a07" stroke={props.rank.metal} strokeWidth="2.4" />
-        <circle cx="46" cy="46" r="39" fill="none" stroke={C.goldDim} strokeWidth="1" strokeDasharray="2 3" />
-        <circle cx="46" cy="46" r="34" fill={C.stone} stroke={C.gold} strokeWidth="1.2" />
-        <path d="M46 8 L49 16 L46 14 L43 16 Z M84 46 L76 49 L78 46 L76 43 Z M46 84 L43 76 L46 78 L49 76 Z M8 46 L16 43 L14 46 L16 49 Z" fill={C.gold} />
+      <svg width="96" height="96" viewBox="0 0 92 92" aria-hidden="true" style={{ display: 'block', filter: 'drop-shadow(0 0 10px ' + props.rank.metal + '66) drop-shadow(0 8px 14px #00000088)' }}>
+        <defs>
+          <radialGradient id={gid + '-rim'} cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stopColor="#fff6d4" />
+            <stop offset="40%" stopColor={props.rank.metal} />
+            <stop offset="100%" stopColor="#4a3810" />
+          </radialGradient>
+          <radialGradient id={gid + '-face'} cx="42%" cy="36%" r="65%">
+            <stop offset="0%" stopColor="#3a3226" />
+            <stop offset="100%" stopColor="#12100c" />
+          </radialGradient>
+        </defs>
+        <circle cx="46" cy="46" r="44" fill="#0c0a07" stroke={'url(#' + gid + '-rim)'} strokeWidth="3" />
+        <circle cx="46" cy="46" r="39" fill="none" stroke={C.goldSoft} strokeWidth="0.8" strokeDasharray="2 3" opacity="0.7" />
+        <circle cx="46" cy="46" r="34" fill={'url(#' + gid + '-face)'} stroke={C.gold} strokeWidth="1.4" />
+        <circle cx="46" cy="46" r="28" fill="none" stroke={C.goldDim} strokeWidth="0.7" opacity="0.55" />
+        <path d="M46 8 L49 16 L46 14 L43 16 Z M84 46 L76 49 L78 46 L76 43 Z M46 84 L43 76 L46 78 L49 76 Z M8 46 L16 43 L14 46 L16 49 Z" fill={C.goldSoft} />
         <text x="46" y="44" textAnchor="middle" fill={props.rank.metal} fontSize="26" fontFamily={FONT_DECO}>{props.rank.rune}</text>
         <text x="46" y="66" textAnchor="middle" fill={C.goldSoft} fontSize="10" letterSpacing="1.2" fontFamily={FONT_DISPLAY}>LV {props.level}</text>
       </svg>
@@ -2287,6 +2385,13 @@ function Atmosphere() {
     { x: '69%', y: '7%', d: '0.9s', n: 2 },
     { x: '82%', y: '20%', d: '1.8s', n: 2 },
   ];
+  const motes = [
+    { left: '18%', bottom: '8%', delay: '0s', dur: '8.5s' },
+    { left: '32%', bottom: '6%', delay: '1.4s', dur: '10s' },
+    { left: '48%', bottom: '10%', delay: '2.8s', dur: '9.2s' },
+    { left: '62%', bottom: '5%', delay: '0.7s', dur: '11s' },
+    { left: '76%', bottom: '9%', delay: '3.6s', dur: '8.8s' },
+  ];
   return (
     <>
       <div className="cm-atmosphere cm-vignette" aria-hidden="true" />
@@ -2296,6 +2401,9 @@ function Atmosphere() {
       <div className="cm-atmosphere cm-lamp cm-lamp-sconce" aria-hidden="true" />
       <div className="cm-atmosphere cm-yule-ember" aria-hidden="true" />
       <div className="cm-atmosphere cm-light-drift" aria-hidden="true" />
+      {motes.map((m) => (
+        <span key={m.left} className="cm-ember-mote" aria-hidden="true" style={{ left: m.left, bottom: m.bottom, animationDelay: m.delay, animationDuration: m.dur }} />
+      ))}
       <div className="cm-yule-garland" aria-hidden="true" />
       <HollySprig className="cm-yule-holly-tl" />
       <HollySprig className="cm-yule-holly-tr" />
@@ -2351,28 +2459,35 @@ function HallCrest() {
 }
 function Btn(props: { label: string; onClick: () => void; kind?: 'gold' | 'stone' | 'quiet' | 'danger'; disabled?: boolean; wide?: boolean }) {
   const kind = props.kind || 'stone';
-  const bg = kind === 'gold' ? C.gold : kind === 'danger' ? C.danger : kind === 'quiet' ? 'transparent' : C.stone;
+  const bg = kind === 'gold'
+    ? 'linear-gradient(180deg, #fff6d4 0%, #f0d27a 22%, #d4af37 52%, #a6842e 78%, #6a5416 100%)'
+    : kind === 'danger'
+      ? 'linear-gradient(180deg, #9a3a3a 0%, #7a2b2b 55%, #4a1818 100%)'
+      : kind === 'quiet'
+        ? 'transparent'
+        : 'linear-gradient(180deg, #322c22 0%, #1b1813 55%, #12100c 100%)';
   const fg = kind === 'gold' ? C.parchInk : kind === 'danger' ? C.dangerInk : C.ink;
-  const border = kind === 'quiet' ? 'transparent' : kind === 'gold' ? 'var(--cm-gold-soft, ' + C.goldSoft + ')' : kind === 'danger' ? '#c45a5a' : 'var(--cm-gold-dim, ' + C.goldDim + ')';
+  const border = kind === 'quiet' ? 'transparent' : kind === 'gold' ? '#fff1c4' : kind === 'danger' ? '#c45a5a' : 'var(--cm-gold-dim, ' + C.goldDim + ')';
   return (
-    <button type="button" disabled={props.disabled} onClick={props.onClick} className={'cm-btn cm-btn-' + kind + (props.wide ? ' cm-btn-wide' : '')} style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 13, padding: '12px 16px', minHeight: 44, background: props.disabled ? C.stone : bg, color: props.disabled ? C.inkMute : fg, border: '1px solid ' + border, borderRadius: 0, boxShadow: props.disabled ? undefined : 'inset 0 1px 0 #ffffff33, 0 1px 0 #00000066', cursor: props.disabled ? 'default' : 'pointer', opacity: props.disabled ? 0.55 : 1, whiteSpace: 'normal', overflowWrap: 'break-word' }}>
-      {props.label}
+    <button type="button" disabled={props.disabled} onClick={props.onClick} className={'cm-btn cm-btn-' + kind + (props.wide ? ' cm-btn-wide' : '')} style={{ position: 'relative', fontFamily: FONT_DISPLAY, letterSpacing: kind === 'gold' ? '0.12em' : '0.1em', textTransform: 'uppercase', fontSize: 13, padding: '12px 16px', minHeight: 44, background: props.disabled ? C.stone : bg, color: props.disabled ? C.inkMute : fg, border: '1px solid ' + border, borderRadius: 0, boxShadow: props.disabled ? undefined : (kind === 'gold' ? 'inset 0 1px 0 #ffffff88, inset 0 -2px 0 rgba(90,72,20,.45), 0 1px 0 #00000088, 0 8px 18px rgba(0,0,0,.38)' : 'inset 0 1px 0 #ffffff33, 0 1px 0 #00000066'), cursor: props.disabled ? 'default' : 'pointer', opacity: props.disabled ? 0.55 : 1, whiteSpace: 'normal', overflowWrap: 'break-word', zIndex: 1 }}>
+      <span style={{ position: 'relative', zIndex: 2 }}>{props.label}</span>
     </button>
   );
 }
 function Corners(props: { color?: string }) {
   const c = props.color || 'var(--cm-gold, ' + C.gold + ')';
-  const arm = (pos: CSSProperties, d: string) => (
-    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ position: 'absolute', pointerEvents: 'none', ...pos }}>
-      <path d={d} fill="none" stroke={c} strokeWidth="1.5" />
+  const arm = (pos: CSSProperties, d: string, cx: number, cy: number) => (
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style={{ position: 'absolute', pointerEvents: 'none', zIndex: 2, ...pos }}>
+      <path d={d} fill="none" stroke={c} strokeWidth="1.7" />
+      <circle cx={cx} cy={cy} r="1.4" fill={c} opacity="0.85" />
     </svg>
   );
   return (
-    <span aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-      {arm({ top: 6, left: 6 }, 'M1 12 V1 H12')}
-      {arm({ top: 6, right: 6 }, 'M15 12 V1 H4')}
-      {arm({ bottom: 6, left: 6 }, 'M1 4 V15 H12')}
-      {arm({ bottom: 6, right: 6 }, 'M15 4 V15 H4')}
+    <span aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 2 }}>
+      {arm({ top: 5, left: 5 }, 'M2 15 V2 H15', 2, 2)}
+      {arm({ top: 5, right: 5 }, 'M18 15 V2 H5', 18, 2)}
+      {arm({ bottom: 5, left: 5 }, 'M2 5 V18 H15', 2, 18)}
+      {arm({ bottom: 5, right: 5 }, 'M18 5 V18 H5', 18, 18)}
     </span>
   );
 }
@@ -3520,7 +3635,7 @@ export default function App() {
   const last = session && session.items.length ? session.items[session.items.length - 1] : undefined;
 
   const retiredCss = '@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"); .cm-root { font-family: ' + FONT_BODY + '; overflow-x: hidden; overflow-wrap: break-word; } .cm-root button { font-family: ' + FONT_DISPLAY + '; } .cm-noise { pointer-events: none; position: fixed; inset: 0; opacity: 0.07; z-index: 2; background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27180%27 height=%27180%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.8%27 numOctaves=%274%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27180%27 height=%27180%27 filter=%27url(%23n)%27 opacity=%270.9%27/%3E%3C/svg%3E"); } @media (max-width: 560px) { .cm-root { font-size: 15px; } .cm-nav button { letter-spacing: 0.06em !important; font-size: 11px !important; padding: 10px 8px !important; } } .cm-root button:focus-visible { outline: 2px solid ' + C.gold + '; outline-offset: 2px; } @keyframes cm-skillup { 0% { opacity: 0; transform: translateY(10px); } 18% { opacity: 1; transform: none; } 75% { opacity: 1; } 100% { opacity: 0; } } @keyframes cm-pulse { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.28; } } @keyframes cm-shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } } @keyframes cm-pop { 0% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -70px) scale(0.3); } } @keyframes cm-glowpulse { 0%,100% { box-shadow: none; } 40% { box-shadow: inset 0 0 80px #d4b46a44, 0 0 40px #d4b46a55; } } .cm-skillup { animation: cm-skillup 2.6s ease forwards; } .cm-pulse { animation: cm-pulse 2.2s ease-in-out infinite; } .cm-bar { transition: width 0.55s ease; } .cm-shake { animation: cm-shake 0.4s ease; } .cm-glow { animation: cm-glowpulse 0.5s ease; } .cm-bit { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #e8d5a3; pointer-events: none; animation: cm-pop 0.8s ease forwards; z-index: 30; } @keyframes cm-twinkle { 0%,100% { opacity: 0.18; } 50% { opacity: 0.9; } } @keyframes cm-draw { from { stroke-dashoffset: 90; } to { stroke-dashoffset: 0; } } .cm-twinkle { animation: cm-twinkle 3.1s ease-in-out infinite; } .cm-draw { stroke-dasharray: 90; animation: cm-draw 0.95s ease-out forwards; } @media (prefers-reduced-motion: reduce) { .cm-skillup, .cm-pulse, .cm-shake, .cm-bit, .cm-glow, .cm-twinkle, .cm-draw { animation: none !important; } .cm-bar { transition: none !important; } } .cm-reduce .cm-skillup, .cm-reduce .cm-pulse, .cm-reduce .cm-shake, .cm-reduce .cm-bit, .cm-reduce .cm-glow, .cm-reduce .cm-twinkle, .cm-reduce .cm-draw { animation: none !important; } .cm-reduce .cm-bar { transition: none !important; } @keyframes cm-snow { 0% { transform: translateY(-12px); opacity: 0; } 12% { opacity: 0.7; } 100% { transform: translateY(110vh); opacity: 0; } } @keyframes cm-flicker { 0%,100% { opacity: 0.4; } 40% { opacity: 0.82; } 72% { opacity: 0.32; } } @keyframes cm-aurora { 0%,100% { opacity: 0.2; transform: translateX(0); } 50% { opacity: 0.46; transform: translateX(10px); } } @keyframes cm-discover { 0% { opacity: 0; letter-spacing: 0.42em; } 14% { opacity: 1; letter-spacing: 0.18em; } 78% { opacity: 1; } 100% { opacity: 0; } } @keyframes cm-cinema { from { opacity: 0; } to { opacity: 1; } } @keyframes cm-slowveil { 0%,100% { opacity: 0.08; } 50% { opacity: 0.18; } } .cm-snow { position: fixed; top: -8px; border-radius: 50%; background: #e8f0ff; pointer-events: none; z-index: 3; animation: cm-snow linear infinite; } .cm-flicker { animation: cm-flicker 2.8s ease-in-out infinite; } .cm-aurora { animation: cm-aurora 7s ease-in-out infinite; } .cm-discover { animation: cm-discover 4.1s ease forwards; } .cm-cinema-line { animation: cm-cinema 0.9s ease both; } .cm-slowveil { animation: cm-slowveil 2.4s ease-in-out infinite; } @media (prefers-reduced-motion: reduce) { .cm-snow, .cm-flicker, .cm-aurora, .cm-discover, .cm-cinema-line, .cm-slowveil { animation: none !important; } } .cm-reduce .cm-snow, .cm-reduce .cm-flicker, .cm-reduce .cm-aurora, .cm-reduce .cm-discover, .cm-reduce .cm-cinema-line, .cm-reduce .cm-slowveil { animation: none !important; }';
-  const css = (HALL_CSS || retiredCss) + SPECTACLE_CSS + YULE_CSS + WITCHER_CSS;
+  const css = (HALL_CSS || retiredCss) + SPECTACLE_CSS + YULE_CSS + WITCHER_CSS + CRAFT_CSS;
   const preferReduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const reduceMotion = !!(save.settings && (save.settings.motion === 'reduce' || (save.settings.motion !== 'full' && preferReduce)));
   const textPx = save.settings && save.settings.text === 'sm' ? 15 : save.settings && save.settings.text === 'lg' ? 19 : 17;
@@ -3589,6 +3704,7 @@ export default function App() {
           <Foil sheen>
             <div className="cm-title-inn cm-pine-edge cm-continue-hero">
               <Corners />
+              <span className="cm-wood-grain" aria-hidden="true" />
               <span className="cm-title-inn-nail cm-title-inn-nail-tl" aria-hidden="true" />
               <span className="cm-title-inn-nail cm-title-inn-nail-tr" aria-hidden="true" />
               <span className="cm-title-inn-nail cm-title-inn-nail-bl" aria-hidden="true" />
@@ -3597,23 +3713,26 @@ export default function App() {
               <div className="cm-title-board-label">Inn board  ·  notices of the bid hall</div>
               <p className="cm-title-board-hint">Oil-lamp warmth  ·  parchment slots  ·  short hunts welcome</p>
               <div className="cm-title-slot">
-                <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.14em', textTransform: 'uppercase', fontSize: 11, color: C.goldDim }}>Save slot I  ·  pinned ledger</div>
-                <div style={{ display: 'flex', gap: 14, alignItems: 'center', marginTop: 10, flexWrap: 'wrap' }}>
-                  <Seal rank={rank} level={ch.level} />
-                  <div style={{ flex: '1 1 200px', minWidth: 0 }}>
-                    <div style={{ color: C.parchInk, letterSpacing: '0.1em', textTransform: 'uppercase', fontFamily: FONT_DISPLAY }}>Jameson Golding</div>
-                    <div style={{ color: C.parchMute, fontSize: 14, margin: '4px 0 8px' }}>{wornTitle || rank.title}  ·  Level {ch.level}  ·  {L.dawn} {save.loginStreak}  ·  {L.confidence} {titleConf.score}</div>
-                    <Meter value={ch.into} max={ch.need} color={C.xpBar} label={L.xp + '  ·  ' + ch.into + ' / ' + ch.need + ' to the next level'} />
-                    <div style={{ color: savedFlash ? C.goldDim : (saveWarning ? C.ember : C.parchMute), fontSize: 12, marginTop: 8 }}>{savedFlash ? 'Saved just now' : (lastSavedAt ? 'Last saved  ·  ' + formatLastSaved(lastSavedAt) : 'Not yet saved to a lasting ledger')}</div>
-                    {savedFlash && lastSavedAt ? <div style={{ color: C.parchMute, fontSize: 11, marginTop: 4 }}>Last saved  ·  {formatLastSaved(lastSavedAt)}</div> : null}
-                    {saveWarning ? <div style={{ color: C.ember, fontSize: 12, marginTop: 6 }}>{saveWarning}</div> : null}
-                    {backupOffer ? <div style={{ marginTop: 8 }}><Btn label="Restore from backup" kind="gold" onClick={restoreFromBackup} /></div> : null}
+                <span className="cm-parch-grain" aria-hidden="true" />
+                <div style={{ position: 'relative', zIndex: 1 }}>
+                  <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.14em', textTransform: 'uppercase', fontSize: 11, color: C.goldDim }}>Save slot I  ·  pinned ledger</div>
+                  <div style={{ display: 'flex', gap: 14, alignItems: 'center', marginTop: 10, flexWrap: 'wrap' }}>
+                    <Seal rank={rank} level={ch.level} />
+                    <div style={{ flex: '1 1 200px', minWidth: 0 }}>
+                      <div style={{ color: C.parchInk, letterSpacing: '0.1em', textTransform: 'uppercase', fontFamily: FONT_DISPLAY }}>Jameson Golding</div>
+                      <div style={{ color: C.parchMute, fontSize: 14, margin: '4px 0 8px' }}>{wornTitle || rank.title}  ·  Level {ch.level}  ·  {L.dawn} {save.loginStreak}  ·  {L.confidence} {titleConf.score}</div>
+                      <Meter value={ch.into} max={ch.need} color={C.xpBar} label={L.xp + '  ·  ' + ch.into + ' / ' + ch.need + ' to the next level'} />
+                      <div style={{ color: savedFlash ? C.goldDim : (saveWarning ? C.ember : C.parchMute), fontSize: 12, marginTop: 8 }}>{savedFlash ? 'Saved just now' : (lastSavedAt ? 'Last saved  ·  ' + formatLastSaved(lastSavedAt) : 'Not yet saved to a lasting ledger')}</div>
+                      {savedFlash && lastSavedAt ? <div style={{ color: C.parchMute, fontSize: 11, marginTop: 4 }}>Last saved  ·  {formatLastSaved(lastSavedAt)}</div> : null}
+                      {saveWarning ? <div style={{ color: C.ember, fontSize: 12, marginTop: 6 }}>{saveWarning}</div> : null}
+                      {backupOffer ? <div style={{ marginTop: 8 }}><Btn label="Restore from backup" kind="gold" onClick={restoreFromBackup} /></div> : null}
+                    </div>
                   </div>
                 </div>
               </div>
               <div className="cm-title-cta">
                 <div style={{ textAlign: 'center', fontFamily: FONT_DISPLAY, letterSpacing: '0.14em', textTransform: 'uppercase', fontSize: 11, color: C.goldSoft, marginBottom: 10 }}>Take the next contract</div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'stretch' }}>
+                <div className="cm-title-cta-stack" style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center' }}>
                   <Btn label={openTrialPending() ? 'Resume trial' : 'Continue  ·  ' + best.label} kind="gold" wide onClick={runContinue} />
                   {!openTrialPending() ? <Btn label="Quick 3  ·  a short hunt" kind="gold" wide onClick={runQuick3} /> : null}
                 </div>
@@ -3808,24 +3927,26 @@ export default function App() {
         {view === 'hall' ? (
           <div>
             <Foil style={{ marginBottom: 18 }}>
-            <div className="cm-pine-edge cm-continue-hero" style={{ ...stoneBox, marginBottom: 0, boxShadow: '0 0 22px var(--cm-glow, ' + C.gold + '33), inset 0 0 0 1px var(--cm-gold, ' + C.gold + '), inset 0 0 0 4px #0a0907, inset 0 1px 0 rgba(255,246,212,.12), inset 0 0 48px #00000099, 0 2px 0 rgba(255,246,212,.06), 0 12px 28px rgba(0,0,0,.55), 0 28px 48px rgba(0,0,0,.35)' }}>
+            <div className="cm-pine-edge cm-continue-hero cm-hall-hero" style={{ ...stoneBox, marginBottom: 0, boxShadow: '0 0 28px var(--cm-glow, ' + C.gold + '44), inset 0 0 0 1px var(--cm-gold, ' + C.gold + '), inset 0 0 0 5px #0a0907, inset 0 1px 0 rgba(255,246,212,.16), inset 0 0 48px #00000099, 0 2px 0 rgba(255,246,212,.08), 0 14px 32px rgba(0,0,0,.58), 0 30px 56px rgba(0,0,0,.38)' }}>
               <Corners />
               <span className="cm-hearth-corner" aria-hidden="true" />
-              <div style={headingStyle(theme, 13, C.gold)}>Continue  ·  next on the hunt</div>
-              <GoldRule />
-              <p style={{ margin: '0 0 12px', color: C.inkDim }}>{openTrialPending() ? 'An unfinished trial is waiting — pick up the ledger where you left it.' : best.detail}</p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                <Btn label={openTrialPending() ? 'Resume trial' : 'Continue  ·  ' + best.label} kind="gold" onClick={runContinue} />
-                {!openTrialPending() ? <Btn label="Quick 3" kind="gold" onClick={runQuick3} /> : null}
-                {openTrialPending() ? <Btn label="Abandon trial" kind="danger" onClick={abandonTrial} /> : null}
-              </div>
-              {!openTrialPending() ? (
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
-                  {hauntN > 0 ? <Btn label={'Contract ledger  ·  ' + hauntN} kind="quiet" onClick={() => goView('haunt')} /> : null}
-                  <Btn label="Open the campaign" kind="quiet" onClick={() => goView('campaign')} />
-                  <Btn label="Full 5-question trial" kind="quiet" onClick={() => startSkillQuiz(weakestSkillId())} />
+              <div style={{ position: 'relative', zIndex: 1 }}>
+                <div style={headingStyle(theme, 13, C.gold)}>Continue  ·  next on the hunt</div>
+                <GoldRule />
+                <p style={{ margin: '0 0 12px', color: C.inkDim }}>{openTrialPending() ? 'An unfinished trial is waiting — pick up the ledger where you left it.' : best.detail}</p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                  <Btn label={openTrialPending() ? 'Resume trial' : 'Continue  ·  ' + best.label} kind="gold" onClick={runContinue} />
+                  {!openTrialPending() ? <Btn label="Quick 3" kind="gold" onClick={runQuick3} /> : null}
+                  {openTrialPending() ? <Btn label="Abandon trial" kind="danger" onClick={abandonTrial} /> : null}
                 </div>
-              ) : null}
+                {!openTrialPending() ? (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
+                    {hauntN > 0 ? <Btn label={'Contract ledger  ·  ' + hauntN} kind="quiet" onClick={() => goView('haunt')} /> : null}
+                    <Btn label="Open the campaign" kind="quiet" onClick={() => goView('campaign')} />
+                    <Btn label="Full 5-question trial" kind="quiet" onClick={() => startSkillQuiz(weakestSkillId())} />
+                  </div>
+                ) : null}
+              </div>
             </div>
             </Foil>
             {encOpen ? (
@@ -3934,14 +4055,15 @@ export default function App() {
         {view === 'sheet' ? (
           <div>
             <Foil sheen>
-            <div className="cm-pine-edge" style={{ ...stoneBox, display: 'flex', flexWrap: 'wrap', gap: 18, alignItems: 'center', background: 'linear-gradient(165deg, #2e281f 0%, #14110c 100%)' }}>
+            <div className="cm-pine-edge cm-sheet-card" style={{ ...stoneBox, display: 'flex', flexWrap: 'wrap', gap: 18, alignItems: 'center', background: 'linear-gradient(165deg, #342c20 0%, #1a1510 48%, #100e0a 100%)' }}>
               <Corners />
               <span className="cm-sheet-lamp" aria-hidden="true" />
-              <div className="cm-portrait-mat">
+              <span className="cm-wood-grain" aria-hidden="true" />
+              <div className="cm-portrait-mat" style={{ position: 'relative', zIndex: 1 }}>
                 <Portrait rank={rank} level={ch.level} title={wornTitle || rank.title} />
                 <div className="cm-wax" aria-hidden="true">CM</div>
               </div>
-              <div style={{ flex: '1 1 240px' }}>
+              <div style={{ flex: '1 1 240px', position: 'relative', zIndex: 1 }}>
                 <div style={headingStyle(theme, 12, C.goldDim)}>Character sheet  ·  Bidhall Reliquary</div>
                 <h2 style={{ ...headingStyle(theme, 22, C.goldSoft), margin: '6px 0 0' }}>Jameson Golding</h2>
                 <p style={{ margin: '6px 0 0', color: C.inkDim }}>{wornTitle || rank.title}  ·  Level {ch.level}  ·  City Creek Construction</p>
@@ -4048,6 +4170,7 @@ export default function App() {
         {view === 'haunt' ? (
           <div className="cm-journal cm-parch-dense">
             <ParchFiber />
+            <span className="cm-parch-grain" aria-hidden="true" />
             <div className="cm-journal-head" style={{ position: 'relative', zIndex: 1 }}>
               <div className="cm-journal-kicker">Hunt board</div>
               <div className="cm-journal-title">Contract Ledger</div>
@@ -4114,6 +4237,7 @@ export default function App() {
         {view === 'quests' ? (
           <div className="cm-journal cm-parch-dense">
             <ParchFiber />
+            <span className="cm-parch-grain" aria-hidden="true" />
             <div className="cm-journal-head" style={{ position: 'relative', zIndex: 1 }}>
               <div className="cm-journal-kicker">Journal</div>
               <div className="cm-journal-title">Quest log  ·  contracts of the dawn</div>
@@ -4162,6 +4286,7 @@ export default function App() {
         {view === 'codex' ? (
           <div className="cm-journal cm-parch-dense">
             <ParchFiber />
+            <span className="cm-parch-grain" aria-hidden="true" />
             <div className="cm-journal-head" style={{ position: 'relative', zIndex: 1 }}>
               <div className="cm-journal-kicker">Bestiary</div>
               <div className="cm-journal-title">Codex  ·  inscribed concepts</div>

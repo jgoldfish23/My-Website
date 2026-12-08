@@ -1773,7 +1773,7 @@ if(!document.getElementById('nfl-day-css')){ const st=document.createElement('st
   +'.thead.phi-deep .ttl h1{color:#fff}.thead.phi-deep .eyebrow,.thead.phi-deep .meta{color:#f3fff6}'
   +'.thead.phi-deep .ranks .rb{background:rgba(0,0,0,.28);border-color:rgba(213,221,227,.4);color:#fff}'
   +'.thead.phi-deep .meta span{color:inherit}.thead.phi-deep .ranks .rb .k{color:#c9eadc}' /* 11-26: readable on the green */
-  +'.nfl-deck{position:relative;margin:16px 0 8px}'
+  +'.nfl-deck{position:relative;margin:16px 0 8px}.nfl-deck.phi{margin-bottom:30px}'
   +'.nfl-deck.phi .nd-stack{position:absolute;left:16px;right:16px;top:12px;bottom:-12px;border-radius:20px;background:#064e28;box-shadow:0 16px 0 -8px rgba(6,60,28,.55)}'
   +'.nd-face{position:relative;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--surface)}'
   +'.nfl-deck.phi .nd-face{color:#fff;background:linear-gradient(165deg,#1b9e4a,#0b6e34 55%,#064e28);border-color:rgba(213,221,227,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 22px 40px -24px rgba(0,0,0,.75)}'

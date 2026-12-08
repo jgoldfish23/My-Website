@@ -103,8 +103,9 @@ const SPECTACLE_CSS = [
   '@keyframes cm-shaft{0%,100%{opacity:.45}50%{opacity:.85}}',
   '.cm-foil-wrap{position:relative;padding:1px;background:linear-gradient(135deg,#fff6d4 0%,#a6842e 22%,#f3e6c0 46%,#d4af37 62%,#6a5416 100%);box-shadow:0 0 22px rgba(212,175,55,.14),0 14px 28px rgba(0,0,0,.35)}',
   '.cm-foil-wrap::before{content:"";pointer-events:none;position:absolute;inset:1px;z-index:2;opacity:.16;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27220%27 height=%27220%27%3E%3Cfilter id=%27f%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.75%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27220%27 height=%27220%27 filter=%27url(%23f)%27/%3E%3C/svg%3E")}',
-  '.cm-sheen-light{pointer-events:none;position:absolute;inset:0;z-index:3;background:linear-gradient(105deg,transparent 36%,rgba(255,244,210,.20) 50%,transparent 64%);transform:translateX(-120%);animation:cm-foil-sweep 8.5s ease-in-out infinite}',
-  '@keyframes cm-foil-sweep{0%,58%{transform:translateX(-120%)}100%{transform:translateX(120%)}}',
+  /* Sheen sweep retired — parchment/oil warmth only; keep class inert if ever rendered */
+  '.cm-sheen-light{display:none !important}',
+  '@keyframes cm-foil-sweep{0%,100%{transform:translateX(-120%)}}',
   '.cm-hero-title{background-image:linear-gradient(185deg,#fff8df 0%,#f0dd9a 34%,#d4af37 62%,#9a7424 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.72)) drop-shadow(0 0 16px rgba(212,175,55,.28))}',
   '@media(max-width:560px){.cm-title-screen .cm-hero-title{font-size:27px !important;letter-spacing:.045em !important;line-height:1.2 !important}}',
   '.cm-crest{animation:cm-crest 5.5s ease-in-out infinite;transform-origin:center}',
@@ -253,29 +254,32 @@ const WITCHER_CSS = [
   '.cm-continue-hero{position:relative}',
   '.cm-continue-hero::after{content:"";pointer-events:none;position:absolute;left:12%;right:12%;bottom:-2px;height:18px;background:radial-gradient(ellipse at 50% 100%,rgba(255,186,110,.28),transparent 70%);opacity:.85;animation:cm-oil-breathe 6.2s ease-in-out infinite}',
   /* —— Title / inn notice board (main menu) —— */
-  '.cm-title-inn{position:relative;padding:22px 18px 20px;background:linear-gradient(165deg,#3f3224 0%,#2a2118 38%,#16110c 100%);border:1px solid #8a7020;box-shadow:inset 0 0 0 1px rgba(243,230,192,.2),inset 0 0 0 6px #100c08,inset 0 0 48px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.48),0 0 60px rgba(196,92,38,.1);text-align:left}',
-  '.cm-title-inn::before{content:"";pointer-events:none;position:absolute;inset:10px;border:1px dashed rgba(212,175,55,.32);opacity:.75}',
+  '.cm-title-inn{position:relative;box-sizing:border-box;width:100%;max-width:100%;overflow-x:hidden;padding:24px 26px 22px;background:linear-gradient(165deg,#3f3224 0%,#2a2118 38%,#16110c 100%);border:1px solid #8a7020;box-shadow:inset 0 0 0 1px rgba(243,230,192,.2),inset 0 0 0 6px #100c08,inset 0 0 48px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.48),0 0 60px rgba(196,92,38,.1);text-align:left}',
+  '.cm-title-inn::before{content:"";pointer-events:none;position:absolute;inset:14px;border:1px dashed rgba(212,175,55,.32);opacity:.75}',
   '.cm-title-inn::after{content:"";pointer-events:none;position:absolute;left:50%;bottom:-6%;width:70%;height:28%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 100%,rgba(255,186,110,.28),transparent 70%);animation:cm-oil-breathe 7s ease-in-out infinite;z-index:0}',
   '.cm-title-inn-nail{position:absolute;z-index:2;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d4cbb8,#4a4032 72%);box-shadow:0 2px 3px rgba(0,0,0,.5)}',
   '.cm-title-inn-nail-tl{top:6px;left:8px}',
   '.cm-title-inn-nail-tr{top:6px;right:8px}',
   '.cm-title-inn-nail-bl{bottom:6px;left:8px}',
   '.cm-title-inn-nail-br{bottom:6px;right:8px}',
-  '.cm-title-slot{position:relative;z-index:1;margin-top:14px;padding:14px 14px 12px;background:radial-gradient(ellipse at 8% 0%,rgba(255,214,150,.22),transparent 42%),linear-gradient(180deg,#f4e7c8 0%,#dfcca4 100%);border:1px solid #6a5418;color:#2a2118;box-shadow:inset 0 0 0 1px rgba(255,246,212,.35),0 8px 16px rgba(0,0,0,.28),0 2px 0 #3a2a14}',
+  '.cm-title-slot{position:relative;z-index:1;box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin-top:14px;padding:14px 14px 12px;background:radial-gradient(ellipse at 8% 0%,rgba(255,214,150,.22),transparent 42%),linear-gradient(180deg,#f4e7c8 0%,#dfcca4 100%);border:1px solid #6a5418;color:#2a2118;box-shadow:inset 0 0 0 1px rgba(255,246,212,.35),0 8px 16px rgba(0,0,0,.28),0 2px 0 #3a2a14}',
   '.cm-title-slot::before,.cm-title-slot::after{content:"";pointer-events:none;position:absolute;top:-3px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c9c2b0,#4a4032 70%);box-shadow:0 2px 3px rgba(0,0,0,.45)}',
   '.cm-title-slot::before{left:12px}',
   '.cm-title-slot::after{right:12px}',
-  '.cm-title-cta{position:relative;z-index:1;margin-top:16px;padding:14px 12px 12px;background:linear-gradient(180deg,rgba(20,16,10,.72),rgba(10,8,6,.88));border:1px solid rgba(212,175,55,.45);box-shadow:inset 0 1px 0 rgba(255,246,212,.12),0 0 24px rgba(196,92,38,.12)}',
-  '.cm-title-cta .cm-btn-gold{font-size:14px;letter-spacing:.12em;padding:14px 18px;min-height:50px;box-shadow:inset 0 1px 0 #ffffff55,0 1px 0 #00000066,0 8px 18px rgba(0,0,0,.35),0 0 22px rgba(212,175,55,.28)}',
+  '.cm-title-cta{position:relative;z-index:1;box-sizing:border-box;width:100%;max-width:100%;margin-top:16px;padding:14px 12px 12px;background:linear-gradient(180deg,rgba(20,16,10,.72),rgba(10,8,6,.88));border:1px solid rgba(212,175,55,.45);box-shadow:inset 0 1px 0 rgba(255,246,212,.12),0 0 24px rgba(196,92,38,.12)}',
+  '.cm-title-cta .cm-btn-gold{font-size:14px;letter-spacing:.1em;padding:14px 14px;min-height:50px;box-shadow:inset 0 1px 0 #ffffff55,0 1px 0 #00000066,0 8px 18px rgba(0,0,0,.35),0 0 22px rgba(212,175,55,.28)}',
   '.cm-title-cta .cm-btn-gold:first-of-type{box-shadow:inset 0 1px 0 #ffffff66,0 1px 0 #00000066,0 10px 22px rgba(0,0,0,.4),0 0 28px rgba(255,186,110,.28)}',
-  '.cm-title-cta-secondary{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}',
-  '.cm-title-board-label{position:relative;z-index:1;text-align:center;font-family:' + FONT_DISPLAY + ';letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:#e8d48b;margin:0 0 4px}',
-  '.cm-title-board-hint{position:relative;z-index:1;text-align:center;color:#8a7a64;font-size:12px;margin:0 0 8px}',
+  '.cm-title-cta-secondary{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%;box-sizing:border-box}',
+  '.cm-title-cta-secondary .cm-btn{flex:1 1 148px;min-width:0;max-width:100%;box-sizing:border-box;letter-spacing:.08em;padding-left:10px;padding-right:10px}',
+  '.cm-title-board-label{position:relative;z-index:1;text-align:center;font-family:' + FONT_DISPLAY + ';letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:#e8d48b;margin:0;padding:0 4px;overflow-wrap:anywhere;line-height:1.35}',
+  '.cm-title-board-hint{position:relative;z-index:1;text-align:center;color:#8a7a64;font-size:12px;margin:6px 0 8px;padding:0 4px;overflow-wrap:anywhere;line-height:1.4}',
+  '.cm-title-helper{position:relative;z-index:1;text-align:center;color:#8a7a64;font-size:13px;margin-top:10px;padding:0 4px;overflow-wrap:anywhere;line-height:1.4}',
+  '.cm-title-stats{overflow-wrap:anywhere;line-height:1.35}',
   '@media(prefers-reduced-motion:reduce){.cm-oil-pool,.cm-continue-hero::after,.cm-title-inn::after,.cm-medallion::after,.cm-crest{animation:none !important}.cm-oil-pool{opacity:.65 !important}.cm-continue-hero::after,.cm-title-inn::after{opacity:.7 !important}.cm-bestiary-entry{transition:none !important}}',
   '.cm-reduce .cm-oil-pool,.cm-reduce .cm-continue-hero::after,.cm-reduce .cm-title-inn::after,.cm-reduce .cm-medallion::after,.cm-reduce .cm-crest{animation:none !important}',
   '.cm-reduce .cm-oil-pool{opacity:.65 !important}',
   '.cm-reduce .cm-continue-hero::after,.cm-reduce .cm-title-inn::after{opacity:.7 !important}',
-  '@media(max-width:560px){.cm-journal{padding:20px 14px 16px}.cm-journal::before{left:6px}.cm-notice-board{padding:14px 12px}.cm-contract{padding-right:56px}.cm-title-inn{padding:18px 12px 16px}.cm-title-cta .cm-btn-gold{font-size:13px;padding:13px 14px}}',
+  '@media(max-width:560px){.cm-journal{padding:20px 14px 16px}.cm-journal::before{left:6px}.cm-notice-board{padding:14px 12px}.cm-contract{padding-right:56px}.cm-title-inn{padding:20px 16px 16px}.cm-title-cta{padding:12px 10px 10px}.cm-title-cta .cm-btn-gold{font-size:13px;padding:13px 12px;letter-spacing:.08em}.cm-title-board-label{letter-spacing:.1em}.cm-title-cta-secondary .cm-btn{flex:1 1 100%}}',
 ].join('');
 
 /** Craft punch — denser parchment grain, gold foil, oil-lamp, seals, buttons, map/sheet/haunt chrome. Motion still dies under .cm-reduce. */
@@ -287,7 +291,7 @@ const CRAFT_CSS = [
   /* —— Typography hierarchy —— */
   '.cm-hero-title{background-image:linear-gradient(188deg,#fffdf0 0%,#fff0c0 18%,#f0d27a 40%,#d4af37 62%,#8a6a1c 88%,#5c4810 100%);filter:drop-shadow(0 1px 0 rgba(255,246,212,.35)) drop-shadow(0 3px 0 rgba(0,0,0,.78)) drop-shadow(0 0 22px rgba(212,175,55,.38))}',
   '.cm-title-screen .cm-hero-title{letter-spacing:.1em;text-shadow:none}',
-  '.cm-title-board-label{font-size:12px;letter-spacing:.2em;color:#f0dd9a;text-shadow:0 1px 0 rgba(0,0,0,.65),0 0 12px rgba(212,175,55,.25)}',
+  '.cm-title-board-label{font-size:12px;letter-spacing:.12em;color:#f0dd9a;text-shadow:0 1px 0 rgba(0,0,0,.65),0 0 12px rgba(212,175,55,.25)}',
   '.cm-title-board-hint{font-size:13px;color:#a09078}',
   '.cm-journal-kicker{font-size:10px;letter-spacing:.2em;color:#6a5418;opacity:.9}',
   '.cm-journal-title{font-size:15px;letter-spacing:.14em;color:#3a2e1c;text-shadow:0 1px 0 rgba(255,246,212,.45)}',
@@ -296,24 +300,24 @@ const CRAFT_CSS = [
   /* —— Gold foil buttons (Continue / Quick 3 heroes) —— */
   '.cm-btn-gold{position:relative;overflow:hidden;background-image:linear-gradient(180deg,#fff6d4 0%,#f0d27a 22%,#d4af37 52%,#a6842e 78%,#6a5416 100%) !important;color:#1a140c !important;border-color:#fff1c4 !important;text-shadow:0 1px 0 rgba(255,246,212,.45);box-shadow:inset 0 1px 0 #ffffff88,inset 0 -2px 0 rgba(90,72,20,.45),inset 0 0 0 1px rgba(90,72,20,.25),0 1px 0 #00000088,0 8px 18px rgba(0,0,0,.38),0 0 24px rgba(212,175,55,.32) !important}',
   '.cm-btn-gold::before{content:"";pointer-events:none;position:absolute;inset:0;z-index:0;opacity:.35;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27120%27 height=%27120%27%3E%3Cfilter id=%27f%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.85%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27120%27 height=%27120%27 filter=%27url(%23f)%27/%3E%3C/svg%3E")}',
-  '.cm-btn-gold::after{content:"";pointer-events:none;position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.38) 48%,transparent 66%);transform:translateX(-130%);animation:cm-btn-foil 7.5s ease-in-out infinite}',
-  '@keyframes cm-btn-foil{0%,62%{transform:translateX(-130%)}100%{transform:translateX(130%)}}',
+  /* No sweeping foil shimmer — static metallic face only */
+  '.cm-btn-gold::after{content:none;display:none}',
   '.cm-btn-gold:hover:not(:disabled){filter:brightness(1.08);box-shadow:inset 0 1px 0 #ffffff99,inset 0 -2px 0 rgba(90,72,20,.4),0 0 28px var(--cm-glow,#d4af3766),0 10px 22px rgba(0,0,0,.4) !important}',
   '.cm-btn-stone{background-image:linear-gradient(180deg,#322c22 0%,#1b1813 55%,#12100c 100%) !important;box-shadow:inset 0 1px 0 rgba(255,246,212,.14),inset 0 -1px 0 rgba(0,0,0,.45),0 1px 0 #00000066,0 6px 14px rgba(0,0,0,.28)}',
   '.cm-btn-quiet{text-shadow:0 1px 0 rgba(0,0,0,.55)}',
-  '.cm-title-cta .cm-btn-gold{font-size:15px;letter-spacing:.14em;padding:15px 18px;min-height:52px;box-shadow:inset 0 1px 0 #ffffff99,inset 0 -2px 0 rgba(90,72,20,.5),inset 0 0 0 1px rgba(90,72,20,.28),0 1px 0 #00000088,0 10px 22px rgba(0,0,0,.42),0 0 32px rgba(255,186,110,.34) !important}',
+  '.cm-title-cta .cm-btn-gold{font-size:14px;letter-spacing:.1em;padding:15px 14px;min-height:52px;box-shadow:inset 0 1px 0 #ffffff99,inset 0 -2px 0 rgba(90,72,20,.5),inset 0 0 0 1px rgba(90,72,20,.28),0 1px 0 #00000088,0 10px 22px rgba(0,0,0,.42),0 0 32px rgba(255,186,110,.34) !important}',
   '.cm-title-cta .cm-btn-gold:first-of-type{box-shadow:inset 0 1px 0 #ffffffaa,inset 0 -2px 0 rgba(90,72,20,.55),0 1px 0 #00000088,0 12px 26px rgba(0,0,0,.48),0 0 36px rgba(255,186,110,.4) !important}',
   '.cm-continue-hero .cm-btn-gold{box-shadow:inset 0 1px 0 #ffffff88,inset 0 -2px 0 rgba(90,72,20,.45),0 1px 0 #00000088,0 8px 18px rgba(0,0,0,.38),0 0 26px rgba(212,175,55,.36) !important}',
-  /* —— Foil wrap / chrome depth —— */
-  '.cm-foil-wrap{padding:2px;background:linear-gradient(145deg,#fffdf0 0%,#f3e6c0 12%,#d4af37 28%,#8a7020 48%,#fff6d4 58%,#a6842e 72%,#5c4810 88%,#e8d48b 100%);box-shadow:0 0 32px rgba(212,175,55,.2),0 18px 40px rgba(0,0,0,.48),0 2px 0 rgba(255,246,212,.12),inset 0 1px 0 rgba(255,255,255,.25)}',
+  /* —— Foil wrap / chrome depth (no sweep sheen) —— */
+  '.cm-foil-wrap{box-sizing:border-box;width:100%;max-width:100%;overflow-x:hidden;padding:2px;background:linear-gradient(145deg,#fffdf0 0%,#f3e6c0 12%,#d4af37 28%,#8a7020 48%,#fff6d4 58%,#a6842e 72%,#5c4810 88%,#e8d48b 100%);box-shadow:0 0 32px rgba(212,175,55,.2),0 18px 40px rgba(0,0,0,.48),0 2px 0 rgba(255,246,212,.12),inset 0 1px 0 rgba(255,255,255,.25)}',
   '.cm-foil-wrap::before{opacity:.22}',
-  '.cm-sheen-light{background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.28) 50%,transparent 68%)}',
+  '.cm-sheen-light{display:none !important;animation:none !important;opacity:0 !important}',
   /* —— Title inn / notice board craft —— */
   '.cm-title-inn{background:linear-gradient(168deg,#4a3a28 0%,#322618 28%,#1e1610 58%,#100c08 100%);box-shadow:inset 0 0 0 1px rgba(243,230,192,.28),inset 0 0 0 7px #0c0906,inset 0 0 56px rgba(0,0,0,.55),0 22px 48px rgba(0,0,0,.55),0 0 72px rgba(196,92,38,.14)}',
-  '.cm-title-inn::before{inset:12px;border:1px dashed rgba(212,175,55,.42);box-shadow:inset 0 0 24px rgba(0,0,0,.25)}',
+  '.cm-title-inn::before{inset:14px;border:1px dashed rgba(212,175,55,.42);box-shadow:inset 0 0 24px rgba(0,0,0,.25)}',
   '.cm-title-inn-nail{width:13px;height:13px;background:radial-gradient(circle at 32% 28%,#f0e8d8,#8a7a64 42%,#3a3228 78%);box-shadow:0 2px 4px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.45),0 0 0 1px rgba(212,175,55,.25)}',
-  '.cm-title-slot{padding:16px 16px 14px;background:radial-gradient(ellipse at 10% 0%,rgba(255,220,160,.35),transparent 44%),linear-gradient(180deg,#f8edd4 0%,#e8d4aa 48%,#d2b888 100%);border:1px solid #5c4810;box-shadow:inset 0 0 0 1px rgba(255,246,212,.45),inset 0 0 36px rgba(212,175,55,.12),0 10px 22px rgba(0,0,0,.35),0 3px 0 #2a1e10}',
-  '.cm-title-cta{padding:16px 14px 14px;background:linear-gradient(180deg,rgba(28,22,14,.82),rgba(8,6,4,.94));border:1px solid rgba(243,230,192,.4);box-shadow:inset 0 1px 0 rgba(255,246,212,.16),inset 0 0 28px rgba(0,0,0,.35),0 0 32px rgba(196,92,38,.16);text-align:center}',
+  '.cm-title-slot{padding:16px 14px 14px;background:radial-gradient(ellipse at 10% 0%,rgba(255,220,160,.35),transparent 44%),linear-gradient(180deg,#f8edd4 0%,#e8d4aa 48%,#d2b888 100%);border:1px solid #5c4810;box-shadow:inset 0 0 0 1px rgba(255,246,212,.45),inset 0 0 36px rgba(212,175,55,.12),0 10px 22px rgba(0,0,0,.35),0 3px 0 #2a1e10}',
+  '.cm-title-cta{padding:16px 12px 14px;background:linear-gradient(180deg,rgba(28,22,14,.82),rgba(8,6,4,.94));border:1px solid rgba(243,230,192,.4);box-shadow:inset 0 1px 0 rgba(255,246,212,.16),inset 0 0 28px rgba(0,0,0,.35),0 0 32px rgba(196,92,38,.16);text-align:center}',
   '.cm-title-cta-stack{width:100%;max-width:100%;align-items:stretch !important;margin:0 auto}',
   '.cm-title-cta .cm-btn-wide{width:100% !important;max-width:none !important;margin-left:0;margin-right:0;align-self:stretch;box-sizing:border-box}',
   '.cm-title-cta-secondary{justify-content:center;width:100%}',
@@ -354,11 +358,9 @@ const CRAFT_CSS = [
   '.cm-pine-edge::before{height:4px;opacity:.7}',
   '.cm-pine-edge::after{content:"";pointer-events:none;position:absolute;left:8px;right:8px;bottom:0;height:3px;opacity:.4;background:repeating-linear-gradient(90deg,#1f3a22 0 10px,transparent 10px 16px,#6a201c 16px 19px,transparent 19px 26px,#d4af37 26px 28px,transparent 28px 36px)}',
   /* —— Reduced motion —— */
-  '@media(prefers-reduced-motion:reduce){.cm-btn-gold::after,.cm-ember-mote{animation:none !important}.cm-btn-gold::after{opacity:0 !important}.cm-ember-mote{opacity:.35 !important;transform:none !important}}',
-  '.cm-reduce .cm-btn-gold::after,.cm-reduce .cm-ember-mote{animation:none !important}',
-  '.cm-reduce .cm-btn-gold::after{opacity:0 !important}',
-  '.cm-reduce .cm-ember-mote{opacity:.35 !important;transform:none !important}',
-  '@media(max-width:560px){.cm-title-cta .cm-btn-gold{font-size:13px;padding:13px 14px;min-height:48px}.cm-journal-title{font-size:13px}.cm-ember-mote{display:none}}',
+  '@media(prefers-reduced-motion:reduce){.cm-ember-mote{animation:none !important;opacity:.35 !important;transform:none !important}}',
+  '.cm-reduce .cm-ember-mote{animation:none !important;opacity:.35 !important;transform:none !important}',
+  '@media(max-width:560px){.cm-title-cta .cm-btn-gold{font-size:13px;padding:13px 12px;min-height:48px;letter-spacing:.08em}.cm-journal-title{font-size:13px}.cm-ember-mote{display:none}}',
 ].join('');
 
 type SkillId =
@@ -3701,7 +3703,7 @@ export default function App() {
           <p style={{ margin: '8px 0 0', letterSpacing: '0.26em', textTransform: 'uppercase', color: C.parchDeep, fontSize: 12, fontFamily: FONT_DISPLAY }}>Bidhall Reliquary</p>
           <p style={{ margin: '6px 0 0', letterSpacing: '0.18em', textTransform: 'uppercase', color: C.inkDim, fontSize: 13 }}>The Estimator’s Quest</p>
           <GoldRule />
-          <Foil sheen>
+          <Foil>
             <div className="cm-title-inn cm-pine-edge cm-continue-hero">
               <Corners />
               <span className="cm-wood-grain" aria-hidden="true" />
@@ -3710,33 +3712,33 @@ export default function App() {
               <span className="cm-title-inn-nail cm-title-inn-nail-bl" aria-hidden="true" />
               <span className="cm-title-inn-nail cm-title-inn-nail-br" aria-hidden="true" />
               <span className="cm-hearth-corner" aria-hidden="true" />
-              <div className="cm-title-board-label">Inn board  ·  notices of the bid hall</div>
-              <p className="cm-title-board-hint">Oil-lamp warmth  ·  parchment slots  ·  short hunts welcome</p>
+              <div className="cm-title-board-label">Inn board  ·  bid hall notices</div>
+              <p className="cm-title-board-hint">Oil-lamp warmth  ·  short hunts welcome</p>
               <div className="cm-title-slot">
                 <span className="cm-parch-grain" aria-hidden="true" />
-                <div style={{ position: 'relative', zIndex: 1 }}>
-                  <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.14em', textTransform: 'uppercase', fontSize: 11, color: C.goldDim }}>Save slot I  ·  pinned ledger</div>
+                <div style={{ position: 'relative', zIndex: 1, minWidth: 0 }}>
+                  <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 11, color: C.goldDim, overflowWrap: 'anywhere' }}>Save slot I  ·  pinned ledger</div>
                   <div style={{ display: 'flex', gap: 14, alignItems: 'center', marginTop: 10, flexWrap: 'wrap' }}>
                     <Seal rank={rank} level={ch.level} />
-                    <div style={{ flex: '1 1 200px', minWidth: 0 }}>
-                      <div style={{ color: C.parchInk, letterSpacing: '0.1em', textTransform: 'uppercase', fontFamily: FONT_DISPLAY }}>Jameson Golding</div>
-                      <div style={{ color: C.parchMute, fontSize: 14, margin: '4px 0 8px' }}>{wornTitle || rank.title}  ·  Level {ch.level}  ·  {L.dawn} {save.loginStreak}  ·  {L.confidence} {titleConf.score}</div>
-                      <Meter value={ch.into} max={ch.need} color={C.xpBar} label={L.xp + '  ·  ' + ch.into + ' / ' + ch.need + ' to the next level'} />
-                      <div style={{ color: savedFlash ? C.goldDim : (saveWarning ? C.ember : C.parchMute), fontSize: 12, marginTop: 8 }}>{savedFlash ? 'Saved just now' : (lastSavedAt ? 'Last saved  ·  ' + formatLastSaved(lastSavedAt) : 'Not yet saved to a lasting ledger')}</div>
-                      {savedFlash && lastSavedAt ? <div style={{ color: C.parchMute, fontSize: 11, marginTop: 4 }}>Last saved  ·  {formatLastSaved(lastSavedAt)}</div> : null}
-                      {saveWarning ? <div style={{ color: C.ember, fontSize: 12, marginTop: 6 }}>{saveWarning}</div> : null}
+                    <div style={{ flex: '1 1 180px', minWidth: 0 }}>
+                      <div style={{ color: C.parchInk, letterSpacing: '0.08em', textTransform: 'uppercase', fontFamily: FONT_DISPLAY, overflowWrap: 'anywhere' }}>Jameson Golding</div>
+                      <div className="cm-title-stats" style={{ color: C.parchMute, fontSize: 14, margin: '4px 0 8px' }}>{wornTitle || rank.title}  ·  Level {ch.level}  ·  {L.dawn} {save.loginStreak}  ·  {L.confidence} {titleConf.score}</div>
+                      <Meter value={ch.into} max={ch.need} color={C.xpBar} label={L.xp + '  ·  ' + ch.into + ' / ' + ch.need + ' to next'} />
+                      <div style={{ color: savedFlash ? C.goldDim : (saveWarning ? C.ember : C.parchMute), fontSize: 12, marginTop: 8, overflowWrap: 'anywhere' }}>{savedFlash ? 'Saved just now' : (lastSavedAt ? 'Last saved  ·  ' + formatLastSaved(lastSavedAt) : 'Not yet saved to a lasting ledger')}</div>
+                      {savedFlash && lastSavedAt ? <div style={{ color: C.parchMute, fontSize: 11, marginTop: 4, overflowWrap: 'anywhere' }}>Last saved  ·  {formatLastSaved(lastSavedAt)}</div> : null}
+                      {saveWarning ? <div style={{ color: C.ember, fontSize: 12, marginTop: 6, overflowWrap: 'anywhere' }}>{saveWarning}</div> : null}
                       {backupOffer ? <div style={{ marginTop: 8 }}><Btn label="Restore from backup" kind="gold" onClick={restoreFromBackup} /></div> : null}
                     </div>
                   </div>
                 </div>
               </div>
               <div className="cm-title-cta">
-                <div style={{ textAlign: 'center', fontFamily: FONT_DISPLAY, letterSpacing: '0.14em', textTransform: 'uppercase', fontSize: 11, color: C.goldSoft, marginBottom: 10 }}>Take the next contract</div>
-                <div className="cm-title-cta-stack" style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center' }}>
+                <div style={{ textAlign: 'center', fontFamily: FONT_DISPLAY, letterSpacing: '0.12em', textTransform: 'uppercase', fontSize: 11, color: C.goldSoft, marginBottom: 10, overflowWrap: 'anywhere' }}>Take the next contract</div>
+                <div className="cm-title-cta-stack" style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'stretch' }}>
                   <Btn label={openTrialPending() ? 'Resume trial' : 'Continue  ·  ' + best.label} kind="gold" wide onClick={runContinue} />
                   {!openTrialPending() ? <Btn label="Quick 3  ·  a short hunt" kind="gold" wide onClick={runQuick3} /> : null}
                 </div>
-                <div style={{ textAlign: 'center', color: C.inkMute, fontSize: 13, marginTop: 10 }}>{openTrialPending() ? 'An unfinished trial is waiting — Continue resumes it.' : best.detail}</div>
+                <div className="cm-title-helper">{openTrialPending() ? 'An unfinished trial waits — Resume continues it.' : best.detail}</div>
                 <div className="cm-title-cta-secondary">
                   <Btn label="Enter the hall" onClick={() => goView('hall')} />
                   <Btn label="Open the campaign" kind="quiet" onClick={() => goView('campaign')} />
@@ -4054,7 +4056,7 @@ export default function App() {
         ) : null}
         {view === 'sheet' ? (
           <div>
-            <Foil sheen>
+            <Foil>
             <div className="cm-pine-edge cm-sheet-card" style={{ ...stoneBox, display: 'flex', flexWrap: 'wrap', gap: 18, alignItems: 'center', background: 'linear-gradient(165deg, #342c20 0%, #1a1510 48%, #100e0a 100%)' }}>
               <Corners />
               <span className="cm-sheet-lamp" aria-hidden="true" />

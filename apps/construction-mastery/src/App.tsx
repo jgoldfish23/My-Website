@@ -210,6 +210,74 @@ const YULE_CSS = [
   '.cm-reduce .cm-hall-pillar{opacity:.4}',
 ].join('');
 
+/** Witcher 3 feel on Bidhall Reliquary — medallion/oil-lamp warmth, notice-board contracts, denser parchment journal chrome. Christmas accents stay. */
+const WITCHER_CSS = [
+  /* —— Oil-lamp / medallion warmth (sepia amber, not neon) —— */
+  '.cm-oil-pool{pointer-events:none;position:fixed;left:50%;top:38%;width:min(92vw,760px);height:min(70vh,520px);transform:translate(-50%,-50%);z-index:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,186,110,.16),rgba(196,92,38,.06) 42%,transparent 72%);animation:cm-oil-breathe 8.4s ease-in-out infinite}',
+  '@keyframes cm-oil-breathe{0%,100%{opacity:.55}50%{opacity:.95}}',
+  '.cm-lamp-hearth{width:340px;height:280px;background:radial-gradient(ellipse at 28% 78%,rgba(255,186,110,.48),rgba(196,92,38,.18) 36%,transparent 72%)}',
+  '.cm-lamp-sconce{width:220px;height:190px;background:radial-gradient(ellipse at 72% 28%,rgba(255,220,160,.34),rgba(212,175,55,.12) 40%,transparent 74%)}',
+  '.cm-medallion::after{inset:-8px;border:1px solid rgba(243,230,192,.55);box-shadow:0 0 0 5px rgba(138,112,32,.28),0 0 22px rgba(212,175,55,.42),0 0 40px rgba(196,92,38,.18)}',
+  '.cm-crest{filter:drop-shadow(0 0 10px rgba(212,175,55,.45)) drop-shadow(0 8px 18px rgba(0,0,0,.55))}',
+  '.cm-title-screen .cm-hero-title{filter:drop-shadow(0 2px 0 rgba(0,0,0,.78)) drop-shadow(0 0 22px rgba(212,175,55,.36)) drop-shadow(0 0 40px rgba(196,92,38,.14))}',
+  /* —— Denser parchment journal chrome —— */
+  '.cm-journal{position:relative;background:radial-gradient(ellipse at 6% 0%,rgba(255,214,150,.48),transparent 40%),radial-gradient(ellipse at 100% 100%,rgba(196,120,48,.14),transparent 48%),linear-gradient(180deg,#f6ebd0 0%,#e2cfa8 48%,#cbb689 100%);color:#2a2118;border:1px solid #8a7020;box-shadow:inset 0 0 0 1px #6a5418,inset 0 0 0 6px #b89d68,inset 0 0 0 7px rgba(42,33,24,.35),inset 0 0 48px rgba(212,175,55,.16),inset 0 -28px 56px rgba(138,72,28,.1),0 2px 0 rgba(255,246,212,.2),0 16px 36px rgba(0,0,0,.45),0 32px 64px rgba(0,0,0,.28);padding:26px 22px 22px;border-radius:2px;overflow:hidden}',
+  '.cm-journal::before{content:"";pointer-events:none;position:absolute;left:10px;top:10px;bottom:10px;width:3px;background:linear-gradient(180deg,transparent,#6a201c 8%,#8a7020 50%,#6a201c 92%,transparent);opacity:.55}',
+  '.cm-journal::after{content:"";pointer-events:none;position:absolute;right:14px;top:14px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#c45a4a,#5a1814 70%);box-shadow:0 2px 4px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);opacity:.85}',
+  '.cm-journal-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}',
+  '.cm-journal-kicker{font-family:' + FONT_DISPLAY + ';letter-spacing:.16em;text-transform:uppercase;font-size:11px;color:#8a7020}',
+  '.cm-journal-title{font-family:' + FONT_DISPLAY + ';letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:#5c4e3a}',
+  '.cm-section-rule{display:flex;align-items:center;gap:10px;margin:18px 0 12px}',
+  '.cm-section-rule::before,.cm-section-rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#8a7020,transparent);opacity:.7}',
+  '.cm-section-label{font-family:' + FONT_DISPLAY + ';letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:#6a5418;white-space:nowrap}',
+  '.cm-quest-tier{position:relative;margin-bottom:14px;padding:12px 14px 14px;border:1px solid rgba(138,112,32,.55);background:linear-gradient(180deg,rgba(255,246,212,.22),rgba(196,148,64,.06));box-shadow:inset 0 1px 0 rgba(255,246,212,.28)}',
+  '.cm-quest-tier-main{border-color:#c45c26;box-shadow:inset 3px 0 0 #c45c26,inset 0 1px 0 rgba(255,246,212,.28),0 0 18px rgba(196,92,38,.12)}',
+  '.cm-quest-tier-side{border-color:#8a7020}',
+  '.cm-quest-tier-stand{border-color:#7a2b2b;box-shadow:inset 3px 0 0 #7a2b2b,inset 0 1px 0 rgba(255,246,212,.2)}',
+  '.cm-quest-tier-label{font-family:' + FONT_DISPLAY + ';letter-spacing:.14em;text-transform:uppercase;font-size:10px;margin-bottom:6px}',
+  '.cm-quest-tier-main .cm-quest-tier-label{color:#c45c26}',
+  '.cm-quest-tier-side .cm-quest-tier-label{color:#8a7020}',
+  '.cm-quest-tier-stand .cm-quest-tier-label{color:#7a2b2b}',
+  /* —— Hunt notice board —— */
+  '.cm-notice-board{position:relative;padding:18px 16px 14px;background:linear-gradient(165deg,#3a2e22 0%,#241c14 42%,#1a140e 100%);border:1px solid #8a7020;box-shadow:inset 0 0 0 1px rgba(243,230,192,.18),inset 0 0 0 5px #120e0a,inset 0 0 40px rgba(0,0,0,.45),0 16px 36px rgba(0,0,0,.4);margin-bottom:18px}',
+  '.cm-notice-board::before{content:"";pointer-events:none;position:absolute;inset:8px;border:1px dashed rgba(212,175,55,.28);opacity:.7}',
+  '.cm-notice-board-title{position:relative;z-index:1;font-family:' + FONT_DISPLAY + ';letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:#e8d48b;text-align:center}',
+  '.cm-notice-board-sub{position:relative;z-index:1;text-align:center;color:#8a7a64;font-size:13px;margin:6px 0 0}',
+  '.cm-contract{padding:16px 64px 18px 18px;background:radial-gradient(ellipse at 0% 0%,rgba(255,210,150,.38),transparent 46%),repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(138,112,32,.07) 28px),linear-gradient(180deg,#f8edd6 0%,#e6d3a6 100%);border:1px solid #6a5418;box-shadow:inset 0 0 0 1px rgba(255,246,212,.4),inset 0 0 28px rgba(196,148,64,.14),0 1px 0 rgba(255,246,212,.2),0 10px 20px rgba(0,0,0,.28),0 2px 0 #3a2a14}',
+  '.cm-contract::before{content:"";pointer-events:none;position:absolute;left:10px;top:-3px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c9c2b0,#4a4032 70%);box-shadow:0 2px 3px rgba(0,0,0,.45)}',
+  '.cm-contract::after{content:"";pointer-events:none;position:absolute;right:58px;top:-3px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c9c2b0,#4a4032 70%);box-shadow:0 2px 3px rgba(0,0,0,.45)}',
+  '.cm-contract-due{box-shadow:inset 4px 0 0 #c45c26,inset 0 0 0 1px rgba(255,246,212,.4),inset 0 0 28px rgba(196,92,38,.16),0 1px 0 rgba(255,246,212,.22),0 12px 24px rgba(0,0,0,.3),0 0 20px rgba(196,92,38,.14)}',
+  '.cm-bestiary-entry{position:relative;margin-bottom:14px;padding:12px 14px 12px 16px;border-left:3px solid #8a7020;background:linear-gradient(90deg,rgba(138,112,32,.1),transparent 55%);box-shadow:inset 0 -1px 0 rgba(138,112,32,.35)}',
+  '.cm-bestiary-entry:hover{background:linear-gradient(90deg,rgba(196,148,64,.16),transparent 60%)}',
+  '.cm-parch-dense{box-shadow:inset 0 0 0 1px #6a5418,inset 0 0 0 6px #b89d68,inset 0 0 0 7px rgba(42,33,24,.28),inset 0 0 48px rgba(212,175,55,.16),inset 0 -28px 56px rgba(138,72,28,.1),0 2px 0 rgba(255,246,212,.2),0 16px 36px rgba(0,0,0,.45) !important}',
+  '.cm-continue-hero{position:relative}',
+  '.cm-continue-hero::after{content:"";pointer-events:none;position:absolute;left:12%;right:12%;bottom:-2px;height:18px;background:radial-gradient(ellipse at 50% 100%,rgba(255,186,110,.28),transparent 70%);opacity:.85;animation:cm-oil-breathe 6.2s ease-in-out infinite}',
+  /* —— Title / inn notice board (main menu) —— */
+  '.cm-title-inn{position:relative;padding:22px 18px 20px;background:linear-gradient(165deg,#3f3224 0%,#2a2118 38%,#16110c 100%);border:1px solid #8a7020;box-shadow:inset 0 0 0 1px rgba(243,230,192,.2),inset 0 0 0 6px #100c08,inset 0 0 48px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.48),0 0 60px rgba(196,92,38,.1);text-align:left}',
+  '.cm-title-inn::before{content:"";pointer-events:none;position:absolute;inset:10px;border:1px dashed rgba(212,175,55,.32);opacity:.75}',
+  '.cm-title-inn::after{content:"";pointer-events:none;position:absolute;left:50%;bottom:-6%;width:70%;height:28%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 100%,rgba(255,186,110,.28),transparent 70%);animation:cm-oil-breathe 7s ease-in-out infinite;z-index:0}',
+  '.cm-title-inn-nail{position:absolute;z-index:2;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d4cbb8,#4a4032 72%);box-shadow:0 2px 3px rgba(0,0,0,.5)}',
+  '.cm-title-inn-nail-tl{top:6px;left:8px}',
+  '.cm-title-inn-nail-tr{top:6px;right:8px}',
+  '.cm-title-inn-nail-bl{bottom:6px;left:8px}',
+  '.cm-title-inn-nail-br{bottom:6px;right:8px}',
+  '.cm-title-slot{position:relative;z-index:1;margin-top:14px;padding:14px 14px 12px;background:radial-gradient(ellipse at 8% 0%,rgba(255,214,150,.22),transparent 42%),linear-gradient(180deg,#f4e7c8 0%,#dfcca4 100%);border:1px solid #6a5418;color:#2a2118;box-shadow:inset 0 0 0 1px rgba(255,246,212,.35),0 8px 16px rgba(0,0,0,.28),0 2px 0 #3a2a14}',
+  '.cm-title-slot::before,.cm-title-slot::after{content:"";pointer-events:none;position:absolute;top:-3px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c9c2b0,#4a4032 70%);box-shadow:0 2px 3px rgba(0,0,0,.45)}',
+  '.cm-title-slot::before{left:12px}',
+  '.cm-title-slot::after{right:12px}',
+  '.cm-title-cta{position:relative;z-index:1;margin-top:16px;padding:14px 12px 12px;background:linear-gradient(180deg,rgba(20,16,10,.72),rgba(10,8,6,.88));border:1px solid rgba(212,175,55,.45);box-shadow:inset 0 1px 0 rgba(255,246,212,.12),0 0 24px rgba(196,92,38,.12)}',
+  '.cm-title-cta .cm-btn-gold{font-size:14px;letter-spacing:.12em;padding:14px 18px;min-height:50px;box-shadow:inset 0 1px 0 #ffffff55,0 1px 0 #00000066,0 8px 18px rgba(0,0,0,.35),0 0 22px rgba(212,175,55,.28)}',
+  '.cm-title-cta .cm-btn-gold:first-of-type{box-shadow:inset 0 1px 0 #ffffff66,0 1px 0 #00000066,0 10px 22px rgba(0,0,0,.4),0 0 28px rgba(255,186,110,.28)}',
+  '.cm-title-cta-secondary{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}',
+  '.cm-title-board-label{position:relative;z-index:1;text-align:center;font-family:' + FONT_DISPLAY + ';letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:#e8d48b;margin:0 0 4px}',
+  '.cm-title-board-hint{position:relative;z-index:1;text-align:center;color:#8a7a64;font-size:12px;margin:0 0 8px}',
+  '@media(prefers-reduced-motion:reduce){.cm-oil-pool,.cm-continue-hero::after,.cm-title-inn::after,.cm-medallion::after,.cm-crest{animation:none !important}.cm-oil-pool{opacity:.65 !important}.cm-continue-hero::after,.cm-title-inn::after{opacity:.7 !important}.cm-bestiary-entry{transition:none !important}}',
+  '.cm-reduce .cm-oil-pool,.cm-reduce .cm-continue-hero::after,.cm-reduce .cm-title-inn::after,.cm-reduce .cm-medallion::after,.cm-reduce .cm-crest{animation:none !important}',
+  '.cm-reduce .cm-oil-pool{opacity:.65 !important}',
+  '.cm-reduce .cm-continue-hero::after,.cm-reduce .cm-title-inn::after{opacity:.7 !important}',
+  '@media(max-width:560px){.cm-journal{padding:20px 14px 16px}.cm-journal::before{left:6px}.cm-notice-board{padding:14px 12px}.cm-contract{padding-right:56px}.cm-title-inn{padding:18px 12px 16px}.cm-title-cta .cm-btn-gold{font-size:13px;padding:13px 14px}}',
+].join('');
+
 type SkillId =
   | 'conc'
   | 'mas'
@@ -2223,6 +2291,7 @@ function Atmosphere() {
     <>
       <div className="cm-atmosphere cm-vignette" aria-hidden="true" />
       <div className="cm-atmosphere cm-lightshaft" aria-hidden="true" />
+      <div className="cm-atmosphere cm-oil-pool" aria-hidden="true" />
       <div className="cm-atmosphere cm-lamp cm-lamp-hearth" aria-hidden="true" />
       <div className="cm-atmosphere cm-lamp cm-lamp-sconce" aria-hidden="true" />
       <div className="cm-atmosphere cm-yule-ember" aria-hidden="true" />
@@ -2243,32 +2312,41 @@ function Atmosphere() {
 }
 function HallCrest() {
   return (
-    <svg className="cm-crest" width="92" height="92" viewBox="0 0 120 120" aria-hidden="true">
-      <defs>
-        <radialGradient id="cm-crest-wax" cx="42%" cy="36%" r="62%">
-          <stop offset="0%" stopColor="#fff6d4" />
-          <stop offset="42%" stopColor="#e0c36a" />
-          <stop offset="100%" stopColor="#6a5414" />
-        </radialGradient>
-      </defs>
-      <circle cx="60" cy="60" r="58" fill="none" stroke="#f3e6c0" strokeWidth="0.7" opacity="0.55" />
-      <circle cx="60" cy="4.5" r="1.5" fill="#f6edd4" />
-      <circle cx="99.2" cy="20.8" r="1.4" fill="#f6edd4" />
-      <circle cx="115.5" cy="60" r="1.5" fill="#f6edd4" />
-      <circle cx="99.2" cy="99.2" r="1.4" fill="#f6edd4" />
-      <circle cx="60" cy="115.5" r="1.5" fill="#f6edd4" />
-      <circle cx="20.8" cy="99.2" r="1.4" fill="#f6edd4" />
-      <circle cx="4.5" cy="60" r="1.5" fill="#f6edd4" />
-      <circle cx="20.8" cy="20.8" r="1.4" fill="#f6edd4" />
-      <circle cx="60" cy="60" r="56" fill="#120e0a" stroke="#f3e6c0" strokeWidth="2" />
-      <circle cx="60" cy="60" r="50" fill="none" stroke="#8a7020" strokeWidth="1" strokeDasharray="2 3" />
-      <circle cx="60" cy="60" r="43" fill="url(#cm-crest-wax)" stroke="#2a2118" strokeWidth="1" />
-      <path d="M60 28 L86 50 V84 H34 V50 Z" fill="#1a140c" />
-      <path d="M60 34 L78 50 V78 H42 V50 Z" fill="none" stroke="#f6edd4" strokeWidth="1.3" />
-      <path d="M52 78 V60 H68 V78" fill="none" stroke="#f6edd4" strokeWidth="1.2" />
-      <circle cx="60" cy="54" r="2.4" fill="#7aa0b8" />
-      <text x="60" y="100" textAnchor="middle" fill="#2a2118" fontSize="8" letterSpacing="1.6" fontFamily={FONT_DISPLAY}>BIDHALL</text>
-    </svg>
+    <span className="cm-medallion" style={{ display: 'inline-flex' }}>
+      <svg className="cm-crest" width="96" height="96" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <radialGradient id="cm-crest-wax" cx="42%" cy="36%" r="62%">
+            <stop offset="0%" stopColor="#fff6d4" />
+            <stop offset="42%" stopColor="#e0c36a" />
+            <stop offset="100%" stopColor="#6a5414" />
+          </radialGradient>
+          <radialGradient id="cm-crest-lamp" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stopColor="#ffe2a8" stopOpacity="0.55" />
+            <stop offset="55%" stopColor="#c45c26" stopOpacity="0.12" />
+            <stop offset="100%" stopColor="#120e0a" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="60" cy="60" r="58" fill="none" stroke="#f3e6c0" strokeWidth="0.7" opacity="0.55" />
+        <circle cx="60" cy="4.5" r="1.5" fill="#f6edd4" />
+        <circle cx="99.2" cy="20.8" r="1.4" fill="#f6edd4" />
+        <circle cx="115.5" cy="60" r="1.5" fill="#f6edd4" />
+        <circle cx="99.2" cy="99.2" r="1.4" fill="#f6edd4" />
+        <circle cx="60" cy="115.5" r="1.5" fill="#f6edd4" />
+        <circle cx="20.8" cy="99.2" r="1.4" fill="#f6edd4" />
+        <circle cx="4.5" cy="60" r="1.5" fill="#f6edd4" />
+        <circle cx="20.8" cy="20.8" r="1.4" fill="#f6edd4" />
+        <circle cx="60" cy="60" r="56" fill="#120e0a" stroke="#f3e6c0" strokeWidth="2" />
+        <circle cx="60" cy="60" r="50" fill="none" stroke="#8a7020" strokeWidth="1" strokeDasharray="2 3" />
+        <circle cx="60" cy="60" r="43" fill="url(#cm-crest-wax)" stroke="#2a2118" strokeWidth="1" />
+        <circle cx="60" cy="60" r="43" fill="url(#cm-crest-lamp)" />
+        <path d="M60 28 L86 50 V84 H34 V50 Z" fill="#1a140c" />
+        <path d="M60 34 L78 50 V78 H42 V50 Z" fill="none" stroke="#f6edd4" strokeWidth="1.3" />
+        <path d="M52 78 V60 H68 V78" fill="none" stroke="#f6edd4" strokeWidth="1.2" />
+        <circle cx="60" cy="54" r="2.4" fill="#e08a4a" />
+        <path d="M48 22 L52 16 L56 22 M64 22 L68 16 L72 22" fill="none" stroke="#8a7020" strokeWidth="1.1" opacity="0.85" />
+        <text x="60" y="100" textAnchor="middle" fill="#2a2118" fontSize="8" letterSpacing="1.6" fontFamily={FONT_DISPLAY}>BIDHALL</text>
+      </svg>
+    </span>
   );
 }
 function Btn(props: { label: string; onClick: () => void; kind?: 'gold' | 'stone' | 'quiet' | 'danger'; disabled?: boolean; wide?: boolean }) {
@@ -3442,8 +3520,8 @@ export default function App() {
   const last = session && session.items.length ? session.items[session.items.length - 1] : undefined;
 
   const retiredCss = '@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"); .cm-root { font-family: ' + FONT_BODY + '; overflow-x: hidden; overflow-wrap: break-word; } .cm-root button { font-family: ' + FONT_DISPLAY + '; } .cm-noise { pointer-events: none; position: fixed; inset: 0; opacity: 0.07; z-index: 2; background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27180%27 height=%27180%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.8%27 numOctaves=%274%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27180%27 height=%27180%27 filter=%27url(%23n)%27 opacity=%270.9%27/%3E%3C/svg%3E"); } @media (max-width: 560px) { .cm-root { font-size: 15px; } .cm-nav button { letter-spacing: 0.06em !important; font-size: 11px !important; padding: 10px 8px !important; } } .cm-root button:focus-visible { outline: 2px solid ' + C.gold + '; outline-offset: 2px; } @keyframes cm-skillup { 0% { opacity: 0; transform: translateY(10px); } 18% { opacity: 1; transform: none; } 75% { opacity: 1; } 100% { opacity: 0; } } @keyframes cm-pulse { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.28; } } @keyframes cm-shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } } @keyframes cm-pop { 0% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -70px) scale(0.3); } } @keyframes cm-glowpulse { 0%,100% { box-shadow: none; } 40% { box-shadow: inset 0 0 80px #d4b46a44, 0 0 40px #d4b46a55; } } .cm-skillup { animation: cm-skillup 2.6s ease forwards; } .cm-pulse { animation: cm-pulse 2.2s ease-in-out infinite; } .cm-bar { transition: width 0.55s ease; } .cm-shake { animation: cm-shake 0.4s ease; } .cm-glow { animation: cm-glowpulse 0.5s ease; } .cm-bit { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #e8d5a3; pointer-events: none; animation: cm-pop 0.8s ease forwards; z-index: 30; } @keyframes cm-twinkle { 0%,100% { opacity: 0.18; } 50% { opacity: 0.9; } } @keyframes cm-draw { from { stroke-dashoffset: 90; } to { stroke-dashoffset: 0; } } .cm-twinkle { animation: cm-twinkle 3.1s ease-in-out infinite; } .cm-draw { stroke-dasharray: 90; animation: cm-draw 0.95s ease-out forwards; } @media (prefers-reduced-motion: reduce) { .cm-skillup, .cm-pulse, .cm-shake, .cm-bit, .cm-glow, .cm-twinkle, .cm-draw { animation: none !important; } .cm-bar { transition: none !important; } } .cm-reduce .cm-skillup, .cm-reduce .cm-pulse, .cm-reduce .cm-shake, .cm-reduce .cm-bit, .cm-reduce .cm-glow, .cm-reduce .cm-twinkle, .cm-reduce .cm-draw { animation: none !important; } .cm-reduce .cm-bar { transition: none !important; } @keyframes cm-snow { 0% { transform: translateY(-12px); opacity: 0; } 12% { opacity: 0.7; } 100% { transform: translateY(110vh); opacity: 0; } } @keyframes cm-flicker { 0%,100% { opacity: 0.4; } 40% { opacity: 0.82; } 72% { opacity: 0.32; } } @keyframes cm-aurora { 0%,100% { opacity: 0.2; transform: translateX(0); } 50% { opacity: 0.46; transform: translateX(10px); } } @keyframes cm-discover { 0% { opacity: 0; letter-spacing: 0.42em; } 14% { opacity: 1; letter-spacing: 0.18em; } 78% { opacity: 1; } 100% { opacity: 0; } } @keyframes cm-cinema { from { opacity: 0; } to { opacity: 1; } } @keyframes cm-slowveil { 0%,100% { opacity: 0.08; } 50% { opacity: 0.18; } } .cm-snow { position: fixed; top: -8px; border-radius: 50%; background: #e8f0ff; pointer-events: none; z-index: 3; animation: cm-snow linear infinite; } .cm-flicker { animation: cm-flicker 2.8s ease-in-out infinite; } .cm-aurora { animation: cm-aurora 7s ease-in-out infinite; } .cm-discover { animation: cm-discover 4.1s ease forwards; } .cm-cinema-line { animation: cm-cinema 0.9s ease both; } .cm-slowveil { animation: cm-slowveil 2.4s ease-in-out infinite; } @media (prefers-reduced-motion: reduce) { .cm-snow, .cm-flicker, .cm-aurora, .cm-discover, .cm-cinema-line, .cm-slowveil { animation: none !important; } } .cm-reduce .cm-snow, .cm-reduce .cm-flicker, .cm-reduce .cm-aurora, .cm-reduce .cm-discover, .cm-reduce .cm-cinema-line, .cm-reduce .cm-slowveil { animation: none !important; }';
-  const css = (HALL_CSS || retiredCss) + SPECTACLE_CSS + YULE_CSS;
-    const preferReduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = (HALL_CSS || retiredCss) + SPECTACLE_CSS + YULE_CSS + WITCHER_CSS;
+  const preferReduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const reduceMotion = !!(save.settings && (save.settings.motion === 'reduce' || (save.settings.motion !== 'full' && preferReduce)));
   const textPx = save.settings && save.settings.text === 'sm' ? 15 : save.settings && save.settings.text === 'lg' ? 19 : 17;
   const accent = themeAccent(save);
@@ -3498,7 +3576,9 @@ export default function App() {
         <div className="cm-noise" aria-hidden="true" />
         <Atmosphere />
         <FestiveSnow reduce={reduceMotion} />
-        <div style={{ maxWidth: 560, width: '100%', position: 'relative', zIndex: 3 }}>
+        <div className="cm-hall-pillar cm-hall-pillar-l" aria-hidden="true" />
+        <div className="cm-hall-pillar cm-hall-pillar-r" aria-hidden="true" />
+        <div style={{ maxWidth: 580, width: '100%', position: 'relative', zIndex: 3 }}>
           <div style={{ display: 'flex', justifyContent: 'center' }}><HallCrest /></div>
           <div className="cm-rune-row" style={{ color: C.goldSoft, letterSpacing: '0.4em', fontSize: 11, fontFamily: FONT_DECO, marginTop: 8 }}>ᚠ  ᚢ  ᚴ  ᚷ  ᛚ</div>
           <div style={{ margin: '10px auto 0', width: 72, height: 2, background: 'linear-gradient(90deg, transparent, ' + C.gold + ', transparent)' }} />
@@ -3507,31 +3587,44 @@ export default function App() {
           <p style={{ margin: '6px 0 0', letterSpacing: '0.18em', textTransform: 'uppercase', color: C.inkDim, fontSize: 13 }}>The Estimator’s Quest</p>
           <GoldRule />
           <Foil sheen>
-          <div className="cm-pine-edge" style={{ ...stoneBox, textAlign: 'left', marginTop: 0, background: 'linear-gradient(165deg, #2e281f 0%, #14110c 55%, #1a1610 100%)' }}>
-            <Corners />
-            <span className="cm-hearth-corner" aria-hidden="true" />
-            <div style={headingStyle(theme, 12, C.goldDim)}>Continue  ·  save slot I</div>
-            <div style={{ display: 'flex', gap: 14, alignItems: 'center', marginTop: 10, flexWrap: 'wrap' }}>
-              <Seal rank={rank} level={ch.level} />
-              <div style={{ flex: '1 1 200px' }}>
-                <div style={{ color: C.goldSoft, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Jameson Golding</div>
-                <div style={{ color: C.inkDim, fontSize: 14, margin: '4px 0 8px' }}>{wornTitle || rank.title}  ·  Level {ch.level}  ·  {L.dawn} {save.loginStreak}  ·  {L.confidence} {titleConf.score}</div>
-                <Meter value={ch.into} max={ch.need} color={C.xpBar} label={L.xp + '  ·  ' + ch.into + ' / ' + ch.need + ' to the next level'} />
-                <div style={{ color: savedFlash ? C.goldSoft : (saveWarning ? C.emberSoft : C.inkMute), fontSize: 12, marginTop: 8 }}>{savedFlash ? 'Saved just now' : (lastSavedAt ? 'Last saved  ·  ' + formatLastSaved(lastSavedAt) : 'Not yet saved to a lasting ledger')}</div>
-                {savedFlash && lastSavedAt ? <div style={{ color: C.inkMute, fontSize: 11, marginTop: 4 }}>Last saved  ·  {formatLastSaved(lastSavedAt)}</div> : null}
-                {saveWarning ? <div style={{ color: C.emberSoft, fontSize: 12, marginTop: 6 }}>{saveWarning}</div> : null}
-                {backupOffer ? <div style={{ marginTop: 8 }}><Btn label="Restore from backup" kind="gold" onClick={restoreFromBackup} /></div> : null}
+            <div className="cm-title-inn cm-pine-edge cm-continue-hero">
+              <Corners />
+              <span className="cm-title-inn-nail cm-title-inn-nail-tl" aria-hidden="true" />
+              <span className="cm-title-inn-nail cm-title-inn-nail-tr" aria-hidden="true" />
+              <span className="cm-title-inn-nail cm-title-inn-nail-bl" aria-hidden="true" />
+              <span className="cm-title-inn-nail cm-title-inn-nail-br" aria-hidden="true" />
+              <span className="cm-hearth-corner" aria-hidden="true" />
+              <div className="cm-title-board-label">Inn board  ·  notices of the bid hall</div>
+              <p className="cm-title-board-hint">Oil-lamp warmth  ·  parchment slots  ·  short hunts welcome</p>
+              <div className="cm-title-slot">
+                <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.14em', textTransform: 'uppercase', fontSize: 11, color: C.goldDim }}>Save slot I  ·  pinned ledger</div>
+                <div style={{ display: 'flex', gap: 14, alignItems: 'center', marginTop: 10, flexWrap: 'wrap' }}>
+                  <Seal rank={rank} level={ch.level} />
+                  <div style={{ flex: '1 1 200px', minWidth: 0 }}>
+                    <div style={{ color: C.parchInk, letterSpacing: '0.1em', textTransform: 'uppercase', fontFamily: FONT_DISPLAY }}>Jameson Golding</div>
+                    <div style={{ color: C.parchMute, fontSize: 14, margin: '4px 0 8px' }}>{wornTitle || rank.title}  ·  Level {ch.level}  ·  {L.dawn} {save.loginStreak}  ·  {L.confidence} {titleConf.score}</div>
+                    <Meter value={ch.into} max={ch.need} color={C.xpBar} label={L.xp + '  ·  ' + ch.into + ' / ' + ch.need + ' to the next level'} />
+                    <div style={{ color: savedFlash ? C.goldDim : (saveWarning ? C.ember : C.parchMute), fontSize: 12, marginTop: 8 }}>{savedFlash ? 'Saved just now' : (lastSavedAt ? 'Last saved  ·  ' + formatLastSaved(lastSavedAt) : 'Not yet saved to a lasting ledger')}</div>
+                    {savedFlash && lastSavedAt ? <div style={{ color: C.parchMute, fontSize: 11, marginTop: 4 }}>Last saved  ·  {formatLastSaved(lastSavedAt)}</div> : null}
+                    {saveWarning ? <div style={{ color: C.ember, fontSize: 12, marginTop: 6 }}>{saveWarning}</div> : null}
+                    {backupOffer ? <div style={{ marginTop: 8 }}><Btn label="Restore from backup" kind="gold" onClick={restoreFromBackup} /></div> : null}
+                  </div>
+                </div>
+              </div>
+              <div className="cm-title-cta">
+                <div style={{ textAlign: 'center', fontFamily: FONT_DISPLAY, letterSpacing: '0.14em', textTransform: 'uppercase', fontSize: 11, color: C.goldSoft, marginBottom: 10 }}>Take the next contract</div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'stretch' }}>
+                  <Btn label={openTrialPending() ? 'Resume trial' : 'Continue  ·  ' + best.label} kind="gold" wide onClick={runContinue} />
+                  {!openTrialPending() ? <Btn label="Quick 3  ·  a short hunt" kind="gold" wide onClick={runQuick3} /> : null}
+                </div>
+                <div style={{ textAlign: 'center', color: C.inkMute, fontSize: 13, marginTop: 10 }}>{openTrialPending() ? 'An unfinished trial is waiting — Continue resumes it.' : best.detail}</div>
+                <div className="cm-title-cta-secondary">
+                  <Btn label="Enter the hall" onClick={() => goView('hall')} />
+                  <Btn label="Open the campaign" kind="quiet" onClick={() => goView('campaign')} />
+                </div>
               </div>
             </div>
-          </div>
           </Foil>
-          <div style={{ marginTop: 18, display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center' }}>
-            <Btn label={openTrialPending() ? 'Resume trial' : 'Continue  ·  ' + best.label} kind="gold" wide onClick={runContinue} />
-            {!openTrialPending() ? <Btn label="Quick 3" kind="gold" wide onClick={runQuick3} /> : null}
-            <div style={{ color: C.inkMute, fontSize: 13 }}>{openTrialPending() ? 'An unfinished trial is waiting — Continue resumes it.' : best.detail}</div>
-            <Btn label="Enter the hall" onClick={() => goView('hall')} />
-            <Btn label="Open the campaign" kind="quiet" onClick={() => goView('campaign')} />
-          </div>
         </div>
       </div>
     );
@@ -3715,10 +3808,10 @@ export default function App() {
         {view === 'hall' ? (
           <div>
             <Foil style={{ marginBottom: 18 }}>
-            <div className="cm-pine-edge" style={{ ...stoneBox, marginBottom: 0, boxShadow: '0 0 22px var(--cm-glow, ' + C.gold + '33), inset 0 0 0 1px var(--cm-gold, ' + C.gold + '), inset 0 0 0 4px #0a0907, inset 0 1px 0 rgba(255,246,212,.12), inset 0 0 48px #00000099, 0 2px 0 rgba(255,246,212,.06), 0 12px 28px rgba(0,0,0,.55), 0 28px 48px rgba(0,0,0,.35)' }}>
+            <div className="cm-pine-edge cm-continue-hero" style={{ ...stoneBox, marginBottom: 0, boxShadow: '0 0 22px var(--cm-glow, ' + C.gold + '33), inset 0 0 0 1px var(--cm-gold, ' + C.gold + '), inset 0 0 0 4px #0a0907, inset 0 1px 0 rgba(255,246,212,.12), inset 0 0 48px #00000099, 0 2px 0 rgba(255,246,212,.06), 0 12px 28px rgba(0,0,0,.55), 0 28px 48px rgba(0,0,0,.35)' }}>
               <Corners />
               <span className="cm-hearth-corner" aria-hidden="true" />
-              <div style={headingStyle(theme, 13, C.gold)}>Continue</div>
+              <div style={headingStyle(theme, 13, C.gold)}>Continue  ·  next on the hunt</div>
               <GoldRule />
               <p style={{ margin: '0 0 12px', color: C.inkDim }}>{openTrialPending() ? 'An unfinished trial is waiting — pick up the ledger where you left it.' : best.detail}</p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
@@ -3953,16 +4046,25 @@ export default function App() {
           </div>
         ) : null}
         {view === 'haunt' ? (
-          <div style={parch}>
-            <div style={headingStyle(theme, 13, C.goldDim)}>Contract Ledger</div>
+          <div className="cm-journal cm-parch-dense">
+            <ParchFiber />
+            <div className="cm-journal-head" style={{ position: 'relative', zIndex: 1 }}>
+              <div className="cm-journal-kicker">Hunt board</div>
+              <div className="cm-journal-title">Contract Ledger</div>
+            </div>
             <GoldRule />
-            <p style={{ marginTop: 0, color: C.parchMute }}>A miss becomes a Witcher-weight contract on your ledger. Due today it hunts you; a later right rests it until the next dawn; two later rights banish it. Continue and Quick 3 still prefer due contracts so the spacing can teach.</p>
+            <div className="cm-notice-board" style={{ position: 'relative', zIndex: 1 }}>
+              <div className="cm-notice-board-title">Notices of the bid hall</div>
+              <p className="cm-notice-board-sub">Pinned misses hunt you. Due today first — Continue and Quick 3 still prefer them.</p>
+            </div>
+            <p style={{ position: 'relative', zIndex: 1, marginTop: 0, color: C.parchMute }}>A miss becomes a Witcher-weight contract on your ledger. Due today it hunts you; a later right rests it until the next dawn; two later rights banish it.</p>
             {hauntDueN > 0 ? (
-              <div style={{ marginBottom: 16 }}>
+              <div style={{ position: 'relative', zIndex: 1, marginBottom: 16 }}>
                 <Btn label={'Hunt ' + Math.min(3, hauntDueN) + ' due contract' + (Math.min(3, hauntDueN) === 1 ? '' : 's')} kind="gold" onClick={() => startHaunted(Math.min(3, hauntDueN))} />
               </div>
-            ) : hauntN > 0 ? <p style={{ color: C.parchMute }}>No contract is due today. Return at the next dawn.</p> : null}
-            {hauntN === 0 ? <div className="cm-empty"><p style={{ color: C.parchMute, marginTop: 0 }}>The ledger is quiet. Misses will gather here as contracts.</p><Btn label="Return to the hall" kind="quiet" onClick={() => goView('hall')} /></div> : null}
+            ) : hauntN > 0 ? <p style={{ position: 'relative', zIndex: 1, color: C.parchMute }}>No contract is due today. Return at the next dawn.</p> : null}
+            {hauntN === 0 ? <div className="cm-empty" style={{ position: 'relative', zIndex: 1 }}><p style={{ color: C.parchMute, marginTop: 0 }}>The notice board is bare. Misses will gather here as contracts.</p><Btn label="Return to the hall" kind="quiet" onClick={() => goView('hall')} /></div> : null}
+            {hauntDueN > 0 ? <div className="cm-section-rule" style={{ position: 'relative', zIndex: 1 }}><span className="cm-section-label">Due today  ·  hunt these</span></div> : null}
             {hauntJournalOrder(save).map((id) => {
               const q = qById(id);
               const rec = save.haunted[id];
@@ -3970,11 +4072,11 @@ export default function App() {
               const due = hauntDue(save, id);
               const skill = skillById(q.skill === 'bid' ? 'est' : q.skill);
               return (
-                <article key={id} className={'cm-contract' + (due ? ' cm-contract-due' : ' cm-contract-rest')}>
+                <article key={id} className={'cm-contract' + (due ? ' cm-contract-due' : ' cm-contract-rest')} style={{ position: 'relative', zIndex: 1 }}>
                   <div className="cm-contract-seal" aria-hidden="true">{skill.rune}</div>
                   <div className="cm-contract-ribbon" aria-hidden="true" />
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', alignItems: 'baseline' }}>
-                    <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.14em', textTransform: 'uppercase', fontSize: 11, color: C.goldDim }}>{due ? 'Open contract' : 'Resting contract'}</div>
+                    <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.14em', textTransform: 'uppercase', fontSize: 11, color: C.goldDim }}>{due ? 'Open contract  ·  notice' : 'Resting contract'}</div>
                     <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 11, color: due ? C.ember : C.frost }}>{due ? 'Due today' : 'Resting until ' + formatLedgerDay(rec.due)}</div>
                   </div>
                   <div style={{ marginTop: 6, fontFamily: FONT_DISPLAY, letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: 13, color: C.parchInk }}>{skill.name}  ·  CSI {skill.csi}</div>
@@ -3992,7 +4094,7 @@ export default function App() {
                 </article>
               );
             })}
-            <details className="cm-fold" style={{ marginTop: 4, paddingTop: 8, borderTop: '1px solid ' + C.goldDim }}>
+            <details className="cm-fold" style={{ position: 'relative', zIndex: 1, marginTop: 4, paddingTop: 8, borderTop: '1px solid ' + C.goldDim }}>
               <summary style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.12em', textTransform: 'uppercase', fontSize: 12, color: C.goldDim }}>Banished archive  ·  {hauntBanishedN}</summary>
               {hauntBanishedN === 0 ? <p style={{ color: C.parchMute, fontSize: 14 }}>No contract has been banished yet. Two later rights clear one.</p> : hauntBanishedList(save).map((id) => {
                 const q = qById(id);
@@ -4000,7 +4102,7 @@ export default function App() {
                 if (!q || !rec) return null;
                 const skill = skillById(q.skill === 'bid' ? 'est' : q.skill);
                 return (
-                  <div key={id} style={{ marginTop: 10, paddingTop: 8, borderTop: '1px solid ' + C.goldDim }}>
+                  <div key={id} className="cm-bestiary-entry" style={{ marginTop: 10 }}>
                     <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: 11, color: C.parchMute }}>Banished  ·  {skill.name}  ·  CSI {skill.csi}</div>
                     <div style={{ fontSize: 14, marginTop: 4 }}>{q.q}</div>
                   </div>
@@ -4010,43 +4112,64 @@ export default function App() {
           </div>
         ) : null}
         {view === 'quests' ? (
-          <div style={parch}>
-            <div style={headingStyle(theme, 13, C.goldDim)}>Quest log · contracts of the dawn</div>
+          <div className="cm-journal cm-parch-dense">
+            <ParchFiber />
+            <div className="cm-journal-head" style={{ position: 'relative', zIndex: 1 }}>
+              <div className="cm-journal-kicker">Journal</div>
+              <div className="cm-journal-title">Quest log  ·  contracts of the dawn</div>
+            </div>
             <GoldRule />
-            <p style={{ marginTop: 0, color: C.parchMute }}>Daily contracts reset at midnight on this device. Finish the three and a Relic Seal is yours. Continue and Quick 3 still hunt due haunts and true weak paths first — these contracts reinforce that targeting, they do not replace it. Bid Day remains a standing guild challenge.</p>
+            <p style={{ position: 'relative', zIndex: 1, marginTop: 0, color: C.parchMute }}>Daily contracts reset at midnight on this device. Finish the three and a Relic Seal is yours. Continue and Quick 3 still hunt due haunts and true weak paths first — these reinforce that targeting, they do not replace it.</p>
             {(hauntDueN > 0 || skillPressure(save, weakId) >= 12) ? (
-              <article className="cm-contract cm-contract-due" style={{ paddingRight: 16 }}>
-                <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.12em', textTransform: 'uppercase', fontSize: 11, color: C.ember }}>Suggested  ·  {adaptiveBand(save) === 'ease' ? 'steady the hand' : adaptiveBand(save) === 'push' ? 'push the seal' : 'keep the path'}</div>
-                <div style={{ letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: 14, marginTop: 6, color: C.parchInk }}>{hauntDueN > 0 ? ('Hunt due contracts  ·  ' + hauntDueN + ' waiting') : ('Walk true weak path  ·  ' + weakDef.name + '  ·  CSI ' + weakDef.csi)}</div>
-                <p style={{ margin: '8px 0 10px', color: C.parchMute }}>{hauntDueN > 0 ? 'Spaced contracts teach what a single cram will not. Lead with the hottest miss on your ledger.' : ('Pressure is high on ' + weakDef.name + '. A short trial now keeps Bid Day from collecting this gap.')}</p>
-                {hauntDueN > 0 ? <Btn label={'Hunt ' + Math.min(3, hauntDueN)} kind="gold" onClick={() => startHaunted(Math.min(3, hauntDueN))} /> : <Btn label={'Begin ' + weakDef.name} kind="gold" onClick={() => startSkillQuiz(weakId, 3)} />}
-              </article>
+              <div className="cm-quest-tier cm-quest-tier-main" style={{ position: 'relative', zIndex: 1 }}>
+                <div className="cm-quest-tier-label">Main  ·  suggested next</div>
+                <article className="cm-contract cm-contract-due" style={{ paddingRight: 16, marginBottom: 0 }}>
+                  <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.12em', textTransform: 'uppercase', fontSize: 11, color: C.ember }}>{adaptiveBand(save) === 'ease' ? 'Steady the hand' : adaptiveBand(save) === 'push' ? 'Push the seal' : 'Keep the path'}</div>
+                  <div style={{ letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: 14, marginTop: 6, color: C.parchInk }}>{hauntDueN > 0 ? ('Hunt due contracts  ·  ' + hauntDueN + ' waiting') : ('Walk true weak path  ·  ' + weakDef.name + '  ·  CSI ' + weakDef.csi)}</div>
+                  <p style={{ margin: '8px 0 10px', color: C.parchMute }}>{hauntDueN > 0 ? 'Spaced contracts teach what a single cram will not. Lead with the hottest miss on your ledger.' : ('Pressure is high on ' + weakDef.name + '. A short trial now keeps Bid Day from collecting this gap.')}</p>
+                  {hauntDueN > 0 ? <Btn label={'Hunt ' + Math.min(3, hauntDueN)} kind="gold" onClick={() => startHaunted(Math.min(3, hauntDueN))} /> : <Btn label={'Begin ' + weakDef.name} kind="gold" onClick={() => startSkillQuiz(weakId, 3)} />}
+                </article>
+              </div>
             ) : null}
-            {daily.map((q) => (
-              <article key={q.id} className={'cm-contract' + (q.done ? ' cm-contract-rest' : ' cm-contract-due')} style={{ paddingRight: 16 }}>
-                <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.12em', textTransform: 'uppercase', fontSize: 11, color: q.done ? C.frost : C.ember }}>{q.done ? 'Sealed' : 'Open contract'}  ·  {todayKey()}</div>
-                <div style={{ letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: 14, marginTop: 6, color: C.parchInk }}>{q.title}</div>
-                <p style={{ margin: '8px 0 10px', color: C.parchMute }}>{q.detail}</p>
-                {!q.done && q.id === 'weak' ? <Btn label={'Begin ' + weakDef.name} kind="gold" onClick={() => startSkillQuiz(weakId)} /> : null}
-                {!q.done && q.id === 'drill' ? <Btn label="Choose a guild star" kind="gold" onClick={() => goView('skills')} /> : null}
-                {!q.done && q.id === 'tome' ? <Btn label="Inscribe this leaf" kind="gold" onClick={() => { readTome(); goView('hall'); }} /> : null}
-              </article>
-            ))}
-            <div style={{ letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: 13 }}>{save.dailyDone.indexOf('bid') >= 0 ? 'Faced today' : 'Standing challenge'}  ·  Bid Day, {L.scopeFoe}</div>
-            <p style={{ margin: '6px 0 10px', color: C.parchMute }}>Five harder, mixed-trade questions under deadline pressure. Stakes: incomplete scopes and blank forms become your name on the proposal. A perfect run yields two Relic Seals. Best result: {save.bidBest}/5.</p>
-            <Btn label="Face Bid Day" kind="danger" onClick={startBid} />
-            <div style={{ marginTop: 18, letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: 13 }}>{encOpen ? 'Encounter today' : 'Encounter settled'}  ·  {encKind === 'sub' ? 'The traveling sub' : 'The cursed RFI'}</div>
-            <p style={{ margin: '6px 0 10px', color: C.parchMute }}>{encOpen ? (encKind === 'sub' ? 'A sub wants a clean number in ' + weakDef.name + ' (CSI ' + weakDef.csi + '). Clear three of four trials for a Relic Seal — why it matters: traveling numbers without leveling are how gaps enter the hall.' : 'Three RFI questions stand between you and a clean close. Why it matters: unanswered conflicts become silent guesses on the form. Clear them for a Relic Seal.') : 'This dawn’s encounter has already been faced.'}</p>
-            {encOpen ? <Btn label={encKind === 'sub' ? 'Level the traveling bid' : 'Face the cursed RFI'} kind={encKind === 'rfi' ? 'danger' : 'gold'} onClick={() => startEncounter(encKind)} /> : null}
+            <div className="cm-section-rule" style={{ position: 'relative', zIndex: 1 }}><span className="cm-section-label">Side  ·  contracts of the dawn</span></div>
+            <div className="cm-quest-tier cm-quest-tier-side" style={{ position: 'relative', zIndex: 1 }}>
+              <div className="cm-quest-tier-label">Daily board</div>
+              {daily.map((q) => (
+                <article key={q.id} className={'cm-contract' + (q.done ? ' cm-contract-rest' : ' cm-contract-due')} style={{ paddingRight: 16 }}>
+                  <div style={{ fontFamily: FONT_DISPLAY, letterSpacing: '0.12em', textTransform: 'uppercase', fontSize: 11, color: q.done ? C.frost : C.ember }}>{q.done ? 'Sealed' : 'Open contract'}  ·  {todayKey()}</div>
+                  <div style={{ letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: 14, marginTop: 6, color: C.parchInk }}>{q.title}</div>
+                  <p style={{ margin: '8px 0 10px', color: C.parchMute }}>{q.detail}</p>
+                  {!q.done && q.id === 'weak' ? <Btn label={'Begin ' + weakDef.name} kind="gold" onClick={() => startSkillQuiz(weakId)} /> : null}
+                  {!q.done && q.id === 'drill' ? <Btn label="Choose a guild star" kind="gold" onClick={() => goView('skills')} /> : null}
+                  {!q.done && q.id === 'tome' ? <Btn label="Inscribe this leaf" kind="gold" onClick={() => { readTome(); goView('hall'); }} /> : null}
+                </article>
+              ))}
+            </div>
+            <div className="cm-section-rule" style={{ position: 'relative', zIndex: 1 }}><span className="cm-section-label">Standing  ·  Bid Day</span></div>
+            <div className="cm-quest-tier cm-quest-tier-stand" style={{ position: 'relative', zIndex: 1 }}>
+              <div className="cm-quest-tier-label">{save.dailyDone.indexOf('bid') >= 0 ? 'Faced today' : 'Standing challenge'}  ·  {L.scopeFoe}</div>
+              <p style={{ margin: '0 0 10px', color: C.parchMute }}>Five harder, mixed-trade questions under deadline pressure. Stakes: incomplete scopes and blank forms become your name on the proposal. A perfect run yields two Relic Seals. Best result: {save.bidBest}/5.</p>
+              <Btn label="Face Bid Day" kind="danger" onClick={startBid} />
+            </div>
+            <div className="cm-section-rule" style={{ position: 'relative', zIndex: 1 }}><span className="cm-section-label">Encounter</span></div>
+            <div className="cm-quest-tier cm-quest-tier-side" style={{ position: 'relative', zIndex: 1 }}>
+              <div className="cm-quest-tier-label">{encOpen ? 'Encounter today' : 'Encounter settled'}  ·  {encKind === 'sub' ? 'The traveling sub' : 'The cursed RFI'}</div>
+              <p style={{ margin: '0 0 10px', color: C.parchMute }}>{encOpen ? (encKind === 'sub' ? 'A sub wants a clean number in ' + weakDef.name + ' (CSI ' + weakDef.csi + '). Clear three of four trials for a Relic Seal — why it matters: traveling numbers without leveling are how gaps enter the hall.' : 'Three RFI questions stand between you and a clean close. Why it matters: unanswered conflicts become silent guesses on the form. Clear them for a Relic Seal.') : 'This dawn’s encounter has already been faced.'}</p>
+              {encOpen ? <Btn label={encKind === 'sub' ? 'Level the traveling bid' : 'Face the cursed RFI'} kind={encKind === 'rfi' ? 'danger' : 'gold'} onClick={() => startEncounter(encKind)} /> : null}
+            </div>
           </div>
         ) : null}
         {view === 'codex' ? (
-          <div style={parch}>
-            <div style={headingStyle(theme, 13, C.goldDim)}>Codex  ·  Bestiary of concepts</div>
+          <div className="cm-journal cm-parch-dense">
+            <ParchFiber />
+            <div className="cm-journal-head" style={{ position: 'relative', zIndex: 1 }}>
+              <div className="cm-journal-kicker">Bestiary</div>
+              <div className="cm-journal-title">Codex  ·  inscribed concepts</div>
+            </div>
             <GoldRule />
-            <p style={{ marginTop: 0, color: C.parchMute }}>Rank climbs with character level: Apprentice through Archon of Bids. A concept is inscribed here the first time you answer it right. In a trial, a Relic Seal can fuel a 50/50 Ward or Quill Slow. Progress stays on this device, and a Save Scroll can copy it.</p>
-            <div style={{ marginBottom: 18 }}>
-              <div style={{ letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 13, marginBottom: 8 }}>{save.codex.length} concepts inscribed</div>
+            <p style={{ position: 'relative', zIndex: 1, marginTop: 0, color: C.parchMute }}>Rank climbs with character level: Apprentice through Archon of Bids. A concept is inscribed here the first time you answer it right. In a trial, a Relic Seal can fuel a 50/50 Ward or Quill Slow. Progress stays on this device, and a Save Scroll can copy it.</p>
+            <div style={{ position: 'relative', zIndex: 1, marginBottom: 18 }}>
+              <div className="cm-section-rule"><span className="cm-section-label">{save.codex.length} concepts inscribed</span></div>
               <input type="search" aria-label="Search the Codex" placeholder="Search inscribed concepts" value={codexQ} onChange={(e: ChangeEvent<HTMLInputElement>) => setCodexQ(e.target.value)} style={{ width: '100%', boxSizing: 'border-box', margin: '0 0 10px', padding: '10px 12px', background: '#efe6d2', color: C.parchInk, border: '1px solid ' + C.goldDim, font: 'inherit' }} />
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
                 {[{ id: 'all', label: 'All' }, { id: 'trade', label: 'Trades' }, { id: 'est', label: 'Estimating' }, { id: 'qto', label: 'Takeoff' }, { id: 'num', label: 'Numeric' }, { id: 'code', label: 'Code and spec' }].map((cat) => (
@@ -4070,7 +4193,7 @@ export default function App() {
                 if (codexCat === 'num' && !isNum) return null;
                 if (codexCat === 'code' && !isCode) return null;
                 return (
-                  <div key={id} style={{ marginBottom: 12, paddingBottom: 10, borderBottom: '1px solid ' + C.goldDim }}>
+                  <div key={id} className="cm-bestiary-entry">
                     <div style={{ color: C.parchMute, fontSize: 12, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 4 }}>{skillById(q.skill === 'bid' ? 'est' : q.skill).name}{isNum ? '  ·  Numeric' : ''}</div>
                     <div style={{ fontSize: 15 }}>{q.q}</div>
                     <div style={{ color: C.parchMute, fontSize: 14, marginTop: 4 }}>{q.x}</div>
@@ -4078,9 +4201,10 @@ export default function App() {
                 );
               })}
             </div>
+            <div className="cm-section-rule" style={{ position: 'relative', zIndex: 1 }}><span className="cm-section-label">Trade lore</span></div>
             {ALL_SKILLS.map((def) => (
-              <button type="button" key={def.id} onClick={() => { setFocus(def.id); goView('skill'); }} style={{ all: 'unset', cursor: 'pointer', display: 'block', width: '100%', marginBottom: 16 }}>
-                <div style={{ letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 14 }}>{def.rune}  {def.name}  ·  {def.csi}  ·  Level {skillInfo(save.skills[def.id].xp).level}</div>
+              <button type="button" key={def.id} onClick={() => { setFocus(def.id); goView('skill'); }} className="cm-bestiary-entry" style={{ all: 'unset', cursor: 'pointer', display: 'block', width: '100%', position: 'relative', zIndex: 1, boxSizing: 'border-box', padding: '12px 14px 12px 16px', marginBottom: 14, borderLeft: '3px solid #8a7020', background: 'linear-gradient(90deg, rgba(138,112,32,.1), transparent 55%)' }}>
+                <div style={{ letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 14, color: C.parchInk }}>{def.rune}  {def.name}  ·  {def.csi}  ·  Level {skillInfo(save.skills[def.id].xp).level}</div>
                 <p style={{ margin: '6px 0 0', color: C.parchMute }}>{def.lore}</p>
               </button>
             ))}

@@ -578,7 +578,7 @@ function narrative(g){ const a=team(g.away), h=team(g.home); if(g.tbd){ const n=
    - missedCmpHTML: which leading players missed games. It is counted from the box scores (BYU: the school's official
      participation list), so the card says "missed", not "injured"; a reason is printed only where a report gave one
      (BYU's verified list, or the dated unofficial list). Nothing in it is a current injury status. ---------- */
-/* 2026-12-08 (Jamo: "Byu beat Arizona who is ranked. Make sure the stats are right"): the record against ranked teams counted only teams ranked on the day of the game, so BYU's September win over Arizona (unranked then, No. 16 now) was left out. rankedNowRec counts every opponent that is ranked today (the committee's top 25 once it is out, the AP poll before that); stats().rw/rl stays the at-kickoff record and is shown beside it. */
+/* 2026-12-08 (Jamo: "Byu beat Arizona who is ranked. Make sure the stats are right"): the record against ranked teams counted only teams ranked on the day of the game, so BYU's September win over Arizona (unranked then, No. 16 now) was left out. rankedNowRec counts every opponent that is ranked today (the committee's top 25 once it is out, the AP poll before that); stats().rw/rl stays the at-kickoff record and is shown beside it. The rankings builder's "Wins over ranked teams" item uses the ranked-now count too. */
 function rankedNowRec(name){ const s=stats(name); let w=0,l=0; s.played.forEach(g=>{ const home=g.home===name; const o=team(home?g.away:g.home); if(o&&o.ap){ ((home?g.hs:g.as)>(home?g.as:g.hs))?w++:l++; } }); return {w,l}; }
 function h2hRows(a,h,sa,sh,full){ const rows=[]; const R=statRanks(false); const box=t=>(!t||t.other||t.tbd)?null:seasonBox(t.name,false,true); const ba=box(a), bh=box(h);
   const stat=(key,short,label)=>{ if(!full&&!short) return; const d=STAT_BY[key]; const val=b=>{ if(!b||!b.g) return null; const v=d[3](b); return v==null||!isFinite(v)?null:v; }; const va=val(ba), vh=val(bh); if(va==null&&vh==null) return; const ea=R[key].m[a.name], eh=R[key].m[h.name];
@@ -1492,7 +1492,7 @@ function formulaData(){ const key=cfpKey()+'|'+FBS.length+'|'+Object.keys(POLLS.
   let sor={}, ypp={}; try{ sor=sorAll().by; }catch(e){} try{ ypp=yp128All(false).m; }catch(e){}
   const rows=FBS.map(t=>{ const s=stats(t.name), gp=s.gp, so=sor[t.name], yp=ypp[t.name]; const last=s.played.slice(-4); let fm=0.5;
     if(last.length) fm=last.reduce((a,g)=>{ const mg=g.home===t.name?g.hs-g.as:g.as-g.hs; return a+(mg>0?1:0)+Math.max(-28,Math.min(28,mg))/56; },0)/last.length;
-    return {t, v:{record:gp?(s.w+0.5)/(gp+1):0.5, sor:so&&so.n?-so.p+so.wa*1e-6:-2, rw:s.rw, margin:s.margin??0, form:fm, rating:t.rating, ypp:(yp&&yp.net!=null)?yp.net:-9, sos:s.sosAll??-30,
+    return {t, v:{record:gp?(s.w+0.5)/(gp+1):0.5, sor:so&&so.n?-so.p+so.wa*1e-6:-2, /* 2026-12-08 (Jamo: "I want the ranked now as well"): wins over teams ranked today, not on the day of the game */ rw:rankedNowRec(t.name).w, margin:s.margin??0, form:fm, rating:t.rating, ypp:(yp&&yp.net!=null)?yp.net:-9, sos:s.sosAll??-30,
       cfp:t.cfp?26-t.cfp:0, polls:(t.apPts||0)+(t.coachesPts||0)+(t.apORV||0)+(t.coachesORV||0), ats:(s.ats.w+s.ats.l)?s.ats.w/(s.ats.w+s.ats.l):0.5}}; });
   const pc={}, rk={}, n=rows.length; FACTORS.forEach(f=>{ const k=f[0]; const vals=rows.map(r=>r.v[k]).sort((a,b)=>a-b); pc[k]={}; rk[k]={};
     rows.forEach(r=>{ const v=r.v[k]; let lo=0, eq=0; for(const x of vals){ if(x<v) lo++; else if(x===v) eq++; else break; } pc[k][r.t.name]=(lo+eq/2)/n; rk[k][r.t.name]=n-lo-eq+1; }); });
@@ -1505,7 +1505,7 @@ function myRankOf(name){ const l=MY.active&&MY.lists[MY.active]; if(!l) return n
 function myFText(k, n){ const t=T[n], s=stats(n);
   if(k==='record') return recStr(n);
   if(k==='sor'){ let r=null; try{ r=sorRank(n); }catch(e){} return r?myOrd(r)+' best résumé':'no games yet'; }
-  if(k==='rw') return s.rw+'-'+s.rl+' against teams ranked at kickoff';
+  if(k==='rw'){ const rn=rankedNowRec(n); return rn.w+'-'+rn.l+' against teams ranked now'; }
   if(k==='margin') return s.margin==null?'no games yet':(s.margin>=0?'+':'')+num1(s.margin)+' points a game';
   if(k==='form'){ const L=s.played.slice(-4); const w=L.filter(g=>(g.home===n?g.hs-g.as:g.as-g.hs)>0).length; return L.length?w+'-'+(L.length-w)+' in the last '+(L.length===4?'four':L.length):'no games yet'; }
   if(k==='rating') return num1(t.rating);

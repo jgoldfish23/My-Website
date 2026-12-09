@@ -2716,6 +2716,7 @@ a.sl-t:hover{border-color:var(--accent)}.sl-t.mine{border-color:color-mix(in srg
 .scp-l{display:flex;gap:14px;margin-top:auto;font-size:13px;font-weight:700}.scp-l a{color:var(--accent);text-decoration:none}
 
 /* patch113: Big 12 ladder and the Holy War */
+.lad-all{margin-top:8px}.lad-all>summary{cursor:pointer;padding:8px 2px;font-weight:700;font-size:13.5px;color:var(--accent,var(--ink))}.lad-all[open]>summary{margin-bottom:6px}
 .lad-card .wr-row{grid-template-columns:26px 24px minmax(0,1fr) 44px 44px 54px}
 .lad-head{display:grid;grid-template-columns:26px 24px minmax(0,1fr) 44px 44px 54px;gap:6px;padding:0 6px 4px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 .lad-lg{width:20px;height:20px;object-fit:contain}.lad-ov{text-align:right;color:var(--ink-2);font-variant-numeric:tabular-nums;font-size:13px}

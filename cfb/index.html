@@ -16,7 +16,7 @@
 </head>
 <body>
 <script>/* jsh-speed loader (sports-hub/speed/split.pl) */(function(){
-var URLS=["d/d-headlines.txt?v=30c73e9061","d/d-wk1lead.txt?v=fe75cc2f6d","d/d-byuflagsh.txt?v=5dc07f8349","d/d-box.0.txt?v=76ca2ea333","d/d-box.1.txt?v=a74544b9dd","d/d-box.2.txt?v=f5bb18768e","d/d-box.3.txt?v=6740714c19","d/d-box.4.txt?v=c6d44f7bf1","d/d-box.5.txt?v=5cf568770c","d/d-box.6.txt?v=ba4138a192","d/d-box.7.txt?v=1d4480de7f","d/d-box.8.txt?v=a3bd3983ca","d/d-box.9.txt?v=cf9f23b9ae","d/d-box.10.txt?v=d60ec1c40a","d/d-box.11.txt?v=5bcfb0e9b4","d/d-box.12.txt?v=d00d25b63e","d/d-box.13.txt?v=db56310a49","d/d-box.14.txt?v=097f168f01","d/d-box.15.txt?v=83e4eab763","d/d-box.16.txt?v=04763dde0e","d/d-box.17.txt?v=a82ff1b5b8","d/d-box.18.txt?v=d67132d199","d/d-box.19.txt?v=51639bbf79","d/d-box.20.txt?v=26553d4c84","d/d-box.21.txt?v=be99363ce9","d/d-box.22.txt?v=d5ee9d9923","d/d-box.23.txt?v=16ebbd755f","d/d-box.24.txt?v=1b1abd10dd","d/d-logos.txt?v=9877424133","d/d-history.txt?v=d75945be3e","d/d-depth.0.txt?v=25d6d11bec","d/a-0.js?v=6d0936c663","d/a-1.js?v=e782ba8006"], P={};
+var URLS=["d/d-headlines.txt?v=30c73e9061","d/d-wk1lead.txt?v=fe75cc2f6d","d/d-byuflagsh.txt?v=5dc07f8349","d/d-box.0.txt?v=76ca2ea333","d/d-box.1.txt?v=a74544b9dd","d/d-box.2.txt?v=f5bb18768e","d/d-box.3.txt?v=6740714c19","d/d-box.4.txt?v=c6d44f7bf1","d/d-box.5.txt?v=5cf568770c","d/d-box.6.txt?v=ba4138a192","d/d-box.7.txt?v=1d4480de7f","d/d-box.8.txt?v=a3bd3983ca","d/d-box.9.txt?v=cf9f23b9ae","d/d-box.10.txt?v=d60ec1c40a","d/d-box.11.txt?v=5bcfb0e9b4","d/d-box.12.txt?v=d00d25b63e","d/d-box.13.txt?v=db56310a49","d/d-box.14.txt?v=097f168f01","d/d-box.15.txt?v=83e4eab763","d/d-box.16.txt?v=04763dde0e","d/d-box.17.txt?v=a82ff1b5b8","d/d-box.18.txt?v=d67132d199","d/d-box.19.txt?v=51639bbf79","d/d-box.20.txt?v=26553d4c84","d/d-box.21.txt?v=be99363ce9","d/d-box.22.txt?v=d5ee9d9923","d/d-box.23.txt?v=16ebbd755f","d/d-box.24.txt?v=1b1abd10dd","d/d-logos.txt?v=9877424133","d/d-history.txt?v=d75945be3e","d/d-depth.0.txt?v=25d6d11bec","d/a-0.js?v=6d0936c663","d/a-1.js?v=6c6344c030"], P={};
 function one(u,tries){ return fetch(u).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); }).catch(function(err){ if(tries>0) return one(u,tries-1); throw err; }); }
 /* a block may come in pieces (space-separated, in order): fetched together, joined back exactly */
 /* every file starts downloading right away (2026-12-03: the loader sits at the top of the page), each fetched once */
@@ -513,7 +513,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Inter+Tight:wght@500..800&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="d/s-0.css?v=232e92a122">
+<link rel="stylesheet" href="d/s-0.css?v=9bb62c0e3f">
 
 <header class="top">
   <div class="top-in">
@@ -9918,7 +9918,7 @@ var JSHTrend = window.JSHTrend || (window.JSHTrend = (function(){
 })());
 /* trend:end */
 </script>
-<script type="text/x-jsh-app" data-src="d/a-1.js?v=e782ba8006"></script>
+<script type="text/x-jsh-app" data-src="d/a-1.js?v=6c6344c030"></script>
 <script type="text/x-jsh-app">
 /* Jamo Sports Hub grouped navigation (2026-10-07): the long row of tabs on the college, NFL and NBA pages becomes four or
    five sections (Scores, Standings, Players, Teams, More), with the section's pages as small tabs underneath. Nothing is
@@ -10049,8 +10049,9 @@ var JSHTrend = window.JSHTrend || (window.JSHTrend = (function(){
   const HUB=((/^\/(cfb|nfl|nba|cbb)\//.exec(location.pathname)||[])[1])||((/^(CFB|NFL|NBA|CBB)\b/.exec(document.title)||[])[1]||'').toLowerCase();
   const GAME=/^(Game preview|What to watch|How they match up|Series history|Track a bet|Head to head|Form|Projected starters|Draft stock)$/i;
   const CFG={
-    cfb:{keep:['Record','Playoff ranking','Power rating','Playoff odds','Points'], team:/^(Recruiting|Analytics|Season stats|Player stats|NFL draft stock|Depth chart|.+ race)$/i, game:GAME},
-    nba:{keep:['Record','Power rating','Projected finish','Playoff odds'], team:/^(\d{4}-\d{2} schedule|Projections|Odds|Team analytics|Player stats|Plus-minus|Player analytics|Salary cap|Depth chart|Roster|Draft)$/i, game:GAME},
+    /* 12-08 tighten (Jamo: "tighten the CFB and NBA team pages too"): no key tile repeats a header chip (CFP/AP rank on CFB; power, seed, playoffs on NBA) or a deck plate */
+    cfb:{keep:['Record','Power rating','Playoff odds','Points','vs ranked','Streak'], team:/^(Recruiting|Analytics|Season stats|Player stats|NFL draft stock|Depth chart|.+ race)$/i, game:GAME},
+    nba:{keep:['Record','Projected finish','Points','Last 10'], team:/^(\d{4}-\d{2} schedule|Projections|Odds|Team analytics|Player stats|Plus-minus|Player analytics|Salary cap|Depth chart|Roster|Draft)$/i, game:GAME},
     nfl:{keep:['Record','Power rating','Projected finish','Playoff odds'], team:/^(Projections|Odds|Analytics|Team analytics|Player analytics|Season stats|Player stats|Salary cap|Depth chart|Roster|Draft|NFL draft)$/i, game:GAME},
     cbb:{keep:['Record','Power rating','Projected finish','Bracketology'], team:/^(Roster & player stats)$/i, game:/(?!)/}}[HUB];
   if(!CFG) return;
@@ -10065,7 +10066,8 @@ var JSHTrend = window.JSHTrend || (window.JSHTrend = (function(){
   function paint(el){ const on=el.dataset.foldOpen==='1'; el.classList.toggle('fold-closed',!on); const b=el.querySelector(':scope > .fold-btn, :scope > .hd > .fold-btn'); /* a card's button sits in its .hd (11-26: it never flipped to Hide) */ if(b){ b.setAttribute('aria-expanded',on?'true':'false'); const tx=on?'Hide':'Show'; if(b.textContent!==tx) b.textContent=tx; /* only when it changes (11-26): rewriting re-fired the observer in a loop */ }
     if(el.classList.contains('sec')) group(el).forEach(x=>x.classList.toggle('fold-hide',!on)); }
   function tiles(){ if(V.querySelector('.fold-keep, .fold-more')) return; const kids=[...V.children]; const firstSec=kids.findIndex(e=>e.classList.contains('sec')); const grids=kids.slice(0, firstSec<0?kids.length:firstSec).filter(e=>e.classList.contains('grid')&&e.querySelector(':scope > .tile'));
-    if(!grids.length) return; const all=grids.flatMap(g=>[...g.querySelectorAll(':scope > .tile')]); const pick=[]; CFG.keep.forEach(k=>{ const t=all.find(x=>{ const l=x.querySelector('.lbl'); return l&&l.textContent.trim().toLowerCase()===k.toLowerCase(); }); if(t&&pick.indexOf(t)<0) pick.push(t); }); pick.length=Math.min(pick.length,4); /* the first four found: on CFB team pages the playoff ranking once the committee ranks teams, else points (2026-11-10) */
+    if(!grids.length) return; const all=grids.flatMap(g=>[...g.querySelectorAll(':scope > .tile')]); const pick=[]; const deck=[...V.querySelectorAll('.byu-p > span:first-child, .nd-p > span:first-child')].map(x=>x.textContent.trim().toLowerCase()).filter(Boolean); /* 12-08: skip what a team deck (BYU, Eagles) already shows */
+    CFG.keep.filter(k=>!deck.some(d=>k.toLowerCase().startsWith(d)||d.startsWith(k.toLowerCase()))).forEach(k=>{ const t=all.find(x=>{ const l=x.querySelector('.lbl'); return l&&l.textContent.trim().toLowerCase()===k.toLowerCase(); }); if(t&&pick.indexOf(t)<0) pick.push(t); }); pick.length=Math.min(pick.length,4); /* the first four found: on CFB team pages the playoff ranking once the committee ranks teams, else points (2026-11-10) */
     if(pick.length<2||all.length<=pick.length) return;
     /* the four move (not copy: some tiles update themselves by id) into their own row; "More numbers" shows the rest below */
     const keep=document.createElement('div'); keep.className='grid fold-keep'; grids[0].before(keep); pick.forEach(t=>keep.appendChild(t));

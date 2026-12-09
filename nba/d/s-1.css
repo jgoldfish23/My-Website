@@ -1950,6 +1950,7 @@ body:has(.tvframe) header.top.top{top:0}
 .hl-play{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e62117;color:#fff;font-size:12px;flex:none;padding-left:2px}
 
 /* Mark it down tracker (2026-10-18) */
+.mk-st{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface-2,rgba(127,127,127,.08))}.mk-st>b{font-family:var(--disp);font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1}.mk-st>b.gold{color:var(--gold)}.mk-st span{font-size:13.5px;color:var(--ink-2)}.mk-st span b{color:var(--ink)}
 .mk-card .mk-q{font-family:var(--disp,inherit);font-size:19px;font-weight:800;line-height:1.25;margin:0 0 4px}
 
 /* gn:start (2026-10-18, p2gn.js): opening-week band, game-night screen, young core */

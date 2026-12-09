@@ -1,12 +1,12 @@
 {
- "at": "2026-12-08T21:35:20.493Z",
+ "at": "2026-12-09T11:37:00.923Z",
  "checks": [
   {
    "id": "build",
    "hub": "cfb",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Tue Dec 8, 2026 · 4:07 PM ET (0 hours ago)",
+   "detail": "Wed Dec 9, 2026 · 1:55 AM ET (5 hours ago)",
    "fix": ""
   },
   {
@@ -14,7 +14,7 @@
    "hub": "nfl",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Tue Dec 8, 2026 · 8:12 AM ET (8 hours ago)",
+   "detail": "Wed Dec 9, 2026 · 1:56 AM ET (5 hours ago)",
    "fix": ""
   },
   {
@@ -22,7 +22,7 @@
    "hub": "nba",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Tue Dec 8, 2026 · 8:13 AM ET (8 hours ago)",
+   "detail": "Wed Dec 9, 2026 · 1:57 AM ET (5 hours ago)",
    "fix": ""
   },
   {
@@ -30,7 +30,7 @@
    "hub": "cbb",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Tue Dec 8, 2026 · 8:13 AM ET (8 hours ago)",
+   "detail": "Wed Dec 9, 2026 · 1:57 AM ET (5 hours ago)",
    "fix": ""
   },
   {
@@ -54,7 +54,7 @@
    "hub": "nba",
    "name": "Live-score feed",
    "status": "ok",
-   "detail": "answering (2 games in the test day)",
+   "detail": "answering (0 games in the test day)",
    "fix": ""
   },
   {
@@ -62,7 +62,7 @@
    "hub": "cbb",
    "name": "Live-score feed",
    "status": "ok",
-   "detail": "answering (56 games in the test day)",
+   "detail": "answering (54 games in the test day)",
    "fix": ""
   },
   {
@@ -118,7 +118,7 @@
    "hub": "nfl",
    "name": "Injury list",
    "status": "ok",
-   "detail": "newest update 2026-12-08",
+   "detail": "newest update 2026-12-09",
    "fix": ""
   },
   {
@@ -126,7 +126,7 @@
    "hub": "cbb",
    "name": "Player season stats",
    "status": "ok",
-   "detail": "as of 2026-12-08",
+   "detail": "as of 2026-12-09",
    "fix": ""
   },
   {
@@ -134,7 +134,7 @@
    "hub": "nba",
    "name": "Draft picks (trade machine, saved by hand)",
    "status": "info",
-   "detail": "last saved 2026-11-04 (34 days ago)",
+   "detail": "last saved 2026-11-04 (35 days ago)",
    "fix": ""
   },
   {
@@ -142,7 +142,7 @@
    "hub": "cfb",
    "name": "NFL Draft consensus board (saved by hand)",
    "status": "info",
-   "detail": "last saved 2026-10-09 (60 days ago)",
+   "detail": "last saved 2026-10-09 (61 days ago)",
    "fix": ""
   },
   {
@@ -150,7 +150,7 @@
    "hub": "cfb",
    "name": "Depth charts (fetch_depth.pl, run by hand)",
    "status": "info",
-   "detail": "last saved 2026-11-23 (15 days ago)",
+   "detail": "last saved 2026-11-23 (16 days ago)",
    "fix": ""
   }
  ],

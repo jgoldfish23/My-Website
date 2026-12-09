@@ -229,6 +229,46 @@ table.tbl{border-collapse:collapse;width:100%;font-size:14px}
 .cmp .v{font-weight:600}
 .cmp .rowv{display:flex;align-items:center;gap:8px}
 .cmp .rowv.a{justify-content:flex-end}
+/* head to head, deeper (2026-12-08): values with an FBS rank under them, thin bars drawn from the rank, group headings, the "leads N" strip,
+   schedule strength and who-missed-time cards */
+.cmp.cmp2{grid-template-columns:1fr 104px 1fr;row-gap:10px}
+.cmp2 .v{display:flex;flex-direction:column;min-width:46px;line-height:1.15;font-variant-numeric:tabular-nums}
+.cmp2 .rowv.a .v{align-items:flex-end;text-align:right}
+.cmp2 .rowv.w .v{font-weight:800}
+.cmp2 .v small{font-size:11px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+.cmp2 .v small.c2t{color:var(--good)}
+.cmp2 .v small.c2l{color:var(--bad)}
+.cmp2 .b{height:10px;border-radius:999px}
+.cmp2 .b span{border-radius:999px;opacity:.5}
+.cmp2 .rowv.w .b span{opacity:1}
+.cmp2 .rowv.t .v{min-width:0}
+.cmp2 .rowv.h.t{justify-content:flex-start}
+.cmp2 .k{line-height:1.25;letter-spacing:.03em}
+.cmp-g{grid-column:1/-1;margin-top:6px;padding-top:10px;border-top:1px solid var(--line);font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);text-align:center}
+.cmp-g:first-child{margin-top:0;padding-top:0;border-top:0}
+.cmp-sum{margin-bottom:14px}
+.cmp-split{display:flex;gap:3px;height:8px}
+.cmp-split span{min-width:6px;border-radius:999px}
+.cmp-split .ev{background:var(--surface-3)}
+.cmp-cnt{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12.5px}
+.cmp-cnt span:last-child{text-align:right}
+.cmp-cnt .dim{text-align:center}
+.cmp-n{margin-top:10px;line-height:1.45}
+.cmp-more{display:block;margin-top:10px;font-size:13px;font-weight:700}
+.h2x-say{margin:0 0 12px;font-size:13.5px;line-height:1.45}
+.msd .dteam{margin-top:14px}
+.msd .bd > .dteam:first-child{margin-top:0}
+.msd-p{padding:8px 0;border-top:1px solid var(--line)}
+.msd .dteam + .msd-p{border-top:0;padding-top:4px}
+.msd-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:14px}
+.msd-h .dim{font-size:12px}
+.msd-d{font-size:13px;margin-top:2px}
+.msd-s{font-size:12px;color:var(--ink-3);margin-top:1px}
+.msd-r{display:flex;align-items:flex-start;gap:8px;margin-top:5px;font-size:12.5px;line-height:1.4;color:var(--ink-2)}
+.msd-r .ij-st{flex:none}
+.msd .ij-tag{font-size:11px}
+.msd-none{margin:4px 0 2px}
+@media (max-width:520px){.cmp.cmp2{grid-template-columns:1fr 88px 1fr;column-gap:8px}.cmp-cnt{font-size:12px}}
 .legend{display:flex;gap:16px;font-size:12.5px;color:var(--ink-2);align-items:center;flex-wrap:wrap}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 

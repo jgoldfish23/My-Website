@@ -16,7 +16,7 @@
 </head>
 <body>
 <script>/* jsh-speed loader (sports-hub/speed/split.pl) */(function(){
-var URLS=["d/d-headlines.txt?v=30c73e9061","d/d-wk1lead.txt?v=fe75cc2f6d","d/d-byuflagsh.txt?v=5dc07f8349","d/d-box.0.txt?v=76ca2ea333","d/d-box.1.txt?v=a74544b9dd","d/d-box.2.txt?v=f5bb18768e","d/d-box.3.txt?v=6740714c19","d/d-box.4.txt?v=c6d44f7bf1","d/d-box.5.txt?v=5cf568770c","d/d-box.6.txt?v=ba4138a192","d/d-box.7.txt?v=1d4480de7f","d/d-box.8.txt?v=a3bd3983ca","d/d-box.9.txt?v=cf9f23b9ae","d/d-box.10.txt?v=d60ec1c40a","d/d-box.11.txt?v=5bcfb0e9b4","d/d-box.12.txt?v=d00d25b63e","d/d-box.13.txt?v=db56310a49","d/d-box.14.txt?v=097f168f01","d/d-box.15.txt?v=83e4eab763","d/d-box.16.txt?v=04763dde0e","d/d-box.17.txt?v=a82ff1b5b8","d/d-box.18.txt?v=d67132d199","d/d-box.19.txt?v=51639bbf79","d/d-box.20.txt?v=26553d4c84","d/d-box.21.txt?v=be99363ce9","d/d-box.22.txt?v=d5ee9d9923","d/d-box.23.txt?v=16ebbd755f","d/d-box.24.txt?v=1b1abd10dd","d/d-logos.txt?v=9877424133","d/d-history.txt?v=d75945be3e","d/d-depth.0.txt?v=25d6d11bec","d/a-0.js?v=6d0936c663","d/a-1.js?v=c18243a883"], P={};
+var URLS=["d/d-headlines.txt?v=30c73e9061","d/d-wk1lead.txt?v=fe75cc2f6d","d/d-byuflagsh.txt?v=5dc07f8349","d/d-box.0.txt?v=76ca2ea333","d/d-box.1.txt?v=a74544b9dd","d/d-box.2.txt?v=f5bb18768e","d/d-box.3.txt?v=6740714c19","d/d-box.4.txt?v=c6d44f7bf1","d/d-box.5.txt?v=5cf568770c","d/d-box.6.txt?v=ba4138a192","d/d-box.7.txt?v=1d4480de7f","d/d-box.8.txt?v=a3bd3983ca","d/d-box.9.txt?v=cf9f23b9ae","d/d-box.10.txt?v=d60ec1c40a","d/d-box.11.txt?v=5bcfb0e9b4","d/d-box.12.txt?v=d00d25b63e","d/d-box.13.txt?v=db56310a49","d/d-box.14.txt?v=097f168f01","d/d-box.15.txt?v=83e4eab763","d/d-box.16.txt?v=04763dde0e","d/d-box.17.txt?v=a82ff1b5b8","d/d-box.18.txt?v=d67132d199","d/d-box.19.txt?v=51639bbf79","d/d-box.20.txt?v=26553d4c84","d/d-box.21.txt?v=be99363ce9","d/d-box.22.txt?v=d5ee9d9923","d/d-box.23.txt?v=16ebbd755f","d/d-box.24.txt?v=1b1abd10dd","d/d-logos.txt?v=9877424133","d/d-history.txt?v=d75945be3e","d/d-depth.0.txt?v=25d6d11bec","d/a-0.js?v=6d0936c663","d/a-1.js?v=f07b6b9971"], P={};
 function one(u,tries){ return fetch(u).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); }).catch(function(err){ if(tries>0) return one(u,tries-1); throw err; }); }
 /* a block may come in pieces (space-separated, in order): fetched together, joined back exactly */
 /* every file starts downloading right away (2026-12-03: the loader sits at the top of the page), each fetched once */
@@ -9918,7 +9918,7 @@ var JSHTrend = window.JSHTrend || (window.JSHTrend = (function(){
 })());
 /* trend:end */
 </script>
-<script type="text/x-jsh-app" data-src="d/a-1.js?v=c18243a883"></script>
+<script type="text/x-jsh-app" data-src="d/a-1.js?v=f07b6b9971"></script>
 <script type="text/x-jsh-app">
 /* Jamo Sports Hub grouped navigation (2026-10-07): the long row of tabs on the college, NFL and NBA pages becomes four or
    five sections (Scores, Standings, Players, Teams, More), with the section's pages as small tabs underneath. Nothing is
@@ -10080,7 +10080,12 @@ var JSHTrend = window.JSHTrend || (window.JSHTrend = (function(){
       sec.dataset.fold=t; sec.dataset.foldOpen=isOpen(r,t)?'1':'0'; sec.classList.add('fold-h'); sec.insertAdjacentHTML('beforeend',btn(false)); paint(sec); });
     V.querySelectorAll('.card').forEach(c=>{ if(c.dataset.fold) return; const hd=c.querySelector(':scope > .hd'); const h=hd&&hd.querySelector('h3'); const t=title(h); if(!t||!RX.test(t)) { c.dataset.fold='-'; return; }
       c.dataset.fold=t; c.dataset.foldOpen=isOpen(r,t)?'1':'0'; hd.classList.add('fold-h'); hd.insertAdjacentHTML('beforeend',btn(false)); paint(c); });
-    if(r==='team') tiles(); }
+    if(r==='team'){ tiles(); firstOpen(); } }
+  /* 12-08 (Jamo: "Improve on the ... UI, and Feel"): with team pages in tabs, tapping Stats or Players showed only a stack of closed headings.
+     On any tab but Overview the first folded section now opens by itself, unless you have closed that section before (not saved: Show/Hide still remembers your own choice). */
+  function firstOpen(){ const on=V.querySelector(':scope > .jtab button.on'); if(!on||on.dataset.t==='ov') return; const secs=[...V.querySelectorAll(':scope > .sec[data-fold]')].filter(s=>s.dataset.fold!=='-'&&!s.classList.contains('jt-off')); if(!secs.length||secs.some(s=>s.dataset.foldOpen==='1')) return;
+    const s=secs[0]; let saved=null; try{ saved=localStorage.getItem(key('team',s.dataset.fold)); }catch(e){} if(saved==='0') return; s.dataset.foldOpen='1'; paint(s); }
+  document.addEventListener('click', e=>{ if(e.target.closest&&e.target.closest('#view .jtab button[data-t]')&&route()==='team') firstOpen(); });
   V.addEventListener('click', e=>{ const h=e.target.closest&&e.target.closest('.fold-h'); if(!h||!V.contains(h)) return; if(e.target.closest('a, input, select, label, button:not(.fold-btn), .seg')) return;
     const el=h.classList.contains('sec')?h:h.closest('.card'); if(!el||!el.dataset.fold||el.dataset.fold==='-') return; e.preventDefault(); const on=el.dataset.foldOpen!=='1'; el.dataset.foldOpen=on?'1':'0'; save(route()||'team', el.dataset.fold, on); paint(el); });
   /* a jump link to a folded section (the team page's section tabs, or a link ending in #s-...) opens it */
@@ -10165,6 +10170,45 @@ var JSHTrend = window.JSHTrend || (window.JSHTrend = (function(){
       const f=parseFloat(getComputedStyle(e).fontSize); if(f>=7&&f<11) e.style.fontSize='11px'; } };
   /* 11-28 (smoothness): straight from the observer, which runs before the page paints. On a 60 ms timer the page drew once with the
      tiny text, then again with it enlarged, and everything under it twitched a few pixels (and again on every redraw). */
+  new MutationObserver(run).observe(V,{childList:true,subtree:true}); run(); })();
+/* 2026-12-08 smarter numbers (Jamo: "Improve on the Visuals, UI, and Feel of the entire hub. make the analytics/data/stats smarter"):
+   - rank meters: a stat tile whose small print starts with a rank ("8th of 138 FBS", "#23 of 30", "28th · points per 100")
+     gets a thin bar under it. Longer = better; green in the top quarter of the league, red in the bottom quarter, gray
+     between. Stats where a rank is not good or bad (pace, schedule strength, payroll) stay gray. Nothing is computed:
+     the bar draws the rank already printed on the tile.
+   - "The short version" reads as a short list (Offense / Defense / Best at / Soft spots / Also) instead of one paragraph.
+   Both run straight from the observer (before the paint) and mark what they have done, so a redraw costs one query. */
+(function(){ const V=document.getElementById('view'); if(!V||!window.MutationObserver) return;
+  const HUB=((/^\/(cfb|nfl|nba|cbb)\//.exec(location.pathname)||[])[1])||((/^(CFB|NFL|NBA|CBB)\b/.exec(document.title)||[])[1]||'').toLowerCase();
+  const DEF={nba:30,nfl:32}[HUB]||0;
+  const st=document.createElement('style'); st.id='rk-css';
+  st.textContent='#view .tile.rk-t{display:flex;flex-direction:column}#view .tile.rk-t>.sub{margin-bottom:8px}'   /* the bars of one row line up along the bottom, however long each tile's small print runs */
+    +'#view .tile .rk-m{display:block;flex:none;height:4px;margin-top:auto;border-radius:99px;background:color-mix(in srgb,var(--ink,#888) 11%,transparent);overflow:hidden}'
+    +'#view .tile .rk-m>i{display:block;height:100%;width:var(--w,50%);border-radius:99px;background:color-mix(in srgb,var(--ink-3,#888) 70%,transparent)}'
+    +'#view .tile .rk-m.g>i{background:var(--good,#22a06b)}#view .tile .rk-m.b>i{background:var(--bad,#d64545)}'
+    +'#view .note.tread.tr-on{padding:4px 14px}'
+    +'#view .tr-r{display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 12px;align-items:baseline;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--line,#888) 60%,transparent)}'
+    +'#view .tr-r:first-child{border-top:0}'
+    +'#view .tr-r>b{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}'
+    +'#view .tr-r.g>b{color:var(--good,#22a06b)}#view .tr-r.b>b{color:var(--bad,#d64545)}'
+    +'#view .tr-r>span{min-width:0;line-height:1.45}';
+  document.head.appendChild(st);
+  const NEUT=/pace|schedule|payroll|tempo|possession/i, NEUTS=/hardest|easiest|fastest|slowest/i;
+  const RK=/^(?:FCS\s+)?(?:#(\d{1,3})\b|(\d{1,3})(?:st|nd|rd|th)\b)(?!\s+(?:round|seed|pick|down|quarter|half|place|night|at|and|straight|apron)\b)/i;
+  /* how many FBS teams: read once per page from a line that says it ("12th of 138 FBS", "ranks are out of 138 FBS teams") */
+  let fbsN=0, fbsAt=''; const fbs=()=>{ if(fbsAt!==location.hash){ fbsAt=location.hash; const m=/\bof (\d{2,3}) FBS\b/.exec(V.textContent||''); fbsN=m?+m[1]:0; } return fbsN; };
+  function meters(){ V.querySelectorAll('.tile:not([data-rk])').forEach(t=>{ t.dataset.rk='1'; const s=t.querySelector(':scope > .sub'); if(!s||t.querySelector('.rk-m')) return;
+      const tx=s.textContent.trim(); const m=RK.exec(tx); if(!m) return; const r=+(m[1]||m[2]); const of=/^\s+of (\d{2,3})\b/.exec(tx.slice(m[0].length));   /* the total must sit right after the rank ("8th in FBS · 80 of 155" is not out of 155) */
+      const n=of?+of[1]:/\bin FBS\b/.test(tx)?fbs():/^FCS/i.test(tx)?0:DEF; if(!n||n<10||r<1||r>n) return;
+      const p=(r-1)/(n-1); const lbl=(t.querySelector(':scope > .lbl')||{}).textContent||''; const neutral=NEUT.test(lbl)||NEUTS.test(tx);
+      const b=document.createElement('span'); b.className='rk-m'+(neutral?'':p<=0.25?' g':p>=0.75?' b':''); b.setAttribute('aria-hidden','true'); b.innerHTML='<i style="--w:'+Math.max(5,Math.round((1-p)*100))+'%"></i>'; t.classList.add('rk-t'); t.appendChild(b); }); }
+  function reads(){ V.querySelectorAll('.note.tread:not([data-tr])').forEach(n=>{ n.dataset.tr='1'; const parts=n.innerHTML.split(/\s*(?=<b>[^<]{2,24}:<\/b>)/).filter(x=>x.trim()); if(parts.length<2) return;
+      const rows=[]; let also='';
+      parts.forEach(p=>{ const m=/^<b>([^<]+):<\/b>\s*([\s\S]*)$/.exec(p.trim()); if(!m){ also+=' '+p.trim(); return; }
+        const b=/^([\s\S]*?\.)(?=\s|$)\s*([\s\S]*)$/.exec(m[2])||[0,m[2],'']; rows.push([m[1],b[1]]); if(b[2]) also+=' '+b[2]; });
+      if(also.trim()) rows.push(['Also',also.trim()]);
+      n.classList.add('tr-on'); n.innerHTML=rows.map(x=>'<div class="tr-r'+(/^best/i.test(x[0])?' g':/^soft/i.test(x[0])?' b':'')+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join(''); }); }
+  const run=()=>{ meters(); reads(); };
   new MutationObserver(run).observe(V,{childList:true,subtree:true}); run(); })();
 /* fresh:end */
 </script>

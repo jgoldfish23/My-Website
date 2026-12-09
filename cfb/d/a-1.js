@@ -1242,7 +1242,14 @@ function teamReadHTML(name){ const t=T[name]; if(!t||t.level!=='FBS') return '';
   let txt=''; if(r('ppg')) txt+='<b>Offense:</b> '+tier(r('ppg'))+' ('+myOrd(r('ppg'))+' in points).'; if(r('papg')) txt+=' <b>Defense:</b> '+tier(r('papg'))+' ('+myOrd(r('papg'))+' in points allowed).';
   if(best.length) txt+=' <b>Best at:</b> '+best.map(x=>x.w+' ('+myOrd(x.r)+')').join(', ')+'.'; if(worst.length) txt+=' <b>Soft spots:</b> '+worst.map(x=>x.w+' ('+myOrd(x.r)+')').join(', ')+'.';
   const sb=seasonBox(name); if(sb.g&&sb.rush+sb.pass>0){ const sh=sb.rush/(sb.rush+sb.pass); if(sh>=0.52) txt+=' Leans on the run ('+Math.round(sh*100)+'% of its yards).'; else if(sh<=0.36) txt+=' Lives through the air ('+Math.round((1-sh)*100)+'% of its yards).'; }
-  const close=stats(name).played.filter(g=>Math.abs(g.hs-g.as)<=7), cw=close.filter(g=>(g.home===name?g.hs-g.as:g.as-g.hs)>0).length; if(close.length>=2) txt+=' '+cw+'-'+(close.length-cw)+' in games decided by 7 or fewer.';
+  /* 12-08 smarter read: one-score = 8 or fewer (the same cut as the BYU deck and the NFL hub; it said 7 here and 4-0 next to the deck's 4-2), plus two lines that only show when they say something:
+     form (the last four games against the season, when the gap is a touchdown or more) and record against points (Pythagorean, exponent 2.37; shown at 1.5 wins or more off). */
+  const S=stats(name), P=S.played, mg=g=>g.home===name?g.hs-g.as:g.as-g.hs;
+  const close=P.filter(g=>Math.abs(g.hs-g.as)<=8), cw=close.filter(g=>mg(g)>0).length; if(close.length>=2) txt+=' '+cw+'-'+(close.length-cw)+' in one-score games (8 points or fewer).';
+  if(P.length>=8){ const l4=P.slice(-4), a=P.reduce((x,g)=>x+mg(g),0)/P.length, b=l4.reduce((x,g)=>x+mg(g),0)/4, lw=l4.filter(g=>mg(g)>0).length;
+    if(b-a>=7) txt+=' Playing better lately: '+lw+'-'+(4-lw)+' in the last four at '+sgn(b)+' points a game ('+sgn(a)+' on the season).'; else if(b-a<=-7) txt+=' Slipping lately: '+lw+'-'+(4-lw)+' in the last four at '+sgn(b)+' points a game ('+sgn(a)+' on the season).'; }
+  if(P.length>=6&&S.pf>0&&S.pa>0){ const e=Math.pow(S.pf,2.37)/(Math.pow(S.pf,2.37)+Math.pow(S.pa,2.37))*P.length, d=S.w-e;
+    if(Math.abs(d)>=1.5) txt+=' Its points scored and allowed are those of '+(/^(8|11|18)/.test(String(Math.round(e)))?'an ':'a ')+Math.round(e)+'-'+(P.length-Math.round(e))+' team, so it has won about '+num1(Math.abs(d))+' '+(d>0?'more':'fewer')+' than the scoring says.'; }
   return txt?'<div class="sec" id="s-read"><h2>The short version</h2><span class="muted">from this season’s numbers · ranks are out of '+n+' FBS teams</span></div><div class="note tread">'+txt+'</div>':''; }
 
 /* ---------- team stat rankings (2026-11-12, Jamo: "add stat rankings in fbs. show where each team in every stat

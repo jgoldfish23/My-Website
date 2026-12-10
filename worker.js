@@ -6,6 +6,7 @@ import * as nba from "./functions/api/nba.js";
 import * as cbb from "./functions/api/cbb.js";
 import * as bottomline from "./functions/api/bottomline.js";
 import * as picks from "./functions/api/picks.js";
+import * as pickem from "./functions/api/pickem.js";
 import * as ask from "./functions/api/ask.js";
 import * as alerts from "./functions/api/alerts.js";
 import { clientIp, originOk, rateLimit, tooMany, forbidden } from "./functions/api/_guard.js";
@@ -461,6 +462,9 @@ export default {
 
     // Jamo's game predictions on the college hub (PIN-protected saves, KV storage)
     if (pathname === "/api/picks") return picks.onRequest({ request, env, ctx });
+
+    // Bowl Pick'em for Jamo and friends (djgolding.com/pickem, 2026-12-10): name + PIN entries, picks lock at kickoff
+    if (pathname === "/api/pickem") return pickem.onRequest({ request, env, ctx });
 
     // The BottomLine ticker on every hub page: today's games across the leagues and ESPN headlines (one cached feed)
     if (pathname === "/api/bottomline") {

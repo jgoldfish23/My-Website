@@ -1113,6 +1113,29 @@ body.themed .subnav{background:var(--top-bg)}
 }
 @media (max-width:720px){.thead.hero{padding:16px 14px 16px 18px;gap:12px 14px}.thead.hero .mono{width:60px;height:60px;margin-left:2px}.thead.hero .ttl h1{font-size:30px}.thead.hero .ranks{flex:1 1 100%;margin-left:0}.thead.hero .ranks .rb{flex:1 1 0;min-width:0;padding:8px 4px 10px}.thead.hero .ranks .rb .v{font-size:23px}}
 @media (max-width:460px){.thead.hero .ttl h1{font-size:26px}}
+/* 12-10 team header clean-up (the college hub's BYU header pass; Jamo: “Apply the same header clean-up to the Jazz page”). Phone layout is team pages only (.th-team): player pages share .thead */
+.thead > :is(.jsh-cap,.jg-sweep,.holo-frame,.sh-tb){position:absolute!important}
+.thead .meta .nw{white-space:nowrap}
+.thead .meta .th-rec{color:var(--ink)}
+.thead .meta .th-rec b{font-weight:800}
+.thead .meta .th-prev{color:var(--ink-3)}
+.thead.th-team .ttl{flex:1 1 360px;min-width:0}
+.th-next{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:10px;padding:7px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:13.5px;line-height:1.35;color:inherit;text-decoration:none;max-width:100%}
+.th-next .k{font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:10.5px;color:var(--gold,#c9a227)}
+.th-next .th-w{color:var(--ink-3)}
+@media (max-width:720px){
+  .thead.th-team .thead-wm{display:none!important}
+  .thead.hero.th-team{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:0;align-items:center}
+  .thead.th-team .ttl{display:contents}
+  .thead.th-team .mono{grid-column:1;grid-row:1/span 2}
+  .thead.th-team .ttl .eyebrow{grid-column:2;grid-row:1;align-self:end;margin-bottom:4px;padding-right:50px}
+  .thead.th-team .ttl h1{grid-column:2;grid-row:2;align-self:start;line-height:1.05;padding-right:50px}
+  .thead.th-team .ttl .meta{grid-column:1/-1;margin-top:12px;gap:4px 12px}
+  .thead.th-team .th-next{grid-column:1/-1;justify-self:start}
+  .thead.th-team .ranks{grid-column:1/-1;margin-top:12px}
+  .thead.th-team > .holo-frame{display:none!important}
+  .thead :is(.th-cup,.th-cf){display:none}
+}
 /* 7. game hero: tip-off at center court */
 .ghead.hero{padding:24px 22px;border-radius:10px}
 :root:not([data-theme='-']) .ghead.hero{box-shadow:inset 0 1px 0 var(--edge-hi),var(--lift-2)}

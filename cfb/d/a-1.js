@@ -439,6 +439,8 @@ function renderBowls(){ setNav('bowls'); const fav=SETTINGS.fav&&T[SETTINGS.fav]
   const rows=FBS.map(t=>{ const s=stats(t.name); return {t, s, need:Math.max(0,6-s.w), left:s.upcoming.length, p:s.w>=6?1:s.bowl}; });
   const elig=rows.filter(x=>x.s.w>=6), bubble=rows.filter(x=>x.s.w<6&&x.need<=x.left).sort((a,b)=>b.p-a.p), out=rows.filter(x=>x.s.w<6&&x.need>x.left), proj=elig.length+bubble.reduce((a,x)=>a+x.p,0);
   let html='<div class="page-head"><div><div class="eyebrow">College football postseason</div><h1>Bowl season</h1><div class="sub">Every bowl and Playoff game, and the race to six wins. Six wins makes a team bowl eligible; the chances are the hub’s own, from every game left on each schedule. The matchups fill in here the weekend the bowls announce them.</div></div></div>';
+  /* Bowl Pick’em (2026-12-10): djgolding.com/pickem, a pool to share with friends */
+  html+='<a class="card bw-pk" href="/pickem/"><span class="bw-pk-i" aria-hidden="true">🏈</span><span><b>Bowl Pick’em</b><span class="muted"> · pick every bowl and Playoff game with friends. Picks lock at kickoff; Playoff games count more.</span></span><span class="bw-pk-go">Play ›</span></a>';
   /* your team */
   if(fav){ const s=stats(fav.name); let card='';
     if(fav.level==='FCS'){ let line='FCS teams do not play in bowls: their postseason is the 24-team FCS playoff.'; try{ const D=fcsTodayField(); const x=D.F.find(y=>y.t.name===fav.name); line+=x?' If it started today, '+esc(tshort(fav.name))+' would be '+(x.seed?'the No. '+x.seed+' seed':'in the field, unseeded')+'.':' If it started today, '+esc(tshort(fav.name))+' would be out.'; }catch(e){}

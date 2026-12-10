@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bowl Pick'em · Jamo Sports Hub</title>
+<meta name="description" content="Pick every bowl and College Football Playoff game. Picks lock at kickoff; Playoff games count more.">
+<meta property="og:title" content="Bowl Pick'em 2026-27"><meta property="og:description" content="Pick every bowl and Playoff game with friends. Picks lock at kickoff.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://djgolding.com/pickem">
+<meta property="og:image" content="https://djgolding.com/sports/icons/jsh-n-512.png">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/sports/icons/jsh-n-32.png"><link rel="apple-touch-icon" href="/sports/icons/jsh-n-180.png">
+<style>
+:root{--bg:#0b1220;--bg2:#111a2e;--card:#151f36;--card2:#1b2742;--line:#263354;--tx:#eef2fa;--mut:#9aa7c0;--acc:#f3c14b;--acc2:#ffd877;--accTx:#1b1300;--ok:#3ecf8e;--bad:#ff6b6b;--live:#ff4d6d;--sel:#2f6bff;--selBg:rgba(47,107,255,.16);--shadow:0 6px 24px rgba(0,0,0,.35)}
+@media (prefers-color-scheme: light){:root{--bg:#f4f6fb;--bg2:#e9edf6;--card:#fff;--card2:#f6f8fc;--line:#dbe1ee;--tx:#111827;--mut:#5b6478;--acc:#b9860b;--acc2:#8a6200;--accTx:#fff;--ok:#11875a;--bad:#c62828;--live:#d61f45;--sel:#1f55e0;--selBg:rgba(31,85,224,.09);--shadow:0 4px 18px rgba(20,30,60,.10)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
+.hero{background:radial-gradient(120% 140% at 0% 0%,rgba(243,193,75,.22),transparent 55%),linear-gradient(160deg,#0f1a33,#0b1220 70%);color:#eef2fa;padding:calc(14px + env(safe-area-inset-top)) 0 18px;border-bottom:1px solid #263354}
+@media (prefers-color-scheme: light){.hero{background:radial-gradient(120% 140% at 0% 0%,rgba(243,193,75,.35),transparent 55%),linear-gradient(160deg,#13224a,#0d1730 70%)}}
+.brand{display:flex;align-items:center;gap:8px;font-size:13px;color:#b7c2da;text-decoration:none}
+.brand img{width:22px;height:22px;border-radius:6px}
+.hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+h1{margin:0;font-size:30px;line-height:1.05;letter-spacing:-.02em}
+h1 span{color:#f3c14b}
+.sub{color:#b7c2da;margin-top:6px;font-size:14px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--accTx)}
+.hero .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+.hero .btn.pri{background:#f3c14b;border-color:#f3c14b;color:#1b1300}
+.btn:focus-visible,.tb:focus-visible,.tab:focus-visible,input:focus-visible,.row:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+.btn[disabled]{opacity:.55;cursor:default}
+.me{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:14px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:14px;flex-wrap:wrap}
+.me b{color:#fff}
+.me .lnk{background:none;border:0;color:#b7c2da;text-decoration:underline;cursor:pointer;padding:8px 4px;min-height:36px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tab{flex:1;appearance:none;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 6px;min-height:44px;font-weight:700;cursor:pointer;color:var(--mut)}
+.tab[aria-selected=true]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px;box-shadow:var(--shadow)}
+.join h2,.card h2{margin:0 0 4px;font-size:18px}
+.mut{color:var(--mut)}
+.small{font-size:13px}
+.fld{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.fld label{flex:1 1 160px;display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.fld input{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:11px 12px;min-height:44px;font-size:16px;color:var(--tx)}
+.fld .btn{align-self:flex-end}
+.err{color:var(--bad);font-weight:600;margin-top:8px;min-height:1em}
+.prog{display:flex;align-items:center;gap:12px;margin-top:12px}
+.bar{flex:1;height:10px;border-radius:99px;background:var(--bg2);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px;transition:width .3s}
+.chips{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.chip{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 12px;min-height:36px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;color:var(--mut)}
+.chip[aria-pressed=true]{border-color:var(--acc);color:var(--tx);background:var(--selBg)}
+.day{margin:20px 2px 0;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.g{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:10px;overflow:hidden;box-shadow:var(--shadow)}
+.g.cfp{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.gh{display:flex;justify-content:space-between;gap:10px;padding:10px 12px 6px;align-items:flex-start}
+.gname{font-weight:700;font-size:14px}
+.gname .rd{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--accTx);background:var(--acc);border-radius:6px;padding:2px 6px;margin-right:6px;vertical-align:1px}
+.gwhen{font-size:12.5px;color:var(--mut);text-align:right;white-space:nowrap}
+.gwhen .lv{color:var(--live);font-weight:800}
+.pts{font-size:11.5px;font-weight:800;color:var(--acc2);white-space:nowrap}
+@media (prefers-color-scheme: light){.pts{color:var(--acc2)}}
+.tms{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 12px 10px}
+.tb{appearance:none;position:relative;display:flex;align-items:center;gap:10px;text-align:left;border:2px solid var(--line);background:var(--card2);border-radius:14px;padding:10px;min-height:60px;cursor:pointer;transition:border-color .15s,background .15s,transform .08s}
+.tb:active{transform:scale(.98)}
+.tb[aria-pressed=true]{border-color:var(--sel);background:var(--selBg)}
+.tb[disabled]{cursor:default}
+.tb[disabled]:active{transform:none}
+.tb img,.tb .ab{width:34px;height:34px;flex:none;object-fit:contain}
+.tb .ab{display:grid;place-items:center;border-radius:50%;background:var(--bg2);font-size:11px;font-weight:800;color:var(--mut)}
+.tb .nm{font-weight:700;line-height:1.15;min-width:0;overflow-wrap:break-word;hyphens:auto}
+.tb .nm small{display:block;font-weight:600;color:var(--mut);font-size:12px;margin-top:2px}
+.tb .rk{font-size:11px;color:var(--mut);font-weight:700;margin-right:3px}
+.tb .sc{margin-left:auto;padding-left:4px;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.tb .ck{position:absolute;top:-8px;right:-6px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;background:var(--sel);color:#fff;box-shadow:0 0 0 2px var(--card)}
+.tb.win .ck{background:var(--ok)}
+.tb.lose .ck{background:var(--bad)}
+.tb.won{border-color:var(--ok)}
+.tb.lost{opacity:.62}
+.tbd{grid-column:1/-1;padding:14px;border:2px dashed var(--line);border-radius:14px;color:var(--mut);text-align:center;font-weight:600}
+.gf{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);background:var(--card2);flex-wrap:wrap}
+.split{display:flex;height:6px;border-radius:99px;overflow:hidden;background:var(--bg2);margin:0 12px 4px}
+.splitk{display:flex;justify-content:space-between;gap:8px;margin:0 12px 10px;font-size:12px;color:var(--mut)}
+.splitk b{color:var(--tx)}
+.hero .wrap{padding-bottom:0}
+.split i{display:block;height:100%}
+.res{font-weight:700}
+.res.ok{color:var(--ok)}
+.res.no{color:var(--bad)}
+.tbk{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tbk input{width:96px;border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:10px;min-height:44px;font-size:16px;color:var(--tx)}
+.save{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,140%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:99px;font-weight:700;font-size:14px;box-shadow:var(--shadow);transition:transform .25s;z-index:20;max-width:calc(100% - 32px);text-align:center}
+.save.on{transform:translate(-50%,0)}
+.save.bad{background:var(--bad);color:#fff}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 6px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.row{cursor:pointer}
+.row.mine td{background:var(--selBg)}
+.rk1{font-weight:800}
+.nmc b{display:block}
+.det td{padding:4px 6px 14px;background:var(--card2)}
+.det ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px}
+.det li{display:flex;justify-content:space-between;gap:10px}
+.rm{appearance:none;border:1px solid var(--bad);color:var(--bad);background:none;border-radius:10px;padding:6px 10px;min-height:36px;cursor:pointer;font-weight:700;font-size:12px}
+.empty{padding:22px;text-align:center;color:var(--mut)}
+.rules p,.rules li{margin:.4em 0}
+.rules ul{padding-left:20px}
+.foot{margin-top:28px;text-align:center;font-size:13px;color:var(--mut)}
+.foot a{color:var(--mut)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:380px){.tb{gap:7px;padding:8px}.tb img,.tb .ab{width:28px;height:28px}.tb .nm{font-size:14px}h1{font-size:26px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head><body>
+<header class="hero"><div class="wrap">
+  <a class="brand" href="/sports/"><img src="/sports/icons/jsh-n-32.png" alt="">Jamo Sports Hub</a>
+  <div class="hrow">
+    <div><h1>Bowl <span>Pick'em</span></h1><div class="sub">2026-27 bowl season · every bowl and Playoff game</div></div>
+    <button class="btn pri" id="share" type="button">Invite friends</button>
+  </div>
+  <div id="mebar"></div>
+</div></header>
+<main class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Pick'em">
+    <button class="tab" role="tab" id="t-picks" aria-controls="v" data-v="picks">My picks</button>
+    <button class="tab" role="tab" id="t-board" aria-controls="v" data-v="board">Standings</button>
+    <button class="tab" role="tab" id="t-rules" aria-controls="v" data-v="rules">Rules</button>
+  </nav>
+  <section id="v" role="tabpanel" aria-live="polite"></section>
+  <div class="foot">From the <a href="/cfb/#/bowls">Jamo Sports Hub bowl schedule</a>. Lines and TV from ESPN.</div>
+</main>
+<div class="save" id="save" role="status" aria-live="polite"></div>
+<script type="application/json" id="d-pickem">{"built":"2026-12-10T03:42Z","games":[{"ar":"","as":"","away":"Prairie View A&M","bowl":"Cricket Celebration Bowl","city":"Atlanta","home":"South Carolina State","hr":"","hs":"","id":"401874421","kick":1797094800000,"name":"Cricket Celebration Bowl","pts":1,"round":"","spread":"-10","st":"SCHEDULED","total":"56.5","tv":"ABC","venue":"Mercedes-Benz Stadium"},{"ar":"","as":"","away":"Kennesaw State","bowl":"IS4S Salute to Veterans Bowl","city":"Montgomery","home":"Tulsa","hr":"","hs":"","id":"401874403","kick":1797373800000,"name":"IS4S Salute to Veterans Bowl","pts":1,"round":"","spread":"-7","st":"SCHEDULED","total":"53.5","tv":"ESPN","venue":"Cramton Bowl"},{"ar":"","as":"","away":"Buffalo","bowl":"Frisco Football Classic","city":"Frisco","home":"North Texas","hr":"","hs":"","id":"401874404","kick":1797386400000,"name":"Frisco Football Classic","pts":1,"round":"","spread":"-11.5","st":"SCHEDULED","total":"57.5","tv":"ESPN","venue":"Ford Center At The Star"},{"ar":"","as":"","away":"South Alabama","bowl":"TransPerfect San Juan Bowl","city":"San Juan","home":"Fresno State","hr":"","hs":"","id":"401932016","kick":1797467400000,"name":"TransPerfect San Juan Bowl","pts":1,"round":"","spread":"-5.5","st":"SCHEDULED","total":"55.5","tv":"CBSSN","venue":"Hiram Bithorn Stadium"},{"ar":"","as":"","away":"UConn","bowl":"CURE Auto Insurance Boca Raton Bowl","city":"Boca Raton","home":"Florida Atlantic","hr":"","hs":"","id":"401874405","kick":1797609600000,"name":"CURE Auto Insurance Boca Raton Bowl","pts":1,"round":"","spread":"3","st":"SCHEDULED","total":"65.5","tv":"ESPN","venue":"Flagler Credit Union Stadium"},{"ar":"","as":"","away":"Cincinnati","bowl":"Union Home Mortgage Gasparilla Bowl","city":"Tampa","home":"Alabama","hr":"13","hs":"","id":"401874406","kick":1797622200000,"name":"Union Home Mortgage Gasparilla Bowl","pts":1,"round":"","spread":"-13.5","st":"SCHEDULED","total":"54.5","tv":"ESPN","venue":"Raymond James Stadium"},{"ar":"9","as":"","away":"Indiana","bowl":"","city":"Provo","home":"BYU","hr":"8","hs":"","id":"401874295","kick":1797642000000,"name":"College Football Playoff First Round Game","pts":2,"round":"CFP First Round","spread":"-1.5","st":"SCHEDULED","total":"43.5","tv":"ESPN","venue":"LaVell Edwards Stadium"},{"ar":"11","as":"","away":"Iowa","bowl":"","city":"Knoxville","home":"Tennessee","hr":"6","hs":"","id":"401874296","kick":1797699600000,"name":"College Football Playoff First Round Game","pts":2,"round":"CFP First Round","spread":"-4","st":"SCHEDULED","total":"36.5","tv":"ABC/ESPN","venue":"Neyland Stadium"},{"ar":"12","as":"","away":"Boise State","bowl":"","city":"Austin","home":"Texas","hr":"5","hs":"","id":"401874297","kick":1797712200000,"name":"College Football Playoff First Round Game","pts":2,"round":"CFP First Round","spread":"-20.5","st":"SCHEDULED","total":"51.5","tv":"TNT","venue":"DKR-Texas Memorial Stadium"},{"ar":"10","as":"","away":"Texas Tech","bowl":"","city":"Miami Gardens","home":"Miami","hr":"7","hs":"","id":"401874298","kick":1797726600000,"name":"College Football Playoff First Round Game","pts":2,"round":"CFP First Round","spread":"-7","st":"SCHEDULED","total":"64.5","tv":"TNT","venue":"Hard Rock Stadium"},{"ar":"","as":"","away":"App State","bowl":"Myrtle Beach Bowl","city":"Conway","home":"Middle Tennessee","hr":"","hs":"","id":"401874407","kick":1797868800000,"name":"Myrtle Beach Bowl","pts":1,"round":"","spread":"3","st":"SCHEDULED","total":"53.5","tv":"ESPN","venue":"Brooks Stadium (SC)"},{"ar":"","as":"","away":"Western Michigan","bowl":"Famous Idaho Potato Bowl","city":"Boise","home":"Texas State","hr":"","hs":"","id":"401874408","kick":1797881400000,"name":"Famous Idaho Potato Bowl","pts":1,"round":"","spread":"-12.5","st":"SCHEDULED","total":"56.5","tv":"ESPN","venue":"Albertsons Stadium"},{"ar":"","as":"","away":"Delaware","bowl":"Sanders Grossman Law Puerto Rico Bowl","city":"Bayamon","home":"Miami (OH)","hr":"","hs":"","id":"401874409","kick":1797964200000,"name":"Sanders Grossman Law Puerto Rico Bowl","pts":1,"round":"","spread":"3","st":"SCHEDULED","total":"55.5","tv":"ESPN","venue":"Juan Ramón Loubriel Stadium"},{"ar":"","as":"","away":"Toledo","bowl":"StaffDNA Cure Bowl","city":"Orlando","home":"Georgia Southern","hr":"","hs":"","id":"401874410","kick":1797976800000,"name":"StaffDNA Cure Bowl","pts":1,"round":"","spread":"-7.5","st":"SCHEDULED","total":"50.5","tv":"ESPN","venue":"Acrisure Bounce House"},{"ar":"","as":"","away":"Arizona State","bowl":"Radiance Technologies Independence Bowl","city":"Shreveport","home":"Washington","hr":"22","hs":"","id":"401874411","kick":1797989400000,"name":"Radiance Technologies Independence Bowl","pts":1,"round":"","spread":"-4.5","st":"SCHEDULED","total":"49.5","tv":"ESPN","venue":"Independence Stadium"},{"ar":"","as":"","away":"Louisiana","bowl":"AWM New Orleans Bowl","city":"New Orleans","home":"Jacksonville State","hr":"","hs":"","id":"401874412","kick":1798052400000,"name":"AWM New Orleans Bowl","pts":1,"round":"","spread":"-1.5","st":"SCHEDULED","total":"51.5","tv":"ESPN","venue":"Caesars Superdome"},{"ar":"","as":"","away":"UTSA","bowl":"Lockheed Martin Armed Forces Bowl","city":"Fort Worth","home":"Air Force","hr":"","hs":"","id":"401874413","kick":1798065000000,"name":"Lockheed Martin Armed Forces Bowl","pts":1,"round":"","spread":"","st":"SCHEDULED","total":"53.5","tv":"ESPN","venue":"Amon G. Carter Stadium"},{"ar":"","as":"","away":"Stanford","bowl":"San Diego County Credit Union Poinsettia Bowl","city":"San Diego","home":"Oregon State","hr":"","hs":"","id":"401915245","kick":1798072200000,"name":"San Diego County Credit Union Poinsettia Bowl","pts":1,"round":"","spread":"-2.5","st":"SCHEDULED","total":"65.5","tv":"CW","venue":"Snapdragon Stadium"},{"ar":"","as":"","away":"Liberty","bowl":"Frisco Bowl","city":"Frisco","home":"New Mexico","hr":"","hs":"","id":"401874414","kick":1798077600000,"name":"Frisco Bowl","pts":1,"round":"","spread":"3","st":"SCHEDULED","total":"41.5","tv":"ESPN","venue":"Ford Center At The Star"},{"ar":"","as":"","away":"Wyoming","bowl":"Isleta New Mexico Bowl","city":"Albuquerque","home":"Tulane","hr":"","hs":"","id":"401874415","kick":1798140600000,"name":"Isleta New Mexico Bowl","pts":1,"round":"","spread":"2.5","st":"SCHEDULED","total":"45.5","tv":"ESPN","venue":"University Stadium (NM)"},{"ar":"","as":"","away":"San Diego State","bowl":"Sheraton Hawaiʻi Bowl","city":"Honolulu","home":"UNLV","hr":"","hs":"","id":"401874416","kick":1798156800000,"name":"Sheraton Hawaiʻi Bowl","pts":1,"round":"","spread":"-1.5","st":"SCHEDULED","total":"51.5","tv":"ESPN","venue":"Clarence T.C. Ching Athletics Complex"},{"ar":"","as":"","away":"Virginia","bowl":"Bad Boy Mowers Pinstripe Bowl","city":"Bronx","home":"Northwestern","hr":"","hs":"","id":"401874417","kick":1798304400000,"name":"Bad Boy Mowers Pinstripe Bowl","pts":1,"round":"","spread":"-1.5","st":"SCHEDULED","total":"42.5","tv":"ABC","venue":"Yankee Stadium"},{"ar":"","as":"","away":"James Madison","bowl":"Wasabi Fenway Bowl","city":"Boston","home":"Pittsburgh","hr":"","hs":"","id":"401874418","kick":1798311600000,"name":"Wasabi Fenway Bowl","pts":1,"round":"","spread":"3","st":"SCHEDULED","total":"51.5","tv":"ESPN","venue":"Fenway Park"},{"ar":"","as":"","away":"Illinois","bowl":"Duke's Mayo Bowl","city":"Charlotte","home":"North Carolina","hr":"","hs":"","id":"401874419","kick":1798317000000,"name":"Duke's Mayo Bowl","pts":1,"round":"","spread":"-6","st":"SCHEDULED","total":"48.5","tv":"ABC","venue":"Bank of America Stadium"},{"ar":"","as":"","away":"Marshall","bowl":"68 Ventures Bowl","city":"Mobile","home":"Central Michigan","hr":"","hs":"","id":"401874420","kick":1798324200000,"name":"68 Ventures Bowl","pts":1,"round":"","spread":"2.5","st":"SCHEDULED","total":"48.5","tv":"ESPN","venue":"Hancock Whitney Stadium"},{"ar":"","as":"","away":"Minnesota","bowl":"Cactus Bowl","city":"Tempe","home":"UCF","hr":"","hs":"","id":"401874422","kick":1798331400000,"name":"Cactus Bowl","pts":1,"round":"","spread":"-3.5","st":"SCHEDULED","total":"41.5","tv":"ABC","venue":"Mountain America Stadium"},{"ar":"","as":"","away":"Army","bowl":"Freedom Mortgage Military Bowl","city":"Annapolis","home":"Virginia Tech","hr":"","hs":"","id":"401874423","kick":1798484400000,"name":"Freedom Mortgage Military Bowl","pts":1,"round":"","spread":"-3.5","st":"SCHEDULED","total":"50.5","tv":"ESPN","venue":"Navy-Marine Corps Memorial Stadium"},{"ar":"","as":"","away":"Duke","bowl":"The Onion Holiday Bowl","city":"San Diego","home":"Arizona","hr":"16","hs":"","id":"401915453","kick":1798495200000,"name":"The Onion Holiday Bowl","pts":1,"round":"","spread":"-5.5","st":"SCHEDULED","total":"51.5","tv":"CW","venue":"Snapdragon Stadium"},{"ar":"","as":"","away":"East Carolina","bowl":"JLab Birmingham Bowl","city":"Birmingham","home":"South Carolina","hr":"","hs":"","id":"401874424","kick":1798570800000,"name":"JLab Birmingham Bowl","pts":1,"round":"","spread":"-11.5","st":"SCHEDULED","total":"45.5","tv":"ESPN","venue":"Protective Stadium"},{"ar":"","as":"","away":"Oklahoma State","bowl":"Pop-Tarts Bowl","city":"Orlando","home":"Clemson","hr":"","hs":"","id":"401874425","kick":1798583400000,"name":"Pop-Tarts Bowl","pts":1,"round":"","spread":"2.5","st":"SCHEDULED","total":"52.5","tv":"ESPN","venue":"Camping World Stadium"},{"ar":"18","as":"","away":"Houston","bowl":"Valero Alamo Bowl","city":"San Antonio","home":"Oregon","hr":"17","hs":"","id":"401874426","kick":1798596000000,"name":"Valero Alamo Bowl","pts":1,"round":"","spread":"-4","st":"SCHEDULED","total":"55.5","tv":"ESPN","venue":"Alamodome"},{"ar":"","as":"","away":"Louisville","bowl":"TaxSlayer Gator Bowl","city":"Jacksonville","home":"Auburn","hr":"23","hs":"","id":"401874427","kick":1798648200000,"name":"TaxSlayer Gator Bowl","pts":1,"round":"","spread":"-7","st":"SCHEDULED","total":"49.5","tv":"ESPN","venue":"EverBank Stadium"},{"ar":"","as":"","away":"Penn State","bowl":"Liberty Mutual Music City Bowl","city":"Nashville","home":"Kentucky","hr":"24","hs":"","id":"401874428","kick":1798660800000,"name":"Liberty Mutual Music City Bowl","pts":1,"round":"","spread":"-3","st":"SCHEDULED","total":"46.5","tv":"ESPN","venue":"Nissan Stadium"},{"ar":"","as":"","away":"","bowl":"Vrbo Fiesta Bowl","city":"Glendale","home":"Utah","hr":"2","hs":"","id":"401874299","kick":1798677000000,"name":"College Football Playoff Quarterfinal at the Vrbo Fiesta Bowl","pts":3,"round":"CFP Quarterfinal","spread":"","st":"SCHEDULED","total":"","tv":"TNT","venue":"State Farm Stadium"},{"ar":"19","as":"","away":"Florida","bowl":"ReliaQuest Bowl","city":"Tampa","home":"Nebraska","hr":"","hs":"","id":"401874429","kick":1798736400000,"name":"ReliaQuest Bowl","pts":1,"round":"","spread":"3","st":"SCHEDULED","total":"47.5","tv":"ESPN","venue":"Raymond James Stadium"},{"ar":"","as":"","away":"SMU","bowl":"Old El Paso Sun Bowl","city":"El Paso","home":"UCLA","hr":"15","hs":"","id":"401874396","kick":1798743600000,"name":"Old El Paso Sun Bowl","pts":1,"round":"","spread":"-4.5","st":"SCHEDULED","total":"48.5","tv":"CBS","venue":"Sun Bowl"},{"ar":"12","as":"","away":"USC","bowl":"Las Vegas Bowl","city":"Las Vegas","home":"Ole Miss","hr":"21","hs":"","id":"401874430","kick":1798749900000,"name":"Las Vegas Bowl","pts":1,"round":"","spread":"-1.5","st":"SCHEDULED","total":"58.5","tv":"ESPN","venue":"Allegiant Stadium"},{"ar":"","as":"","away":"Baylor","bowl":"Kinder's Texas Bowl","city":"Houston","home":"Missouri","hr":"","hs":"","id":"401874431","kick":1798763400000,"name":"Kinder's Texas Bowl","pts":1,"round":"","spread":"-1.5","st":"SCHEDULED","total":"43.5","tv":"ESPN","venue":"Reliant Stadium"},{"ar":"","as":"","away":"","bowl":"Goodyear Cotton Bowl Classic","city":"Arlington","home":"Notre Dame","hr":"3","hs":"","id":"401874320","kick":1798822800000,"name":"College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic","pts":3,"round":"CFP Quarterfinal","spread":"","st":"SCHEDULED","total":"","tv":"TNT","venue":"AT&T Stadium"},{"ar":"","as":"","away":"","bowl":"Chick-fil-A Peach Bowl","city":"Atlanta","home":"Georgia","hr":"1","hs":"","id":"401874342","kick":1798837200000,"name":"College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl","pts":3,"round":"CFP Quarterfinal","spread":"","st":"SCHEDULED","total":"","tv":"ABC/ESPN","venue":"Mercedes-Benz Stadium"},{"ar":"","as":"","away":"","bowl":"Rose Bowl Presented by Prudential","city":"Pasadena","home":"Wake Forest","hr":"4","hs":"","id":"401874321","kick":1798851600000,"name":"College Football Playoff Quarterfinal at the Rose Bowl Presented by Prudential","pts":3,"round":"CFP Quarterfinal","spread":"","st":"SCHEDULED","total":"","tv":"ESPN","venue":"Rose Bowl"},{"ar":"14","as":"","away":"Oklahoma","bowl":"Ethos Citrus Bowl","city":"Orlando","home":"Wisconsin","hr":"25","hs":"","id":"401874432","kick":1798909200000,"name":"Ethos Citrus Bowl","pts":1,"round":"","spread":"4","st":"SCHEDULED","total":"37.5","tv":"ABC","venue":"Camping World Stadium"},{"ar":"","as":"","away":"Memphis","bowl":"SERVPRO First Responder Bowl","city":"Dallas","home":"Louisiana Tech","hr":"","hs":"","id":"401874433","kick":1798921800000,"name":"SERVPRO First Responder Bowl","pts":1,"round":"","spread":"-2.5","st":"SCHEDULED","total":"59.5","tv":"ABC","venue":"Gerald J. Ford Stadium"},{"ar":"","as":"","away":"Ohio","bowl":"Snoop Dogg Arizona Bowl","city":"Tucson","home":"North Dakota State","hr":"","hs":"","id":"401923399","kick":1798925400000,"name":"Snoop Dogg Arizona Bowl","pts":1,"round":"","spread":"-10.5","st":"SCHEDULED","total":"44.5","tv":"CW","venue":"Casino Del Sol Stadium"},{"ar":"","as":"","away":"Iowa State","bowl":"AutoZone Liberty Bowl","city":"Memphis","home":"LSU","hr":"","hs":"","id":"401874395","kick":1798936200000,"name":"AutoZone Liberty Bowl","pts":1,"round":"","spread":"-6.5","st":"SCHEDULED","total":"51.5","tv":"ABC","venue":"Simmons Bank Liberty Stadium"},{"ar":"","as":"","away":"","bowl":"Capital One Orange Bowl","city":"Miami Gardens","home":"","hr":"","hs":"","id":"401874300","kick":1799973000000,"name":"College Football Playoff Semifinal at the Capital One Orange Bowl","pts":4,"round":"CFP Semifinal","spread":"","st":"SCHEDULED","total":"","tv":"TNT","venue":"Hard Rock Stadium"},{"ar":"","as":"","away":"","bowl":"Allstate Sugar Bowl","city":"New Orleans","home":"","hr":"","hs":"","id":"401874301","kick":1800059400000,"name":"College Football Playoff Semifinal at the Allstate Sugar Bowl","pts":4,"round":"CFP Semifinal","spread":"","st":"SCHEDULED","total":"","tv":"ABC/ESPN","venue":"Caesars Superdome"},{"ar":"","as":"","away":"","bowl":"","city":"Las Vegas","home":"","hr":"","hs":"","id":"401874322","kick":1800923400000,"name":"College Football Playoff National Championship Presented by AT&T","pts":5,"round":"National Championship","spread":"","st":"SCHEDULED","total":"","tv":"ABC/ESPN","venue":"Allegiant Stadium"}],"logos":{"Air Force":"2005","Alabama":"333","App State":"2026","Arizona":"12","Arizona State":"9","Army":"349","Auburn":"2","BYU":"252","Baylor":"239","Boise State":"68","Buffalo":"2084","Central Michigan":"2117","Cincinnati":"2132","Clemson":"228","Delaware":"48","Duke":"150","East Carolina":"151","Florida":"57","Florida Atlantic":"2226","Fresno State":"278","Georgia":"61","Georgia Southern":"290","Houston":"248","Illinois":"356","Indiana":"84","Iowa":"2294","Iowa State":"66","Jacksonville State":"55","James Madison":"256","Kennesaw State":"338","Kentucky":"96","LSU":"99","Liberty":"2335","Louisiana":"309","Louisiana Tech":"2348","Louisville":"97","Marshall":"276","Memphis":"235","Miami":"2390","Miami (OH)":"193","Middle Tennessee":"2393","Minnesota":"135","Missouri":"142","Nebraska":"158","New Mexico":"167","North Carolina":"153","North Dakota State":"2449","North Texas":"249","Northwestern":"77","Notre Dame":"87","Ohio":"195","Oklahoma":"201","Oklahoma State":"197","Ole Miss":"145","Oregon":"2483","Oregon State":"204","Penn State":"213","Pittsburgh":"221","Prairie View A&M":"2504","SMU":"2567","San Diego State":"21","South Alabama":"6","South Carolina":"2579","South Carolina State":"2569","Stanford":"24","Tennessee":"2633","Texas":"251","Texas State":"326","Texas Tech":"2641","Toledo":"2649","Tulane":"2655","Tulsa":"202","UCF":"2116","UCLA":"26","UConn":"41","UNLV":"2439","USC":"30","UTSA":"2636","Utah":"254","Virginia":"258","Virginia Tech":"259","Wake Forest":"154","Washington":"264","Western Michigan":"2711","Wisconsin":"275","Wyoming":"2751"},"season":"2026"}</script>
+<script>
+(function(){
+'use strict';
+var EMB = {};
+try { EMB = JSON.parse(document.getElementById('d-pickem').textContent); } catch (e) {}
+var API = '/api/pickem';
+var S = { games: EMB.games || [], logos: EMB.logos || {}, me: null, mine: null, entries: [], view: 'picks', filter: 'all', live: {}, open: {}, admin: null, loadedBoard: false, boardErr: '' };
+var dirty = {}, dirtyTb = false, saveT = 0, saving = false;
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function load(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+function now() { return Date.now(); }
+
+/* ---------- games, results ---------- */
+function byId(id) { for (var i = 0; i < S.games.length; i++) if (S.games[i].id === id) return S.games[i]; return null; }
+function state(g) {
+  var L = S.live[g.id], st = (L && L.st) || g.st || 'SCHEDULED';
+  var as = L ? L.as : g.as, hs = L ? L.hs : g.hs;
+  var away = g.away || (L && L.away) || '', home = g.home || (L && L.home) || '';
+  var fin = /^FINAL/.test(st), live = /IN_PROGRESS|HALFTIME|END_PERIOD/.test(st) || (!fin && now() >= g.kick && now() < g.kick + 5 * 3600e3 && st !== 'POSTPONED' && st !== 'CANCELED');
+  var out = /CANCELED|POSTPONED/.test(st);
+  var win = null;
+  if (fin && as !== '' && hs !== '' && as != null && hs != null && +as !== +hs) win = +as > +hs ? g.away : g.home;
+  return { st: st, fin: fin, live: live && !fin && !out, out: out, as: as, hs: hs, win: win, det: L && L.det, away: away, home: home, kicked: now() >= g.kick, total: fin ? (+as) + (+hs) : null };
+}
+function title() { for (var i = 0; i < S.games.length; i++) if (S.games[i].pts === 5) return S.games[i]; return null; }
+function shortBowl(g) { var b = g.bowl || g.name; return b.replace(/\s+Presented by .*$/i, ''); }
+function lineFor(g, side) {
+  var sp = g.spread; if (sp === '' || sp == null || !isFinite(+sp)) return '';
+  sp = +sp; if (sp === 0) return 'PK';
+  var homeFav = sp < 0, n = Math.abs(sp);
+  if (side === 'home' && homeFav) return '−' + n;
+  if (side === 'away' && !homeFav) return '−' + n;
+  return '';
+}
+function fmtDay(ms) { return new Date(ms).toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' }); }
+function fmtTime(ms) { return new Date(ms).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }); }
+function logo(name) {
+  var id = S.logos[name];
+  if (id) return '<img src="/cfb/img/logos/' + esc(id) + '.png" alt="" loading="lazy" data-ab="' + esc(abbr(name)) + '" onerror="var s=document.createElement(\'span\');s.className=\'ab\';s.textContent=this.dataset.ab;this.replaceWith(s)">';
+  return '<span class="ab">' + esc(abbr(name)) + '</span>';
+}
+function abbr(n) { var w = String(n).split(/[\s()&-]+/).filter(Boolean); return (w.length > 1 ? w.map(function (x) { return x[0]; }).join('') : String(n).slice(0, 3)).slice(0, 4).toUpperCase(); }
+
+/* ---------- scoring ---------- */
+function score(entry) {
+  var pts = 0, w = 0, l = 0, max = 0;
+  S.games.forEach(function (g) {
+    var s = state(g); if (s.out) return;
+    var p = entry.picks[g.id];
+    if (s.fin && s.win) { if (p === s.win) { pts += g.pts; w++; } else if (p) l++; return; }
+    if (!s.kicked) { max += g.pts; return; }
+    if (p) max += g.pts;
+  });
+  return { pts: pts, w: w, l: l, max: pts + max };
+}
+function standings() {
+  var T = title(), ts = T ? state(T) : null, actual = ts && ts.fin ? ts.total : null;
+  var rows = S.entries.map(function (e) { var s = score(e); s.e = e; s.off = actual != null && e.tb != null ? Math.abs(e.tb - actual) : null; return s; });
+  rows.sort(function (a, b) { return b.pts - a.pts || (a.off == null ? 999 : a.off) - (b.off == null ? 999 : b.off) || b.w - a.w || a.e.name.localeCompare(b.e.name); });
+  var rank = 0;
+  rows.forEach(function (r, i) { var p = rows[i - 1]; if (!p || p.pts !== r.pts || p.off !== r.off || p.w !== r.w) rank = i + 1; r.rank = rank; });
+  return rows;
+}
+
+/* ---------- network ---------- */
+function post(body) {
+  return fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) {
+    return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.message || 'Something went wrong (' + r.status + ').'); e.status = r.status; throw e; } return j; });
+  });
+}
+function loadBoard() {
+  return fetch(API, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (j) {
+    S.entries = (j.entries || []).map(function (e) { e.picks = e.picks || {}; return e; }); S.loadedBoard = true; S.boardErr = ''; render();
+  }).catch(function () { S.boardErr = 'Standings could not be loaded. Pull down to try again.'; S.loadedBoard = true; render(); });
+}
+function loadGames() {
+  return fetch('/pickem/games.json?t=' + Math.floor(now() / 60000), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (j && j.games && j.games.length) { S.games = j.games; render(); }
+  }).catch(function () {});
+}
+var liveT = 0;
+function loadLive() {
+  clearTimeout(liveT);
+  return fetch('/api/cfb/scoreboard?stype=3', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j || !j.games) return;
+    j.games.forEach(function (x) { S.live[x.id] = { st: x.st, det: x.det, as: x.away && x.away.s, hs: x.home && x.home.s, away: x.away && x.away.n, home: x.home && x.home.n }; });
+    render();
+  }).catch(function () {}).then(function () {
+    var busy = S.games.some(function (g) { var s = state(g); return s.live || (now() > g.kick - 15 * 60e3 && now() < g.kick + 6 * 3600e3 && !s.fin); });
+    liveT = setTimeout(function () { loadLive(); if (busy) loadBoard(); }, busy ? 45e3 : 10 * 60e3);
+  });
+}
+
+/* ---------- saving ---------- */
+function toast(msg, bad, ms) { var t = $('save'); t.textContent = msg; t.className = 'save on' + (bad ? ' bad' : ''); clearTimeout(t._h); t._h = setTimeout(function () { t.className = 'save' + (bad ? ' bad' : ''); }, ms || 1600); }
+function queueSave() { clearTimeout(saveT); saveT = setTimeout(flush, 500); }
+function flush() {
+  if (saving || !S.me) { if (saving) queueSave(); return; }
+  var picks = dirty, body = { action: 'save', name: S.me.name, pin: S.me.pin, picks: picks };
+  if (dirtyTb) body.tb = S.mine.tb;
+  if (!Object.keys(picks).length && !dirtyTb) return;
+  dirty = {}; dirtyTb = false; saving = true;
+  post(body).then(function (j) {
+    saving = false; S.mine = j.entry;
+    if (j.locked && j.locked.length) toast('That game has kicked off, so its pick is locked.', true, 2600); else toast('Saved ✓');
+    render();
+  }).catch(function (e) {
+    saving = false;
+    if (e.status === 403) { toast(e.message, true, 3000); return; }
+    for (var k in picks) if (!(k in dirty)) dirty[k] = picks[k];
+    if ('tb' in body) dirtyTb = true;
+    toast('Not saved yet. Trying again…', true, 2200); clearTimeout(saveT); saveT = setTimeout(flush, 4000);
+  });
+}
+window.addEventListener('beforeunload', function (e) { if (Object.keys(dirty).length || dirtyTb || saving) { flush(); e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- views ---------- */
+function meBar() {
+  var el = $('mebar');
+  if (!S.me) { el.innerHTML = ''; return; }
+  el.innerHTML = '<div class="me"><span>Playing as <b>' + esc(S.me.name) + '</b></span><span><button class="lnk" id="signout" type="button">Not you? Sign out</button></span></div>';
+}
+function joinCard() {
+  return '<div class="card join"><h2>Join the pool</h2><div class="mut small">Pick a name your friends will recognize and a 4-digit PIN. The PIN just keeps your picks yours; use the same name and PIN to get back in on another phone.</div>'
+    + '<form id="jf" class="fld" autocomplete="off"><label>Your name<input id="jn" maxlength="20" autocomplete="nickname" required placeholder="e.g. Jamo"></label>'
+    + '<label>PIN<input id="jp" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" required placeholder="4 digits"></label>'
+    + '<button class="btn pri" type="submit">Join / sign in</button></form><div class="err" id="je" role="alert"></div></div>';
+}
+function gameCard(g) {
+  var s = state(g), mine = S.mine && S.mine.picks[g.id], cfp = g.pts > 1;
+  var head = '<div class="gh"><div class="gname">' + (cfp ? '<span class="rd">' + esc(g.round) + '</span>' : '') + esc(cfp && !g.bowl ? '' : shortBowl(g)) + '</div>'
+    + '<div class="gwhen">' + (s.live ? '<span class="lv">● LIVE</span>' + (s.det ? ' · ' + esc(s.det) : '') : s.fin ? 'Final' : s.out ? esc(s.st.charAt(0) + s.st.slice(1).toLowerCase()) : esc(fmtTime(g.kick))) + (g.tv && !s.fin ? '<br>' + esc(g.tv) : '') + '</div></div>';
+  var body;
+  if (!s.away || !s.home || !g.away || !g.home) {
+    var known = s.away || s.home;
+    body = '<div class="tms"><div class="tbd">' + (known ? esc(known) + ' vs. opponent to be set' : 'Teams to be set') + '<br><span class="small">Picks open once both teams are in.</span></div></div>';
+  } else {
+    body = '<div class="tms">' + ['away', 'home'].map(function (side) {
+      var name = g[side], picked = mine === name, rk = side === 'away' ? g.ar : g.hr, ln = lineFor(g, side);
+      var cls = 'tb' + (s.win ? (s.win === name ? ' won' : ' lost') : '') + (picked && s.win ? (s.win === name ? ' win' : ' lose') : '');
+      var sc = (s.live || s.fin) && (side === 'away' ? s.as : s.hs) !== '' ? '<span class="sc">' + esc(side === 'away' ? s.as : s.hs) + '</span>' : '';
+      return '<button type="button" class="' + cls + '" data-g="' + esc(g.id) + '" data-t="' + esc(name) + '" aria-pressed="' + picked + '"' + (s.kicked ? ' disabled' : '') + ' aria-label="' + esc((picked ? 'Your pick: ' : 'Pick ') + name + (ln ? ', favored by ' + ln.replace('−', '') : '')) + '">'
+        + logo(name) + '<span class="nm">' + (rk ? '<span class="rk">' + esc(rk) + '</span>' : '') + esc(name) + (ln ? '<small>' + esc(ln) + '</small>' : '') + '</span>' + sc
+        + (picked ? '<span class="ck" aria-hidden="true">' + (s.win ? (s.win === name ? '✓' : '✕') : '✓') + '</span>' : '') + '</button>';
+    }).join('') + '</div>';
+    if (s.kicked && S.entries.length) {
+      var a = 0, h = 0; S.entries.forEach(function (e) { if (e.picks[g.id] === g.away) a++; else if (e.picks[g.id] === g.home) h++; });
+      if (a + h) body += '<div class="split" title="How the pool picked" aria-label="' + a + ' picked ' + esc(g.away) + ', ' + h + ' picked ' + esc(g.home) + '"><i style="width:' + (100 * a / (a + h)) + '%;background:var(--sel)"></i><i style="width:' + (100 * h / (a + h)) + '%;background:var(--acc)"></i></div><div class="splitk"><span>Pool: <b>' + a + '</b> ' + esc(g.away) + '</span><span><b>' + h + '</b> ' + esc(g.home) + '</span></div>';
+    }
+  }
+  var res = '';
+  if (s.fin && s.win && S.me) res = mine ? (mine === s.win ? '<span class="res ok">+' + g.pts + ' ✓</span>' : '<span class="res no">Missed</span>') : '<span class="res no">No pick</span>';
+  var foot = '<div class="gf"><span>' + esc([g.venue, g.city].filter(Boolean).join(' · ')) + (g.total ? ' · O/U ' + esc(g.total) : '') + '</span><span>' + (res || '<span class="pts">' + g.pts + ' pt' + (g.pts > 1 ? 's' : '') + '</span>') + (s.kicked && !s.fin && S.me ? ' · Locked' : '') + '</span></div>';
+  var tb = '';
+  if (g.pts === 5 && S.me) {
+    var lockTb = s.kicked;
+    tb = '<div class="gf tbk"><label for="tbin"><b>Tiebreaker:</b> total points in this game</label><input id="tbin" type="number" inputmode="numeric" min="0" max="200" value="' + (S.mine && S.mine.tb != null ? esc(S.mine.tb) : '') + '"' + (lockTb ? ' disabled' : '') + ' placeholder="e.g. 52"></div>';
+  }
+  return '<article class="g' + (cfp ? ' cfp' : '') + '" id="g' + esc(g.id) + '">' + head + body + foot + tb + '</article>';
+}
+function picksView() {
+  var h = '';
+  if (!S.me) h += joinCard();
+  var open = S.games.filter(function (g) { return g.away && g.home && !state(g).kicked; });
+  var done = S.mine ? open.filter(function (g) { return S.mine.picks[g.id]; }).length : 0;
+  if (S.me) {
+    var me = S.entries.filter(function (e) { return e.id === S.mine.id; })[0], sc = score({ picks: S.mine.picks });
+    h += '<div class="card"><div class="tbk" style="justify-content:space-between"><div><b>' + done + ' of ' + open.length + '</b> open games picked</div><div class="mut small">' + sc.pts + (sc.pts === 1 ? ' pt' : ' pts') + ' so far · ' + sc.w + '-' + sc.l + '</div></div>'
+      + '<div class="prog"><div class="bar"><i style="width:' + (open.length ? 100 * done / open.length : 100) + '%"></i></div></div>'
+      + (open.length - done > 0 ? '<div class="mut small" style="margin-top:8px">Tap a team to pick it. Picks save as you go and lock at kickoff.</div>' : '<div class="small" style="margin-top:8px">All set for now. Playoff games open as their teams are decided.</div>') + '</div>';
+  }
+  var f = S.filter;
+  h += '<div class="chips" role="group" aria-label="Show">' + [['all', 'All games'], ['todo', 'Still to pick'], ['cfp', 'Playoff'], ['done', 'Results']].map(function (c) { return '<button type="button" class="chip" data-f="' + c[0] + '" aria-pressed="' + (f === c[0]) + '">' + c[1] + '</button>'; }).join('') + '</div>';
+  var list = S.games.filter(function (g) {
+    var s = state(g);
+    if (f === 'todo') return g.away && g.home && !s.kicked && !(S.mine && S.mine.picks[g.id]);
+    if (f === 'cfp') return g.pts > 1;
+    if (f === 'done') return s.fin || s.live;
+    return true;
+  });
+  if (f === 'done') list = list.slice().reverse();
+  var day = '';
+  if (!list.length) h += '<div class="empty">' + (f === 'todo' ? 'Nothing left to pick right now. 🏈' : f === 'done' ? 'No games have been played yet.' : 'No games.') + '</div>';
+  list.forEach(function (g) { var d = fmtDay(g.kick); if (d !== day) { day = d; h += '<h2 class="day">' + esc(d) + '</h2>'; } h += gameCard(g); });
+  return h;
+}
+function boardView() {
+  if (!S.loadedBoard) return '<div class="empty">Loading the standings…</div>';
+  var h = '';
+  if (S.boardErr) h += '<div class="card err">' + esc(S.boardErr) + '</div>';
+  if (!S.entries.length) return h + '<div class="card empty">Nobody has joined yet. Be first, then send friends the link.</div>';
+  var rows = standings(), T = title(), ts = T && state(T);
+  var anyFinal = S.games.some(function (g) { return state(g).fin; });
+  h += '<div class="card" style="padding:4px 10px"><table><thead><tr><th>#</th><th>Player</th><th class="n">Pts</th><th class="n">W-L</th><th class="n" title="Most points still possible">Max</th></tr></thead><tbody>';
+  rows.forEach(function (r) {
+    var mine = S.mine && r.e.id === S.mine.id, op = !!S.open[r.e.id];
+    h += '<tr class="row' + (mine ? ' mine' : '') + '" tabindex="0" data-e="' + esc(r.e.id) + '" aria-expanded="' + op + '"><td class="' + (r.rank === 1 && anyFinal ? 'rk1' : '') + '">' + (r.rank === 1 && anyFinal ? '🏆' : r.rank) + '</td><td class="nmc"><b>' + esc(r.e.name) + (mine ? ' (you)' : '') + '</b><span class="mut small">' + r.e.n + ' pick' + (r.e.n === 1 ? '' : 's') + ' in' + (r.e.tb != null && ts && ts.kicked ? ' · tiebreaker ' + esc(r.e.tb) : '') + '</span></td><td class="n"><b>' + r.pts + '</b></td><td class="n">' + r.w + '-' + r.l + '</td><td class="n">' + r.max + '</td></tr>';
+    if (op) {
+      var items = S.games.filter(function (g) { return r.e.picks[g.id]; }).map(function (g) {
+        var s = state(g), p = r.e.picks[g.id];
+        return '<li><span>' + esc(p) + ' <span class="mut">· ' + esc(g.pts > 1 ? g.round : shortBowl(g)) + '</span></span><span>' + (s.win ? (s.win === p ? '<span class="res ok">+' + g.pts + '</span>' : '<span class="res no">✕</span>') : '<span class="mut">' + (s.live ? 'Live' : 'Pending') + '</span>') + '</span></li>';
+      }).join('');
+      h += '<tr class="det"><td colspan="5"><div class="mut small" style="margin:6px 0">Picks show here once each game kicks off.</div><ul>' + (items || '<li class="mut">No games have kicked off yet.</li>') + '</ul>'
+        + (S.admin ? '<div style="margin-top:10px"><button type="button" class="rm" data-rm="' + esc(r.e.id) + '" data-nm="' + esc(r.e.name) + '">Remove this entry</button></div>' : '') + '</td></tr>';
+    }
+  });
+  h += '</tbody></table></div><div class="mut small" style="margin-top:10px">Pts: points won. Max: points still possible. Ties go to the closest title-game total, then most correct picks. Tap a player to see their picks.</div>';
+  return h;
+}
+function rulesView() {
+  var T = title();
+  return '<div class="card rules"><h2>How it works</h2><ul>'
+    + '<li>Pick the winner of every bowl game and every College Football Playoff game. No spreads: just who wins.</li>'
+    + '<li><b>Points:</b> each bowl is worth 1. Playoff games count more: first round 2, quarterfinals 3, semifinals 4, the national championship 5.</li>'
+    + '<li><b>Picks lock at kickoff</b>, game by game. Change your mind as often as you like before then.</li>'
+    + '<li>Playoff games open for picks once both teams are set.</li>'
+    + '<li>Everyone’s picks stay hidden until each game kicks off, then show on the standings.</li>'
+    + '<li><b>Tiebreaker:</b> guess the total points in the national championship' + (T ? ' (' + esc(fmtDay(T.kick)) + ')' : '') + '. Closest wins a tie on points; after that, most correct picks.</li>'
+    + '<li>Results come in live from the scoreboard. A canceled game counts for nobody.</li>'
+    + '<li>Just for fun: no money, no prizes, all bragging rights.</li></ul>'
+    + '<p class="mut small">Your name and PIN are all that’s stored, with your picks. Forgot your PIN? Ask Jamo to remove your entry and join again.</p></div>'
+    + '<div class="card"><h2>Commissioner</h2>' + (S.admin ? '<p class="small">Commissioner mode is on. Open a player on the Standings tab to remove their entry.</p><button class="btn" type="button" id="adOff">Turn off</button>'
+      : '<form id="af" class="fld"><label>Commissioner PIN<input id="ap" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label><button class="btn" type="submit">Turn on</button></form><div class="mut small" style="margin-top:6px">For Jamo only: lets him remove an entry.</div>') + '</div>';
+}
+function render() {
+  meBar();
+  ['picks', 'board', 'rules'].forEach(function (v) { var t = $('t-' + v); t.setAttribute('aria-selected', String(S.view === v)); t.tabIndex = S.view === v ? 0 : -1; });
+  var keep = document.activeElement && document.activeElement.id === 'tbin';
+  if (keep) return;
+  var v = $('v');
+  v.setAttribute('aria-labelledby', 't-' + S.view);
+  v.innerHTML = S.view === 'board' ? boardView() : S.view === 'rules' ? rulesView() : picksView();
+}
+
+/* ---------- events ---------- */
+function setView(v) { S.view = v; try { history.replaceState(null, '', v === 'picks' ? location.pathname + location.search : '#' + v); } catch (e) {} render(); if (v === 'board') loadBoard(); }
+document.querySelector('.tabs').addEventListener('click', function (e) { var b = e.target.closest('.tab'); if (b) setView(b.dataset.v); });
+document.querySelector('.tabs').addEventListener('keydown', function (e) {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  var vs = ['picks', 'board', 'rules'], i = vs.indexOf(S.view) + (e.key === 'ArrowRight' ? 1 : -1); i = (i + 3) % 3; setView(vs[i]); $('t-' + vs[i]).focus();
+});
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('.tb');
+  if (t && !t.disabled) {
+    if (!S.me) { var jn = $('jn'); if (jn) { jn.focus(); jn.scrollIntoView({ block: 'center', behavior: 'smooth' }); $('je').textContent = 'Join first, then tap your picks.'; } return; }
+    var g = byId(t.dataset.g); if (!g || now() >= g.kick) { render(); return; }
+    var cur = S.mine.picks[g.id], nxt = cur === t.dataset.t ? null : t.dataset.t;
+    if (nxt) S.mine.picks[g.id] = nxt; else delete S.mine.picks[g.id];
+    dirty[g.id] = nxt; queueSave(); render(); return;
+  }
+  var c = e.target.closest('.chip'); if (c) { S.filter = c.dataset.f; render(); return; }
+  var r = e.target.closest('.row'); if (r) { S.open[r.dataset.e] = !S.open[r.dataset.e]; render(); return; }
+  var rm = e.target.closest('.rm');
+  if (rm) {
+    if (!confirm('Remove ' + rm.dataset.nm + ' from the pool? Their picks are deleted.')) return;
+    post({ action: 'remove', id: rm.dataset.rm, adminPin: S.admin }).then(function () { toast('Removed'); loadBoard(); }).catch(function (er) { toast(er.message, true, 3000); });
+    return;
+  }
+  if (e.target.id === 'signout') { if (!confirm('Sign out on this phone? Your picks stay saved; sign back in with the same name and PIN.')) return; S.me = null; S.mine = null; store('jsh-pickem', null); render(); return; }
+  if (e.target.id === 'adOff') { S.admin = null; try { sessionStorage.removeItem('jsh-pickem-ad'); } catch (er) {} render(); return; }
+  if (e.target.id === 'share') { share(); }
+});
+document.addEventListener('keydown', function (e) { var r = e.target.closest && e.target.closest('.row'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); S.open[r.dataset.e] = !S.open[r.dataset.e]; render(); var n = document.querySelector('.row[data-e="' + r.dataset.e + '"]'); if (n) n.focus(); } });
+document.addEventListener('submit', function (e) {
+  if (e.target.id === 'jf') {
+    e.preventDefault();
+    var name = $('jn').value.trim(), pin = $('jp').value.trim(), er = $('je'), btn = e.target.querySelector('button');
+    if (name.length < 2) { er.textContent = 'Use a name of at least 2 letters.'; return; }
+    if (!/^\d{4,8}$/.test(pin)) { er.textContent = 'Use a PIN of 4 to 8 digits.'; return; }
+    btn.disabled = true; er.textContent = '';
+    post({ action: 'join', name: name, pin: pin }).then(function (j) {
+      S.me = { name: j.entry.name, pin: pin }; S.mine = j.entry; store('jsh-pickem', S.me);
+      toast(j.existing ? 'Welcome back, ' + j.entry.name : 'You’re in! Start picking.', false, 2200); render(); loadBoard();
+    }).catch(function (x) { btn.disabled = false; er.textContent = x.message; });
+  }
+  if (e.target.id === 'af') {
+    e.preventDefault(); var p = $('ap').value.trim(); if (!/^\d{4,8}$/.test(p)) return;
+    S.admin = p; try { sessionStorage.setItem('jsh-pickem-ad', p); } catch (er) {} toast('Commissioner mode on'); setView('board');
+  }
+});
+document.addEventListener('change', function (e) {
+  if (e.target.id !== 'tbin' || !S.mine) return;
+  var v = e.target.value.trim(), n = v === '' ? null : Math.round(+v);
+  if (n !== null && !(n >= 0 && n <= 200)) { toast('Use a total from 0 to 200.', true); return; }
+  S.mine.tb = n; dirtyTb = true; queueSave();
+});
+function share() {
+  var url = 'https://djgolding.com/pickem', text = 'Join my bowl pick’em: pick every bowl and Playoff game. Picks lock at kickoff.';
+  if (navigator.share) { navigator.share({ title: 'Bowl Pick’em', text: text, url: url }).catch(function () {}); return; }
+  var done = function () { toast('Link copied: djgolding.com/pickem', false, 2400); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link:', url); });
+  else prompt('Copy this link:', url);
+}
+document.addEventListener('visibilitychange', function () { if (!document.hidden) { loadLive(); loadBoard(); } });
+
+/* ---------- start ---------- */
+var hv = (location.hash || '').slice(1); if (hv === 'board' || hv === 'rules') S.view = hv;
+try { S.admin = sessionStorage.getItem('jsh-pickem-ad'); } catch (e) {}
+var saved = load('jsh-pickem');
+render();
+if (saved && saved.name && saved.pin) {
+  S.me = saved; S.mine = { id: '', name: saved.name, picks: {}, tb: null }; render();
+  post({ action: 'join', name: saved.name, pin: saved.pin }).then(function (j) { S.mine = j.entry; S.me.name = j.entry.name; render(); })
+    .catch(function (e) { if (e.status === 403 || e.status === 400 || e.status === 404) { S.me = null; S.mine = null; store('jsh-pickem', null); render(); toast('Please sign in again.', true, 2600); } });
+}
+loadGames(); loadLive(); loadBoard();
+})();
+</script>
+</body></html>

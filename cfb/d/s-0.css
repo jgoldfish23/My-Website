@@ -3041,6 +3041,11 @@ tr.my-open>td{border-bottom-color:transparent}
 .bw-chips a:hover{text-decoration:none;border-color:var(--accent)}
 .bw-chips .chip{margin:0}
 .bw-list{display:flex;flex-direction:column;gap:8px}
+/* 12-10 Bowl Pick’em link */
+.bw-pk{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 10px;text-decoration:none;color:inherit;border-left:4px solid #f3c14b;font-size:14px;line-height:1.45}
+.bw-pk-i{font-size:24px;flex:none}
+.bw-pk-go{margin-left:auto;flex:none;font-weight:800;color:#b9860b;white-space:nowrap}
+html.jsh-dk .bw-pk-go{color:#f3c14b}
 .bw-day{margin:14px 0 2px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 .bw-day:first-child{margin-top:0}
 .bw{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}

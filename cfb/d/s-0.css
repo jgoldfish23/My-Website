@@ -3056,17 +3056,18 @@ html.jsh-dk .bw-pk-go{color:#f3c14b}
 .th-next .k{font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:10.5px;color:var(--gold,#c9a227)}
 .th-next .th-w{color:var(--ink-3)}
 @media (max-width:720px){
-  .thead-wm{display:none!important}
-  .thead{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:0;align-items:center}
-  .thead .ttl{display:contents}
-  .thead .mono{grid-column:1;grid-row:1/span 2;margin-left:4px}
-  .thead .ttl .eyebrow{grid-column:2;grid-row:1;align-self:end;padding-right:50px}
-  .thead .ttl h1{grid-column:2;grid-row:2;align-self:start;padding-right:50px;line-height:1.05}
-  .thead .ttl .meta{grid-column:1/-1;margin-top:12px;gap:4px 12px}
-  .thead .th-next{grid-column:1/-1;justify-self:start}
-  .thead .ranks{grid-column:1/-1;margin-top:12px}
-  .thead .ranks .rb .k{letter-spacing:.03em}
-  .thead > .holo-frame{display:none!important}
+  /* team pages only (.th-team): the player page shares .thead and keeps its own layout */
+  .thead.th-team .thead-wm{display:none!important}
+  .thead.th-team{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:0;align-items:center}
+  .thead.th-team .ttl{display:contents}
+  .thead.th-team .mono{grid-column:1;grid-row:1/span 2;margin-left:4px}
+  .thead.th-team .ttl .eyebrow{grid-column:2;grid-row:1;align-self:end;padding-right:50px}
+  .thead.th-team .ttl h1{grid-column:2;grid-row:2;align-self:start;padding-right:50px;line-height:1.05}
+  .thead.th-team .ttl .meta{grid-column:1/-1;margin-top:12px;gap:4px 12px}
+  .thead.th-team .th-next{grid-column:1/-1;justify-self:start}
+  .thead.th-team .ranks{grid-column:1/-1;margin-top:12px}
+  .thead.th-team .ranks .rb .k{letter-spacing:.03em}
+  .thead.th-team > .holo-frame{display:none!important}
 }
 .bw-day{margin:14px 0 2px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 .bw-day:first-child{margin-top:0}

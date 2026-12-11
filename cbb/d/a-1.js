@@ -254,6 +254,7 @@ function renderTeam(id){ setNav('teams'); id = String(id || ''); const t = T[id]
   html += '<div class="grid g4" style="margin-top:14px">' + tile('Record', R0.w + '-' + R0.l, C0.w + C0.l ? C0.w + '-' + C0.l + ' in the ' + esc(c ? c.short : 'conference') : 'conference play not started') + tile('Power rating', sgn1(t.r), '#' + t.prank + ' of ' + TEAMS.length) + tile('Projected finish', Math.round(p.w) + '-' + Math.round(p.l), Math.round(p.cw) + '-' + Math.round(p.cl) + ' in conference') + tile('Bracketology', bracketTag(id), '<a href="#/bracket">the projected field ›</a>') + '</div>';
   html += teamSeasonHTML(id);
   html += anTeamSlot(id);
+  html += cbseasonHTML(id);   /* 2026-12-10 Season analytics (p2season.js): game-by-game bars, splits, against the field, surprises; files under the Stats tab */
   if (nx) html += '<div class="sec"><h2>Next up</h2></div><div class="games">' + gameCard(nx) + '</div>';
   html += teamDraftHTML(id);
   html += '<div class="sec"><h2>2026-27 schedule</h2><span class="muted">' + gs.length + ' games · times ' + tzName() + '</span></div><div class="tblwrap"><table class="tbl"><thead><tr><th>Date</th><th>Opponent</th><th>Result</th><th class="r">Win chance</th><th>TV</th></tr></thead><tbody>'
@@ -1112,6 +1113,58 @@ function teamLeadersFill(id){ plLoad().then(() => { const el = document.getEleme
     const cats = [['pts', 'Points', 1], ['reb', 'Rebounds', 1], ['ast', 'Assists', 1], ['tpm', 'Threes', 1]];
     el.querySelector('.bd').outerHTML = '<div class="bd ts-lead">' + cats.map(([k, l]) => { const p = best(k, 1); const extra = k === 'tpm' && p.tpa ? ' · ' + Math.round(100 * p.tpm / p.tpa) + '%' : k === 'pts' && p.fga ? ' · ' + Math.round(100 * p.fgm / p.fga) + '% FG' : '';
       return '<a class="ts-ld" href="#/player/' + enc(p.id) + '"><span class="ts-k">' + l + '</span><b>' + num1(pg(p, k)) + '</b><span class="ts-s">' + esc(p.n) + ' <span class="dim">' + esc(p.pos || '') + extra + '</span></span></a>'; }).join('') + '</div>'; }); }
+/* ---------- team page: "Season analytics" (2026-12-10, Jamo: "Keep going, update the hub some more") ----------
+   College hoops team pages had no Stats tab. This section (heading "Season analytics", so the shared tabs file it under
+   Stats) adds what the schedule says about a team, all counted from this season's final scores:
+   - Game by game: one bar per game, up for a win, down for a loss, height = the margin (tap a bar for the game)
+   - Where they win: home, road, neutral site, close games (5 or fewer, or overtime) and the last five
+   - Against the field: records against the hub's power top 50, 51-100 and the rest, schedule strength with its D-I rank
+   - Surprises: the least likely win and the most likely loss, by the hub's current ratings (win chance from today's numbers)
+   Non-D-I opponents count as the hub already rates them (14 points under an average D-I team, see rating() in p2a.js). */
+let CBX_SOS = null;
+function cbxGames(id){ return teamGamesOf(id).filter(g => g.played).map(g => { const home = g.home === id, opp = home ? g.away : g.home; const mine = home ? g.hs : g.as, th = home ? g.as : g.hs;
+  return {g, home, opp, o: team(opp), mine, th, m: mine - th, w: mine > th, p: home ? homeWin(g) : 1 - homeWin(g)}; }); }
+function cbxSos(){ if (CBX_SOS) return CBX_SOS; const m = {};
+  TEAMS.forEach(t => { const gs = teamGamesOf(t.id).filter(g => g.played); if (!gs.length) return; m[t.id] = gs.reduce((s, g) => s + rating(g.home === t.id ? g.away : g.home), 0) / gs.length; });
+  const ids = Object.keys(m).sort((a, b) => m[b] - m[a]); const r = {}; ids.forEach((x, i) => { r[x] = i + 1; }); CBX_SOS = {v: m, r, n: ids.length}; return CBX_SOS; }
+function cbxRec(list){ const w = list.filter(x => x.w).length; return w + '-' + (list.length - w); }
+function cbxAvg(list){ return list.length ? list.reduce((s, x) => s + x.m, 0) / list.length : null; }
+function cbxChart(R){ const cap = Math.max(10, Math.min(40, Math.max(...R.map(x => Math.abs(x.m)))));
+  const bar = x => { const h = Math.max(6, Math.round(100 * Math.min(Math.abs(x.m), cap) / cap)); const lbl = fmtDate(x.g.date, false) + ', ' + (x.g.neutral ? 'vs ' : x.home ? 'vs ' : 'at ') + (x.o.short || x.o.full || 'opponent') + ': ' + (x.w ? 'won ' : 'lost ') + x.mine + '-' + x.th + (x.g.ot ? ' in overtime' : '');
+    return '<a class="cbx-b ' + (x.w ? 'w' : 'l') + '" href="#/game/' + x.g.id + '" title="' + esc(lbl) + '" aria-label="' + esc(lbl) + '"><i style="height:' + h + '%"></i></a>'; };
+  const big = R.slice().sort((a, b) => b.m - a.m)[0], worst = R.slice().sort((a, b) => a.m - b.m)[0];
+  return '<div class="card cbx-wide"><div class="hd"><h3>Game by game</h3><span class="mini">bar height is the margin · tap a bar for the game</span></div><div class="bd">'
+    + '<div class="cbx-chart" role="list">' + R.map(x => '<span role="listitem" class="cbx-c">' + bar(x) + '</span>').join('') + '</div>'
+    + '<div class="cbx-axis"><span>' + esc(fmtDate(R[0].g.date, false)) + '</span><span>' + esc(fmtDate(R[R.length - 1].g.date, false)) + '</span></div>'
+    + '<p class="cbx-note">Biggest win: <b>' + (big.w ? 'by ' + big.m + '</b> ' + (big.home || big.g.neutral ? 'vs ' : 'at ') + esc(big.o.short || 'opponent') : '—</b>') + (worst.w ? '' : ' · Worst loss: <b>by ' + (-worst.m) + '</b> ' + (worst.home || worst.g.neutral ? 'vs ' : 'at ') + esc(worst.o.short || 'opponent')) + '</p></div></div>'; }
+function cbxRow(k, list, sub){ const a = cbxAvg(list); return '<tr><td>' + k + (sub ? ' <span class="dim">' + sub + '</span>' : '') + '</td><td class="r"><b>' + (list.length ? cbxRec(list) : '—') + '</b></td><td class="r ' + (a == null ? 'dim' : a > 0 ? 'cbx-up' : a < 0 ? 'cbx-dn' : '') + '">' + (a == null ? '—' : sgn1(a)) + '</td></tr>'; }
+function cbseasonHTML(id){ const t = T[id]; if (!t) return ''; const R = cbxGames(id); if (R.length < 3) return '';
+  const H = R.filter(x => x.home && !x.g.neutral), A = R.filter(x => !x.home && !x.g.neutral), N = R.filter(x => x.g.neutral);
+  const C = R.filter(x => Math.abs(x.m) <= 5 || x.g.ot), L5 = R.slice(-5);
+  const splits = '<div class="card"><div class="hd"><h3>Where they win</h3><span class="mini">record · average margin</span></div><div class="bd"><table class="tbl cbx-t"><tbody>'
+    + cbxRow('Home', H) + cbxRow('Road', A) + cbxRow('Neutral site', N) + cbxRow('Close games', C, '5 or fewer, or OT') + cbxRow('Last five', L5) + cbxRow('Whole season', R)
+    + '</tbody></table></div></div>';
+  const S = cbxSos(), di = R.filter(x => !x.o.other), t50 = di.filter(x => x.o.prank <= 50), t100 = di.filter(x => x.o.prank > 50 && x.o.prank <= 100), rest = di.filter(x => x.o.prank > 100), non = R.filter(x => x.o.other);
+  const tough = di.slice().sort((a, b) => a.o.prank - b.o.prank)[0];
+  const field = '<div class="card"><div class="hd"><h3>Against the field</h3><span class="mini">opponents by the hub’s power rank</span></div><div class="bd"><table class="tbl cbx-t"><tbody>'
+    + cbxRow('Top 50', t50) + cbxRow('51 to 100', t100) + cbxRow('101 and below', rest) + (non.length ? cbxRow('Non-Division I', non) : '')
+    + '</tbody></table><p class="cbx-note">Schedule strength: <b>' + myOrdC(S.r[id]) + ' toughest</b> of ' + S.n + ' (average opponent rated ' + sgn1(S.v[id]) + ')' + (tough ? '. Best opponent so far: <b>' + esc(tough.o.short) + '</b> (#' + tough.o.prank + ')' : '') + '.</p></div></div>';
+  const up = R.filter(x => x.w && x.p < 0.5).sort((a, b) => a.p - b.p), bad = R.filter(x => !x.w && x.p > 0.5).sort((a, b) => b.p - a.p);
+  const one = (x, kind) => '<div class="cbx-s"><div class="ts-k">' + kind + '</div><a class="cbx-sg" href="#/game/' + x.g.id + '">' + (x.w ? 'Beat ' : 'Lost to ') + esc(x.o.short || 'opponent') + ' ' + x.mine + '-' + x.th + '</a><div class="ts-s">' + esc(fmtDate(x.g.date, false)) + ' · ' + (x.g.neutral ? 'neutral site' : x.home ? 'home' : 'road') + ' · win chance ' + Math.round(100 * x.p) + '% by today’s ratings</div></div>';
+  const surpr = '<div class="card"><div class="hd"><h3>Surprises</h3><span class="mini">' + up.length + ' upset win' + (up.length === 1 ? '' : 's') + ' · ' + bad.length + ' upset loss' + (bad.length === 1 ? '' : 'es') + '</span></div><div class="bd cbx-sur">'
+    + (up.length ? one(up[0], 'Least likely win') : '<p class="cbx-note">No wins as the underdog yet.</p>') + (bad.length ? one(bad[0], 'Most likely loss') : '<p class="cbx-note">No losses as the favorite.</p>')
+    + '<p class="cbx-note">An upset is a game won by the team the hub’s current ratings make the underdog.</p></div></div>';
+  return '<div class="sec" id="s-cbx"><h2>Season analytics</h2><span class="muted">from every final score this season · ' + R.length + ' games</span></div><div class="grid g2 cbx-grid">' + cbxChart(R) + splits + field + surpr + '</div>'; }
+function myOrdC(n){ return n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({1: 'st', 2: 'nd', 3: 'rd'})[n % 10] || 'th'); }
+(function(){ const s = document.createElement('style'); s.textContent = '.cbx-grid{align-items:start}.cbx-wide{grid-column:1/-1}'
+  + '.cbx-chart{display:flex;align-items:stretch;justify-content:space-between;gap:4px;height:150px;padding:0 2px;background:linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}'
+  + '.cbx-c{flex:1 1 0;min-width:4px;max-width:48px;display:flex}.cbx-b{flex:1;display:flex;flex-direction:column;border-radius:4px}.cbx-b:focus-visible{outline:2px solid var(--accent);outline-offset:1px}'
+  + '.cbx-b.w{justify-content:flex-end;height:50%}.cbx-b.l{justify-content:flex-start;height:50%;margin-top:auto}'
+  + '.cbx-b i{display:block;width:100%;border-radius:4px;transition:filter .15s}.cbx-b.w i{background:var(--good)}.cbx-b.l i{background:var(--bad)}.cbx-b:hover i{filter:brightness(1.18)}'
+  + '.cbx-axis{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--ink-3)}'
+  + '.cbx-note{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--ink-2)}.cbx-t td{padding:8px 6px}.cbx-up{color:var(--good);font-weight:700}.cbx-dn{color:var(--bad);font-weight:700}'
+  + '.cbx-sur{display:flex;flex-direction:column;gap:10px}.cbx-s{padding:10px 12px;border-radius:12px;background:var(--surface-2)}.cbx-sg{display:block;margin:3px 0 2px;font-weight:800;font-size:15px;color:var(--ink)}';
+  document.head.appendChild(s); })();
 /* ---------- live scores (the site's /api/cbb relay of ESPN, 30 s at the edge) ---------- */
 const LIVE_API = (/(^|\.)djgolding\.com$/.test(location.hostname)) ? '/api/cbb' : 'https://djgolding.com/api/cbb';
 const LIVE = {on: typeof fetch === 'function' && location.protocol !== 'file:', last: 0, timer: null, busy: false};

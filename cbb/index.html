@@ -18,7 +18,7 @@
 </head>
 <body>
 <script>/* jsh-speed loader (sports-hub/speed/split.pl) */(function(){
-var URLS=["d/d-sched.txt?v=0cf53067a4","d/a-0.js?v=6d0936c663","d/a-1.js?v=f34ef9a7ce"], P={};
+var URLS=["d/d-sched.txt?v=0cf53067a4","d/a-0.js?v=6d0936c663","d/a-1.js?v=3c4b57510a"], P={};
 function one(u,tries){ return fetch(u).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); }).catch(function(err){ if(tries>0) return one(u,tries-1); throw err; }); }
 /* a block may come in pieces (space-separated, in order): fetched together, joined back exactly */
 /* every file starts downloading right away (2026-12-03: the loader sits at the top of the page), each fetched once */
@@ -494,7 +494,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Finish: the refined look - floating bottom menu, press feedback, card depth, steadier type, blocks that ease in as you scroll (polish/finish.js, published by build.sh as /sports/finish.js) -->
 <script src="/sports/finish.js?v=20261206a" defer></script>
 <!-- Team pages in tabs: Overview, Schedule, Stats, Players, More (polish/tabs.js, published by build.sh as /sports/tabs.js, 2026-11-18) -->
-<script src="/sports/tabs.js?v=20261206a" defer></script>
+<script src="/sports/tabs.js?v=20261210a" defer></script>
 <!-- Moments (polish/moments.js, 2026-11-19): win celebrations, upset ribbons, league-best glow, loading bars, chart draw-in and tap tips -->
 <script src="/sports/moments.js?v=20261127a" defer></script>
 <!-- Share cards (polish/share.js, 2026-12-08): a Share button on game and team pages draws a team-color picture to send -->
@@ -755,7 +755,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 
 </script>
 <script type="text/x-jsh-app" data-src="d/a-0.js?v=6d0936c663"></script>
-<script type="text/x-jsh-app" data-src="d/a-1.js?v=f34ef9a7ce"></script>
+<script type="text/x-jsh-app" data-src="d/a-1.js?v=3c4b57510a"></script>
 <script type="text/x-jsh-app">
 /* Jamo Sports Hub grouped navigation (2026-10-07): the long row of tabs on the college, NFL and NBA pages becomes four or
    five sections (Scores, Standings, Players, Teams, More), with the section's pages as small tabs underneath. Nothing is

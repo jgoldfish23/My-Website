@@ -1123,6 +1123,10 @@ body.themed .subnav{background:var(--top-bg)}
 .th-next{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:10px;padding:7px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:13.5px;line-height:1.35;color:inherit;text-decoration:none;max-width:100%}
 .th-next .k{font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:10.5px;color:var(--gold,#c9a227)}
 .th-next .th-w{color:var(--ink-3)}
+@media (min-width:721px){
+  /* 12-11 (Jamo, desktop photo: “the share button is over this data”): share.js pins Share to the card’s top-right; the numbers box now sits at the bottom-right with room above it, whatever the card’s height */
+  .thead.th-team:has(> .sh-tb) > .ranks{align-self:flex-end;margin-top:40px}
+}
 @media (max-width:720px){
   .thead.th-team .thead-wm{display:none!important}
   .thead.hero.th-team{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:0;align-items:center}

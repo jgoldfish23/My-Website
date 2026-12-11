@@ -1,12 +1,12 @@
 {
- "at": "2026-12-11T11:36:18.376Z",
+ "at": "2026-12-11T21:35:04.180Z",
  "checks": [
   {
    "id": "build",
    "hub": "cfb",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Fri Dec 11, 2026 · 1:56 AM ET (5 hours ago)",
+   "detail": "Fri Dec 11, 2026 · 4:07 PM ET (0 hours ago)",
    "fix": ""
   },
   {
@@ -14,7 +14,7 @@
    "hub": "nfl",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Fri Dec 11, 2026 · 1:56 AM ET (5 hours ago)",
+   "detail": "Fri Dec 11, 2026 · 8:13 AM ET (8 hours ago)",
    "fix": ""
   },
   {
@@ -22,7 +22,7 @@
    "hub": "nba",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Fri Dec 11, 2026 · 1:57 AM ET (5 hours ago)",
+   "detail": "Fri Dec 11, 2026 · 8:14 AM ET (8 hours ago)",
    "fix": ""
   },
   {
@@ -30,7 +30,7 @@
    "hub": "cbb",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Fri Dec 11, 2026 · 1:57 AM ET (5 hours ago)",
+   "detail": "Fri Dec 11, 2026 · 8:14 AM ET (8 hours ago)",
    "fix": ""
   },
   {

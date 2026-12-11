@@ -90,7 +90,7 @@
     var cs = getComputedStyle(th), col = rgb(cs.getPropertyValue('--team')) || rgb(cs.getPropertyValue('--jt-g')) || (th.querySelector('.bar') ? rgb(getComputedStyle(th.querySelector('.bar')).backgroundColor) : null);
     var im = th.querySelector('.mono img'), chips = [].map.call(th.querySelectorAll('.ranks .rb'), function(r){ return [txt(r.querySelector('.v')), txt(r.querySelector('.k'))]; }).filter(function(x){ return x[0] && x[1]; }).slice(0, 4);
     var nums = [].map.call(view.querySelectorAll('.byu-p, .nd-p'), function(p){ return [txt(p.querySelector('span')), txt(p.querySelector('b')), txt(p.querySelector('small'))]; });
-    [].forEach.call(view.querySelectorAll('.fold-keep .tile, .grid > .tile'), function(t){ if (nums.length >= 4) return; var l = txt(t.querySelector('.lbl')), v = txt(t.querySelector('.val')); if (!l || !v || v === '…' || nums.some(function(n){ return n[0].toLowerCase() === l.toLowerCase(); })) return; nums.push([l, v, txt(t.querySelector('.sub')).split('·')[0].trim()]); });
+    [].forEach.call(view.querySelectorAll('.fold-keep .tile, .grid > .tile'), function(t){ if (nums.length >= 4) return; var l = txt(t.querySelector('.lbl')), v = txt(t.querySelector('.val')); if (!l || !v || v === '…' || nums.some(function(n){ return n[0].toLowerCase() === l.toLowerCase(); })) return; nums.push([l, v, txt(t.querySelector('.sub')).split('·')[0].replace(/\s*[›»]\s*$/,'').trim()]); });
     return { kind: 'team', name: name, eyebrow: txt(th.querySelector('.eyebrow')).split('·')[0].trim(), col: col, img: im ? (im.currentSrc || im.src) : '', chips: chips, nums: nums.slice(0, 4), title: name + (nums[0] ? ' · ' + nums[0][1] : '') }; }
 
   /* ---------- drawing ---------- */

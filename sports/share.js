@@ -15,6 +15,9 @@
   var ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
   var css = '.sh-btn{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 8px;min-height:36px;padding:6px 14px;border-radius:999px;cursor:pointer;font:700 13px/1 Inter,system-ui,sans-serif;color:var(--ink,#e8eef8);background:transparent;border:1px solid color-mix(in srgb,var(--accent,#5b8cff) 50%,var(--line,#2a3448));-webkit-tap-highlight-color:transparent}'
     + '.sh-btn:first-child{margin-left:0}'
+    /* sh-room 12-10 (Jamo, Chrome: "the share is still over that BYU card ranking on the edge"): the hub's own room-above-the-numbers rule lost to
+       Glance mode's .ranks margin, so the room is kept here for every hub and mode: wide screens push the numbers box down below the button */
+    + '@media (min-width:721px){html #view > .thead:has(> .sh-tb) > .ranks{align-self:flex-end!important;margin-top:50px!important}}'
     + '.thead > .sh-tb{position:absolute!important;top:10px;right:10px;left:auto;bottom:auto;margin:0;z-index:3;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 12px;border-radius:999px;cursor:pointer;font:700 13px/1 Inter,system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-tap-highlight-color:transparent}'
     + '.sh-tb:hover,.sh-btn:hover{border-color:var(--accent,#5b8cff)}'
     + '@media (max-width:520px){.sh-tb span{display:none}.sh-tb{padding:0}}'
@@ -112,6 +115,18 @@
     else { var s = (letters || '').replace(/[^A-Za-z0-9 ]/g, '').split(' ').map(function(p){ return p[0]; }).join('').slice(0, 3).toUpperCase() || '?'; if ((letters || '').length <= 4) s = letters.toUpperCase(); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; fit(x, s, '800', r * .8, r * 1.5); x.fillText(s, cx, cy + 4); } }
   function foot(x){ x.textBaseline = 'alphabetic'; x.textAlign = 'left'; x.fillStyle = 'rgba(255,255,255,.92)'; x.font = '800 26px ' + BODY; spaced(x, 'JAMO SPORTS HUB', 72, CH - 70, 4);
     x.textAlign = 'right'; x.fillStyle = 'rgba(255,255,255,.66)'; x.font = '600 26px ' + BODY; x.fillText('djgolding.com/sports', CW - 72, CH - 70); }
+  /* 12-10 (Jamo: "Let's enhance the Christmas design and theme"): in the Christmas theme the card gets a candy-cane stripe
+     across the top, light snow in the margins and a gold "Merry Christmas" in the footer. Nothing is drawn over the numbers. */
+  function xmasTouch(x){ if (!D.documentElement.classList.contains('jsh-xmas')) return; var i;
+    x.save(); x.beginPath(); x.rect(0, 0, CW, 14); x.clip(); x.fillStyle = '#f4ead2'; x.fillRect(0, 0, CW, 14);
+    for (i = -40; i < CW + 40; i += 44) { x.fillStyle = Math.round((i + 40) / 44) % 2 ? '#0b8a4e' : '#c8102e'; x.beginPath(); x.moveTo(i, 14); x.lineTo(i + 14, 0); x.lineTo(i + 30, 0); x.lineTo(i + 16, 14); x.closePath(); x.fill(); }
+    x.restore();
+    var r = function(n){ var v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); };
+    for (i = 0; i < 70; i++) { var px = r(i + 1) * CW, py, band = r(i + 101);
+      if (band < 0.45) py = 20 + r(i + 201) * 46; else if (band < 0.7) py = CH - 44 + r(i + 301) * 36; else { py = 70 + r(i + 401) * (CH - 140); px = r(i + 501) < 0.5 ? 8 + r(i + 601) * 44 : CW - 52 + r(i + 601) * 44; }
+      x.fillStyle = 'rgba(255,255,255,' + (0.22 + r(i + 701) * 0.4).toFixed(2) + ')'; x.beginPath(); x.arc(px, py, 1.5 + r(i + 801) * 3.2, 0, 6.2832); x.fill(); }
+    x.textBaseline = 'alphabetic'; x.textAlign = 'center'; x.fillStyle = '#f5d36b'; x.font = '800 21px ' + BODY;
+    var t = 'MERRY CHRISTMAS', w = 0; for (i = 0; i < t.length; i++) w += x.measureText(t[i]).width + 3; x.textAlign = 'left'; spaced(x, t, 572 - w / 2, CH - 72, 3); }
   function drawGame(x, d, la, lh){ var c1 = glow(d.ac), c2 = glow(d.hc); stage(x, c1, c2);
     pill(x, LG.toUpperCase(), 72, 76, false, false); pill(x, d.tag.toUpperCase(), CW - 72, 76, true, d.live);
     var score = d.as != null && d.hs != null && (d.done || d.live), aw = score && +d.as > +d.hs, hw = score && +d.hs > +d.as;
@@ -139,7 +154,7 @@
     foot(x); }
   function render(d){ var fonts = D.fonts && D.fonts.load ? Promise.all([D.fonts.load('800 76px "Inter Tight"'), D.fonts.load('800 28px Inter'), D.fonts.load('500 34px Inter')]).catch(function(){}) : Promise.resolve();
     var pics = d.kind === 'game' ? [logo(d.A.img), logo(d.H.img)] : [logo(d.img)];
-    return Promise.all([fonts].concat(pics)).then(function(r){ var c = D.createElement('canvas'); c.width = CW; c.height = CH; var x = c.getContext('2d'); if (d.kind === 'game') drawGame(x, d, r[1], r[2]); else drawTeam(x, d, r[1]);
+    return Promise.all([fonts].concat(pics)).then(function(r){ var c = D.createElement('canvas'); c.width = CW; c.height = CH; var x = c.getContext('2d'); if (d.kind === 'game') drawGame(x, d, r[1], r[2]); else drawTeam(x, d, r[1]); xmasTouch(x);
       return new Promise(function(res, rej){ try { c.toBlob(function(b){ b ? res(b) : rej(new Error('no picture')); }, 'image/png'); } catch (e) { rej(e); } }); }); }
 
   /* ---------- the sheet ---------- */

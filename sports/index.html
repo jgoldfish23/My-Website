@@ -1120,7 +1120,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Moments (polish/moments.js, 2026-11-19): win celebrations, upset ribbons, league-best glow, loading bars, chart draw-in and tap tips -->
 <script src="/sports/moments.js?v=20261127a" defer></script>
 <!-- Share cards (polish/share.js, 2026-12-08): a Share button on game and team pages draws a team-color picture to send -->
-<script src="/sports/share.js?v=20261210a" defer></script>
+<script src="/sports/share.js?v=20261210b" defer></script>
 <!-- Season badges (polish/badges.js, 2026-12-10): earned badges on team pages, from each hub's played games -->
 <script src="/sports/badges.js?v=20261210a" defer></script>
 <!-- Night (polish/night.js, 2026-11-24): Live night feel + heat motion on Live Center and home; still backdrop, no beams/grids -->
@@ -1176,6 +1176,9 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
   <!-- 11-27: the league cards sit right under "Today across the leagues" and carry each league's "Today" line (the card's
        old glance tiles, week chips and league pills repeated them; the bottom "Around the leagues" section is gone) -->
   <section class="sports" id="sports" aria-label="The leagues today"></section>
+
+  <!-- 12-10 (Jamo: "Let's enhance the Christmas design and theme"): the Christmas Day slate, shown in the Christmas theme from Dec 1 through the 25th -->
+  <div id="xd-wrap" hidden><div class="sec"><h2 id="xd-h">Christmas Day</h2><span class="note" id="xd-note"></span></div><section class="xd" id="xd" aria-labelledby="xd-h"></section></div>
 
   <div class="sec"><h2 id="tv-h">On TV today</h2><span class="note" id="tv-note"></span><span class="more" id="upd"></span></div>
   <section class="tv" id="tv" aria-labelledby="tv-h"></section>
@@ -6155,6 +6158,50 @@ function tvHTML(){ const day = tvDay(); const {all: list, total} = tvItems(day);
       return '<a class="tv-g" href="' + o.href(g) + '"><span class="sp-tag" style="--c:' + sp.c + '">' + sp.icon + sp.short + '</span><span class="tv-m">' + logoImg(o.logo(g.away)) + '<span class="nm">' + side(g, g.away) + ' <span class="at">' + (g.neutral ? 'vs' : 'at') + '</span> ' + side(g, g.home) + '</span>' + logoImg(o.logo(g.home)) + '</span><span class="net">' + esc(net(g) || (g.sport === 'nba' ? 'League Pass' : 'TV TBA')) + '</span>' + st + '</a>'; }).join('') + '</div></div>').join(''); }; const rows = slotsOf(all);
   $('#tv').innerHTML = rows + tvMore + (done.length ? '<details class="tv-done"><summary>Earlier today · ' + done.length + ' final</summary>' + slotsOf(done) + '</details>' : '') + '<div class="tv-foot">Full grids, network by network:<a href="/cfb/#/tv">CFB TV guide</a><a href="/nfl/#/tv">NFL TV guide</a><a href="/nba/#/tv">NBA TV guide</a><a href="/cbb/#/tv">CBB TV guide</a></div>'; }
 
+/* ---------- Christmas Day (12-10, Jamo: "Let's enhance the Christmas design and theme") ----------
+   Every game on December 25 in one festive card: kickoff and tip times in your time zone, records, TV and the line, your
+   teams outlined in gold. On the day it shows live scores and finals. Only in the Christmas theme (the tree button), Dec 1-25. */
+function xmasDayHTML(){ const wrap = $('#xd-wrap'); if (!wrap) return; const y = TODAY.slice(0, 4), XD = y + '-12-25';
+  const on = document.documentElement.classList.contains('jsh-xmas') && TODAY >= y + '-12-01' && TODAY <= XD;
+  const gs = on ? [].concat(NFL, NBA, CFB, CBB.filter(cbbNotable)).filter(g => g.date === XD).map(applyLive).sort((a, b) => (timed(a) ? kickMs(a.date, a.time) : 9e15) - (timed(b) ? kickMs(b.date, b.time) : 9e15)) : [];
+  if (!gs.length) { wrap.hidden = true; return; } wrap.hidden = false;
+  const by = {}; gs.forEach(g => { by[g.sport] = (by[g.sport] || 0) + 1; });
+  const nets = [...new Set(gs.map(g => net(g)).filter(Boolean))];
+  const isDay = TODAY === XD, live = gs.filter(g => g.live).length, fin = gs.filter(g => played(g)).length;
+  $('#xd-h').textContent = isDay ? 'Christmas Day · today' : 'Christmas Day';
+  $('#xd-note').textContent = gs.length + ' games' + (isDay && (live || fin) ? ' · ' + (live ? live + ' live' : '') + (live && fin ? ' · ' : '') + (fin ? fin + ' final' : '') : '');
+  const rec = (g, t) => { const o = O[g.sport]; const r = record(g.sport, t, o.list().filter(x => x.home === t || x.away === t)); return r && r !== '0-0' ? '<small>' + esc(r) + '</small>' : ''; };
+  const side = (g, t) => { const o = O[g.sport]; return '<span class="xd-tm' + (isFavTeam(g.sport, t) ? ' fav' : '') + '">' + logoImg(o.logo(t)) + '<span class="nm">' + esc(o.name(t)) + '</span>' + rec(g, t) + '</span>'; };
+  const row = g => { const o = O[g.sport], sp = SPORT[g.sport];
+    const st = g.live ? '<span class="xd-st live"><b>' + g.as + '-' + g.hs + '</b> ' + esc(liveClock(g)) + '</span>' : played(g) ? '<span class="xd-st"><b>' + g.as + '-' + g.hs + '</b> Final</span>' : '<span class="xd-st">' + esc(lineStr(g, o)) + '</span>';
+    return '<a class="xd-g' + (favGame(g) ? ' mine' : '') + '" href="' + o.href(g) + '"><span class="xd-t">' + esc(kickStr(g)) + '<small>' + TZ + '</small></span><span class="sp-tag" style="--c:' + sp.c + '">' + sp.icon + sp.short + '</span>'
+      + '<span class="xd-m">' + side(g, g.away) + '<span class="at">' + (g.neutral ? 'vs' : 'at') + '</span>' + side(g, g.home) + '</span><span class="xd-net">' + esc(net(g) || 'TV TBA') + '</span>' + st + '</a>'; };
+  const sum = Object.keys(by).map(k => by[k] + ' ' + SPORT[k].short).join(' · ') + (nets.length ? ' · on ' + nets.slice(0, 4).join(', ') : '');
+  $('#xd').innerHTML = '<div class="xd-top"><svg class="xd-star" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5 18.6 13.4 28.5 16l-9.9 2.6L16 28.5l-2.6-9.9L3.5 16l9.9-2.6Z"/></svg><div><b>' + (isDay ? 'Merry Christmas. Here’s the whole day.' : (by.nfl && (by.nba || by.cbb) ? 'Football and hoops' : by.nfl || by.cfb ? 'Football' : 'Hoops') + (timed(gs[0]) && timed(gs[gs.length - 1]) ? ' from ' + kickStr(gs[0]) + ' to ' + kickStr(gs[gs.length - 1]) + ' ' + TZ : ' all day')) + '</b><span>' + esc(sum) + '</span></div></div><div class="xd-list">' + gs.map(row).join('') + '</div>'; }
+(function(){ const st = document.createElement('style'); st.textContent =
+  '.xd{position:relative;overflow:hidden;border-radius:20px;padding:6px 6px 8px 18px;margin-bottom:6px;background:linear-gradient(165deg,rgba(18,74,46,.92),rgba(8,34,24,.96));border:1px solid rgba(212,178,90,.5);box-shadow:0 14px 34px -22px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,233,176,.18)}'
+  + '.xd::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:repeating-linear-gradient(-45deg,#c8102e 0 7px,#f4ead2 7px 11px,#0b8a4e 11px 18px,#f4ead2 18px 22px);opacity:.9}'
+  + '.xd-top{display:flex;align-items:center;gap:12px;padding:12px 10px 10px;color:#fff4dc}.xd-top b{display:block;font-size:16px;font-weight:800}.xd-top span{display:block;font-size:13px;color:rgba(255,244,220,.75);margin-top:2px}'
+  + '.xd-star{flex:none;width:30px;height:30px;fill:#f5d36b;filter:drop-shadow(0 0 8px rgba(245,211,107,.55))}'
+  + '.xd-list{display:flex;flex-direction:column;gap:6px}'
+  + '.xd-g{display:grid;grid-template-columns:96px auto minmax(0,1fr) auto minmax(76px,auto);align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:#f7f1e3;text-decoration:none}'
+  + '.xd-g:hover{background:rgba(255,255,255,.1);text-decoration:none}.xd-g.mine{border-color:#e2bb4f;box-shadow:inset 0 0 0 1px rgba(226,187,79,.45)}'
+  + '.xd-t{font-weight:800;font-size:15px;white-space:nowrap}.xd-t small{margin-left:4px;font-size:11px;font-weight:700;color:rgba(247,241,227,.6)}'
+  + '.xd-m{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}.xd-tm{display:inline-flex;align-items:center;gap:6px;min-width:0}.xd-tm img{width:24px;height:24px;object-fit:contain}'
+  + '.xd-tm .nm{font-weight:700;font-size:14.5px}.xd-tm small{font-size:12px;color:rgba(247,241,227,.62)}.xd-tm.fav .nm{color:#f5d36b}.xd-m .at{font-size:12px;color:rgba(247,241,227,.55)}'
+  + '.xd-net{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(245,211,107,.14);color:#f5d36b;white-space:nowrap}'
+  + '.xd-st{text-align:right;font-size:13px;color:rgba(247,241,227,.78);white-space:nowrap}.xd-st b{color:#fff}.xd-st.live{color:#ff8a8a}'
+  + 'html:is(.light,.jsh-lt) .xd,html[data-theme="light"] .xd{background:linear-gradient(165deg,#fffaf0,#eef7f1);border-color:rgba(176,132,40,.45);box-shadow:0 14px 30px -24px rgba(60,40,0,.45)}'
+  + 'html:is(.light,.jsh-lt) .xd-top,html[data-theme="light"] .xd-top{color:#123a26}html:is(.light,.jsh-lt) .xd-top span,html[data-theme="light"] .xd-top span{color:#3f5a4a}'
+  + 'html:is(.light,.jsh-lt) .xd-star,html[data-theme="light"] .xd-star{fill:#c8930f;filter:none}'
+  + 'html:is(.light,.jsh-lt) .xd-g,html[data-theme="light"] .xd-g{background:rgba(255,255,255,.75);border-color:rgba(18,58,38,.1);color:#14281d}'
+  + 'html:is(.light,.jsh-lt) .xd-g:hover,html[data-theme="light"] .xd-g:hover{background:#fff}'
+  + 'html:is(.light,.jsh-lt) .xd-t small,html:is(.light,.jsh-lt) .xd-tm small,html:is(.light,.jsh-lt) .xd-m .at,html[data-theme="light"] .xd-t small,html[data-theme="light"] .xd-tm small,html[data-theme="light"] .xd-m .at{color:#5b6b61}'
+  + 'html:is(.light,.jsh-lt) .xd-tm.fav .nm,html[data-theme="light"] .xd-tm.fav .nm{color:#9a6b00}html:is(.light,.jsh-lt) .xd-net,html[data-theme="light"] .xd-net{background:rgba(200,16,46,.09);color:#a50d26}'
+  + 'html:is(.light,.jsh-lt) .xd-st,html[data-theme="light"] .xd-st{color:#41524a}html:is(.light,.jsh-lt) .xd-st b,html[data-theme="light"] .xd-st b{color:#14281d}html:is(.light,.jsh-lt) .xd-st.live,html[data-theme="light"] .xd-st.live{color:#c0392b}'
+  + '@media (max-width:640px){.xd{padding-left:14px}.xd::before{width:6px}.xd-g{grid-template-columns:auto 1fr auto;grid-template-areas:"t tag net" "m m m" "st st st";row-gap:6px}.xd-t{grid-area:t}.xd-g .sp-tag{grid-area:tag;justify-self:start}.xd-net{grid-area:net}.xd-m{grid-area:m}.xd-st{grid-area:st;text-align:left}}';
+  document.head.appendChild(st); })();
+
 /* ---------- around the leagues ---------- */
 function gameRow(g, o){ return '<a class="gm" href="' + o.href(g) + '">' + teamRow(g, 'a', o) + teamRow(g, 'h', o) + '<div class="gm-st">' + statusStr(g, o) + '</div></a>'; }
 /* 11-27: what each league has going today (the same count the old glance tiles showed) */
@@ -6270,7 +6317,7 @@ function favGamesSave(){ try { const now = Date.now(), out = [];
       a: f.sport === 'nfl' || f.sport === 'nba' ? g.away : o.name(g.away), h: f.sport === 'nfl' || f.sport === 'nba' ? g.home : o.name(g.home), an: o.name(g.away), hn: o.name(g.home),
       ac: o.color(g.away), hc: o.color(g.home), al: o.logo(g.away) || '', hl: o.logo(g.home) || '', mu: sp, sd: FAV_SD[f.sport], href: o.href(g)}); }); });
   localStorage.setItem('jsh-favgames', JSON.stringify({t: now, g: out})); } catch (e) {} }
-function render(){ favGamesSave(); staleHTML(); heroHTML(); boardHTML(); teamsHTML(); recapHTML(); tuneHTML(); liveHTML(); tvHTML(); sportsHTML(); { const h = $('#tv-h'), n = $('#tv-note'), q = $('#tvq-n'); if (h && q) q.textContent = h.textContent.replace(/^On TV /, '').replace(/^Next on TV · /, 'Next: ') + (n && n.textContent ? ' · ' + n.textContent : ''); }
+function render(){ favGamesSave(); staleHTML(); heroHTML(); boardHTML(); teamsHTML(); recapHTML(); tuneHTML(); liveHTML(); tvHTML(); xmasDayHTML(); sportsHTML(); { const h = $('#tv-h'), n = $('#tv-note'), q = $('#tvq-n'); if (h && q) q.textContent = h.textContent.replace(/^On TV /, '').replace(/^Next on TV · /, 'Next: ') + (n && n.textContent ? ' · ' + n.textContent : ''); }
   const when = s => { const m = /^[A-Z][a-z]{2} ([A-Z][a-z]{2} \d+), \d{4} · (.*)$/.exec(s || ''); return m ? (m[1] === md(TODAY) ? '' : m[1] + ', ') + m[2] : (s || '?'); };
   $('#asof').textContent = 'Updated: CFB ' + when(META.cfb) + ' · NFL ' + when(META.nfl) + ' · NBA ' + when(META.nba) + (META.cbb ? ' · CBB ' + when(META.cbb) : '');
   $('#upd').textContent = LAST ? 'live scores ' + fmt({hour:'numeric', minute:'2-digit'}, new Date(LAST)) : ''; }

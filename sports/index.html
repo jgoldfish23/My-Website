@@ -1135,6 +1135,8 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <script src="/sports/search.js?v=20261205a" defer></script>
 <!-- TV Guide full-screen TV mode (polish/tvfull.js, 2026-11-28): the "TV mode" button on each hub's TV Guide; /cfb/?tvfull=1#/tv opens straight into it -->
 <script src="/sports/tvfull.js?v=20261128a" defer></script>
+<!-- Pocket: the phone feel layer - press feedback, rails that settle on a card, bigger tap reach, home jump bar (polish/pocket.js, 2026-12-11) -->
+<script src="/sports/pocket.js?v=20261211a" defer></script>
 <!-- Ask the Hub (the AI analyst, ask/ask.js published as /sports/ask.js) is switched OFF at Jamo's request (2026-10-27, "Hide the AI assistant for now").
      To bring it back, put this tag back in (and bump ?v=): <script src="/sports/ask.js?v=20261027c" defer></script> -->
 
@@ -6225,7 +6227,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   + 'html:is(.light,.jsh-lt) .hs-g,html[data-theme="light"] .hs-g{background:rgba(255,255,255,.8);color:#14281d}html:is(.light,.jsh-lt) .hs-m b,html[data-theme="light"] .hs-m b{color:#9a6b00}'
   + 'html:is(.light,.jsh-lt) .hs-m .at,html[data-theme="light"] .hs-m .at{color:#5b6b61}html:is(.light,.jsh-lt) .hs-tv,html[data-theme="light"] .hs-tv{background:rgba(200,16,46,.09);color:#a50d26}'
   + 'html:is(.light,.jsh-lt) .hs-r.w,html[data-theme="light"] .hs-r.w{color:#0b7f2b}html:is(.light,.jsh-lt) .hs-r.l,html:is(.light,.jsh-lt) .hs-r.live,html[data-theme="light"] .hs-r.l,html[data-theme="light"] .hs-r.live{color:#c0392b}'
-  + '@media (max-width:640px){.hs-g{grid-template-columns:auto 1fr auto;grid-template-areas:"t tag r" "m m m";row-gap:6px}.hs-t{grid-area:t}.hs-g .sp-tag{grid-area:tag;justify-self:start}.hs-tv,.hs-r{grid-area:r}.hs-m{grid-area:m}}';
+  + '@media (max-width:640px){.hs-g{grid-template-columns:62px minmax(0,1fr);grid-template-areas:"t m" "tag r";column-gap:10px;row-gap:5px;padding:8px 10px}.hs-t{grid-area:t;font-size:13.5px}.hs-g .sp-tag{grid-area:tag;justify-self:start}.hs-tv,.hs-r{grid-area:r;justify-self:start}.hs-m{grid-area:m}.hs-m img{width:20px;height:20px}}';
   document.head.appendChild(st); })();
 
 /* ---------- Christmas Day (12-10, Jamo: "Let's enhance the Christmas design and theme") ----------
@@ -6269,7 +6271,7 @@ function xmasDayHTML(){ const wrap = $('#xd-wrap'); if (!wrap) return; const y =
   + 'html:is(.light,.jsh-lt) .xd-t small,html:is(.light,.jsh-lt) .xd-tm small,html:is(.light,.jsh-lt) .xd-m .at,html[data-theme="light"] .xd-t small,html[data-theme="light"] .xd-tm small,html[data-theme="light"] .xd-m .at{color:#5b6b61}'
   + 'html:is(.light,.jsh-lt) .xd-tm.fav .nm,html[data-theme="light"] .xd-tm.fav .nm{color:#9a6b00}html:is(.light,.jsh-lt) .xd-net,html[data-theme="light"] .xd-net{background:rgba(200,16,46,.09);color:#a50d26}'
   + 'html:is(.light,.jsh-lt) .xd-st,html[data-theme="light"] .xd-st{color:#41524a}html:is(.light,.jsh-lt) .xd-st b,html[data-theme="light"] .xd-st b{color:#14281d}html:is(.light,.jsh-lt) .xd-st.live,html[data-theme="light"] .xd-st.live{color:#c0392b}'
-  + '@media (max-width:640px){.xd{padding-left:14px}.xd::before{width:6px}.xd-g{grid-template-columns:auto 1fr auto;grid-template-areas:"t tag net" "m m m" "st st st";row-gap:6px}.xd-t{grid-area:t}.xd-g .sp-tag{grid-area:tag;justify-self:start}.xd-net{grid-area:net}.xd-m{grid-area:m}.xd-st{grid-area:st;text-align:left}}';
+  + '@media (max-width:640px){.xd{padding-left:14px}.xd::before{width:6px}.xd-g{grid-template-columns:62px minmax(0,1fr) auto;grid-template-areas:"t m m" "tag net st";column-gap:10px;row-gap:6px;padding:9px 10px}.xd-t{grid-area:t;font-size:13.5px;align-self:start}.xd-t small{display:none}.xd-g .sp-tag{grid-area:tag;justify-self:start}.xd-net{grid-area:net;justify-self:start}.xd-m{grid-area:m;flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:5px}.xd-m .at{display:none}.xd-m .xd-tm+.at+.xd-tm::before{content:"at";font-size:12px;font-weight:600;opacity:.6;width:22px;flex:none;margin-left:-26px;text-align:right}.xd-m .xd-tm:last-child{margin-left:26px}.xd-m .xd-tm:first-child{margin-left:26px}.xd-st{grid-area:st;justify-self:end;text-align:right}}';
   document.head.appendChild(st); })();
 
 /* ---------- around the leagues ---------- */

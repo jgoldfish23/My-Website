@@ -9,6 +9,7 @@
    - Bigger reach: the top bar's round buttons, the hub menu pills, the breadcrumb links and the home "Live Center" /
      "More" links get finger-sized tap areas without changing their look.
    - No sideways wobble: the home page's Christmas trees pushed the page 4 px wider than the phone.
+   - Lines that never leave their card: the team card's next-game line and the win-chance tag wrap instead (Jamo's iPhone, 12-11).
    - Nothing under 11 px: the Info "i", the "14 days to go" banner line and "Jamo's preview" were 10-10.5 px.
    - Home jump bar (phones): the home page runs about seven screens. Once you scroll past the top, a slim bar under the
      top bar lists its sections (Live, Teams, Results, Holidays, Today, Christmas, On TV, Headlines - whichever are
@@ -42,6 +43,10 @@
     + ':root .asof-i>b{font-size:11px}'
     + ':root .jsh-hol .jsh-xmas-c{font-size:11px}'
     + ':root .tc-ar-k{font-size:11px}'
+    /* lines that must never run out of their card (12-11, Jamo's iPhone: the Jazz card's "Tomorrow · Sat · 7:30 PM · KJZZ-TV/Jazz+" ran past the edge;
+       iPhone draws these small capitals wider than the desktop browser does) - they wrap instead */
+    + ':root .sbt-k{flex-wrap:wrap;column-gap:10px;row-gap:2px}:root .sbt-k>span{white-space:normal;min-width:0;overflow-wrap:anywhere}'
+    + ':root .gm .st .wo-tag{white-space:normal;display:inline-block;max-width:100%;text-align:center;overflow-wrap:anywhere}'
     + '}'
     /* home jump bar */
     + '.jsh-jb{position:fixed;left:0;right:0;top:50px;z-index:60;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none!important;padding:6px 12px;'

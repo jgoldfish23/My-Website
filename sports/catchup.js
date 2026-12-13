@@ -109,6 +109,8 @@
       return '<li><i style="background:' + (sd === 'a' ? o.ca : sd === 'h' ? o.ch : 'rgba(255,255,255,.4)') + '"></i><span class="w">' + perTag(o.lg, s.per) + (s.clk ? ' ' + esc(s.clk) : '') + '</span><span class="t">' + esc(String(s.text || '').replace(/\s+/g, ' ').trim()) + '</span><b>' + esc(s.as) + '–' + esc(s.hs) + '</b></li>'; }).join('') + '</ol>'; }
 
   /* who is doing it: the top players, straight from the box score */
+  /* a player's name; in the NBA and NFL it is marked so playercard.js can make it open that player's card */
+  function plName(o, team, name){ return o.lg === 'nba' || o.lg === 'nfl' ? '<span data-pc-try="' + esc(o.lg + '|' + (team || '') + '|' + name) + '">' + esc(name) + '</span>' : esc(name); }
   function starsHTML(o, j){
     var out = [], idx = function(labels, name){ return (labels || []).indexOf(name); }, num = function(v){ var n = parseFloat(v); return isNaN(n) ? 0 : n; };
     var colorOf = function(t){ var ha = t.ha === 'away' || t.ha === 'a' ? 'a' : t.ha === 'home' || t.ha === 'h' ? 'h' : ''; return ha === 'a' ? o.ca : ha === 'h' ? o.ch : 'rgba(255,255,255,.45)'; };
@@ -118,14 +120,14 @@
       blocks.forEach(function(b){ var ip = idx(b.labels, 'PTS'), ir = idx(b.labels, 'REB'), ia = idx(b.labels, 'AST'); if (ip < 0) return;
         (b.rows || []).filter(function(r){ return r && r.s && num(r.s[ip]) > 0; }).sort(function(p, q){ return num(q.s[ip]) - num(p.s[ip]); }).slice(0, 2).forEach(function(r){
           var bits = [num(r.s[ip]) + ' pts']; if (ir >= 0) bits.push(num(r.s[ir]) + ' reb'); if (ia >= 0) bits.push(num(r.s[ia]) + ' ast');
-          out.push('<li><i style="background:' + colorOf(b.t) + '"></i><span class="n">' + esc(r.n) + '<small>' + esc(b.t.name) + '</small></span><span class="s">' + bits.join(' · ') + '</span></li>'); }); });
+          out.push('<li><i style="background:' + colorOf(b.t) + '"></i><span class="n">' + plName(o, b.t.name, r.n) + '<small>' + esc(b.t.name) + '</small></span><span class="s">' + bits.join(' · ') + '</span></li>'); }); });
     } else {
       (j.players || []).forEach(function(t){ var tm = teamOf(t);
         (t.cats || []).forEach(function(c){ var r = (c.rows || [])[0]; if (!r || !r.s) return; var g = function(l){ var i = idx(c.labels, l); return i < 0 ? null : r.s[i]; }, line = '';
           if (c.name === 'passing' && g('YDS') != null) line = (g('C/ATT') || '') + ', ' + g('YDS') + ' yds' + (g('TD') != null ? ', ' + g('TD') + ' TD' : '') + (g('INT') != null ? ', ' + g('INT') + ' INT' : '');
           else if (c.name === 'rushing' && g('YDS') != null && num(g('YDS')) > 0) line = (g('CAR') != null ? g('CAR') + (num(g('CAR')) === 1 ? ' carry, ' : ' carries, ') : '') + g('YDS') + ' yds' + (num(g('TD')) > 0 ? ', ' + g('TD') + ' TD' : '');
           else if (c.name === 'receiving' && g('YDS') != null && num(g('YDS')) > 0) line = (g('REC') != null ? g('REC') + (num(g('REC')) === 1 ? ' catch, ' : ' catches, ') : '') + g('YDS') + ' yds' + (num(g('TD')) > 0 ? ', ' + g('TD') + ' TD' : '');
-          if (line) out.push('<li><i style="background:' + colorOf(tm) + '"></i><span class="n">' + esc(r.n) + '<small>' + esc(tm.name) + ' · ' + esc(c.name) + '</small></span><span class="s">' + esc(line) + '</span></li>'); }); });
+          if (line) out.push('<li><i style="background:' + colorOf(tm) + '"></i><span class="n">' + plName(o, tm.name, r.n) + '<small>' + esc(tm.name) + ' · ' + esc(c.name) + '</small></span><span class="s">' + esc(line) + '</span></li>'); }); });
     }
     return out.length ? '<h3 class="cmu-h">Who is doing it</h3><ul class="cmu-st">' + out.join('') + '</ul>' : ''; }
 
@@ -213,6 +215,7 @@
     body.innerHTML = headHTML(o, j, R) + (R.ev.length ? chart(o, R, first) : '') + (function(){ var l = lines(o, j, R, c.before); return l ? '<div class="cmu-rows">' + l + '</div>' : ''; })()
       + scoringHTML(o, j) + starsHTML(o, j) + periodsHTML(o, j)
       + '<div class="cmu-foot">' + (o.href && !here ? '<a class="cmu-go" href="' + esc(o.href) + '">Open the game page ›</a>' : '') + '<span class="cmu-note">' + (R.live ? 'Live. Updates every 30 seconds while this is open.' : R.fin ? 'Final.' : '') + '</span></div>';
+    if (window.JSHCard && JSHCard.mark) JSHCard.mark(body);
     if (!R.live && c.timer) { clearInterval(c.timer); c.timer = 0; } }
   function load(c){ fetch(API + '/api/' + c.o.lg + '/game?event=' + encodeURIComponent(c.o.id), {cache: 'no-store'}).then(function(r){ return r.ok ? r.json() : null; })
       .then(function(j){ if (cur !== c) return; if (!j || j.error || !/IN_PROGRESS|HALFTIME|END_PERIOD|DELAYED|FINAL/.test(String(j.st || ''))) { if (!c.R) c.back.querySelector('.cmu-body').innerHTML = '<p class="cmu-wait">' + (j && !j.error ? 'This game has not started yet.' : 'The play-by-play is not answering right now. Try again in a moment.') + '</p>'; return; } paint(c, j); })
@@ -225,7 +228,8 @@
     D.body.appendChild(back);
     var c = cur = {o: o, back: back, from: from || D.activeElement, before: seenGet()[o.id] || null, ov: D.documentElement.style.overflow, R: null, timer: 0};
     D.documentElement.style.overflow = 'hidden';
-    c.key = function(e){ if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+    c.key = function(e){ if (D.querySelector('.pc-back')) return;   /* a player card is open on top: its own keys apply */
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
       if (e.key === 'Tab') { var f = back.querySelectorAll('button,a[href]'); if (!f.length) return; var a = f[0], z = f[f.length - 1]; if (e.shiftKey && D.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && D.activeElement === z) { e.preventDefault(); a.focus(); } else if (!back.contains(D.activeElement)) { e.preventDefault(); a.focus(); } } };
     D.addEventListener('keydown', c.key, true);
     back.addEventListener('click', function(e){ if (e.target === back || (e.target.closest && e.target.closest('.cmu-x'))) close(); else if (e.target.closest && e.target.closest('.cmu-go')) close(); });

@@ -607,7 +607,9 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Cheer (polish/cheer.js, 2026-12-12): the board celebrates BYU scores and Jazz runs, leads and wins -->
 <script src="/sports/cheer.js?v=20261212a" defer></script>
 <!-- Catch me up (polish/catchup.js, 2026-12-12): the game so far in 15 seconds, on game pages and the Live Center -->
-<script src="/sports/catchup.js?v=20261212a" defer></script>
+<script src="/sports/catchup.js?v=20261212b" defer></script>
+<!-- Player cards (polish/playercard.js, 2026-12-12): a collectible-style card for any NBA or NFL player, shareable as a picture -->
+<script src="/sports/playercard.js?v=20261212a" defer></script>
 <!-- Shell (polish/shell.js, 2026-11-24): phone dock, home-screen splash, night game pages -->
 <script src="/sports/shell.js?v=20261203a" defer></script>
 <!-- Holiday (polish/holiday.js, 2026-11-26): Thanksgiving for the day, then Christmas through December 26 -->
@@ -674,7 +676,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
   function resultHTML() { var p = G.p, s = stats(), won = G.done === 1;
     var h = '<div class="dy-res"><div class="dy-who" style="--tc:' + esc(p.c || '#1b2a4a') + '"><span class="ph">' + (p.img ? '<img src="' + esc(p.img) + '" alt="">' : p.lg ? '<img class="lg" src="' + esc(p.lg) + '" alt="">' : '') + '</span>'
       + '<div><small>' + (won ? (G.k === 1 ? 'Got it on the first clue' : 'Got it with ' + G.k + ' clues') : 'The answer') + '</small><b>' + esc(p.n) + '</b><span>' + esc(p.tn) + '</span></div></div><div class="dy-after">'
-      + '<div class="acts">' + (G.bonus ? '' : '<button type="button" class="btn primary" id="dy-share">Share my result</button>') + '<a class="btn" href="' + esc(p.href) + '">See the player page</a><button type="button" class="btn" id="dy-bonus">' + (G.bonus ? 'Another bonus round' : 'Play a bonus round') + '</button>' + (G.bonus ? '<button type="button" class="btn" id="dy-back">Back to today</button>' : '') + '</div>';
+      + '<div class="acts">' + (G.bonus ? '' : '<button type="button" class="btn primary" id="dy-share">Share my result</button>') + '<button type="button" class="btn" data-pc-href="' + esc(p.href) + '">See the card</button><a class="btn" href="' + esc(p.href) + '">Player page</a><button type="button" class="btn" id="dy-bonus">' + (G.bonus ? 'Another bonus round' : 'Play a bonus round') + '</button>' + (G.bonus ? '<button type="button" class="btn" id="dy-back">Back to today</button>' : '') + '</div>';
     if (!G.bonus) { var mx = Math.max.apply(null, s.dist.concat(1)); h += '<div class="dy-dist"><h3>Clues you needed</h3>' + s.dist.map(function (n, i) { return '<div><span>' + (i + 1) + (i ? ' clues' : ' clue') + '</span><i class="' + (won && G.k === i + 1 ? 'me' : '') + '" style="width:' + Math.max(8, Math.round(n / mx * 100)) + '%">' + n + '</i></div>'; }).join('') + '</div>';
       var nx = nextIn(); h += '<div class="dy-next">' + (nx ? 'Next player in ' + nx + ' (midnight Mountain time).' : 'A new player every day.') + ' Bonus rounds don’t count toward your streak.</div>'; }
     return h + '</div></div>'; }

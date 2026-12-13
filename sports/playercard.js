@@ -143,7 +143,15 @@
         var a = D.createElement('a'), u = URL.createObjectURL(b); a.href = u; a.download = name; D.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 4000); msg.textContent = 'Saved the card as a picture.'; }); });
     var go = function(){ if (!back.isConnected || back.classList.contains('on')) return; back.classList.add('on'); try { back.querySelector('[data-pc-share]').focus({preventScroll: true}); } catch (x) {} };
     requestAnimationFrame(go); setTimeout(go, 80); }   /* the timer covers a tab that is not painting */
-  function open(lg, name, team, from){ if (!LG[lg] || !name) return Promise.resolve(false); return load().then(function(j){ var p = j && find(j, lg, name, team); if (!p) return false; show(p, j, from); return true; }); }
+  function wait(from){ close(); css(); var back = D.createElement('div'); back.className = 'pc-back on'; back.setAttribute('role', 'dialog'); back.setAttribute('aria-modal', 'true'); back.setAttribute('aria-label', 'Player card');
+    back.innerHTML = '<div class="pc-stage"><div class="pc" style="--c1:#263248;--c2:#55627c;--deep:#0d1320;opacity:1;transform:none"><div class="pc-in"><div class="pc-ph"></div><div class="pc-bd"><div class="pc-bio jsh-load" role="status">Loading the card…</div></div></div></div></div><div class="pc-act"><button type="button" class="pc-b" data-pc-close>Close</button></div>';
+    D.body.appendChild(back); var c = cur = {back: back, from: from || D.activeElement, ov: D.documentElement.style.overflow, keepLock: D.documentElement.style.overflow === 'hidden', waiting: true}; D.documentElement.style.overflow = 'hidden';
+    c.key = function(e){ if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } }; D.addEventListener('keydown', c.key, true);
+    back.addEventListener('click', function(e){ if (e.target === back || (e.target.closest && e.target.closest('[data-pc-close]'))) { e.stopPropagation(); close(); } }); return c; }
+  function open(lg, name, team, from){ if (!LG[lg] || !name) return Promise.resolve(false); var w = DATA ? null : wait(from), el = from || D.activeElement;
+    return load().then(function(j){ if (w && cur !== w) return false;   /* closed while waiting */
+      var p = j && find(j, lg, name, team); if (!p) { if (w) close(); return false; } if (w) { cur = null; D.removeEventListener('keydown', w.key, true); if (w.back.parentNode) w.back.parentNode.removeChild(w.back); D.documentElement.style.overflow = w.ov || ''; }
+      show(p, j, el); return true; }); }
 
   /* anything carrying data-pc-href opens that player's card */
   D.addEventListener('click', function(e){ var t = e.target && e.target.closest ? e.target.closest('[data-pc-href]') : null; if (!t) return; var q = parse(t.getAttribute('data-pc-href')); if (!q) return; e.preventDefault(); e.stopPropagation(); open(q.lg, q.name, q.team, t); }, true);

@@ -1053,9 +1053,11 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Cheer (polish/cheer.js, 2026-12-12): the board celebrates BYU scores and Jazz runs, leads and wins -->
 <script src="/sports/cheer.js?v=20261212a" defer></script>
 <!-- Catch me up (polish/catchup.js, 2026-12-12): the game so far in 15 seconds, on game pages and the Live Center -->
-<script src="/sports/catchup.js?v=20261212b" defer></script>
+<script src="/sports/catchup.js?v=20261212c" defer></script>
 <!-- Player cards (polish/playercard.js, 2026-12-12): a collectible-style card for any NBA or NFL player, shareable as a picture -->
-<script src="/sports/playercard.js?v=20261212a" defer></script>
+<script src="/sports/playercard.js?v=20261212b" defer></script>
+<!-- One pop-up look + loading placeholders (polish/sheets.js, 2026-12-12): every pop-up gets the Catch me up sheet look; "Loading" lines get soft placeholder bars -->
+<script src="/sports/sheets.js?v=20261212a" defer></script>
 <!-- Shell (polish/shell.js, 2026-11-24): phone dock, home-screen splash, night game pages -->
 <script src="/sports/shell.js?v=20261203a" defer></script>
 <!-- Holiday (polish/holiday.js, 2026-11-26): Thanksgiving for the day, then Christmas through December 26 -->
@@ -2777,7 +2779,7 @@ function render(){
   if (TVM) spotEl = '';   /* TV mode draws its own spotlight (tvRender), so the score flash isn't used up here */
   else if (spot) spotEl = spotHTML(spot, SPOT && spot.key === SPOT && live[0] !== spot);
   else if (FILTER !== 'all' && anyLive && !live.length) spotEl = '<div class="empty">No live games for “' + esc(fName()) + '” right now. <button type="button" class="fd-more" data-flt="all" style="width:auto;margin:0 0 0 8px">Show all ' + anyLive + ' live game' + (anyLive === 1 ? '' : 's') + '</button></div>';
-  else if (loading) spotEl = '<div class="empty" style="padding:48px 16px">Checking live scores…</div>';
+  else if (loading) spotEl = '<div class="empty jsh-load jsh-load-c" style="padding:48px 16px" role="status">Checking live scores…</div>';
   else { const soonFav = pre.find(G => G.fav && G.st === 'pre' && G.kick > now && G.kick - now < 24 * 3600e3); const n2 = soonFav || nx; if (n2) spotEl = nextHTML(n2, blind.length ? 'Scores aren’t loading right now · next up' : 'Nothing live right now · next up'); else spotEl = '<div class="empty">No games on the schedule for the next week.</div>'; }
   if (!TVM) $('#spot').innerHTML = spotEl;
   /* your teams */

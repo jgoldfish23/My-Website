@@ -224,7 +224,7 @@
     if (!o || !SPEC[o.lg] || !o.id) return; close(); css();
     var cs = pair(o.ac, o.hc); o = {lg: o.lg, id: String(o.id), a: o.a || o.an || 'Away', h: o.h || o.hn || 'Home', an: o.an || o.a || 'Away', hn: o.hn || o.h || 'Home', ca: cs[0], ch: cs[1], mu: +o.mu || 0, href: o.href || ''};
     var back = D.createElement('div'); back.className = 'cmu-back';
-    back.innerHTML = '<section class="cmu" role="dialog" aria-modal="true" aria-labelledby="cmu-t" style="--cmu-a:' + o.ca + ';--cmu-h:' + o.ch + '"><header class="cmu-top"><div><span class="eb">' + LGN[o.lg] + '</span><h2 id="cmu-t">Catch me up</h2></div><button type="button" class="cmu-x" aria-label="Close">×</button></header><div class="cmu-body" aria-live="polite"><p class="cmu-wait">Reading the game…</p></div></section>';
+    back.innerHTML = '<section class="cmu" role="dialog" aria-modal="true" aria-labelledby="cmu-t" style="--cmu-a:' + o.ca + ';--cmu-h:' + o.ch + '"><header class="cmu-top"><div><span class="eb">' + LGN[o.lg] + '</span><h2 id="cmu-t">Catch me up</h2></div><button type="button" class="cmu-x" aria-label="Close">×</button></header><div class="cmu-body" aria-live="polite"><p class="cmu-wait jsh-load jsh-load-c" role="status">Reading the game…</p></div></section>';
     D.body.appendChild(back);
     var c = cur = {o: o, back: back, from: from || D.activeElement, before: seenGet()[o.id] || null, ov: D.documentElement.style.overflow, R: null, timer: 0};
     D.documentElement.style.overflow = 'hidden';

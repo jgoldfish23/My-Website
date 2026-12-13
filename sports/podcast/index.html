@@ -104,6 +104,7 @@ button{font:inherit;color:inherit}
 .ep-hd{margin:8px 2px 16px}
 .ep-hd h1{margin:8px 0 10px;font-family:var(--disp);font-size:clamp(24px,4.6vw,34px);font-weight:800;letter-spacing:-.035em;line-height:1.12}
 .ep-hd p{margin:12px 0 0;color:var(--ink-2);font-size:15.5px}
+.ep-sh{margin-top:14px}
 /* the player */
 .pl{display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;padding:18px;align-items:center}
 .pl .cover{border-radius:18px}
@@ -221,6 +222,21 @@ body.jbl-on .mini{bottom:calc(52px + env(safe-area-inset-bottom,0px))}
 </style>
 <link rel="alternate" type="application/rss+xml" title="Jamo Sports" href="/sports/podcast/feed.xml">
 <script>try { var sh = JSON.parse(localStorage.getItem('jsh-shared') || 'null') || {}; if (sh.theme === 'light' || (sh.theme !== 'dark' && matchMedia('(prefers-color-scheme: light)').matches)) document.documentElement.classList.add('light'); } catch (e) {}</script>
+<!--og-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jamo Sports Hub">
+<meta property="og:title" content="Jamo Sports — A Jamo Productions Podcast">
+<meta property="og:description" content="Jamo Sports, a Jamo Productions podcast: BYU football and Utah Jazz basketball. Game previews, the numbers that matter and a score prediction every episode.">
+<meta property="og:url" content="https://djgolding.com/sports/podcast/">
+<meta property="og:image" content="https://djgolding.com/sports/icons/jsh-pod-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jamo Sports, a Jamo Productions Podcast: BYU and Utah Jazz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jamo Sports — A Jamo Productions Podcast">
+<meta name="twitter:description" content="Jamo Sports, a Jamo Productions podcast: BYU football and Utah Jazz basketball. Game previews, the numbers that matter and a score prediction every episode.">
+<meta name="twitter:image" content="https://djgolding.com/sports/icons/jsh-pod-share.png">
+<!--/og-->
 </head>
 <body>
 <!-- Jamo Sports Hub top bar: added by each hub's deploy_public.sh right after <body> (never inside the claude.ai artifact) -->
@@ -742,6 +758,7 @@ var IC = {
   fwd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M20 3.5v4h-4"/></svg>',
   mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
   rss:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor" stroke="none"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
   head:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6"/></svg>'
 };
 function coverHTML(e){ return '<div class="cover" aria-hidden="true">' + (e ? '<i>EP ' + esc(e.number) + '</i>' : '') + '<b>JS</b>' + IC.mic + '</div>'; }
@@ -871,7 +888,7 @@ function cardHTML(e){
 function episodeHTML(e){
   var ok = e.ready, m = mins(e);
   var h = '<a class="back" href="#/">‹ All episodes</a>'
-    + '<header class="ep-hd"><div class="eyebrow">Episode ' + esc(e.number) + ' · ' + esc(fdate(e.date)) + (m ? ' · ' + m : '') + '</div><h1>' + esc(e.title) + '</h1><div class="tags">' + (e.tags || []).map(tagHTML).join('') + '</div>' + (e.summary ? '<p>' + esc(e.summary) + '</p>' : '') + '</header>'
+    + '<header class="ep-hd"><div class="eyebrow">Episode ' + esc(e.number) + ' · ' + esc(fdate(e.date)) + (m ? ' · ' + m : '') + '</div><h1>' + esc(e.title) + '</h1><div class="tags">' + (e.tags || []).map(tagHTML).join('') + '</div>' + (e.summary ? '<p>' + esc(e.summary) + '</p>' : '') + '<div class="ep-sh"><button type="button" class="btn" id="ep-share">' + IC.share + 'Share this episode</button></div></header>'
     + '<section class="card pl" id="pl" aria-label="Audio player">' + coverHTML(e)
     + '<div><div class="pl-now" id="pl-now"></div>'
     + '<div class="pl-track"><div class="pl-ticks" id="pl-ticks" aria-hidden="true"></div><input type="range" class="pl-seek" id="pl-seek" min="0" max="1" step="1" value="0" aria-label="Position in the episode"' + (ok ? '' : ' disabled') + '></div>'
@@ -889,6 +906,10 @@ function episodeHTML(e){
   if ((e.sources || []).length) h += '<div class="sec"><h2>Sources</h2></div><div class="card"><ul class="srcs">' + e.sources.map(function(s){ var u = String(s.url || ''); return '<li>' + (/^(https?:|\/)/.test(u) ? '<a href="' + esc(u) + '"' + (/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(s.label || u) + '</a>' : esc(s.label || u)) + '</li>'; }).join('') + '</ul></div>';
   return h;
 }
+/* share an episode: the phone's share sheet, or copy the link (2026-12-12) */
+function shareEp(e){ var url = 'https://djgolding.com/sports/podcast/#/ep/' + encodeURIComponent(e.slug);
+  if (navigator.share) { navigator.share({ title: e.title + ' · Jamo Sports', text: e.summary || '', url: url }).catch(function(){}); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){ toast('Link copied. Paste it in a text.'); }, function(){ toast(url); }); else toast(url); }
 function route(){
   var h = location.hash.replace(/^#\/?/, ''), p = h.split('/'), was = curView;
   if (p[0] === 'ep' && p[1]) {
@@ -910,6 +931,7 @@ view.addEventListener('click', function(ev){
   if (b.classList.contains('chip')) { var f = b.dataset.f; location.hash = f === 'all' ? '#/' : '#/tag/' + f; return; }
   if (b.dataset.play) { toggle(BY[b.dataset.play]); return; }
   var e = curView; if (!e) return;
+  if (b.id === 'ep-share') { shareEp(e); return; }
   if (b.id === 'pl-pp') { toggle(e); return; }
   if (b.id === 'pl-b15') { if (cur !== e) load(e); seek((cur === e ? au.currentTime : 0) - 15); return; }
   if (b.id === 'pl-f30') { if (cur !== e) load(e); seek((cur === e ? au.currentTime : 0) + 30); return; }

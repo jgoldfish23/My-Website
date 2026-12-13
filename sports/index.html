@@ -659,6 +659,21 @@ a.tc.has-rail:hover{box-shadow:inset 6px 0 0 var(--rail),0 26px 50px -24px rgba(
 a.tc.phi-kelly:hover{box-shadow:inset 6px 0 0 #d5dde3,0 26px 50px -24px rgba(0,0,0,.9)}
 .teams.mini .tc-schemes{display:none}
 </style>
+<!--og-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jamo Sports Hub">
+<meta property="og:title" content="Jamo Sports Hub">
+<meta property="og:description" content="College football, the NFL, the NBA and college basketball in one place: your teams, live scores and what is on TV.">
+<meta property="og:url" content="https://djgolding.com/sports/">
+<meta property="og:image" content="https://djgolding.com/sports/icons/jsh-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jamo Sports Hub: college football, NFL, NBA and college hoops">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jamo Sports Hub">
+<meta name="twitter:description" content="College football, the NFL, the NBA and college basketball in one place: your teams, live scores and what is on TV.">
+<meta name="twitter:image" content="https://djgolding.com/sports/icons/jsh-share.png">
+<!--/og-->
 </head>
 <body>
 <!-- Jamo Sports Hub top bar: added by each hub's deploy_public.sh right after <body> (never inside the claude.ai artifact) -->
@@ -1146,7 +1161,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
   <div class="miss" id="miss" role="status" hidden></div>
   <!-- home order (2026-11-26, Jamo: "the live games box should be above my teams"): what is on right now, then your teams
        and how they did, then the day at a glance, the TV guide, headlines and the leagues. Same order on every screen size. -->
-  <header class="hello"><span class="eyebrow" id="h-date">Jamo Sports Hub</span><h1 id="hero-h"><span id="h-greet">Welcome back</span>, <b>Jamo</b></h1></header>
+  <header class="hello"><span class="eyebrow" id="h-date">Jamo Sports Hub</span><h1 id="hero-h"><span id="h-greet">Welcome back</span><span id="h-who"></span></h1></header>
   <div id="live-wrap" hidden><div class="sec"><h2>Live now</h2><span class="note" id="live-n"></span><a class="more" href="/sports/live/">Live Center ›</a></div><div class="lrow" id="live"></div></div>
   <div id="tune-wrap" hidden><div class="sec"><h2>Worth tuning in</h2><span class="note" id="tune-n"></span></div><div class="lrow" id="tune"></div></div>
   <div class="yt" id="yt">
@@ -6566,6 +6581,136 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) poll
   });
   sk.addEventListener('input', function(){ tm.textContent = clock(+sk.value) + (au && au.duration ? ' / ' + clock(au.duration) : ''); });
   sk.addEventListener('change', function(){ if (au) au.currentTime = +sk.value; });
+})();
+</script>
+<!-- 12-12 (Jamo: "I want friends and others to come to this app and enjoy it"): the greeting uses your own name (none until
+     you add one - it used to say "Jamo" to everyone), a one-time welcome with a "start here" tour, and "Send the hub to a friend". -->
+<style>
+.hl-name{min-height:32px;padding:0 12px;border-radius:999px;border:1px dashed var(--edge-hi,rgba(255,255,255,.28));background:transparent;color:var(--ink-2);font:600 12.5px/1 var(--body,Inter),system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hl-name:hover{color:var(--ink);border-style:solid}
+.hl-name:focus-visible,.wl button:focus-visible,.wl a:focus-visible,.shh button:focus-visible{outline:2px solid var(--hud,#7cb6ff);outline-offset:2px}
+.hl-nm{display:none;align-items:center;gap:8px;flex-wrap:wrap}
+.hl-nm.on{display:flex}
+.hl-nm input,.wl-nm input{min-height:40px;width:min(220px,58vw);box-sizing:border-box;padding:0 14px;border-radius:12px;border:1px solid var(--edge,rgba(255,255,255,.14));background:rgba(127,140,170,.1);color:var(--ink);font:500 15px/1 var(--body,Inter),system-ui,sans-serif}
+.hl-nm input:focus,.wl-nm input:focus{outline:2px solid var(--hud,#7cb6ff);outline-offset:1px}
+.wl-b{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--edge,rgba(255,255,255,.14));background:var(--glass);color:var(--ink);font:700 14px/1 var(--body,Inter),system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;-webkit-tap-highlight-color:transparent}
+.wl-b.pri{border:0;color:#fff;background:linear-gradient(90deg,#2d5bff,#8a4dff);box-shadow:0 10px 24px -12px rgba(90,100,255,.95)}
+.wl-b svg{width:17px;height:17px;flex:none}
+.wl{position:relative;margin:4px 0 22px;padding:20px 20px 18px;border-radius:22px;border:1px solid var(--edge,rgba(255,255,255,.12));overflow:hidden;
+  background:radial-gradient(120% 140% at 0% 0%,rgba(59,123,255,.2),transparent 55%),radial-gradient(120% 140% at 100% 100%,rgba(138,77,255,.18),transparent 55%),var(--glass)}
+.wl-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--ink-3);font-size:22px;line-height:1;cursor:pointer}
+.wl-x:hover{color:var(--ink);background:rgba(127,140,170,.12)}
+.wl-k{font-family:var(--num,Orbitron),sans-serif;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--hud,#7cb6ff)}
+.wl h2{margin:6px 44px 6px 0;font-family:var(--disp),sans-serif;font-size:clamp(21px,3.4vw,27px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.wl p{margin:0 0 14px;max-width:640px;color:var(--ink-2);font-size:15px;line-height:1.5}
+.wl-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.wl-nm{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;min-width:0}
+.wl-nm input{flex:1 1 auto;min-width:0}
+.wl-nm label{font-size:13px;font-weight:700;color:var(--ink-2);width:100%}
+.wl-t{margin:18px 0 8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.wl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.wl-g a{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;min-height:56px;padding:9px 12px;border-radius:14px;border:1px solid var(--line,rgba(255,255,255,.08));background:rgba(127,140,170,.06);text-decoration:none;color:var(--ink);transition:border-color .15s}
+.wl-g a:hover{border-color:var(--edge-hi,rgba(255,255,255,.26))}
+.wl-g i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}
+.wl-g i svg{width:19px;height:19px}
+.wl-g b{display:block;font-size:14.5px;font-weight:700;line-height:1.2}
+.wl-g span{display:block;margin-top:2px;font-size:12.5px;color:var(--ink-3);line-height:1.3}
+.shh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;align-items:center;margin-top:28px;padding:16px 18px;border-radius:20px;border:1px solid var(--edge,rgba(255,255,255,.12));background:var(--glass)}
+.shh b{display:block;font-family:var(--disp),sans-serif;font-size:17px;font-weight:800;letter-spacing:-.015em}
+.shh span{display:block;margin-top:3px;font-size:13.5px;color:var(--ink-3)}
+.shh .wl-row{justify-content:flex-end}
+.wl-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:9500;transform:translateX(-50%);max-width:calc(100% - 32px);padding:11px 16px;border-radius:14px;background:#111a30;color:#fff;font:600 14px/1.3 var(--body,Inter),system-ui,sans-serif;box-shadow:0 18px 40px -16px rgba(0,0,0,.9);opacity:0;transition:opacity .2s;pointer-events:none}
+.wl-toast.on{opacity:1}
+@media (max-width:560px){.wl{padding:16px 14px 14px;margin-bottom:18px}.wl h2{font-size:21px}.wl p{font-size:14.5px;margin-bottom:12px}.wl-row>.wl-b.pri{flex:1 1 100%}.wl-nm{flex:1 1 100%}.wl-t{margin-top:14px}.wl-g{grid-template-columns:1fr 1fr;gap:6px}.wl-g a{grid-template-columns:28px minmax(0,1fr);gap:8px;min-height:50px;padding:8px 9px;border-radius:12px}.wl-g i{width:28px;height:28px;border-radius:9px}.wl-g i svg{width:16px;height:16px}.wl-g b{font-size:13.5px}.wl-g span{font-size:11.5px}.wl-g a:last-child:nth-child(odd){grid-column:1/-1}.shh{grid-template-columns:1fr}.shh .wl-row{justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){.wl-g a,.wl-toast{transition:none}}
+</style>
+<script>
+(function(){
+  var D = document, $ = function(id){ return D.getElementById(id); };
+  var NK = 'jsh-name', WK = 'jsh-welcome';
+  var get = function(k){ try { return localStorage.getItem(k); } catch (e) { return null; } };
+  var put = function(k, v){ try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
+  var clean = function(s){ return String(s || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24); };
+  var tt; function toast(m){ var t = $('wl-toast'); if (!t) { t = D.createElement('div'); t.id = 'wl-toast'; t.className = 'wl-toast'; t.setAttribute('role', 'status'); D.body.appendChild(t); } t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(function(){ t.classList.remove('on'); }, 2600); }
+
+  /* ---- the greeting: your name, or a small "Add your name" button ---- */
+  var who = $('h-who'), hdr = D.querySelector('header.hello');
+  function greet(){ if (!who) return; var n = clean(get(NK)); who.innerHTML = ''; if (n) { who.appendChild(D.createTextNode(', ')); var b = D.createElement('b'); b.textContent = n; who.appendChild(b); }
+    var btn = $('hl-name'); if (btn) { btn.textContent = n ? 'Edit name' : 'Add your name'; btn.hidden = !!n || !!(wl && !wl.hidden); } }
+  if (hdr && who) {
+    hdr.insertAdjacentHTML('beforeend', '<button type="button" class="hl-name" id="hl-name">Add your name</button><form class="hl-nm" id="hl-nm"><input id="hl-in" maxlength="24" autocomplete="given-name" aria-label="Your first name" placeholder="Your first name"><button type="submit" class="wl-b pri">Save</button><button type="button" class="wl-b" id="hl-cancel">Cancel</button></form>');
+    $('hl-name').addEventListener('click', function(){ $('hl-name').hidden = true; $('hl-nm').classList.add('on'); var i = $('hl-in'); i.value = clean(get(NK)); i.focus(); });
+    $('hl-cancel').addEventListener('click', function(){ $('hl-nm').classList.remove('on'); greet(); if (!clean(get(NK))) $('hl-name').hidden = false; });
+    $('hl-nm').addEventListener('submit', function(e){ e.preventDefault(); var n = clean($('hl-in').value); put(NK, n || null); $('hl-nm').classList.remove('on'); greet(); if (!n) $('hl-name').hidden = false; syncWl(); if (n) toast('Nice to meet you, ' + n + '.'); });
+    /* the name stays tappable: tap it to change it */
+    who.addEventListener('click', function(){ if (clean(get(NK))) $('hl-name').click(); });
+    who.style.cursor = 'pointer'; who.title = 'Change your name';
+    greet();
+  }
+
+  /* ---- welcome + "start here" (once per phone; More > Welcome tour brings it back) ---- */
+  var IC = {
+    live: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.48M7.76 16.24a6 6 0 0 1 0-8.48M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></svg>',
+    tv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 21h8M9 2l3 4 3-4"/></svg>',
+    pick: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>',
+    mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
+    brk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h5v6H3M3 13h5v6H3M8 8h4v8H8M12 12h4M16 9h5v6h-5"/></svg>',
+    trade: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>',
+    bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>',
+    teams: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
+    link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>'
+  };
+  var mo = new Date().getMonth(), bowls = mo === 11 || mo === 0;
+  var TOUR = [
+    ['/sports/live/', IC.live, '#e11d48', 'Live Center', 'Every game on right now'],
+    ['#tv-h', IC.tv, '#38bdf8', "What's on TV", 'Today, by time and channel'],
+    bowls ? ['/pickem/', IC.pick, '#f5b544', "Bowl Pick'em", 'Pick the bowls, beat your friends'] : null,
+    ['/sports/podcast/', IC.mic, '#8a4dff', 'The podcast', 'BYU and the Jazz, every week'],
+    ['/cbb/#/bracket', IC.brk, '#f59e0b', 'Bracketology', "Jamo's March Madness field"],
+    ['/nba/#/trade', IC.trade, '#a45bff', 'Trade Machine', 'Build an NBA trade that works'],
+    ['/sports/alerts/', IC.bell, '#34d399', 'Game alerts', 'A ping when your team plays']
+  ].filter(Boolean);
+  var anchor = $('live-wrap') || (hdr && hdr.nextElementSibling);
+  var wl = null;
+  function syncWl(){ if (!wl) return; var n = clean(get(NK)); var h = $('wl-h'); if (h) h.textContent = n ? 'Welcome, ' + n + '. Your sports, all in one place.' : 'Your sports, all in one place.'; var nm = $('wl-nmw'); if (nm) nm.hidden = !!n; }
+  function showWl(focus){
+    if (!anchor) return;
+    if (!wl) {
+      wl = D.createElement('section'); wl.className = 'wl'; wl.id = 'wl'; wl.setAttribute('aria-labelledby', 'wl-h');
+      wl.innerHTML = '<button type="button" class="wl-x" id="wl-x" aria-label="Close the welcome">×</button>'
+        + '<div class="wl-k">Welcome</div><h2 id="wl-h" tabindex="-1">Your sports, all in one place.</h2>'
+        + '<p>Live scores, what\'s on TV and Jamo\'s picks for college football, the NFL, the NBA and college hoops. Free, nothing to sign up for, and your picks stay on this phone.</p>'
+        + '<div class="wl-row"><button type="button" class="wl-b pri" id="wl-pick">' + IC.teams + 'Pick your teams</button>'
+        + '<form class="wl-nm" id="wl-nmw"><input id="wl-in" maxlength="24" autocomplete="given-name" aria-label="What should we call you?" placeholder="Your first name"><button type="submit" class="wl-b">Save</button></form></div>'
+        + '<div class="wl-t">Start here</div><div class="wl-g">' + TOUR.map(function(t){ return '<a href="' + t[0] + '" style="--c:' + t[2] + '"><i>' + t[1] + '</i><span style="margin:0"><b>' + t[3] + '</b><span>' + t[4] + '</span></span></a>'; }).join('') + '</div>';
+      anchor.parentNode.insertBefore(wl, anchor);
+      $('wl-x').addEventListener('click', function(){ put(WK, '1'); wl.hidden = true; greet(); toast('The tour is in Your teams › More any time.'); });
+      $('wl-pick').addEventListener('click', function(){ var b = $('yt-change'); if (b) b.click(); var s = $('pk-sheet'); if (s) setTimeout(function(){ s.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }, 60); });
+      $('wl-nmw').addEventListener('submit', function(e){ e.preventDefault(); var n = clean($('wl-in').value); if (!n) { $('wl-in').focus(); return; } put(NK, n); greet(); syncWl(); toast('Nice to meet you, ' + n + '.'); });
+      wl.addEventListener('click', function(e){ var a = e.target.closest('a[href^="#"]'); if (!a) return; var t = D.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); t.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } });
+    }
+    wl.hidden = false; syncWl(); greet();
+    if (focus) { wl.scrollIntoView({ block: 'start' }); $('wl-h').focus({ preventScroll: true }); }
+  }
+  if (!get(WK)) showWl(false);
+  /* More menu: bring the tour back */
+  var menu = $('yt-menu');
+  if (menu) { var mb = D.createElement('button'); mb.type = 'button'; mb.className = 'cal-btn'; mb.setAttribute('role', 'menuitem'); mb.id = 'wl-show'; mb.textContent = 'Welcome tour'; menu.appendChild(mb);
+    mb.addEventListener('click', function(){ var m = $('yt-menu'), b = $('yt-more'); if (m) m.hidden = true; if (b) b.setAttribute('aria-expanded', 'false'); put(WK, null); showWl(true); }); }
+
+  /* ---- send the hub to a friend ---- */
+  var foot = D.querySelector('footer.foot');
+  if (foot) {
+    var URL_ = 'https://djgolding.com/sports/';
+    var sh = D.createElement('section'); sh.className = 'shh'; sh.setAttribute('aria-label', 'Share the hub');
+    sh.innerHTML = '<div><b>Know someone who\'d like this?</b><span>Send them the hub. It works on any phone, nothing to install or sign up for.</span></div>'
+      + '<div class="wl-row">' + (navigator.share ? '<button type="button" class="wl-b pri" id="shh-go">' + IC.share + 'Send to a friend</button>' : '') + '<button type="button" class="wl-b" id="shh-copy">' + IC.link + 'Copy link</button></div>';
+    foot.parentNode.insertBefore(sh, foot);
+    var go = $('shh-go'); if (go) go.addEventListener('click', function(){ navigator.share({ title: 'Jamo Sports Hub', text: 'Live scores, what\'s on TV and picks for college football, the NFL, the NBA and college hoops.', url: URL_ }).catch(function(){}); });
+    $('shh-copy').addEventListener('click', function(){ var done = function(){ toast('Link copied. Paste it in a text.'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(URL_).then(done, function(){ toast(URL_); }); else toast(URL_); });
+  }
 })();
 </script>
 </body>

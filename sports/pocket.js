@@ -107,7 +107,7 @@
   try { new MutationObserver(function(ms){ for (var i = 0; i < ms.length; i++) { if (ms[i].addedNodes.length) { soon(); return; } } }).observe(D.body || H, {childList: true, subtree: true}); } catch (e) {}
 
   /* ---- home jump bar ---- */
-  var SHORT = {'live now': 'Live', 'your teams': 'Teams', 'your latest results': 'Results', 'your holiday schedule': 'Holidays', 'latest episode': 'Podcast',
+  var SHORT = {'live now': 'Live', 'your teams': 'Teams', 'your latest results': 'Results', 'your holiday schedule': 'Holidays', 'latest episode': 'Podcast', 'mystery player': 'Daily',
     'today across the leagues': 'Today', 'christmas day': 'Christmas', 'on tv today': 'On TV', 'headlines': 'Headlines'};
   function isHome(){ return !!D.getElementById('teams') && !D.getElementById('view'); }
   var bar = null, secs = [], sig = '', ticking = false;

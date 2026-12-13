@@ -971,6 +971,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
     <a href="/cbb/" data-s="cbb" style="--c:#d97706" title="College basketball"><img class="jsh-lg" src="https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/ESPN-icon-basketball.png&amp;w=48&amp;h=48" alt="" width="18" height="18" decoding="async">CBB</a>
     <a href="/sports/live/" data-s="live" style="--c:#e11d48" title="Live Center"><svg class="jsh-lg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.48M7.76 16.24a6 6 0 0 1 0-8.48M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></svg>Live<span class="jsh-ld" hidden></span></a>
     <a href="/sports/podcast/" data-s="podcast" style="--c:#7c3aed" title="Jamo Sports podcast"><svg class="jsh-lg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>Podcast</a>
+    <a href="/sports/daily/" data-s="daily" style="--c:#f5b544" title="Mystery Player: guess today's player from six clues"><svg class="jsh-lg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 1 1 4.2 2.4c-.9.6-1.5 1.1-1.5 2.2M12 17.2v.1"/></svg>Daily</a>
   </nav>
   <button type="button" class="jsh-gl" title="Glance mode: fit more on the screen" aria-label="Glance mode: fit more on the screen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg></button>
   <button type="button" class="jsh-th" title="Switch between light and dark" aria-label="Switch between light and dark"><svg class="sn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="mn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
@@ -980,9 +981,9 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 /* Jamo Sports Hub: light/dark and the time zone follow you between CFB, NFL and NBA (each keeps its own favourite team).
    Runs before the hub's own script, so a choice made in one hub is in place before the next one reads its settings. */
 (function(){ try {
-  var s = (location.pathname.indexOf('/sports/articles') === 0 ? 'articles' : location.pathname.indexOf('/sports/live') === 0 ? 'live' : location.pathname.indexOf('/sports/alerts') === 0 ? 'alerts' : location.pathname.indexOf('/sports/podcast') === 0 ? 'podcast' : (location.pathname.split('/')[1] || 'sports')).toLowerCase(), a = document.querySelector('.jsh-nav a[data-s="' + s + '"]');
+  var s = (location.pathname.indexOf('/sports/articles') === 0 ? 'articles' : location.pathname.indexOf('/sports/live') === 0 ? 'live' : location.pathname.indexOf('/sports/alerts') === 0 ? 'alerts' : location.pathname.indexOf('/sports/podcast') === 0 ? 'podcast' : location.pathname.indexOf('/sports/daily') === 0 ? 'daily' : (location.pathname.split('/')[1] || 'sports')).toLowerCase(), a = document.querySelector('.jsh-nav a[data-s="' + s + '"]');
   if (a) { a.className = 'on'; a.setAttribute('aria-current', 'page'); }
-  if (s === 'sports' || s === 'articles' || s === 'live' || s === 'alerts' || s === 'podcast') return;
+  if (s === 'sports' || s === 'articles' || s === 'live' || s === 'alerts' || s === 'podcast' || s === 'daily') return;
   var key = s + '-settings', sh = JSON.parse(localStorage.getItem('jsh-shared') || 'null');
   if (sh) { var own = JSON.parse(localStorage.getItem(key) || '{}'), ch = false;
     ['theme', 'tz'].forEach(function (k) { if (sh[k] && own[k] !== sh[k]) { own[k] = sh[k]; ch = true; } });
@@ -1154,7 +1155,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- TV Guide full-screen TV mode (polish/tvfull.js, 2026-11-28): the "TV mode" button on each hub's TV Guide; /cfb/?tvfull=1#/tv opens straight into it -->
 <script src="/sports/tvfull.js?v=20261128a" defer></script>
 <!-- Pocket: the phone feel layer - press feedback, rails that settle on a card, bigger tap reach, home jump bar (polish/pocket.js, 2026-12-11) -->
-<script src="/sports/pocket.js?v=20261212a" defer></script>
+<script src="/sports/pocket.js?v=20261212b" defer></script>
 <!-- Ask the Hub (the AI analyst, ask/ask.js published as /sports/ask.js) is switched OFF at Jamo's request (2026-10-27, "Hide the AI assistant for now").
      To bring it back, put this tag back in (and bump ?v=): <script src="/sports/ask.js?v=20261027c" defer></script> -->
 
@@ -1179,6 +1180,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
     <button type="button" class="pk-clear" id="pk-clear">Remove this team</button>
   </div>
   <section class="teams" id="teams" aria-label="Your teams"></section>
+  <a class="dyc" id="dyc" href="/sports/daily/" hidden></a>
   <div class="sr-only" id="sr-live" aria-live="polite" aria-atomic="true"></div>
   </div>
   <section id="recap" aria-label="Your latest results" hidden></section>
@@ -6654,6 +6656,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) poll
   var IC = {
     live: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.48M7.76 16.24a6 6 0 0 1 0-8.48M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></svg>',
     tv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 21h8M9 2l3 4 3-4"/></svg>',
+    q: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 1 1 4.2 2.4c-.9.6-1.5 1.1-1.5 2.2M12 17.2v.1"/></svg>',
     pick: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>',
     mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
     brk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h5v6H3M3 13h5v6H3M8 8h4v8H8M12 12h4M16 9h5v6h-5"/></svg>',
@@ -6668,6 +6671,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) poll
     ['/sports/live/', IC.live, '#e11d48', 'Live Center', 'Every game on right now'],
     ['#tv-h', IC.tv, '#38bdf8', "What's on TV", 'Today, by time and channel'],
     bowls ? ['/pickem/', IC.pick, '#f5b544', "Bowl Pick'em", 'Pick the bowls, beat your friends'] : null,
+    ['/sports/daily/', IC.q, '#f5b544', 'Mystery Player', 'Guess today\'s player in six clues'],
     ['/sports/podcast/', IC.mic, '#8a4dff', 'The podcast', 'BYU and the Jazz, every week'],
     ['/cbb/#/bracket', IC.brk, '#f59e0b', 'Bracketology', "Jamo's March Madness field"],
     ['/nba/#/trade', IC.trade, '#a45bff', 'Trade Machine', 'Build an NBA trade that works'],
@@ -6714,6 +6718,31 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) poll
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(URL_).then(done, function(){ toast(URL_); }); else toast(URL_); });
   }
 })();
+</script>
+<!-- Mystery Player (sports-hub/daily, 2026-12-12): a one-line card for today's puzzle; your result and streak come from this device -->
+<style>
+.dyc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin:16px 0 18px;padding:12px 14px;border-radius:18px;background:var(--glass);border:1px solid var(--edge);text-decoration:none;color:var(--ink);transition:border-color .15s}
+.dyc:hover{border-color:var(--edge-hi)}.dyc:focus-visible{outline:2px solid var(--hud);outline-offset:2px}
+.dyc .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:rgba(245,181,68,.16);color:#f5b544}
+:root.light .dyc .ic{color:#92400e}
+.dyc .ic svg{width:22px;height:22px}
+.dyc b{display:block;font-family:var(--disp);font-size:16px;font-weight:800;letter-spacing:-.01em}
+.dyc span.s{display:block;font-size:13px;line-height:1.3;color:var(--ink-2)}
+.dyc .go{padding:8px 14px;border-radius:999px;background:var(--acc,linear-gradient(90deg,#2d5bff,#8a4dff));color:#fff;font-size:13px;font-weight:800;white-space:nowrap}
+.dyc .go.done{background:none;border:1px solid var(--edge);color:var(--ink-2)}
+</style>
+<script>
+(function () { var a = document.getElementById('dyc'); if (!a) return;
+  var day; try { day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Denver', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { day = new Date().toISOString().slice(0, 10); }
+  var add = function (d, n) { return new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10); };
+  var no = Math.round((Date.parse(day + 'T12:00:00Z') - Date.parse('2026-12-12T12:00:00Z')) / 864e5) + 1; if (no < 1) return;
+  var st = {}; try { st = (JSON.parse(localStorage.getItem('jsh-daily') || 'null') || {}).d || {}; } catch (e) {}
+  var r = st[day] || {}, d = r.done === 1 ? day : add(day, -1), streak = 0; while (st[d] && st[d].done === 1) { streak++; d = add(d, -1); }
+  var sub = r.done === 1 ? 'You got today\'s with ' + r.k + (r.k === 1 ? ' clue' : ' clues') + (streak > 1 ? ' · ' + streak + ' days in a row' : '') : r.done === 2 ? 'Missed today\'s. A new player tomorrow' : 'Guess today\'s ' + (no % 2 ? 'NBA' : 'NFL') + ' player' + (streak ? ' · ' + streak + '-day streak' : '');
+  a.innerHTML = '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 1 1 4.2 2.4c-.9.6-1.5 1.1-1.5 2.2M12 17.2v.1"/></svg></span><span><b>Mystery Player</b><span class="s">' + sub + '</span></span><span class="go' + (r.done ? ' done' : '') + '">' + (r.done ? 'Bonus round' : r.g && (r.g.length || r.k > 1) ? 'Keep going' : 'Play') + '</span>';
+  /* not played yet today: it sits right under the greeting; once played it stays below Your teams */
+  if (!r.done) { var lw = document.getElementById('live-wrap'); if (lw && lw.parentNode) lw.parentNode.insertBefore(a, lw); }
+  a.hidden = false; })();
 </script>
 </body>
 </html>

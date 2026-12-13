@@ -657,6 +657,48 @@ a.tc.tc-white .tc-swatch i{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wi
 a.tc.has-rail:hover{box-shadow:inset 6px 0 0 var(--rail),0 26px 50px -24px rgba(0,0,0,.9)}
 a.tc.phi-kelly:hover{box-shadow:inset 6px 0 0 #d5dde3,0 26px 50px -24px rgba(0,0,0,.9)}
 .teams.mini .tc-schemes{display:none}
+/* ---------- the big game (2026-12-12): one large card under the greeting, in both teams' colors ---------- */
+.big{position:relative;margin:16px 0 6px;padding:14px 16px 16px;border-radius:24px;color:#fff;overflow:hidden;isolation:isolate;background:#070b14;box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.14)}
+.big::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,var(--ca) 0%,var(--ca2) 34%,#070b14 50%,var(--ch2) 66%,var(--ch) 100%)}
+.big::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,7,14,.08),rgba(4,7,14,.5))}
+.big-top{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.big-tag{padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22)}
+.big-tag.live{background:var(--live);border-color:transparent}
+.big-lg{color:rgba(255,255,255,.82);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.big-board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin-top:14px;color:#fff;text-decoration:none;border-radius:16px}
+.big-board:focus-visible,.big-btn:focus-visible,.big-chip:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.big-t{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;text-align:center}
+.big-pl{display:grid;place-items:center;width:72px;height:72px;border-radius:20px;background:var(--plate);box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.big-pl img{width:76%;height:76%;object-fit:contain}
+.big-n{margin-top:6px;font-family:var(--disp);font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.1;max-width:100%;overflow-wrap:anywhere}
+.big-n .rk{font-size:.7em;font-weight:700;opacity:.75}
+.big-t small{min-height:19px;font-size:12.5px;line-height:19px;font-weight:600;color:rgba(255,255,255,.8)}
+.big-s{margin-top:2px;font-family:var(--num);font-size:52px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.big-t.lose .big-s{color:rgba(255,255,255,.62)}
+.big-mid{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 4px;text-align:center}
+.big-clk{padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.16);font-size:14px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big-fin{padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.16);font-size:13px;font-weight:800;line-height:1.2;max-width:104px}
+.big-at{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.big-time{font-family:var(--disp);font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.big-day{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.8)}
+.big-wp{margin-top:14px}
+.big-wl{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.big-wl b{font-size:15px;letter-spacing:0;color:#fff;font-variant-numeric:tabular-nums}
+.big-wb{display:flex;gap:3px;height:8px;margin-top:5px}
+.big-wb i{min-width:6px;border-radius:4px;background:rgba(255,255,255,.3);transition:flex-grow .6s ease}.big-wb i.up{background:#fff}
+.big-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:12px;font-size:13px;font-weight:600;color:rgba(255,255,255,.86)}
+.big-cd{font-family:var(--num);font-size:12.5px;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums}.big-cd i{font-style:normal;opacity:.6}.big-cd .u{font-family:var(--body);margin:0 4px 0 1px}
+.big-act{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.big-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.1);color:#fff;font:800 14px/1 var(--body);text-decoration:none;cursor:pointer;transition:background .18s ease,transform .18s ease}
+.big-btn:hover{background:rgba(255,255,255,.2)}.big-btn:active{transform:scale(.97)}
+.big-btn.pri{background:#fff;border-color:#fff;color:#0b101d}.big-btn.pri:hover{background:#e8edf5}
+.big-also{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);font-size:12px}
+.big-also > span{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.big-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:12.5px;font-weight:600;text-decoration:none}
+.big-chip b{font-weight:800}.big-chip.live b{color:#ffd0d8}
+@media (min-width:760px){.big{padding:18px 26px 22px}.big-pl{width:92px;height:92px;border-radius:24px}.big-n{font-size:26px}.big-s{font-size:72px}.big-time{font-size:38px}.big-board{gap:20px}.big-wp{max-width:640px;margin-left:auto;margin-right:auto}}
+@media (max-width:420px){.big{padding:12px 12px 14px;border-radius:20px}.big-pl{width:60px;height:60px;border-radius:17px}.big-n{font-size:17px}.big-s{font-size:44px}.big-time{font-size:22px}.big-btn{padding:0 16px}}
+@media (prefers-reduced-motion:reduce){.big-wb i,.big-btn{transition:none}}
 </style>
 <!--og-->
 <link rel="canonical" href="https://djgolding.com/sports/">
@@ -1167,6 +1209,8 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
   <!-- home order (2026-11-26, Jamo: "the live games box should be above my teams"): what is on right now, then your teams
        and how they did, then the day at a glance, the TV guide, headlines and the leagues. Same order on every screen size. -->
   <header class="hello"><span class="eyebrow" id="h-date">Jamo Sports Hub</span><h1 id="hero-h"><span id="h-greet">Welcome back</span><span id="h-who"></span></h1></header>
+  <!-- The big game (2026-12-12, Jamo picked "Tonight's big game up top"): one large card for your teams' biggest game today -->
+  <section class="big" id="big" hidden></section>
   <div id="live-wrap" hidden><div class="sec"><h2>Live now</h2><span class="note" id="live-n"></span><a class="more" href="/sports/live/">Live Center ›</a></div><div class="lrow" id="live"></div></div>
   <div id="tune-wrap" hidden><div class="sec"><h2>Worth tuning in</h2><span class="note" id="tune-n"></span></div><div class="lrow" id="tune"></div></div>
   <div class="yt" id="yt">
@@ -5963,6 +6007,56 @@ function heroHTML(){
   el.innerHTML = '<a class="nu' + (g.live ? ' live' : '') + '" href="' + o.href(g) + '"><div class="nu-l">' + lbl + '</div>' + main + big + '<div class="nu-s">' + sub + '</div></a>';
 }
 
+/* ---------- the big game (2026-12-12, Jamo: "Tonight's big game up top"): one large card under the greeting ----------
+   Which game: a favorite's live game first; else a favorite's game still to come today (the soonest); else a favorite's
+   final from today; else the favorites' next game on the calendar. With no favorites picked: the best live game, if any.
+   Everything on it comes from the schedule, the live overlay and the hub's own win chance; records only for the NFL and
+   NBA (the page carries those leagues' full schedules; the college lists are partial, so no record is worked out there). */
+function bigPick(){ const now = Date.now(), seen = new Set(), all = [];
+  FAVS.forEach(f => teamGames(f.sport, f.team).forEach(g => { if (g.st === 'CANCELED' || g.st === 'POSTPONED' || g.st === 'CANCELLED') return; const key = g.sport + '|' + g.id; if (seen.has(key)) return;
+    const k = kickMs(g.date, g.time), today = dayStr(g) === 'Today'; let tier = 0;
+    if (g.live) tier = 4; else if (!played(g) && timed(g) && today && k > now - 4 * 3600e3) tier = 3; else if (played(g) && (today || g.date === TODAY)) tier = 2; else if (!played(g) && timed(g) && k > now) tier = 1;
+    if (!tier) return; seen.add(key); all.push({g, f, k, tier}); }));
+  all.sort((a, b) => b.tier - a.tier || (a.tier === 2 ? b.k - a.k : a.k - b.k));
+  if (all.length) return {top: all[0], also: all.slice(1).filter(x => x.tier >= 2).slice(0, 3)};
+  if (FAVS.length) return null;
+  const lv = liveAll().map(g => ({g, f: null, k: kickMs(g.date, g.time), tier: 4, w: (g.sport === 'cfb' && g.fcs) ? null : tuneWhy(g)})).sort((a, b) => ((b.w || {s: -1}).s - (a.w || {s: -1}).s));
+  return lv.length ? {top: lv[0], also: []} : null; }
+function bigHTML(){ const el = $('#big'); if (!el) return; const P = bigPick(); if (!P) { el.hidden = true; el.innerHTML = ''; return; }
+  const {g, f, k, tier} = P.top, o = O[g.sport], L = LIVE[g.sport][g.id] || {};
+  const ca = cardColor(o.color(g.away), o.alt(g.away)), ch = cardColor(o.color(g.home), o.alt(g.home));
+  const hr = +fmt({hour: 'numeric', hourCycle: 'h23'}, new Date(k)) % 24;
+  const tag = tier === 4 ? 'Live' : tier === 3 ? (k <= Date.now() ? 'Starting now' : hr >= 17 ? 'Tonight' : 'Today') : tier === 2 ? 'Final' : 'Next up';
+  const on = g.live || played(g), lead = on && g.as !== g.hs ? (g.as > g.hs ? 'a' : 'h') : '';
+  const side = s => { const t = s === 'a' ? g.away : g.home, rk = g.sport === 'cfb' || g.sport === 'cbb' ? (s === 'a' ? g.ar : g.hr) : 0;
+    const rec = g.sport === 'nfl' || g.sport === 'nba' ? record(g.sport, t, teamGames(g.sport, t)) : '';
+    return '<div class="big-t' + (lead && lead !== s ? ' lose' : '') + '">' + plate(o.logo(t), 'big-pl', o.logo2 ? o.logo2(t) : '') + '<b class="big-n">' + (rk ? '<span class="rk">' + rk + '</span> ' : '') + esc(o.name(t)) + '</b>'
+      + '<small>' + esc([rec, isFavTeam(g.sport, t) ? 'Your team' : (s === 'h' && !g.neutral ? 'Home' : '')].filter(Boolean).join(' · ')) + '</small>' + (on ? '<span class="big-s">' + (s === 'a' ? g.as : g.hs) + '</span>' : '') + '</div>'; };
+  let mid;
+  if (g.live) mid = '<span class="big-clk">' + esc(liveClock(g)) + '</span>';
+  else if (played(g)) mid = g.as !== g.hs ? '<span class="big-fin">' + esc(o.name(g.as > g.hs ? g.away : g.home)) + ' by ' + Math.abs(g.as - g.hs) + '</span>' : '<span class="big-fin">Tied</span>';
+  else mid = '<span class="big-at">' + (g.neutral ? 'vs' : 'at') + '</span><span class="big-time">' + esc(kickStr(g)) + '</span><span class="big-day">' + esc(dayStr(g)) + '</span>';
+  /* the hub's own win chance: live from the score and clock, before the game from the line */
+  let wp = '';
+  if (window.JSHOdds && JSHOdds.SPEC[g.sport] && !played(g)) { const mu = g.spread == null || isNaN(g.spread) ? 0 : -g.spread; let pH = null;
+    if (g.live && g.as != null && g.hs != null) pH = JSHOdds.now({lg: g.sport, mu: mu, sd: JSHOdds.SPEC[g.sport].sd, as: g.as, hs: g.hs, per: L.per, det: L.det || liveClock(g)});
+    else if (!(g.spread == null || isNaN(g.spread))) pH = JSHOdds.prob(g.sport, 0, 1, mu, JSHOdds.SPEC[g.sport].sd);
+    if (pH != null && !isNaN(pH)) { const h = Math.max(1, Math.min(99, Math.round(pH * 100)));
+      wp = '<div class="big-wp" role="img" aria-label="Hub win chance: ' + esc(o.name(g.away)) + ' ' + (100 - h) + ' percent, ' + esc(o.name(g.home)) + ' ' + h + ' percent"><div class="big-wl"><b>' + (100 - h) + '%</b><span>Hub win chance</span><b>' + h + '%</b></div><div class="big-wb"><i class="' + (h < 50 ? 'up' : '') + '" style="flex:' + (100 - h) + '"></i><i class="' + (h >= 50 ? 'up' : '') + '" style="flex:' + h + '"></i></div></div>'; } }
+  const meta = [net(g) && !played(g) ? 'On ' + net(g) : '', !on && lineStr(g, o) ? lineStr(g, o) : '', !on && tier !== 1 && k > Date.now() ? '<span class="big-cd" data-cd="' + k + '">' + cdHTML(k) + '</span>' : ''].filter(Boolean);
+  const eid = g.sport === 'cfb' ? (L.id || '') : g.id, ab = t => g.sport === 'nfl' || g.sport === 'nba' ? t : o.name(t);
+  const cmu = on && eid ? '<button type="button" class="big-btn pri" data-cmu-lg="' + g.sport + '" data-cmu-id="' + esc(eid) + '" data-cmu-a="' + esc(ab(g.away)) + '" data-cmu-h="' + esc(ab(g.home)) + '" data-cmu-an="' + esc(o.name(g.away)) + '" data-cmu-hn="' + esc(o.name(g.home)) + '" data-cmu-ac="' + esc(o.color(g.away)) + '" data-cmu-hc="' + esc(o.color(g.home)) + '" data-cmu-mu="' + (g.spread == null || isNaN(g.spread) ? 0 : -g.spread) + '" data-cmu-href="' + esc(o.href(g)) + '">' + (g.live ? 'Catch me up' : 'How it happened') + '</button>' : '';
+  const also = P.also.map(x => { const q = O[x.g.sport], st = x.g.live ? 'LIVE ' + x.g.as + '–' + x.g.hs : played(x.g) ? 'Final ' + x.g.as + '–' + x.g.hs : kickStr(x.g);
+    return '<a class="big-chip' + (x.g.live ? ' live' : '') + '" href="' + q.href(x.g) + '">' + esc(q.name(x.g.away)) + (x.g.neutral ? ' vs ' : ' at ') + esc(q.name(x.g.home)) + ' <b>' + esc(st) + '</b></a>'; }).join('');
+  el.className = 'big' + (g.live ? ' live' : ''); el.style.setProperty('--ca', ca); el.style.setProperty('--ch', ch); el.style.setProperty('--ca2', mixHex(ca, '#060912', .62)); el.style.setProperty('--ch2', mixHex(ch, '#060912', .62));
+  el.setAttribute('aria-label', (tier === 4 ? 'Live now: ' : tier === 3 ? 'Today: ' : tier === 2 ? 'Final: ' : 'Next up: ') + o.name(g.away) + (g.neutral ? ' vs ' : ' at ') + o.name(g.home));
+  el.innerHTML = '<div class="big-top"><span class="big-tag' + (g.live ? ' live' : '') + '">' + tag + '</span><span class="big-lg">' + SPORT[g.sport].short + (g.bowl ? ' · ' + esc(g.bowl) : '') + '</span></div>'
+    + '<a class="big-board" href="' + o.href(g) + '">' + side('a') + '<div class="big-mid">' + mid + '</div>' + side('h') + '</a>' + wp
+    + (meta.length ? '<div class="big-meta">' + meta.map(m => /^<span/.test(m) ? m : '<span>' + esc(m) + '</span>').join('') + '</div>' : '')
+    + '<div class="big-act">' + cmu + '<a class="big-btn' + (cmu ? '' : ' pri') + '" href="' + o.href(g) + '">' + (on ? 'Game page' : 'Preview the game') + ' ›</a></div>'
+    + (also ? '<div class="big-also"><span>Also today</span>' + also + '</div>' : '');
+  el.hidden = false; }
+
 /* ---------- your teams: a card per favorite, in its colors ---------- */
 /* hub win % for this team in a game (live clock from LIVE when available; else pregame from the line). Needs JSHOdds from follow.js. */
 function hubWinChip(sport, g, team){ if (!g || !window.JSHOdds || !JSHOdds.SPEC[sport]) return '';
@@ -6458,13 +6552,13 @@ function favGamesSave(){ try { const now = Date.now(), out = [];
       a: f.sport === 'nfl' || f.sport === 'nba' ? g.away : o.name(g.away), h: f.sport === 'nfl' || f.sport === 'nba' ? g.home : o.name(g.home), an: o.name(g.away), hn: o.name(g.home),
       ac: o.color(g.away), hc: o.color(g.home), al: o.logo(g.away) || '', hl: o.logo(g.home) || '', mu: sp, sd: FAV_SD[f.sport], href: o.href(g)}); }); });
   localStorage.setItem('jsh-favgames', JSON.stringify({t: now, g: out})); } catch (e) {} }
-function render(){ favGamesSave(); staleHTML(); heroHTML(); boardHTML(); teamsHTML(); recapHTML(); tuneHTML(); liveHTML(); tvHTML(); xmasDayHTML(); holidayHTML(); sportsHTML(); { const h = $('#tv-h'), n = $('#tv-note'), q = $('#tvq-n'); if (h && q) q.textContent = h.textContent.replace(/^On TV /, '').replace(/^Next on TV · /, 'Next: ') + (n && n.textContent ? ' · ' + n.textContent : ''); }
+function render(){ favGamesSave(); staleHTML(); heroHTML(); bigHTML(); boardHTML(); teamsHTML(); recapHTML(); tuneHTML(); liveHTML(); tvHTML(); xmasDayHTML(); holidayHTML(); sportsHTML(); { const h = $('#tv-h'), n = $('#tv-note'), q = $('#tvq-n'); if (h && q) q.textContent = h.textContent.replace(/^On TV /, '').replace(/^Next on TV · /, 'Next: ') + (n && n.textContent ? ' · ' + n.textContent : ''); }
   const when = s => { const m = /^[A-Z][a-z]{2} ([A-Z][a-z]{2} \d+), \d{4} · (.*)$/.exec(s || ''); return m ? (m[1] === md(TODAY) ? '' : m[1] + ', ') + m[2] : (s || '?'); };
   $('#asof').textContent = 'Updated: CFB ' + when(META.cfb) + ' · NFL ' + when(META.nfl) + ' · NBA ' + when(META.nba) + (META.cbb ? ' · CBB ' + when(META.cbb) : '');
   $('#upd').textContent = LAST ? 'live scores ' + fmt({hour:'numeric', minute:'2-digit'}, new Date(LAST)) : ''; }
 function tick(){ document.querySelectorAll('[data-cd]').forEach(el => { const k = +el.dataset.cd; el.innerHTML = k - Date.now() <= 0 ? 'Starting now' : cdHTML(k); }); }
 const API = /(^|\.)djgolding\.com$/.test(location.hostname) ? '/api' : 'https://djgolding.com/api';
-const slim = e => ({st:e.st, det:e.det, per:e.per, clk:e.clk, as:e.away && e.away.s, hs:e.home && e.home.s});
+const slim = e => ({id:e.id, st:e.st, det:e.det, per:e.per, clk:e.clk, as:e.away && e.away.s, hs:e.home && e.home.s});
 async function getJ(u){ try { const r = await fetch(u, {cache:'no-store'}); return r.ok ? await r.json() : null; } catch (e) { return null; } }
 const near = (list, hrs) => list.some(g => !played(g) && Math.abs(kickMs(g.date, g.time) - Date.now()) < hrs * 3600e3);
 async function poll(){ const jobs = [];

@@ -23,6 +23,7 @@ ARI||Zachary Carter|DT|Active||||2026-12-03|The Cardinals activated Carter (knee
 ARI||Budda Baker|S|Active||||2026-12-02|Baker logged 11 tackles (five solo) during the Cardinals' 27-17 loss to the Commanders on Sunday.
 ARI||Ke'Shawn Williams|WR|Active||||2026-12-01|The Cardinals signed Williams on Tuesday.
 ARI||Zay Jones|WR|Active||||2026-12-01|Jones reverted to the Cardinals' practice squad Monday, per the NFL's transaction log.
+ATL||Kyle Pitts Sr.|TE|Questionable|Foot||2026-12-13|2026-12-13|Pitts (foot) is expected to play Sunday against the Browns, Ian Rapoport of NFL Network reports.
 ATL||Samson Ebukam|DE|Questionable|Hamstring||2026-12-13|2026-12-12|The Falcons activated Ebukam (hamstring) from injured reserve Saturday, but he remains questionable for Sunday's contest at Cleveland, Tori McElhaney of the team's official site reports.
 ATL||Daniel Jones|QB|Active||||2026-12-12|The Falcons elevated Jones from the practice squad to the active roster Saturday ahead of Sunday's game at Cleveland.
 ATL||Billy Bowman Jr.|CB|Out|Hamstring||2026-12-20|2026-12-11|The Falcons ruled out Bowman (hamstring) for Sunday's matchup against the Browns, Will McFadden of the Falcons' official site reports.
@@ -36,7 +37,6 @@ ATL||Kendal Daniels|LB|Active||||2026-12-11|
 ATL||DeMarcco Hellams|S|Active||||2026-12-11|
 ATL||Matthew Bergeron|G|Active||||2026-12-11|
 ATL||Jake Moody|PK|Active||||2026-12-11|The Falcons signed Moody to a two-year contract extension Friday, Will McFadden of the Falcons' official site reports.
-ATL||Kyle Pitts Sr.|TE|Questionable|Foot||2026-12-13|2026-12-11|Pitts (foot) was spotted at practice Friday after not practicing Thursday, Daniel Flick of The Atlanta Journal-Constitution reports.
 ATL||Michael Penix Jr.|QB|Injured Reserve|Shoulder - AC Joint|Sprain|2027-01-10|2026-12-10|Penix said he has a Grade 2 AC sprain and expects to play by Week 18, Josh Kendall of The Athletic reports.
 ATL||Cameron Williams|OL|Questionable|Illness||2026-12-13|2026-12-10|questionable
 ATL||Xavier Watts|S|Active||||2026-12-10|Watts recorded 10 tackles (seven solo) and a pass defensed during Sunday's 20-12 loss versus the Lions.
@@ -123,11 +123,11 @@ CAR||Bryce Young|QB|Active||||2026-12-07|Young completed 23 of 38 passes for 255
 CAR||Chuba Hubbard|RB|Active||||2026-12-07|Hubbard recorded 11 carries for 51 yards and secured four of six targets for 41 yards during Sunday's 30-17 loss in Minnesota.
 CAR||Tetairoa McMillan|WR|Active||||2026-12-07|McMillan gathered in five of 10 targets for 94 yards and one touchdown during Sunday's 30-17 loss at Minnesota.
 CAR||Monroe Freeling|OT|Active||||2026-12-06|Freeling (knee) is active for Sunday's game against the Vikings, Darin Gantt of the Panthers' official site reports.
+CHI||D'Andre Swift|RB|Questionable|Knee||2026-12-13|2026-12-13|Swift (knee) is not expected to play Sunday against the Dolphins, Adam Schefter of ESPN reports.
 CHI||Hayden Large|TE|Injured Reserve|Abdomen||2026-12-19|2026-12-12|Large (abdomen) has been downgraded from questionable to out ahead of Sunday's game in Miami.
 CHI||Qadir Ismail|TE|Active||||2026-12-12|The Bears elevated Ismail from the practice squad to the active roster Saturday ahead of Sunday's game at Miami.
 CHI||Josh Blackwell|CB|Injured Reserve|Ankle||2027-01-10|2026-12-12|The Bears placed Blackwell (ankle) on injured reserve Friday.
 CHI||Colston Loveland|TE|Out|Knee||2026-12-19|2026-12-11|Loveland (knee) has been ruled out for Sunday's contest in Miami.
-CHI||D'Andre Swift|RB|Questionable|Knee||2026-12-13|2026-12-11|Swift (knee) is listed as questionable for Sunday's contest at Miami.
 CHI||Dillon Thieneman|S|Active||||2026-12-10|Thieneman recorded 10 tackles (five solo) and a pass breakup in Sunday's 27-9 win over the jaguars.
 CHI||T.J. Edwards|LB|Active||||2026-12-10|Edwards recorded 11 tackles (six solo) in Sunday's 27-9 win over the Jaguars.
 CHI||Jeffery Simmons|DT|Active||||2026-12-10|Simmons recorded 1.0 sacks and a forced fumble in Sunday's 27-9 win over the Jaguars.
@@ -248,6 +248,8 @@ DEN||Ja'Quan McMillian|CB|Active||||2026-12-03|McMillian and the Broncos agreed 
 DEN||Adam Prentice|FB|Active||||2026-12-01|Prentice played nine of the Broncos' 71 snaps on offense and carried once for four yards in Friday's 27-5 loss to the Steelers.
 DEN||Gavin Ortega|OT|Active||||2026-11-30|
 DEN||Talanoa Hufanga|S|Active||||2026-11-29|Hufanga logged eight tackles (one solo) Friday in a loss to the Steelers.
+DET||Sione Vaki|RB|Active||||2026-12-13|With Jahmyr Gibbs (ankle) viewed as unlikely to play Sunday against the Titans, Vaki is trending toward seeing an expanded workload in the contest, Ian Rapoport of NFL Network and Adam Schefter of ESPN report.
+DET||Jahmyr Gibbs|RB|Questionable|Ankle|Sprain|2026-12-13|2026-12-13|Gibbs (ankle) is "unlikely to play" Sunday against the Titans, but the Lions "are holding out hope he feels good" during warmups, according to Ian Rapoport of NFL Network.
 DET||Joe Bachie|LB|Injured Reserve|Knee||2027-01-10|2026-12-13|The Lions placed Bachie (knee) on injured reserve Saturday.
 DET||Penei Sewell|OT|Injured Reserve|Knee - MCL|Sprain|2027-01-10|2026-12-12|The Lions placed Sewell (knee) on injured reserve Saturday.
 DET||Dominic Lovett|WR|Active||||2026-12-12|The Lions elevated Lovett from the practice squad to the active roster Saturday ahead of Sunday's game versus the Titans.
@@ -256,9 +258,7 @@ DET||DeAndre Carter|WR|Questionable|Abdomen||2026-12-13|2026-12-12|Carter was ad
 DET||Tyler Lacy|DT|Out|Shoulder||2026-12-20|2026-12-12|Lacy (shoulder) has been ruled out ahead of Sunday's game against the Titans.
 DET||Ennis Rakestraw Jr.|CB|Questionable|Shoulder||2026-12-13|2026-12-12|Rakestraw (shoulder) is listed as questionable for Sunday's game against the Titans.
 DET||Derrick Moore|DE|Questionable|Ankle||2026-12-13|2026-12-11|Moore (ankle) is listed as questionable for Sunday's game against the Titans.
-DET||Sione Vaki|RB|Active||||2026-12-11|Vaki has a chance to be the Lions' lead running back Sunday against the Titans with position mates Jahmyr Gibbs (ankle) and Isiah Pacheco (back, IR) listed as questionable for that contest, Tim Twentyman of the team's of
 DET||Seth McLaughlin|C|Questionable|Back||2026-12-13|2026-12-11|questionable
-DET||Jahmyr Gibbs|RB|Questionable|Ankle|Sprain|2026-12-13|2026-12-11|Gibbs (ankle) is listed as questionable for Sunday's game against the Titans.
 DET||Sam LaPorta|TE|Active||||2026-12-11|LaPorta and Detroit have agreed to a four-year, $76 million extension with $37 million guaranteed at signing, Jeremy Fowler of ESPN reports.
 DET||Bobby Wagner|LB|Active||||2026-12-11|Lions head coach Dan Campbell said Friday that Wagner will make his team debut Sunday against the Titans, Richard Silva of The Detroit News reports.
 DET||Devin White|LB|Active||||2026-12-10|White recorded seven tackles (five solo), including 1.0 sacks, and an interception in Sunday's 20-12 win over the Falcons.
@@ -273,6 +273,7 @@ DET||Amon-Ra St. Brown|WR|Active||||2026-12-06|St. Brown brought in six of nine 
 DET||Tate Ratledge|G|Active||||2026-12-06|Ratledge (knee) is active for Sunday's game against the Falcons.
 DET||DJ Wonnum|LB|Active||||2026-12-06|Wonnum (back) is active for Sunday's game against the Falcons.
 DET||Brian Branch|S|Active||||2026-12-06|Branch (shoulder) is officially active for Sunday's game against the Falcons.
+GB||Josh Jacobs|RB|Questionable|Finger|Surgery|2026-12-13|2026-12-13|Jacobs (finger/ankle) is "good to go" for Sunday's matchup with the Bills, Tom Pelissero of Netflix reports.
 GB||Jacob Monk|C|Questionable|Quadriceps||2026-12-13|2026-12-13|The Packers activated Monk (quadriceps) from injured reserve Saturday, but he remains questionable for Sunday's game versus the Bills.
 GB||Jonathan Ford|DT|Questionable|Calf||2026-12-13|2026-12-13|The Packers activated Ford (calf) from injured reserve Saturday, but he remains questionable for Sunday's game against the Bills.
 GB||Coleman Owen|WR|Active||||2026-12-12|The Packers elevated Owen from the practice squad to the active roster Saturday ahead of Sunday's game against the Bills.
@@ -282,7 +283,6 @@ GB||Collin Oliver|DE|Injured Reserve|Calf||2026-12-20|2026-12-12|Oliver (Achille
 GB||Lukas Van Ness|DE|Active||||2026-12-11|Van Ness (biceps/toe) does not have an injury designation for Sunday's game against the Bills, Wes Hodkiewicz of the Packers' official site reports.
 GB||Micah Parsons|DE|Active||||2026-12-11|Parsons (knee) does not carry an injury designation into Sunday's game against the Bills, Wes Hodkiewicz of the Packers' official site reports.
 GB||Skyy Moore|WR|Out|Ribs||2026-12-20|2026-12-11|Moore (ribs) has been ruled out for Sunday's game against the Bills, Wes Hodkiewicz of the Packers' official site reports.
-GB||Josh Jacobs|RB|Questionable|Finger|Surgery|2026-12-13|2026-12-11|Jacobs (finger/ankle) is listed as questionable for Sunday's game against the Bills.
 GB||Matthew Golden|WR|Active||||2026-12-11|Golden (ankle) doesn't have an injury designation for Sunday's game against the Bills.
 GB||Christian Watson|WR|Active||||2026-12-11|Watson (ribs) doesn't have an injury designation for Sunday's game against the Bills, according to the Packers' official injury report.
 GB||Xavier McKinney|S|Active||||2026-12-10|McKinney recorded five total tackles (four solo) and an interception during Sunday's 33-20 win over the Saints.
@@ -398,11 +398,11 @@ KC||Rashee Rice|WR|Active||||2026-12-04|Rice secured four of seven targets for 5
 KC||Kenneth Walker III|RB|Active||||2026-12-04|Walker rushed 20 times for 60 yards and a touchdown and brought in all three targets for 40 yards in the Chiefs' 17-10 win over the Rams on Thursday.
 KC||Patrick Mahomes|QB|Active||||2026-12-04|Mahomes completed 28 of 43 passes for 315 yards with no touchdowns and two interceptions while adding five rushes for 26 yards in the Chiefs' 17-10 win over the Rams on Thursday.
 KC||John FitzPatrick|TE|Active||||2026-12-03|The Chiefs signed FitzPatrick to their active roster from the practice squad Wednesday.
+LV||Brock Bowers|TE|Questionable|Ankle||2026-12-13|2026-12-13|Bowers (ankle) "is expected to make his return and play" Sunday against the Chargers, Tom Pelissero of Netflix reports.
 LV||Deven Thompkins|WR|Active||||2026-12-12|The Raiders elevated Thompkins from the practice squad to the active roster Saturday ahead of Sunday's game against the Chargers.
 LV||JJ Pegues|DT|Out|Elbow||2026-12-20|2026-12-12|Pegues (elbow) has been ruled out ahead of Sunday's game against the Chargers, Sam Warren of The Athletic reports.
 LV||Darrell Luter Jr.|CB|Out|Hamstring||2026-12-20|2026-12-12|Luter (hamstring) has been ruled out for Sunday's game against the Chargers, Sam Warren of The Athletic reports.
 LV||Maxx Crosby|DE|Active||||2026-12-11|Crosby (back) does not have an injury designation for Sunday's game against the Chargers, Sam Warren of The Athletic reports.
-LV||Brock Bowers|TE|Questionable|Ankle||2026-12-13|2026-12-11|Bowers (ankle) will be listed as questionable for Sunday's game against the Chargers, but Raiders coach Klint Kubiak expects the tight end to play, Sam Warren of The Athletic reports.
 LV||Jermod McCoy|CB|Active||||2026-12-11|McCoy (knee) was a full participant at practice Thursday.
 LV||Adam Butler|DT|Active||||2026-12-10|Butler (concussion) was a full participant at the Raiders' practice Wednesday, Paul Gutierrez of the team's official site reports.
 LV||Tonka Hemingway|DT|Active||||2026-12-10|Hemingway (stinger) was a full participant in Wednesday's practice, Paul Gutierrez of the Raiders' official site reports.
@@ -448,15 +448,15 @@ LAC||Tarheeb Still|CB|Active||||2026-12-06|Still (ankle) is active for Sunday's 
 LAC||Brenen Thompson|WR|Injured Reserve|Hamstring||2027-01-03|2026-12-06|The Chargers placed Thompson (hamstring) on injured reserve Saturday.
 LAC||Akheem Mesidor|LB|Active||||2026-12-05|Mesidor (ankle) doesn't have an injury designation for Sunday's game against the Bucs, Noah Furtado of The Athletic reports.
 LAC||Dalvin Tomlinson|DT|Active||||2026-12-04|
+LAR||Matthew Stafford|QB|Active||||2026-12-13|Stafford, who does not carry a Week 14 injury designation, has been playing through a UCL sprain in his throwing elbow, according to Ian Rapoport of NFL Network.
+LAR||Myles Garrett|DE|Questionable|Hamstring|Strain|2026-12-13|2026-12-13|Garrett (hamstring/knee) is expected to play Sunday against the 49ers, Tom Pelissero of Netflix reports.
 LAR||Omar Speights|LB|Out|Knee - MCL|Sprain|2026-12-20|2026-12-12|Speights (knee) has been ruled out for Sunday's game against the 49ers, Sarah Barshop of ESPN.com reports.
 LAR||Josh Wallace|CB|Doubtful|Hamstring||2026-12-13|2026-12-12|Wallace (hamstring) is listed as doubtful for Sunday's game against the 49ers, Nate Atkins of The Athletic reports.
 LAR||Emmanuel Forbes Jr.|CB|Active||||2026-12-11|
 LAR||Kyren Williams|RB|Active||||2026-12-11|Williams (toe) was a full participant in Friday's practice and doesn't have an injury designation for Sunday's game against the 49ers, Sarah Barshop of ESPN.com reports.
-LAR||Myles Garrett|DE|Questionable|Hamstring|Strain|2026-12-13|2026-12-11|Head coach Sean McVay said Friday that Garrett (hamstring) will be listed as questionable for Sunday's game at San Francisco, but the pass rusher has "a good chance to play," Nate Atkins of The Athletic reports.
 LAR||Coleman Shelton|C|Active||||2026-12-11|Shelton (hamstring) was a full participant in Thursday's practice, Adam Caplan of SiriusXM NFL Radio reports.
 LAR||Kam Curl|S|Active||||2026-12-11|Curl (toe) was a full participant in Thursday's practice, Adam Caplan of SiriusXM NFL Radio reports.
 LAR||Tutu Atwell|WR|Active||||2026-12-11|Atwell (illness) was a full participant at practice Thursday, Adam Caplan of SiriusXM NFL Radio reports.
-LAR||Matthew Stafford|QB|Active||||2026-12-10|Stafford (right elbow) practiced fully Wednesday, Adam Caplan of SiriusXM NFL Radio reports.
 LAR||Konata Mumpfield|WR|Active||||2026-12-09|Mumpfield is slated to continue working as the Rams' top wideout in Week 14 against San Francisco, as Davante Adams (hamstring) will not return from IR for the contest, Stu Jackson of the team's official site reports.
 LAR||Ethan Evans|P|Injured Reserve|Kneecap|Dislocated|2027-01-10|2026-12-08|The Rams placed Evans (kneecap) on injured reserve Tuesday.
 LAR||Davante Adams|WR|Injured Reserve|Hamstring|Surgery|2026-12-20|2026-12-07|Rams head coach Sean McVay said that Adams (hamstring) won't have his 21-day practice window opened during Week 14, Greg Beacham of the Associated Press reports.
@@ -673,8 +673,8 @@ PIT||Drew Allar|QB|Active||||2026-12-07|Allar (coach's decision) is inactive but
 PIT||Michael Pittman Jr.|WR|Active||||2026-12-07|Pittman (foot) is active for Sunday's game versus the Texans, Teresa Varley of the Steelers' official site reports.
 PIT||Gennings Dunker|G|Active||||2026-12-05|The Steelers activated Dunker (knee) from injured reserve Saturday, Teresa Varley of the team's official site reports.
 PIT||DeShon Elliott|S|Injured Reserve|Knee|Surgery|2027-02-15|2026-12-03|The Steelers placed Elliott (knee) on injured reserve Thursday.
-SF||Deebo Samuel Sr.|WR|Questionable|Shoulder|Soreness|2026-12-13|2026-12-12|Samuel (shoulder) is likely to play Sunday versus the Rams, Matt Zenitz of CBS Sports reports.
-SF||Mike Evans|WR|Questionable|Achilles|Tendinitis|2026-12-13|2026-12-12|Evans (Achilles) is likely to play Sunday against the Rams, Matt Zenitz of CBS Sports reports.
+SF||Deebo Samuel Sr.|WR|Questionable|Shoulder|Soreness|2026-12-13|2026-12-13|The 49ers are expecting Samuel (shoulder) to play Sunday against the Rams, per Adam Schefter of ESPN, but the wideout is slated to be tested pregame to make sure.
+SF||Mike Evans|WR|Questionable|Achilles|Tendinitis|2026-12-13|2026-12-13|The 49ers are expecting Evans (Achilles) to play Sunday against the Rams, but he'll be tested pregame to make sure, per Adam Schefter of ESPN.
 SF||Dominick Puni|G|Questionable|Knee|Bruise|2026-12-13|2026-12-12|Puni (knee) is questionable for Sunday's game against the Rams, Matt Barrows of The Athletic reports.
 SF||Upton Stout|CB|Questionable|Shoulder||2026-12-13|2026-12-12|Stout (shoulder) is listed as questionable for Sunday's game against the Rams, Matt Barrows of The Athletic reports.
 SF||Mac Jones|QB|Active||||2026-12-11|Jones (ankle) doesn't have an injury designation for Sunday's game against the Rams, Matt Barrows of The Athletic reports.

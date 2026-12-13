@@ -349,6 +349,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
     <a href="/cbb/" data-s="cbb" style="--c:#d97706" title="College basketball"><img class="jsh-lg" src="https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/ESPN-icon-basketball.png&amp;w=48&amp;h=48" alt="" width="18" height="18" decoding="async">CBB</a>
     <a href="/sports/live/" data-s="live" style="--c:#e11d48" title="Live Center"><svg class="jsh-lg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.48M7.76 16.24a6 6 0 0 1 0-8.48M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></svg>Live<span class="jsh-ld" hidden></span></a>
     <a href="/sports/podcast/" data-s="podcast" style="--c:#7c3aed" title="Jamo Sports podcast"><svg class="jsh-lg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>Podcast</a>
+    <a href="/sports/daily/" data-s="daily" style="--c:#f5b544" title="Mystery Player: guess today's player from six clues"><svg class="jsh-lg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 1 1 4.2 2.4c-.9.6-1.5 1.1-1.5 2.2M12 17.2v.1"/></svg>Daily</a>
   </nav>
   <button type="button" class="jsh-gl" title="Glance mode: fit more on the screen" aria-label="Glance mode: fit more on the screen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg></button>
   <button type="button" class="jsh-th" title="Switch between light and dark" aria-label="Switch between light and dark"><svg class="sn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="mn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
@@ -358,9 +359,9 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 /* Jamo Sports Hub: light/dark and the time zone follow you between CFB, NFL and NBA (each keeps its own favourite team).
    Runs before the hub's own script, so a choice made in one hub is in place before the next one reads its settings. */
 (function(){ try {
-  var s = (location.pathname.indexOf('/sports/articles') === 0 ? 'articles' : location.pathname.indexOf('/sports/live') === 0 ? 'live' : location.pathname.indexOf('/sports/alerts') === 0 ? 'alerts' : location.pathname.indexOf('/sports/podcast') === 0 ? 'podcast' : (location.pathname.split('/')[1] || 'sports')).toLowerCase(), a = document.querySelector('.jsh-nav a[data-s="' + s + '"]');
+  var s = (location.pathname.indexOf('/sports/articles') === 0 ? 'articles' : location.pathname.indexOf('/sports/live') === 0 ? 'live' : location.pathname.indexOf('/sports/alerts') === 0 ? 'alerts' : location.pathname.indexOf('/sports/podcast') === 0 ? 'podcast' : location.pathname.indexOf('/sports/daily') === 0 ? 'daily' : (location.pathname.split('/')[1] || 'sports')).toLowerCase(), a = document.querySelector('.jsh-nav a[data-s="' + s + '"]');
   if (a) { a.className = 'on'; a.setAttribute('aria-current', 'page'); }
-  if (s === 'sports' || s === 'articles' || s === 'live' || s === 'alerts' || s === 'podcast') return;
+  if (s === 'sports' || s === 'articles' || s === 'live' || s === 'alerts' || s === 'podcast' || s === 'daily') return;
   var key = s + '-settings', sh = JSON.parse(localStorage.getItem('jsh-shared') || 'null');
   if (sh) { var own = JSON.parse(localStorage.getItem(key) || '{}'), ch = false;
     ['theme', 'tz'].forEach(function (k) { if (sh[k] && own[k] !== sh[k]) { own[k] = sh[k]; ch = true; } });
@@ -532,7 +533,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- TV Guide full-screen TV mode (polish/tvfull.js, 2026-11-28): the "TV mode" button on each hub's TV Guide; /cfb/?tvfull=1#/tv opens straight into it -->
 <script src="/sports/tvfull.js?v=20261128a" defer></script>
 <!-- Pocket: the phone feel layer - press feedback, rails that settle on a card, bigger tap reach, home jump bar (polish/pocket.js, 2026-12-11) -->
-<script src="/sports/pocket.js?v=20261212a" defer></script>
+<script src="/sports/pocket.js?v=20261212b" defer></script>
 <!-- Ask the Hub (the AI analyst, ask/ask.js published as /sports/ask.js) is switched OFF at Jamo's request (2026-10-27, "Hide the AI assistant for now").
      To bring it back, put this tag back in (and bump ?v=): <script src="/sports/ask.js?v=20261027c" defer></script> -->
 <title>CBB · Jamo Sports Hub</title>

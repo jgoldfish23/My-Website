@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hot Mic studio</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Hot Mic is a podcast studio for the Jamo Sports show. Import or record a take, cut and tighten it on a waveform, mark chapters, then build an MP3 with an episode entry and show notes ready for a website, Spotify and Apple Podcasts. Dark broadcast-console look. Also called an audio editor, podcast recorder or episode builder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: one dark broadcast console, single theme by choice. A column of panels; the waveform is the hero.
+   Royal blue carries the audio, amber marks what you picked (selection, chapters), red means the mic is live. */
+:root{color-scheme:dark;--bg:#0a0e1a;--panel:#131a2b;--raise:#1b2439;--line:#2a3550;--ink:#eef2fb;--dim:#9aa6c0;
+  --blue:#4d86ff;--amber:#ffc24b;--red:#ff5347;--ok:#4fd08a;
+  --disp:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--body);-webkit-text-size-adjust:100%}
+body{padding:0 16px 96px;max-width:1080px;margin:0 auto;overflow-x:hidden}
+h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:.02em;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:14px 0 10px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px;margin-right:auto}
+.brand h1{font-size:30px;line-height:1;text-transform:uppercase}
+.brand .lamp{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);align-self:center}
+.brand small{color:var(--dim);font-size:13px}
+.save{color:var(--dim);font-size:13px}
+.back{color:var(--blue);font-size:14px;font-weight:600}
+.tabs{display:flex;gap:6px;width:100%;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:10px 4px;font:600 18px var(--disp);letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--blue)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px}
+.panel>h2{font-size:20px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.panel>h2 small{font:400 13px var(--body);color:var(--dim);text-transform:none;letter-spacing:0}
+.btn{background:var(--raise);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;font-weight:600;line-height:1.1}
+.btn:hover{border-color:var(--dim)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#06102a}
+.btn.rec{background:var(--red);border-color:var(--red);color:#2a0705}
+.btn.sm{min-height:36px;padding:6px 10px;font-size:14px}
+.btn.on{border-color:var(--amber);color:var(--amber)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 180px}
+.field>span{font-size:13px;color:var(--dim)}
+.field input,.field select,.field textarea,.inp{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:44px;width:100%;min-width:0}
+.field textarea{min-height:96px;resize:vertical;line-height:1.4}
+.note{color:var(--dim);font-size:14px;margin:8px 0 0;max-width:65ch}
+.note b{color:var(--ink);font-weight:600}
+.warn{color:var(--amber)}
+.bad{color:var(--red)}
+</style>
+<header class="top">
+  <div class="brand"><span class="lamp" aria-hidden="true"></span><h1>Hot Mic</h1><small>Jamo Productions studio</small></div>
+  <a class="back" id="backLink" href="../" hidden>Podcast page</a>
+  <span class="save num" id="saveState" aria-live="polite"></span>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-studio" aria-selected="true" data-view="studio">Studio</button>
+    <button role="tab" id="tab-publish" aria-selected="false" data-view="publish">Publish</button>
+    <button role="tab" id="tab-episodes" aria-selected="false" data-view="episodes">Episodes</button>
+  </nav>
+</header>
+
+<main>
+<section id="v-studio">
+<style>
+.epbar{display:flex;gap:8px;align-items:flex-end;margin-top:14px;flex-wrap:wrap}
+.epbar .field.n{flex:0 0 76px}
+.epbar .field.t{flex:1 1 220px}
+.epmeta{color:var(--dim);font-size:14px;margin-top:6px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--dim)}
+.chip.ok{color:var(--ok);border-color:var(--ok)}
+.chip.amber{color:var(--amber);border-color:var(--amber)}
+</style>
+<div class="epbar">
+  <label class="field n"><span>Episode</span><input id="epNum" type="number" min="1" inputmode="numeric"></label>
+  <label class="field t"><span>Title</span><input id="epTitle" type="text" placeholder="What is this one about?" autocomplete="off"></label>
+</div>
+<div class="epmeta num" id="epMeta"></div>
+
+<style>
+.recbox{margin-top:12px;border:1px solid var(--red);border-radius:10px;padding:12px;display:grid;gap:10px}
+.rectime{font:700 44px/1 var(--disp);letter-spacing:.02em}
+.meter{height:10px;background:var(--bg);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok) 0 70%,var(--amber) 70% 90%,var(--red) 90%);background-size:100vw 100%}
+</style>
+<div class="panel">
+  <h2>Get audio in <small id="addHint"></small></h2>
+  <div class="row">
+    <button class="btn rec" id="btnRec" hidden>Record</button>
+    <button class="btn pri" id="btnImport">Import a recording</button>
+    <input id="fileIn" type="file" accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg,.webm" multiple hidden>
+    <label class="field" style="flex:0 1 170px"><span>New audio goes</span>
+      <select id="addAt"><option value="end">at the end</option><option value="head">at the playhead</option><option value="start">at the start</option></select></label>
+  </div>
+  <div class="recbox" id="recBox" hidden>
+    <div class="rectime num" id="recTime">0:00</div>
+    <div class="meter" aria-hidden="true"><i id="recMeter"></i></div>
+    <div class="row">
+      <button class="btn" id="recPause">Pause</button>
+      <button class="btn" id="recChap">Drop a chapter here</button>
+      <button class="btn rec" id="recStop">Stop and add</button>
+    </div>
+  </div>
+  <p class="note" id="micNote" hidden><b>Live recording is off in here.</b> Claude’s viewer blocks the microphone, so record on your phone (Voice Memos or Recorder) and import the file. M4A, MP3 and WAV all work. Or open the studio on your site, where Record works: <a href="https://djgolding.com/sports/podcast/studio/" target="_blank" rel="noopener">djgolding.com/sports/podcast/studio</a>.</p>
+</div>
+
+<style>
+.wavewrap{position:relative;height:190px;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#cv{display:block;width:100%;height:100%;touch-action:pan-y;cursor:text}
+.empty{position:absolute;inset:26px 12px 12px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--dim);pointer-events:none}
+#pan{width:100%;margin:8px 0 0;accent-color:var(--blue)}
+.trans{display:flex;gap:6px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.trans .btn{min-width:48px;display:grid;place-items:center;padding:8px}
+.trans svg{width:20px;height:20px;fill:currentColor;display:block}
+.clock{font:700 26px/1 var(--disp);margin-left:auto}
+.clock small{font:400 14px var(--body);color:var(--dim)}
+.selbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.selbar .what{color:var(--amber);font-size:14px;flex:1 1 150px}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.tools .btn{padding:8px 4px;font-size:15px}
+@media (min-width:720px){.tools{grid-template-columns:repeat(8,1fr)}.wavewrap{height:230px}}
+</style>
+<div class="panel">
+  <h2>Edit <small>Tap to move the playhead. Drag across the wave to pick a stretch.</small></h2>
+  <div class="wavewrap" id="wave"><canvas id="cv" aria-label="Episode waveform"></canvas>
+    <div class="empty" id="waveEmpty">Import your recording and it shows up here.</div></div>
+  <input id="pan" type="range" min="0" max="1000" value="0" aria-label="Scroll the waveform" hidden>
+  <div class="trans">
+    <button class="btn" id="tStart" aria-label="Go to start"><svg viewBox="0 0 20 20"><path d="M4 3h2v14H4zM17 3v14L7 10z"/></svg></button>
+    <button class="btn" id="tBack" aria-label="Back 5 seconds">-5</button>
+    <button class="btn pri" id="tPlay" aria-label="Play or pause"><svg viewBox="0 0 20 20" id="icoPlay"><path d="M5 3l12 7-12 7z"/></svg><svg viewBox="0 0 20 20" id="icoPause" hidden><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button>
+    <button class="btn" id="tFwd" aria-label="Forward 5 seconds">+5</button>
+    <button class="btn" id="tEnd" aria-label="Go to end"><svg viewBox="0 0 20 20"><path d="M14 3h2v14h-2zM3 3l10 7-10 7z"/></svg></button>
+    <button class="btn sm" id="zOut" aria-label="Zoom out">Zoom -</button>
+    <button class="btn sm" id="zFit">Fit</button>
+    <button class="btn sm" id="zIn" aria-label="Zoom in">Zoom +</button>
+    <div class="clock num" id="clock">0:00.0 <small>/ 0:00</small></div>
+  </div>
+  <div class="selbar">
+    <button class="btn sm" id="mIn">Mark start</button>
+    <button class="btn sm" id="mOut">Mark end</button>
+    <span class="what num" id="selWhat">Nothing picked</span>
+    <button class="btn sm" id="selPlay" disabled>Play it</button>
+    <button class="btn sm" id="selClear" disabled>Clear</button>
+  </div>
+  <div class="tools">
+    <button class="btn" id="eCut" disabled title="Remove the picked stretch">Cut</button>
+    <button class="btn" id="eTrim" disabled title="Keep only the picked stretch">Keep only</button>
+    <button class="btn" id="eMute" disabled title="Silence the picked stretch">Mute</button>
+    <button class="btn" id="eChap" disabled title="Add a chapter at the playhead">Chapter</button>
+    <button class="btn" id="eDown" disabled title="Turn the picked stretch down 3 dB">Quieter</button>
+    <button class="btn" id="eUp" disabled title="Turn the picked stretch up 3 dB">Louder</button>
+    <button class="btn" id="eUndo" disabled>Undo</button>
+    <button class="btn" id="eRedo" disabled>Redo</button>
+  </div>
+  <div class="selbar">
+    <label class="field" style="flex:1 1 170px"><span>Tighten the dead air</span>
+      <select id="tightLvl"><option value="1.5,0.7">Light: pauses over 1.5 s</option><option value="1.0,0.5" selected>Medium: pauses over 1 s</option><option value="0.6,0.35">Tight: pauses over 0.6 s</option></select></label>
+    <button class="btn" id="eTight" disabled style="align-self:flex-end">Tighten pauses</button>
+  </div>
+  <p class="note" id="missNote" hidden><span class="warn">This draft’s audio is not on this device.</span> The title, notes and chapters are all here. Import the recording again to keep editing.</p>
+</div>
+
+<style>
+.chaps{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.chaps li{display:grid;grid-template-columns:auto 1fr auto auto;gap:6px;align-items:center}
+.chaps .t{min-width:58px;text-align:center;padding:6px 4px}
+.chaps .btn{padding:6px 9px}
+.chaps .t.plan{color:var(--dim);border-style:dashed}
+.chaps input{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px;min-width:0;width:100%}
+</style>
+<div class="panel">
+  <h2>Chapters <small>These become the tap-to-jump list on the hub.</small></h2>
+  <ul class="chaps" id="chapList"></ul>
+  <div class="row" style="margin-top:10px">
+    <input class="inp" id="chapNew" list="chapIdeas" placeholder="New chapter name" style="flex:1 1 160px" autocomplete="off">
+    <datalist id="chapIdeas"><option value="Cold Open"><option value="Intro"><option value="BYU Breakdown"><option value="Look-Ahead"><option value="Utah Jazz Check-In"><option value="Hot Takes &amp; Score Prediction"><option value="Outro"></datalist>
+    <button class="btn" id="chapAdd">Add at playhead</button>
+  </div>
+  <p class="note">A dashed time is the planned spot from the run of show. Move the playhead to where that segment really starts and tap <b>Set</b>.</p>
+</div>
+</section>
+
+<section id="v-publish" hidden>
+<style>
+.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{border:1px solid var(--line);background:var(--raise);border-radius:999px;padding:6px 12px;min-height:36px;font-weight:600;font-size:14px}
+.tag[aria-pressed="true"]{border-color:var(--blue);color:var(--blue)}
+.grid2{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:720px){.grid2{grid-template-columns:1fr 1fr}}
+.check{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--blue);flex:none}
+.check small{display:block;color:var(--dim)}
+.bar{height:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--blue)}
+pre.code{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin:10px 0 0;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;overflow:auto;max-height:260px;white-space:pre}
+audio{width:100%;margin-top:10px}
+ol.steps{margin:0;padding-left:20px;display:grid;gap:8px;max-width:65ch}
+ol.steps a,.note a{color:var(--blue)}
+</style>
+<div class="panel">
+  <h2>Episode details <small id="pubFor"></small></h2>
+  <div class="grid2">
+    <label class="field"><span>Publish date</span><input id="dDate" type="date"></label>
+    <label class="field"><span>Slug (the episode’s web address)</span><input id="dSlug" type="text" autocomplete="off" spellcheck="false"></label>
+  </div>
+  <div class="field" style="margin-top:10px"><span>Tags</span>
+    <div class="tags" id="tagRow"></div>
+    <div class="row"><input class="inp" id="tagNew" placeholder="Another tag" style="flex:1 1 140px" autocomplete="off"><button class="btn sm" id="tagAdd">Add tag</button></div>
+  </div>
+  <label class="field" style="margin-top:10px"><span>Summary (one or two sentences for the episode card)</span><textarea id="dSum" rows="3"></textarea></label>
+  <label class="field" style="margin-top:10px"><span>Show notes (Markdown)</span><textarea id="dNotes" rows="7" placeholder="## What we covered&#10;- ..."></textarea></label>
+  <label class="field" style="margin-top:10px"><span>Source links, one per line: Name | https://link</span><textarea id="dSrc" rows="3" spellcheck="false"></textarea></label>
+</div>
+
+<div class="panel">
+  <h2>Sound</h2>
+  <label class="check"><input type="checkbox" id="oPolish"><span>Voice polish<small>Cuts low rumble and evens out the loud and quiet parts. You hear it during playback too.</small></span></label>
+  <label class="check"><input type="checkbox" id="oNorm"><span>Level the volume<small>Raises the whole episode so the loudest moment sits just under the limit.</small></span></label>
+  <div class="grid2" style="margin-top:6px">
+    <label class="field"><span>Fade in</span><select id="oFi"><option value="0">None</option><option value="0.5">0.5 s</option><option value="1">1 s</option><option value="2">2 s</option></select></label>
+    <label class="field"><span>Fade out</span><select id="oFo"><option value="0">None</option><option value="1">1 s</option><option value="2">2 s</option><option value="4">4 s</option></select></label>
+    <label class="field"><span>MP3 quality (mono)</span><select id="oKbps"><option value="64">64 kbps: voice, smallest file</option><option value="96">96 kbps: voice plus music beds</option><option value="128">128 kbps: largest</option></select></label>
+  </div>
+  <p class="note num" id="sizeNote"></p>
+</div>
+
+<div class="panel">
+  <h2>Build the episode</h2>
+  <div class="row"><button class="btn pri" id="btnBuild" disabled>Build MP3</button><span class="note num" id="buildMsg" style="margin:0"></span></div>
+  <div class="bar" id="buildBar" hidden><i id="buildFill"></i></div>
+  <div id="built" hidden>
+    <audio id="builtAudio" controls preload="metadata"></audio>
+    <div class="row" style="margin-top:10px">
+      <button class="btn pri" id="svZip">Save hub package</button>
+      <button class="btn" id="svMp3">Save MP3 only</button>
+      <button class="btn" id="cpJson">Copy entry</button>
+    </div>
+  </div>
+  <pre class="code" id="entryPre" tabindex="0" aria-label="Episode entry"></pre>
+  <p class="note">This is the episode file the hub reads. Stat tables already on the hub for this episode carry through untouched.</p>
+</div>
+
+<div class="panel">
+  <h2>Onto the Jamo Sports Hub</h2>
+  <ol class="steps">
+    <li>Build the MP3, then tap <b>Save hub package</b>. That is one zip with the audio, the episode file and the show notes, already named and filed the way the hub wants them.</li>
+    <li>Attach the zip in a Claude chat that has the hub and say “publish this episode”.</li>
+    <li>About five minutes later it is on the podcast page, the home page’s Latest episode card and the RSS feed.</li>
+  </ol>
+  <p class="note">The hub’s host takes files up to 25 MB each. The size line under Sound tells you before you build.</p>
+</div>
+
+<div class="panel">
+  <h2>Onto Spotify, Apple and the rest</h2>
+  <p class="note" style="margin-top:0">These apps do not take uploads. Each one reads the show’s RSS feed and picks up new episodes by itself, and the hub already publishes yours: <b>djgolding.com/sports/podcast/feed.xml</b>. Submit that link once to each app below. After that, every episode you put on the hub shows up there too.</p>
+  <div id="setupList" style="margin-top:8px"></div>
+</div>
+</section>
+
+<section id="v-episodes" hidden>
+<style>
+.eps{display:grid;gap:10px;margin-top:14px}
+.ep{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px}
+.ep.cur{border-color:var(--blue)}
+.ep h3{font-size:21px;line-height:1.15}
+.ep .meta{color:var(--dim);font-size:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style>
+<div class="panel">
+  <h2>The show</h2>
+  <div class="grid2">
+    <label class="field"><span>Show name</span><input id="sName" type="text" autocomplete="off"></label>
+    <label class="field"><span>Host</span><input id="sHost" type="text" autocomplete="off" placeholder="Shows up in the MP3’s artist tag"></label>
+  </div>
+</div>
+<div class="row" style="margin-top:14px"><button class="btn pri" id="btnNew">New episode</button><span class="note" id="epsMsg" style="margin:0"></span></div>
+<div class="eps" id="epList"></div>
+<div class="panel" id="hubPanel" hidden>
+  <h2>On the hub <small>Start from an episode that is already on the site and its details, chapters and stat tables come along.</small></h2>
+  <div class="eps" id="hubList" style="margin-top:0"></div>
+</div>
+<p class="note">Episode details, chapters and edits are saved with this studio. The audio itself stays on the device you edited on, so build and save your MP3 before you switch devices.</p>
+</section>
+</main>
+
+<style>
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;max-width:calc(100% - 32px);box-shadow:0 6px 24px #0008;z-index:9}
+</style>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script type="application/json" id="d-hubeps">{"episodes":[{"audio":"audio/ep001.m4a","chapters":[{"label":"Cold Open","t":0},{"label":"Intro","t":60},{"label":"BYU vs. Indiana Breakdown","t":180},{"label":"Peach Bowl Look-Ahead: Georgia","t":1080},{"label":"Utah Jazz Check-In","t":1380},{"label":"Hot Takes & Score Prediction","t":1680},{"label":"Outro","t":1980}],"date":"2026-12-12","duration":"","file":"001-cfp-first-round-byu-indiana","notes":"## In this episode\n\nNo. 8 BYU hosts No. 9 Indiana in the College Football Playoff First Round, Friday, Dec. 18 at LaVell Edwards Stadium (6:00 PM MT, ESPN). The winner goes to Atlanta to face No. 1 Georgia in the Peach Bowl quarterfinal on Jan. 1. Then a Utah Jazz check-in and a score prediction.\n\n> Show notes are a placeholder. Replace each section below with your finished run-of-show. Timestamps written like [18:00] turn into buttons that jump the player to that spot.\n\n## [0:00] Cold open\n\n- _Your cold-open line or clip goes here._\n\n## [1:00] Intro\n\n- _Welcome, what's on the docket today._\n\n## [3:00] BYU vs. Indiana breakdown\n\n- **When BYU has the ball:** _your notes_\n- **When Indiana has the ball:** _your notes_\n- **Special teams and the home crowd:** _your notes_\n- **Injuries:** _official Big 12 / BYU availability report only_\n- **The numbers:** see the stat table below.\n\n## [18:00] Peach Bowl look-ahead: Georgia\n\n- _What a quarterfinal against Georgia would look like._\n\n## [23:00] Utah Jazz check-in\n\n- _Record, recent results, who's playing well, what's next on the schedule._\n\n## [28:00] Hot takes & score prediction\n\n- **Hot take 1:** _your take_\n- **Hot take 2:** _your take_\n- **Prediction:** BYU __ , Indiana __\n\n## [33:00] Outro\n\n- _Where to find the show, what's coming next week._\n","number":1,"ready":false,"slug":"cfp-first-round-byu-indiana","sources":[{"label":"Jamo Sports Hub: BYU vs. Indiana and the bowl schedule","url":"https://djgolding.com/cfb/#/bowls"},{"label":"Jamo Sports Hub: Utah Jazz team page","url":"https://djgolding.com/nba/#/team/UTAH"},{"label":"College Football Playoff: official site","url":"https://collegefootballplayoff.com/"}],"stats":[{"colors":["#0062B8","#990000"],"cols":["BYU","Indiana"],"note":"Every game through Dec. 5 (BYU 12 games, Indiana 13), from the Jamo Sports Hub's box scores.","rows":[{"better":"low","label":"CFP ranking","v":["8","9"]},{"label":"Record","v":["10-2","11-2"]},{"better":"high","label":"Points per game","v":["31.7","31.9"]},{"better":"low","label":"Points allowed per game","v":["18.7","14.4"]},{"better":"high","label":"Yards per game","v":["398.1","410.8"]},{"better":"low","label":"Yards allowed per game","v":["303.2","291.4"]},{"better":"high","label":"Rushing yards per game","v":["174.8","176.6"]},{"better":"high","label":"Passing yards per game","v":["223.3","234.2"]},{"better":"high","label":"Third-down conversions","v":["51.6%","37.0%"]},{"better":"high","label":"Turnover margin","v":["0","+9"]}],"source":"Jamo Sports Hub · College Football","title":"BYU vs. Indiana: the season so far"},{"cols":[],"note":"Line as posted when this page was built.","rows":[{"label":"Kickoff","v":["Fri., Dec. 18 · 6:00 PM MT"]},{"label":"Where","v":["LaVell Edwards Stadium, Provo"]},{"label":"TV","v":["ESPN"]},{"label":"Line","v":["BYU -1.5 · total 43.5"]},{"label":"Winner plays","v":["No. 1 Georgia, Peach Bowl quarterfinal, Jan. 1 (Atlanta)"]}],"source":"Jamo Sports Hub · College Football","title":"The game"}],"summary":"No. 8 BYU hosts No. 9 Indiana in the College Football Playoff First Round at LaVell Edwards Stadium. We break down the matchup, look ahead to a Peach Bowl quarterfinal against Georgia, check in on the Utah Jazz, and make a score prediction.","tags":["BYU","CFP","Utah Jazz"],"title":"Ep. 1: CFP First Round Preview — No. 8 BYU vs. No. 9 Indiana + Utah Jazz Check-In"}],"show":{"bio":"BYU football and Utah Jazz basketball from a fan who reads the numbers. Game previews, the stats that matter, the storylines, and a score prediction every week.","byline":"A Jamo Productions Podcast","category":"Sports","cover":"","email":"","host":"Jameson Golding","language":"en-us","subscribe":{"apple":"","rss":"/sports/podcast/feed.xml","spotify":""},"title":"Jamo Sports"}}</script>
+<script src="lame.min.js"></script>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s);
+const h=(tag,props,kids)=>{const e=document.createElement(tag);for(const k in props||{}){const v=props[k];if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v);}for(const c of [].concat(kids||[]))if(c!=null)e.append(c);return e;};
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ls={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}}};
+function fmt(sec,tenths){sec=Math.max(0,sec||0);let t=tenths?Math.round(sec*10):Math.floor(sec)*10;const hh=Math.floor(t/36000);t-=hh*36000;const m=Math.floor(t/600);t-=m*600;const s=tenths?(t/10).toFixed(1).padStart(4,'0'):String(t/10).padStart(2,'0');return(hh?hh+':'+String(m).padStart(2,'0'):m)+':'+s;}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+let toastT=0;function toast(msg,ms){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true;},ms||4200);}
+
+/* ---------- state ---------- */
+const S={show:{name:'Jamo Sports',network:'Jamo Productions',host:'',audioPath:'audio/',rss:'',setup:{}},eps:new Map(),cur:null,view:'studio',loaded:false};
+const A={ctx:null,SR:44100,srcs:new Map(),playing:false,nodes:[],t0:0,from:0,to:0,head:0,sel:null,view:{start:0,len:44100*60},undo:[],redo:[],missing:false,mix:null};
+const PB=256,RB=1024,HUB_MAX=25*1024*1024;
+/* what is on the hub right now (the build puts it in the page): the show and every episode file */
+let HUB={show:null,episodes:[]};try{const n=document.getElementById('d-hubeps');if(n){const o=JSON.parse(n.textContent);if(o&&Array.isArray(o.episodes))HUB=o;}}catch(e){}
+if(HUB.show){if(HUB.show.title)S.show.name=String(HUB.show.title);if(HUB.show.host)S.show.host=String(HUB.show.host);}
+const pad3=n=>String(n).padStart(3,'0');
+const KNOWN=['number','slug','title','date','duration','tags','summary','audio','chapters','sources','notes','file','ready'];
+function restOf(hb){const o={};for(const k in hb)if(!KNOWN.includes(k))o[k]=hb[k];return o;}
+const fileBase=e=>e.file||pad3(e.num)+'-'+e.slug;
+const audioName=e=>'ep'+pad3(e.num)+'.mp3';
+const bare=t=>String(t||'').replace(/^\s*ep(isode)?\.?\s*\d+\s*[:\-—]?\s*/i,'');
+const segLen=s=>s.e-s.s;
+const epLen=()=>S.cur?S.cur.segs.reduce((a,s)=>a+segLen(s),0):0;
+
+function blankEp(){const nums=[...S.eps.values()].map(e=>+e.num||0).concat(HUB.episodes.map(x=>+x.number||0));
+  return{id:uid('e'),num:(nums.length?Math.max(...nums):0)+1,title:'',date:today(),slug:'',slugAuto:true,tags:[],summary:'',notes:'',sources:'',segs:[],srcs:[],chapters:[],sr:0,fi:0,fo:0,polish:true,norm:true,kbps:64,status:'draft',built:null,onHub:false,file:'',extra:'{}',created:Date.now(),updated:Date.now(),_new:true};}
+function fromHub(hb){const e=blankEp();e.num=+hb.number||1;e.title=String(hb.title||'');e.date=String(hb.date||today());e.slug=String(hb.slug||'');e.slugAuto=!e.slug;e.tags=(hb.tags||[]).map(String);e.summary=String(hb.summary||'');e.notes=String(hb.notes||'');
+  e.sources=(hb.sources||[]).map(x=>(x.label||'')+' | '+(x.url||'')).join('\n');e.chapters=(hb.chapters||[]).map(c=>({id:uid('c'),label:String(c.label),t:-1,plan:+c.t||0}));e.file=String(hb.file||'');e.extra=JSON.stringify(restOf(hb));e.onHub=!!hb.ready;if(e.slugAuto)e.slug=autoSlug(e);return e;}
+function seedEp(){const hb=HUB.episodes.filter(x=>!x.ready).sort((a,b)=>b.number-a.number)[0];const e=hb?fromHub(hb):blankEp();e._seed=true;if(e.slugAuto)e.slug=autoSlug(e);return e;}
+function autoSlug(e){let t=bare(e.title).normalize('NFKD').replace(/[^\x00-\x7f]/g,' ').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  if(t.length>48){t=t.slice(0,49);t=t.slice(0,t.lastIndexOf('-'));}return t.replace(/-+$/,'')||'episode-'+(e.num||1);}
+function pack(e){return{v:1,id:e.id,num:e.num,title:e.title,date:e.date,slug:e.slug,slugAuto:!!e.slugAuto,tags:e.tags.slice(),summary:e.summary,notes:e.notes,sources:e.sources,
+  segs:e.segs.reduce((a,s)=>{const i=e.srcs.findIndex(x=>x.id===s.src);if(i>=0)a.push(i,s.s,s.e,s.g);return a;},[]),srcs:e.srcs.map(s=>({id:s.id,name:s.name})),chapters:e.chapters.map(c=>({id:c.id,label:c.label,t:c.t,plan:c.plan==null?-1:c.plan})),
+  sr:e.sr,fi:e.fi,fo:e.fo,polish:!!e.polish,norm:!!e.norm,kbps:e.kbps,status:e.status,built:e.built||null,onHub:!!e.onHub,file:e.file||'',extra:e.extra||'{}',created:e.created,updated:e.updated};}
+function unpack(d){const e=blankEp();for(const k of['id','num','title','date','slug','slugAuto','summary','notes','sources','sr','fi','fo','polish','norm','kbps','status','built','onHub','file','extra','created','updated'])if(d[k]!==undefined)e[k]=d[k];
+  e.tags=Array.isArray(d.tags)?d.tags.map(String):[];e.srcs=Array.isArray(d.srcs)?d.srcs.map(s=>({id:String(s.id),name:String(s.name||'')})):[];
+  e.segs=[];if(Array.isArray(d.segs))for(let i=0;i+3<d.segs.length;i+=4){const sr=e.srcs[d.segs[i]];if(sr)e.segs.push({src:sr.id,s:+d.segs[i+1]||0,e:+d.segs[i+2]||0,g:+d.segs[i+3]});}
+  e.chapters=Array.isArray(d.chapters)?d.chapters.map(c=>({id:String(c.id||uid('c')),label:String(c.label||''),t:c.t==null?-1:+c.t,plan:c.plan==null?-1:+c.plan})):[];
+  /* a saved draft from before the hub had this episode: tie it to the hub's file so it updates that episode, not a twin */
+  if(!e.file){const hb=HUB.episodes.find(x=>+x.number===+e.num);if(hb){e.file=String(hb.file||'');e.slug=String(hb.slug||e.slug);e.slugAuto=false;}}
+  delete e._new;return e;}
+
+/* ---------- saved data: Claude's store when it is there, this browser otherwise ---------- */
+const store={db:null,mode:'',chain:{},timers:{},pending:0,
+  ready:null,
+  init(){this.ready=(async()=>{let db=null;try{if(window.claude&&claude.use)db=await claude.use('db');}catch(e){}
+      this.db=db;this.mode=db?'db':'local';
+      if(db){let slow=setTimeout(()=>{if(!S.loaded)$('#epsMsg').textContent='Still reaching your saved episodes. Anything you do now is kept and saved once it connects.';},10000);
+        db.collection('episodes').onSnapshot(snap=>{if(snap.metadata&&snap.metadata.fromCache&&snap.empty)return;clearTimeout(slow);gotEpisodes(snap.docs.filter(d=>d.exists).map(d=>d.data()));},err=>{clearTimeout(slow);$('#epsMsg').textContent='Saved episodes are out of reach right now. Reload to try again.';});
+        db.doc('show/main').onSnapshot(snap=>{if(snap.exists)gotShow(snap.data());},()=>{});
+      }else{let raw=null;try{raw=JSON.parse(ls.get('hotmic.v1')||'null');}catch(e){}
+        if(raw&&raw.show)gotShow(raw.show);gotEpisodes(raw&&raw.episodes?Object.values(raw.episodes):[]);}
+    })();},
+  mark(){const n=this.pending;$('#saveState').textContent=n?'Saving…':(S.cur&&S.cur._new?'':'Saved');},
+  localDump(){const o={show:S.show,episodes:{}};for(const e of S.eps.values())if(!e._new)o.episodes[e.id]=pack(e);if(!ls.set('hotmic.v1',JSON.stringify(o)))$('#saveState').textContent='This browser would not save';},
+  later(key,fn){if(!this.timers[key])this.pending++;else clearTimeout(this.timers[key]);this.mark();this.timers[key]=setTimeout(()=>{this.timers[key]=0;this.pending--;fn();},1200);},
+  saveEp(e){this.later(e.id,()=>this.write('episodes/'+e.id,()=>{delete e._new;S.eps.set(e.id,e);return pack(e);}));},
+  saveShow(){this.later('show',()=>this.write('show/main',()=>JSON.parse(JSON.stringify(S.show))));},
+  write(path,make){this.pending++;this.mark();this.chain[path]=(this.chain[path]||Promise.resolve()).then(()=>this.ready).then(()=>{const body=make();
+      if(this.db)return this.db.doc(path).set(body);this.localDump();})
+    .then(()=>{this.pending--;this.mark();},err=>{this.pending--;const c=err&&err.code;$('#saveState').textContent=c==='quota_exceeded'?'Storage is full':'Not saved. Check your connection';});},
+  delEp(id){if(this.timers[id]){clearTimeout(this.timers[id]);this.timers[id]=0;this.pending--;this.mark();}this.chain['episodes/'+id]=(this.chain['episodes/'+id]||Promise.resolve()).then(()=>this.ready).then(()=>{if(this.db)return this.db.doc('episodes/'+id).delete();this.localDump();}).catch(()=>toast('Could not delete it from saved episodes.'));}
+};
+function gotShow(d){for(const k of['name','host'])if(typeof d[k]==='string')S.show[k]=d[k];if(d.setup&&typeof d.setup==='object')S.show.setup=Object.assign({},d.setup);syncShow();}
+function gotEpisodes(list){const keep=S.cur;const next=new Map();
+  for(const d of list){if(!d||!d.id)continue;if(keep&&keep.id===d.id&&S.eps.has(d.id)){next.set(d.id,keep);continue;}next.set(d.id,unpack(d));}
+  if(keep&&!keep._new&&!next.has(keep.id))next.set(keep.id,keep);
+  S.eps=next;const first=!S.loaded;S.loaded=true;$('#epsMsg').textContent='';
+  if(first&&keep&&keep._seed&&keep._new&&next.size){const last=ls.get('hotmic.cur');const pick=next.get(last)||[...next.values()].sort((a,b)=>b.updated-a.updated)[0];openEp(pick,true);}
+  renderEpisodes();}
+
+/* ---------- audio files kept in this browser ---------- */
+const idb={p:null,open(){return this.p||(this.p=new Promise(res=>{try{const r=indexedDB.open('hotmic',1);r.onupgradeneeded=()=>{r.result.createObjectStore('blobs');};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null);}catch(e){res(null);}}));},
+  async tx(mode,fn){const d=await this.open();if(!d)return null;return new Promise(res=>{try{const t=d.transaction('blobs',mode);const rq=fn(t.objectStore('blobs'));t.oncomplete=()=>res(rq?(rq.result===undefined?null:rq.result):true);t.onerror=t.onabort=()=>res(null);}catch(e){res(null);}});},
+  put(k,v){return this.tx('readwrite',s=>{s.put(v,k);});},get(k){return this.tx('readonly',s=>s.get(k));},del(k){return this.tx('readwrite',s=>{s.delete(k);});}};
+
+/* ---------- audio engine ---------- */
+function ac(){if(!A.ctx){const C=window.AudioContext||window.webkitAudioContext;try{A.ctx=new C({sampleRate:44100});}catch(e){A.ctx=new C();}A.SR=A.ctx.sampleRate;}return A.ctx;}
+function decode(ctx,ab){return new Promise((res,rej)=>{try{const p=ctx.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej);}catch(e){rej(e);}});}
+async function loadSource(id,name,blob){const ctx=ac();const dec=await decode(ctx,await blob.arrayBuffer());let buf=dec;
+  if(dec.numberOfChannels>1){buf=ctx.createBuffer(1,dec.length,dec.sampleRate);const o=buf.getChannelData(0),n=dec.numberOfChannels;for(let c=0;c<n;c++){const d=dec.getChannelData(c);for(let i=0;i<d.length;i++)o[i]+=d[i]/n;}}
+  const d=buf.getChannelData(0),n=d.length,pk=new Float32Array(Math.ceil(n/PB)),rms=new Float32Array(Math.ceil(n/RB));
+  for(let b=0;b<pk.length;b++){let m=0;const e=Math.min(n,(b+1)*PB);for(let i=b*PB;i<e;i++){const v=d[i]<0?-d[i]:d[i];if(v>m)m=v;}pk[b]=m;}
+  for(let b=0;b<rms.length;b++){let a=0;const s=b*RB,e=Math.min(n,s+RB);for(let i=s;i<e;i++)a+=d[i]*d[i];rms[b]=Math.sqrt(a/(e-s));}
+  let top=0;for(let b=0;b<pk.length;b++)if(pk[b]>top)top=pk[b];const src={id,name,buf,pk,rms,top};A.srcs.set(id,src);return src;}
+
+async function addAudio(blob,name,recChaps){const e=S.cur;if(!e)return;stop();setBusy('Reading '+name+'…');let src;const id=uid('s');
+  try{src=await loadSource(id,name,blob);}catch(err){setBusy('');toast('Could not read '+name+'. MP3, M4A and WAV work best.');return;}
+  setBusy('');if(A.missing){e.segs=[];e.srcs=[];for(const c of e.chapters)c.t=-1;A.missing=false;}
+  const where=$('#addAt').value,total=epLen();const pos=where==='start'?0:where==='head'?clamp(Math.round(A.head),0,total):total;
+  pushUndo();const i=splitAt(pos);e.segs.splice(i,0,{src:id,s:0,e:src.buf.length,g:1});e.srcs.push({id,name});e.sr=A.SR;
+  for(const c of e.chapters)if(c.t>=0&&(c.t>pos||(c.t===pos&&pos>0)))c.t+=src.buf.length;
+  if(recChaps)for(const t of recChaps)e.chapters.push({id:uid('c'),label:'Chapter '+(e.chapters.length+1),t:pos+Math.round(t*A.SR),plan:-1});
+  A.head=pos;afterEdit(true);fit();
+  const ok=await idb.put('src:'+id,blob);if(!ok)toast('This browser will not keep the audio after you close the page. Build your MP3 before you leave.',7000);}
+
+function splitAt(pos){const segs=S.cur.segs;let acc=0;for(let i=0;i<segs.length;i++){const L=segLen(segs[i]);if(pos<=acc)return i;if(pos<acc+L){const a=segs[i],k=pos-acc;segs.splice(i,1,{src:a.src,s:a.s,e:a.s+k,g:a.g},{src:a.src,s:a.s+k,e:a.e,g:a.g});return i+1;}acc+=L;}return segs.length;}
+function tidy(){const segs=S.cur.segs;for(let i=segs.length-1;i>=0;i--){if(segLen(segs[i])<=0){segs.splice(i,1);continue;}const n=segs[i+1];if(n&&n.src===segs[i].src&&n.s===segs[i].e&&n.g===segs[i].g){segs[i].e=n.e;segs.splice(i+1,1);}}}
+function snap(){return JSON.stringify({segs:S.cur.segs,ch:S.cur.chapters});}
+function pushUndo(){A.undo.push(snap());if(A.undo.length>60)A.undo.shift();A.redo=[];}
+function restore(j){const o=JSON.parse(j);S.cur.segs=o.segs;S.cur.chapters=o.ch;}
+function undo(){if(!A.undo.length)return;stop();A.redo.push(snap());restore(A.undo.pop());A.sel=null;afterEdit(true);}
+function redo(){if(!A.redo.length)return;stop();A.undo.push(snap());restore(A.redo.pop());A.sel=null;afterEdit(true);}
+function cutRange(a,b){const e=S.cur;const i=splitAt(a),j=splitAt(b);e.segs.splice(i,j-i);for(const c of e.chapters)if(c.t>=0){if(c.t>=b)c.t-=b-a;else if(c.t>a)c.t=a;}}
+function doCut(){const s=A.sel;if(!s)return;stop();pushUndo();cutRange(s.a,s.b);A.head=s.a;A.sel=null;afterEdit(true);}
+function doTrim(){const s=A.sel;if(!s)return;stop();pushUndo();const total=epLen();cutRange(s.b,total);cutRange(0,s.a);A.head=0;A.sel=null;afterEdit(true);fit();}
+function doGain(f){const s=A.sel;if(!s)return;stop();pushUndo();const i=splitAt(s.a),j=splitAt(s.b);for(let k=i;k<j;k++){const g=S.cur.segs[k].g;S.cur.segs[k].g=f===0?0:g===0?1:clamp(g*f,0.05,8);}afterEdit(true);}
+function doTighten(){const[minGap,keep]=$('#tightLvl').value.split(',').map(Number);const e=S.cur,SR=A.SR,vals=[];
+  for(const sg of e.segs){const src=A.srcs.get(sg.src);if(!src||!sg.g)continue;const b0=Math.floor(sg.s/RB),b1=Math.ceil(sg.e/RB),step=Math.max(1,Math.floor((b1-b0)/4000));for(let b=b0;b<b1;b+=step)vals.push(src.rms[b]*sg.g);}
+  if(!vals.length)return;vals.sort((x,y)=>x-y);const thr=Math.max(vals[Math.floor(vals.length*0.9)]*0.07,0.0012);
+  const cuts=[];let pos=0;const minN=minGap*SR,keepN=Math.round(keep*SR);
+  for(const sg of e.segs){const src=A.srcs.get(sg.src);const L=segLen(sg);if(src&&sg.g){let run=-1;const b0=Math.floor(sg.s/RB),b1=Math.ceil(sg.e/RB);
+      for(let b=b0;b<=b1;b++){const quiet=b<b1&&src.rms[b]*sg.g<thr;if(quiet){if(run<0)run=b;}else if(run>=0){const a=Math.max(sg.s,run*RB),z=Math.min(sg.e,b*RB);if(z-a>=minN){const drop=z-a-keepN;const st=pos+(a-sg.s)+Math.round(keepN/2);cuts.push([st,st+drop]);}run=-1;}}}
+    pos+=L;}
+  if(!cuts.length){toast('No pauses that long. Nothing to tighten.');return;}
+  stop();pushUndo();let saved=0;for(let i=cuts.length-1;i>=0;i--){cutRange(cuts[i][0],cuts[i][1]);saved+=cuts[i][1]-cuts[i][0];}
+  A.sel=null;A.head=clamp(A.head,0,epLen());afterEdit(true);fit();toast('Tightened '+cuts.length+' pause'+(cuts.length>1?'s':'')+' and saved '+fmt(saved/SR)+'. Undo brings them back.');}
+
+function afterEdit(audioChanged){const e=S.cur;tidy();const total=epLen();A.head=clamp(A.head,0,total);
+  if(A.view.start+A.view.len>Math.max(total,A.view.len))A.view.start=Math.max(0,total-A.view.len);
+  if(audioChanged&&e.status==='built')e.status='draft';cols=null;touch();renderChapters();refresh();}
+
+/* one graph for both live playback and the offline build, so what you hear is what you get */
+function buildGraph(ctx,dest,from,to,t0,o){const SR=A.SR,bus=ctx.createGain();let tail=bus;
+  if(o.polish){const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=80;hp.Q.value=0.7;const cp=ctx.createDynamicsCompressor();cp.threshold.value=-22;cp.knee.value=24;cp.ratio.value=3;cp.attack.value=0.004;cp.release.value=0.22;bus.connect(hp);hp.connect(cp);tail=cp;}
+  const out=ctx.createGain();out.gain.value=o.gain||1;tail.connect(out);const fade=ctx.createGain();out.connect(fade);fade.connect(dest);
+  const T=x=>t0+(x-from)/SR,total=o.total,fi=Math.round((o.fi||0)*SR),fo=Math.round((o.fo||0)*SR);
+  if(fi||fo){const val=x=>clamp(Math.min(fi?x/fi:1,fo?(total-x)/fo:1),0,1);const pts=[from,to];if(fi>from&&fi<to)pts.push(fi);if(total-fo>from&&total-fo<to)pts.push(total-fo);pts.sort((a,b)=>a-b);
+    fade.gain.setValueAtTime(val(pts[0]),Math.max(0,T(pts[0])));for(let i=1;i<pts.length;i++)fade.gain.linearRampToValueAtTime(val(pts[i]),T(pts[i]));}
+  const nodes=[],segs=S.cur.segs,R=0.003;let pos=0;
+  for(let i=0;i<segs.length;i++){const sg=segs[i],L=segLen(sg),st=pos,en=pos+L;pos=en;if(en<=from||st>=to||!sg.g)continue;const src=A.srcs.get(sg.src);if(!src)continue;
+    const a=Math.max(from,st),b=Math.min(to,en),when=T(a),dur=(b-a)/SR;const n=ctx.createBufferSource();n.buffer=src.buf;const g=ctx.createGain();n.connect(g);g.connect(bus);
+    const pv=segs[i-1],nx=segs[i+1];const joinIn=pv&&pv.src===sg.src&&pv.e===sg.s&&pv.g,joinOut=nx&&nx.src===sg.src&&nx.s===sg.e&&nx.g;
+    const fIn=a===st&&!joinIn&&dur>R*3,fOut=b===en&&!joinOut&&dur>R*3;
+    if(fIn){g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(sg.g,when+R);}else g.gain.setValueAtTime(sg.g,when);
+    if(fOut){g.gain.setValueAtTime(sg.g,when+dur-R);g.gain.linearRampToValueAtTime(0,when+dur);}
+    n.start(when,(sg.s+(a-st))/SR,dur);nodes.push(n);}
+  return{nodes,out:fade};}
+
+function play(from,to){const total=epLen();if(!total||A.missing)return;const ctx=ac();if(ctx.state==='suspended')ctx.resume().catch(()=>{});stop(true);
+  from=clamp(Math.round(from),0,total);to=to==null?total:clamp(Math.round(to),0,total);if(from>=to-200)from=to===total?0:from;if(from>=to)return;
+  const t0=ctx.currentTime+0.08;const g=buildGraph(ctx,ctx.destination,from,to,t0,{polish:S.cur.polish,gain:1,fi:S.cur.fi,fo:S.cur.fo,total});
+  A.nodes=g.nodes;A.out=g.out;A.t0=t0;A.from=from;A.to=to;A.playing=true;setPlayIcon();tick();}
+function stop(keepHead){if(!A.playing)return;if(!keepHead)A.head=headNow();for(const n of A.nodes){try{n.stop();}catch(e){}}try{A.out.disconnect();}catch(e){}A.nodes=[];A.playing=false;setPlayIcon();refresh();}
+function headNow(){if(!A.playing)return A.head;return clamp(A.from+(A.ctx.currentTime-A.t0)*A.SR,A.from,A.to);}
+function tick(){if(!A.playing)return;const hd=headNow();if(hd>=A.to){A.head=A.to>=epLen()?0:A.to;A.playing=false;for(const n of A.nodes){try{n.stop();}catch(e){}}try{A.out.disconnect();}catch(e){}A.nodes=[];setPlayIcon();refresh();return;}
+  A.head=hd;if(hd<A.view.start||hd>A.view.start+A.view.len){A.view.start=clamp(hd-A.view.len*0.05,0,Math.max(0,epLen()-A.view.len));cols=null;syncPan();}
+  draw();clockText();requestAnimationFrame(tick);}
+function seek(p){const was=A.playing,to=A.to,total=epLen();p=clamp(Math.round(p),0,total);if(was){stop(true);A.head=p;play(p,p<to?to:total);}else{A.head=p;refresh();}}
+function setPlayIcon(){$('#icoPlay').hidden=A.playing;$('#icoPause').hidden=!A.playing;}
+
+/* ---------- waveform ---------- */
+const cv=$('#cv'),g2=cv.getContext('2d');let W=300,H=190,dpr=1,cols=null,colMute=null,wavTop=1;const RUL=20;
+const CSS=getComputedStyle(document.documentElement),COL=n=>CSS.getPropertyValue(n).trim();
+const C={blue:COL('--blue'),amber:COL('--amber'),dim:COL('--dim'),line:COL('--line'),ink:COL('--ink'),red:COL('--red')};
+function layout(){const wv=$('#wave');if(!wv)return;const r=wv.getBoundingClientRect();if(!r.width)return;W=Math.max(60,Math.floor(r.width));H=Math.floor(r.height);dpr=Math.min(2,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;cols=null;draw();}
+function computeCols(){cols=new Float32Array(W);colMute=new Uint8Array(W);const segs=S.cur?S.cur.segs:[],total=epLen(),spp=A.view.len/W;let i=0,acc=0;wavTop=0.05;for(const sg of segs){const sr=A.srcs.get(sg.src);if(sr&&sr.top*(sg.g||1)>wavTop)wavTop=sr.top*(sg.g||1);}
+  for(let x=0;x<W;x++){const t0=A.view.start+x*spp,t1=t0+spp;if(t0>=total){cols[x]=-1;continue;}
+    while(i<segs.length&&acc+segLen(segs[i])<=t0){acc+=segLen(segs[i]);i++;}
+    let j=i,a2=acc,m=0,mute=1;while(j<segs.length&&a2<t1){const sg=segs[j],L=segLen(sg),lo=Math.max(t0,a2),hi=Math.min(t1,a2+L);
+      if(hi>lo){const src=A.srcs.get(sg.src);if(src){const b0=Math.floor((sg.s+lo-a2)/PB),b1=Math.min(src.pk.length-1,Math.floor((sg.s+hi-a2-1)/PB));let v=0;for(let b=b0;b<=b1;b++)if(src.pk[b]>v)v=src.pk[b];if(sg.g){mute=0;v*=sg.g;}if(v>m)m=v;}}
+      a2+=L;j++;}
+    cols[x]=m;colMute[x]=mute;}}
+const xOf=p=>(p-A.view.start)/A.view.len*W;
+function draw(){if(!W)return;if(!cols)computeCols();g2.setTransform(dpr,0,0,dpr,0,0);g2.clearRect(0,0,W,H);const total=epLen(),SR=A.SR,mid=RUL+(H-RUL)/2,half=(H-RUL)/2-6;
+  /* ruler */
+  const pps=W/(A.view.len/SR);const steps=[1,2,5,10,15,30,60,120,300,600,1200];let step=steps[steps.length-1];for(const s of steps)if(s*pps>=64){step=s;break;}
+  g2.font='12px '+COL('--body').split(',')[0].replace(/"/g,'')+', sans-serif';g2.fillStyle=C.dim;g2.strokeStyle=C.line;g2.lineWidth=1;g2.textBaseline='middle';
+  for(let t=Math.ceil(A.view.start/SR/step)*step;t<=(A.view.start+A.view.len)/SR;t+=step){const x=Math.round(xOf(t*SR))+0.5;g2.beginPath();g2.moveTo(x,RUL-5);g2.lineTo(x,RUL);g2.stroke();g2.fillText(fmt(t),x+4,RUL/2);}
+  g2.beginPath();g2.moveTo(0,RUL+0.5);g2.lineTo(W,RUL+0.5);g2.stroke();
+  /* selection */
+  if(A.sel){const a=clamp(xOf(A.sel.a),0,W),b=clamp(xOf(A.sel.b),0,W);g2.fillStyle='rgba(255,194,75,.16)';g2.fillRect(a,RUL,Math.max(1,b-a),H-RUL);g2.fillStyle=C.amber;g2.fillRect(a,RUL,1,H-RUL);g2.fillRect(b,RUL,1,H-RUL);}
+  /* wave */
+  for(let x=0;x<W;x++){const c=cols[x];if(c<0)break;const hh=Math.max(1,Math.pow(Math.min(1,c/wavTop),0.6)*half);g2.fillStyle=colMute[x]?C.line:C.blue;g2.fillRect(x,mid-hh,1,hh*2);}
+  /* joins */
+  if(S.cur){let pos=0;const segs=S.cur.segs;g2.fillStyle=C.dim;for(let i=0;i<segs.length-1;i++){pos+=segLen(segs[i]);const x=xOf(pos);if(x>=0&&x<=W)g2.fillRect(Math.round(x),H-12,1,12);}
+    /* chapters */
+    g2.textBaseline='top';for(const c of S.cur.chapters){if(c.t<0)continue;const x=xOf(c.t);if(x<-1||x>W)continue;g2.fillStyle=C.amber;g2.fillRect(Math.round(x),RUL,1,H-RUL);const lab=c.label.length>18?c.label.slice(0,17)+'…':c.label;const tw=g2.measureText(lab).width+8;const lx=Math.min(x+1,W-tw);g2.fillRect(lx,RUL+1,tw,16);g2.fillStyle='#231a05';g2.fillText(lab,lx+4,RUL+3);}}
+  /* playhead */
+  const hx=xOf(A.playing?headNow():A.head);if(total&&hx>=0&&hx<=W){g2.fillStyle=C.ink;g2.fillRect(Math.round(hx)-1,0,2,H);}}
+function fit(){const total=epLen();A.view.start=0;A.view.len=total?Math.max(total,A.SR*2):A.SR*60;cols=null;syncPan();draw();}
+function zoom(f){const total=epLen();if(!total)return;const mx=Math.max(total,A.SR*2),mn=Math.min(mx,Math.max(W*32,A.SR*1.5));const len=clamp(A.view.len*f,mn,mx);let c=A.head;if(c<A.view.start||c>A.view.start+A.view.len)c=A.view.start+A.view.len/2;
+  const frac=(c-A.view.start)/A.view.len;A.view.len=len;A.view.start=clamp(c-len*frac,0,Math.max(0,total-len));cols=null;syncPan();draw();}
+function syncPan(){const total=epLen(),p=$('#pan');const can=total>A.view.len+1;p.hidden=!can;if(can)p.value=Math.round(A.view.start/(total-A.view.len)*1000);}
+$('#pan').addEventListener('input',e=>{const total=epLen();A.view.start=Math.round(e.target.value/1000*Math.max(0,total-A.view.len));cols=null;draw();});
+let drag=null;
+cv.addEventListener('pointerdown',e=>{if(!epLen())return;const r=cv.getBoundingClientRect();drag={x0:e.clientX-r.left,moved:false,id:e.pointerId};try{cv.setPointerCapture(e.pointerId);}catch(_){}});
+cv.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const r=cv.getBoundingClientRect(),x=clamp(e.clientX-r.left,0,W);if(!drag.moved&&Math.abs(x-drag.x0)<7)return;drag.moved=true;
+  const total=epLen(),p0=clamp(Math.round(A.view.start+drag.x0/W*A.view.len),0,total),p1=clamp(Math.round(A.view.start+x/W*A.view.len),0,total);A.sel={a:Math.min(p0,p1),b:Math.max(p0,p1)};draw();selText();});
+const dragEnd=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(e.type==='pointercancel'){refresh();return;}
+  if(!d.moved){seek(A.view.start+d.x0/W*A.view.len);}else{if(A.sel&&A.sel.b-A.sel.a<A.SR*0.02)A.sel=null;else if(A.sel&&!A.playing)A.head=A.sel.a;refresh();}};
+cv.addEventListener('pointerup',dragEnd);cv.addEventListener('pointercancel',dragEnd);
+window.addEventListener('resize',layout);
+
+/* ---------- screen updates ---------- */
+function clockText(){$('#clock').firstChild.nodeValue=fmt((A.playing?headNow():A.head)/A.SR,true)+' ';}
+function selText(){const s=A.sel;$('#selWhat').textContent=s?fmt(s.a/A.SR,true)+' to '+fmt(s.b/A.SR,true)+' ('+((s.b-s.a)/A.SR).toFixed(1)+' s)':'Nothing picked';}
+function setBusy(t){$('#addHint').textContent=t;}
+function refresh(){const e=S.cur,total=epLen(),has=total>0&&!A.missing,sel=!!A.sel&&has;
+  $('#waveEmpty').hidden=total>0;$('#missNote').hidden=!A.missing;
+  $('#clock').lastChild.textContent='/ '+fmt(total/A.SR);clockText();selText();
+  for(const id of['eCut','eTrim','eMute','eDown','eUp','selPlay','selClear'])$('#'+id).disabled=!sel;
+  $('#eChap').disabled=!has;$('#eTight').disabled=!has;$('#eUndo').disabled=!A.undo.length;$('#eRedo').disabled=!A.redo.length;
+  for(const id of['tStart','tBack','tPlay','tFwd','tEnd','zIn','zOut','zFit','mIn','mOut'])$('#'+id).disabled=!has;
+  $('#btnBuild').disabled=!has||building||!window.lamejs;
+  const st=e.onHub?'On the hub':e.status==='built'?'Built':'Draft';
+  const m=$('#epMeta');m.textContent='';m.append(h('span',{class:'chip'+(e.onHub?' ok':e.status==='built'?' amber':''),text:st}),' '+(total?fmt(total/A.SR)+' long':'No audio yet')+(e.segs.length>1?' · '+e.segs.length+' pieces':''));
+  syncPan();draw();sizeNote();entryText();}
+function touch(){const e=S.cur;e.updated=Date.now();delete e._seed;if(e.slugAuto)e.slug=autoSlug(e);store.saveEp(e);ls.set('hotmic.cur',e.id);}
+
+function renderChapters(){const e=S.cur,ul=$('#chapList');ul.textContent='';
+  const list=e.chapters.slice().sort((a,b)=>(a.t>=0?a.t/A.SR:a.plan>=0?a.plan:1e9)-(b.t>=0?b.t/A.SR:b.plan>=0?b.plan:1e9));
+  if(!list.length)ul.append(h('li',{style:'display:block;color:var(--dim)',text:'No chapters yet.'}));
+  list.forEach((c,i)=>{const set=c.t>=0;
+    ul.append(h('li',{},[
+      h('button',{class:'btn sm t num'+(set?'':' plan'),title:set?'Jump here':'Planned time. Not set yet',disabled:!set,text:set?fmt(c.t/A.SR):(c.plan>=0?fmt(c.plan):'--:--'),onclick:()=>seek(c.t)}),
+      h('input',{id:'ch-'+c.id,value:c.label,'aria-label':'Chapter name',onchange:ev=>{c.label=ev.target.value.trim()||'Chapter';touch();cols=null;draw();entryText();}}),
+      h('button',{class:'btn sm',text:'Set','aria-label':'Set '+c.label+' at the playhead',title:'Put this chapter at the playhead',disabled:!epLen()||A.missing,onclick:()=>{pushUndo();c.t=Math.round(A.playing?headNow():A.head);touch();renderChapters();refresh();}}),
+      h('button',{class:'btn sm','aria-label':'Remove chapter '+c.label,text:'×',onclick:()=>{pushUndo();e.chapters=e.chapters.filter(x=>x!==c);touch();renderChapters();refresh();}})
+    ]));});}
+$('#chapAdd').onclick=()=>{const e=S.cur,inp=$('#chapNew');const label=inp.value.trim()||'Chapter '+(e.chapters.length+1);pushUndo();e.chapters.push({id:uid('c'),label,t:epLen()&&!A.missing?Math.round(A.playing?headNow():A.head):-1,plan:-1});inp.value='';touch();renderChapters();refresh();};
+
+/* details */
+const PRESET_TAGS=['BYU','Utah Jazz','CFP'];
+function renderTags(){const e=S.cur,row=$('#tagRow');row.textContent='';const all=[...new Set([...PRESET_TAGS,...e.tags])];
+  for(const t of all)row.append(h('button',{class:'tag','aria-pressed':e.tags.includes(t)?'true':'false',text:t,onclick:()=>{e.tags=e.tags.includes(t)?e.tags.filter(x=>x!==t):[...e.tags,t];touch();renderTags();entryText();}}));}
+$('#tagAdd').onclick=()=>{const v=$('#tagNew').value.trim();if(!v)return;if(!S.cur.tags.includes(v))S.cur.tags.push(v);$('#tagNew').value='';touch();renderTags();entryText();};
+function syncDetails(){const e=S.cur;$('#epNum').value=e.num;$('#epTitle').value=e.title;$('#dDate').value=e.date;$('#dSlug').value=e.slug;$('#dSum').value=e.summary;$('#dNotes').value=e.notes;$('#dSrc').value=e.sources;
+  $('#oPolish').checked=!!e.polish;$('#oNorm').checked=!!e.norm;$('#oFi').value=String(e.fi);$('#oFo').value=String(e.fo);$('#oKbps').value=String(e.kbps);
+  pubFor();renderTags();}
+function pubFor(){const e=S.cur,t=bare(e.title);$('#pubFor').textContent='Ep. '+e.num+(t?' · '+t:'');}
+function bind(id,ev,fn){$(id).addEventListener(ev,x=>{fn(x.target);touch();refresh();if(id!=='#dSlug')$('#dSlug').value=S.cur.slug;pubFor();});}
+bind('#epNum','input',t=>{S.cur.num=clamp(parseInt(t.value,10)||1,1,9999);});
+bind('#epTitle','input',t=>{S.cur.title=t.value;});
+bind('#dDate','input',t=>{S.cur.date=t.value;});
+bind('#dSlug','input',t=>{const v=t.value.toLowerCase().replace(/[^a-z0-9-]+/g,'-');S.cur.slug=v;S.cur.slugAuto=!v;});
+bind('#dSum','input',t=>{S.cur.summary=t.value;});
+bind('#dNotes','input',t=>{S.cur.notes=t.value;});
+bind('#dSrc','input',t=>{S.cur.sources=t.value;});
+bind('#oPolish','change',t=>{S.cur.polish=t.checked;if(A.playing){const p=headNow();stop(true);play(p,A.to);}});
+bind('#oNorm','change',t=>{S.cur.norm=t.checked;});
+bind('#oFi','change',t=>{S.cur.fi=+t.value;});
+bind('#oFo','change',t=>{S.cur.fo=+t.value;});
+bind('#oKbps','change',t=>{S.cur.kbps=+t.value;});
+function sizeNote(){const sec=epLen()/A.SR,e=S.cur,n=$('#sizeNote');if(!sec){n.textContent='Add audio and the file size shows here.';n.className='note num';return;}
+  const bytes=sec*e.kbps*125,mb=(bytes/1048576).toFixed(1);const over=bytes>HUB_MAX*0.97;
+  n.className='note num'+(over?' bad':'');n.textContent=fmt(sec)+' at '+e.kbps+' kbps is about '+mb+' MB. '+(over?'That is over the hub’s 25 MB per file. Pick a lower quality or trim the episode.':'Under the hub’s 25 MB per file.');}
+
+/* the hub entry */
+function entry(){const e=S.cur,SR=A.SR,dur=Math.round((e.built&&e.status==='built'?e.built.dur:epLen()/SR)||0);
+  const ch=e.chapters.map(c=>({label:c.label,t:c.t>=0?Math.round(c.t/SR):c.plan})).filter(c=>c.t>=0).sort((a,b)=>a.t-b.t);
+  const sources=e.sources.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf('|');const label=(i<0?l:l.slice(0,i)).trim(),url=i<0?'':l.slice(i+1).trim();return /^https?:\/\//i.test(label)&&!url?{label:label.replace(/^https?:\/\/(www\.)?/i,'').split('/')[0],url:label}:{label,url};});
+  const hb=HUB.episodes.find(x=>x.file===fileBase(e));let extra={};try{extra=hb?restOf(hb):JSON.parse(e.extra||'{}');}catch(x){}
+  const o={number:e.num,slug:e.slug,title:e.title,date:e.date,duration:dur?fmt(dur):'',tags:e.tags.slice(),summary:e.summary,audio:'audio/'+audioName(e),chapters:ch,stats:Array.isArray(extra.stats)?extra.stats:[],sources};
+  for(const k in extra)if(k!=='stats')o[k]=extra[k];return o;}
+function entryText(){$('#entryPre').textContent=JSON.stringify(entry(),null,2);}
+function notesText(){const e=S.cur;return(e.notes.trim()||'## In this episode\n\n'+(e.summary||''))+'\n';}
+/* one zip, stored not squeezed (an MP3 does not shrink), with the files at their places in the hub's repo */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0;}
+async function zipStore(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;const d=new Date(),time=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),date=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
+  for(const f of files){const name=enc.encode(f.name),data=f.data instanceof Blob?new Uint8Array(await f.data.arrayBuffer()):enc.encode(f.data),crc=crc32(data);
+    const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(10,time,true);lh.setUint16(12,date,true);lh.setUint32(14,crc,true);lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);lh.setUint16(26,name.length,true);
+    parts.push(lh.buffer,name,data);
+    const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(12,time,true);ch.setUint16(14,date,true);ch.setUint32(16,crc,true);ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,name.length,true);ch.setUint32(42,off,true);
+    cen.push(ch.buffer,name);off+=30+name.length+data.length;}
+  let csz=0;for(const c of cen)csz+=c.byteLength;const end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,csz,true);end.setUint32(16,off,true);
+  return new Blob([...parts,...cen,end.buffer],{type:'application/zip'});}
+
+/* ---------- build ---------- */
+let building=false;
+async function renderChunk(from,to,o){const SR=A.SR,pre=o.polish?Math.min(from,SR):0,n=to-from+pre;const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;const off=new OC(1,n,SR);
+  buildGraph(off,off.destination,from-pre,to,0,o);const buf=await off.startRendering();const d=buf.getChannelData(0);return pre?d.subarray(pre):d;}
+async function renderAll(o,each,prog){const total=o.total,CH=A.SR*60;for(let p=0;p<total;p+=CH){const d=await renderChunk(p,Math.min(total,p+CH),o);await each(d);prog(Math.min(1,(p+CH)/total));await new Promise(r=>setTimeout(r,0));}}
+function id3(tags){const frames=[];let size=0;for(const k in tags){const v=tags[k];if(v==null||v==='')continue;const s=String(v),body=new Uint8Array(3+s.length*2);body[0]=1;body[1]=0xff;body[2]=0xfe;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);body[3+i*2]=c&255;body[4+i*2]=c>>8;}
+    const hd=new Uint8Array(10);for(let i=0;i<4;i++)hd[i]=k.charCodeAt(i);const n=body.length;hd[4]=n>>>24;hd[5]=(n>>>16)&255;hd[6]=(n>>>8)&255;hd[7]=n&255;frames.push(hd,body);size+=10+n;}
+  const top=new Uint8Array([0x49,0x44,0x33,3,0,0,(size>>21)&127,(size>>14)&127,(size>>7)&127,size&127]);return[top,...frames];}
+async function build(){const e=S.cur,total=epLen();if(building||!total)return;if(!window.lamejs){toast('The MP3 encoder did not load. Check your connection and reload.');return;}
+  stop();building=true;refresh();const bar=$('#buildBar'),fill=$('#buildFill'),msg=$('#buildMsg');bar.hidden=false;$('#built').hidden=true;const P=v=>{fill.style.width=(v*100).toFixed(1)+'%';};
+  try{const o={polish:e.polish,gain:1,fi:e.fi,fo:e.fo,total};let share=0;
+    if(e.norm){msg.textContent='Measuring levels…';share=0.25;let pk=0;await renderAll(o,d=>{for(let i=0;i<d.length;i++){const v=d[i]<0?-d[i]:d[i];if(v>pk)pk=v;}},v=>P(v*share));o.gain=pk>0.0005?Math.min(0.89/pk,8):1;}
+    msg.textContent='Encoding MP3…';const enc=new lamejs.Mp3Encoder(1,A.SR,e.kbps);const parts=id3({TIT2:e.title||('Episode '+e.num),TPE1:S.show.host||S.show.network||S.show.name,TALB:S.show.name,TRCK:e.num,TCON:'Podcast',TYER:(e.date||today()).slice(0,4)});
+    await renderAll(o,async d=>{const BL=1152*40;for(let p=0;p<d.length;p+=BL){const end=Math.min(d.length,p+BL),pcm=new Int16Array(end-p);for(let i=p;i<end;i++){const v=d[i];pcm[i-p]=v>=1?32767:v<=-1?-32768:Math.round(v*32767);}const out=enc.encodeBuffer(pcm);if(out.length)parts.push(new Uint8Array(out));if((p/BL)%4===3)await new Promise(r=>setTimeout(r,0));}},v=>P(share+v*(1-share)));
+    const tail=enc.flush();if(tail.length)parts.push(new Uint8Array(tail));const blob=new Blob(parts,{type:'audio/mpeg'});
+    e.status='built';e.built={at:Date.now(),dur:Math.round(total/A.SR),size:blob.size,kbps:e.kbps};touch();setMix(e.id,blob);
+    const kept=await idb.put('mix:'+e.id,blob);msg.textContent='Built: '+fmt(total/A.SR)+', '+(blob.size/1048576).toFixed(1)+' MB.'+(blob.size>HUB_MAX?' Too big for the hub (25 MB).':'')+(kept?'':' Save it now. This browser will not keep it.');
+  }catch(err){msg.textContent='The build stopped: '+(err&&err.message||'unknown error')+'. Try again, or a lower quality.';}
+  bar.hidden=true;building=false;refresh();renderEpisodes();}
+function setMix(id,blob){if(A.mix&&A.mix.url)URL.revokeObjectURL(A.mix.url);A.mix=blob?{id,blob,url:URL.createObjectURL(blob)}:null;const b=$('#built');b.hidden=!blob;if(blob)$('#builtAudio').src=A.mix.url;else $('#builtAudio').removeAttribute('src');}
+async function saveFile(name,data){try{if(window.claude&&claude.use){const dl=await claude.use('downloads');if(!dl){toast('Saving files is not available in this view. Open the studio on claude.ai.');return false;}await dl.save({filename:name,data});toast('Saved '+name);return true;}
+    const a=h('a',{href:URL.createObjectURL(data instanceof Blob?data:new Blob([data])),download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),15000);toast('Saved '+name);return true;
+  }catch(err){const c=err&&err.code;if(c==='declined')return false;toast(c==='host_unavailable'?'This app cannot save files. Open the studio in a browser to save.':c==='rate_limited'?'One save at a time. Try again in a moment.':'Could not save '+name+'.');return false;}}
+$('#btnBuild').onclick=build;
+$('#svMp3').onclick=()=>{if(A.mix)saveFile(audioName(S.cur),A.mix.blob);};
+$('#svZip').onclick=async()=>{if(!A.mix)return;const e=S.cur,base='sports-hub/podcast/';if(!e.slug){toast('Give the episode a title first, so its files get a name.');return;}
+  const z=await zipStore([{name:base+'audio/'+audioName(e),data:A.mix.blob},{name:base+'episodes/'+fileBase(e)+'.json',data:JSON.stringify(entry(),null,2)+'\n'},{name:base+'episodes/'+fileBase(e)+'.md',data:notesText()}]);
+  saveFile('jamo-sports-ep'+pad3(e.num)+'.zip',z);};
+$('#cpJson').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(entry(),null,2));toast('Entry copied.');}catch(e){const r=document.createRange();r.selectNodeContents($('#entryPre'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Copy is blocked here. The entry is selected, so copy it by hand.');}};
+
+/* ---------- show + one-time setup ---------- */
+const SETUP=[['art','Cover art is in the feed (square, 1400 px or bigger)',''],['mail','A contact email is in the feed',''],['spotify','Feed added to Spotify','https://creators.spotify.com'],['apple','Feed submitted to Apple Podcasts','https://podcastsconnect.apple.com'],['youtube','Feed connected in YouTube Studio','https://studio.youtube.com'],['amazon','Feed submitted to Amazon Music','https://podcasters.amazon.com']];
+function syncShow(){const set=(id,v)=>{const el=$(id);if(document.activeElement!==el&&el.value!==v)el.value=v;};set('#sName',S.show.name);set('#sHost',S.show.host);
+  const box=$('#setupList');if(!box.children.length){for(const[k,label,url]of SETUP){const cb=h('input',{type:'checkbox',id:'su-'+k,onchange:ev=>{S.show.setup[k]=ev.target.checked;store.saveShow();}});
+      box.append(h('label',{class:'check'},[cb,h('span',{},[label,url?h('small',{},[h('a',{href:url,target:'_blank',rel:'noopener',text:url.replace('https://','')})]):null])]));}}
+  for(const[k]of SETUP)$('#su-'+k).checked=!!S.show.setup[k];if(S.cur)entryText();}
+for(const[id,key]of[['#sName','name'],['#sHost','host']])$(id).addEventListener('input',e=>{S.show[key]=e.target.value;store.saveShow();if(S.cur)entryText();});
+
+/* ---------- episodes ---------- */
+let delArm='';
+function renderEpisodes(){const box=$('#epList');box.textContent='';const list=[...S.eps.values()];if(S.cur&&S.cur._new)list.push(S.cur);list.sort((a,b)=>(b.num-a.num)||(b.updated-a.updated));
+  for(const e of list){const cur=e===S.cur,st=e.onHub?'On the hub':e.status==='built'?'Built':'Draft';
+    const meta=h('div',{class:'meta num'},[h('span',{class:'chip'+(e.onHub?' ok':e.status==='built'?' amber':''),text:st}),cur?h('span',{class:'chip',text:'Open in studio'}):null,
+      h('span',{text:(e.built?fmt(e.built.dur)+' · '+(e.built.size/1048576).toFixed(1)+' MB · ':'')+'edited '+new Date(e.updated).toLocaleDateString(undefined,{month:'short',day:'numeric'})+(e._new?' · not saved yet':'')})]);
+    const player=h('div',{});
+    box.append(h('article',{class:'ep'+(cur?' cur':'')},[h('h3',{text:'Ep. '+e.num+' · '+(bare(e.title)||'Untitled')}),meta,
+      h('div',{class:'row'},[
+        cur?null:h('button',{class:'btn sm pri',text:'Open',onclick:()=>{openEp(e);setView('studio');}}),
+        e.built?h('button',{class:'btn sm',text:'Play',onclick:async()=>{const b=cur&&A.mix?A.mix.blob:await idb.get('mix:'+e.id);if(!b){toast('The finished audio for this one is not on this device. Open it and build again.');return;}player.textContent='';const au=h('audio',{controls:true,src:URL.createObjectURL(b)});player.append(au);au.play().catch(()=>{});}}):null,
+        e.built?h('button',{class:'btn sm',text:'Save MP3',onclick:async()=>{const b=cur&&A.mix?A.mix.blob:await idb.get('mix:'+e.id);if(!b){toast('The finished audio for this one is not on this device. Open it and build again.');return;}saveFile(audioName(e),b);}}):null,
+        h('button',{class:'btn sm'+(e.onHub?' on':''),'aria-pressed':e.onHub?'true':'false',text:e.onHub?'On the hub':'Mark as on the hub',onclick:()=>{e.onHub=!e.onHub;e.updated=Date.now();store.saveEp(e);renderEpisodes();if(cur)refresh();}}),
+        h('button',{class:'btn sm',text:delArm===e.id?'Tap again to delete':'Delete',onclick:()=>{if(delArm!==e.id){delArm=e.id;renderEpisodes();setTimeout(()=>{if(delArm===e.id){delArm='';renderEpisodes();}},4000);return;}delArm='';deleteEp(e);}})
+      ]),player]));}
+  if(!list.length)box.append(h('p',{class:'note',text:S.loaded?'No episodes yet.':'Loading your episodes…'}));
+  const hl=$('#hubList');hl.textContent='';$('#hubPanel').hidden=!HUB.episodes.length;
+  for(const hb of HUB.episodes.slice().sort((a,b)=>b.number-a.number)){const mine=list.find(x=>fileBase(x)===hb.file);
+    hl.append(h('article',{class:'ep'},[h('h3',{text:'Ep. '+hb.number+' · '+(bare(hb.title)||'Untitled')}),
+      h('div',{class:'meta'},[h('span',{class:'chip'+(hb.ready?' ok':' amber'),text:hb.ready?'Audio is live':'Waiting for audio'})]),
+      h('div',{class:'row'},[h('button',{class:'btn sm',disabled:mine===S.cur,text:mine?(mine===S.cur?'Open in the studio now':'Open my draft'):'Start from this',onclick:()=>{openEp(mine||fromHub(hb));setView('studio');}})])]));}}
+function deleteEp(e){for(const s of e.srcs){idb.del('src:'+s.id);A.srcs.delete(s.id);}idb.del('mix:'+e.id);const wasNew=e._new;S.eps.delete(e.id);if(!wasNew)store.delEp(e.id);
+  if(e===S.cur){const rest=[...S.eps.values()].sort((a,b)=>b.updated-a.updated)[0];openEp(rest||blankEp(),true);}renderEpisodes();toast('Deleted.');}
+async function openEp(e,quiet){stop();if(recOn)recStop(true);S.cur=e;A.sel=null;A.head=0;A.undo=[];A.redo=[];A.missing=false;cols=null;setMix(null);$('#buildMsg').textContent='';
+  if(!e._new)ls.set('hotmic.cur',e.id);syncDetails();renderChapters();fit();refresh();renderEpisodes();
+  if(e.segs.length){setBusy('Loading audio…');let ok=true;
+    for(const s of e.srcs){if(A.srcs.has(s.id))continue;const blob=await idb.get('src:'+s.id);if(S.cur!==e)return;if(!(blob instanceof Blob)){ok=false;continue;}try{await loadSource(s.id,s.name,blob);}catch(err){ok=false;}if(S.cur!==e)return;}
+    setBusy('');const used=new Set(e.segs.map(s=>s.src));for(const id of used)if(!A.srcs.has(id))ok=false;
+    if(ok&&e.sr&&e.sr!==A.SR){const f=A.SR/e.sr;for(const s of e.segs){const L=A.srcs.get(s.src).buf.length;s.s=clamp(Math.round(s.s*f),0,L);s.e=clamp(Math.round(s.e*f),0,L);}for(const c of e.chapters)if(c.t>=0)c.t=Math.round(c.t*f);e.sr=A.SR;}
+    A.missing=!ok;cols=null;fit();renderChapters();refresh();}
+  if(e.built){const b=await idb.get('mix:'+e.id);if(S.cur===e&&b instanceof Blob&&e.status==='built')setMix(e.id,b);}}
+$('#btnNew').onclick=()=>{openEp(blankEp());setView('studio');$('#epTitle').focus();};
+
+/* ---------- recording (only where the browser allows the microphone) ---------- */
+function micOK(){if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder))return false;try{const fp=document.featurePolicy||document.permissionsPolicy;if(fp&&fp.allowsFeature)return fp.allowsFeature('microphone');}catch(e){}return window.top===window.self;}
+let recOn=false,rec=null,recStream=null,recChunks=[],recT0=0,recAcc=0,recPaused=false,recMarks=[],recAn=null,recNode=null,recRaf=0,recDrop=false;
+const recSecs=()=>recAcc+(recPaused?0:(performance.now()-recT0)/1000);
+async function recStart(){if(recOn)return;stop();const ctx=ac();if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+  try{recStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}});}catch(err){toast(err&&err.name==='NotAllowedError'?'The microphone is blocked. Allow it in the browser’s site settings and try again.':'No microphone found.');return;}
+  const mime=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg;codecs=opus'].find(m=>MediaRecorder.isTypeSupported(m));
+  try{rec=new MediaRecorder(recStream,mime?{mimeType:mime,audioBitsPerSecond:192000}:{});}catch(e){rec=new MediaRecorder(recStream);}
+  recChunks=[];recMarks=[];recAcc=0;recPaused=false;recDrop=false;recT0=performance.now();rec.ondataavailable=e=>{if(e.data&&e.data.size)recChunks.push(e.data);};
+  rec.onstop=()=>{const type=rec.mimeType||mime||'audio/webm',blob=new Blob(recChunks,{type}),marks=recMarks.slice(),drop=recDrop;recStream.getTracks().forEach(t=>t.stop());try{recNode.disconnect();}catch(e){}cancelAnimationFrame(recRaf);recOn=false;$('#recBox').hidden=true;$('#btnRec').disabled=false;
+    if(!drop&&blob.size>0)addAudio(blob,'Take '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}),marks);};
+  recNode=ctx.createMediaStreamSource(recStream);recAn=ctx.createAnalyser();recAn.fftSize=1024;recNode.connect(recAn);const buf=new Float32Array(1024);
+  const loop=()=>{recAn.getFloatTimeDomainData(buf);let m=0;for(let i=0;i<buf.length;i++){const v=Math.abs(buf[i]);if(v>m)m=v;}$('#recMeter').style.width=(recPaused?0:Math.min(100,Math.pow(m,0.5)*100))+'%';$('#recTime').textContent=fmt(recSecs());recRaf=requestAnimationFrame(loop);};
+  rec.start(1000);recOn=true;$('#recBox').hidden=false;$('#btnRec').disabled=true;$('#recPause').textContent='Pause';loop();}
+function recStop(drop){if(!recOn||!rec)return;recDrop=!!drop;try{rec.stop();}catch(e){}}
+$('#btnRec').onclick=recStart;$('#recStop').onclick=()=>recStop(false);
+$('#recPause').onclick=()=>{if(!recOn)return;if(recPaused){rec.resume();recT0=performance.now();recPaused=false;$('#recPause').textContent='Pause';}else{rec.pause();recAcc=recSecs();recPaused=true;$('#recPause').textContent='Resume';}};
+$('#recChap').onclick=()=>{if(recOn){recMarks.push(recSecs());toast('Chapter dropped at '+fmt(recSecs())+'. Name it after you stop.');}};
+
+/* ---------- wiring ---------- */
+$('#btnImport').onclick=()=>$('#fileIn').click();
+$('#fileIn').addEventListener('change',async e=>{const files=[...e.target.files];e.target.value='';for(const f of files)await addAudio(f,f.name.replace(/\.[^.]+$/,''));});
+$('#tPlay').onclick=()=>{if(A.playing)stop();else play(A.head);};
+$('#tStart').onclick=()=>seek(0);$('#tEnd').onclick=()=>{stop();A.head=epLen();refresh();};
+$('#tBack').onclick=()=>seek(headNow()-5*A.SR);$('#tFwd').onclick=()=>seek(headNow()+5*A.SR);
+$('#zIn').onclick=()=>zoom(0.5);$('#zOut').onclick=()=>zoom(2);$('#zFit').onclick=fit;
+$('#mIn').onclick=()=>{const p=Math.round(headNow()),total=epLen();A.sel={a:p,b:A.sel&&A.sel.b>p?A.sel.b:Math.min(total,p+5*A.SR)};refresh();};
+$('#mOut').onclick=()=>{const p=Math.round(headNow());A.sel={a:A.sel&&A.sel.a<p?A.sel.a:Math.max(0,p-5*A.SR),b:p};refresh();};
+$('#selClear').onclick=()=>{A.sel=null;refresh();};$('#selPlay').onclick=()=>{if(A.sel)play(A.sel.a,A.sel.b);};
+$('#eCut').onclick=doCut;$('#eTrim').onclick=doTrim;$('#eMute').onclick=()=>doGain(0);$('#eDown').onclick=()=>doGain(0.708);$('#eUp').onclick=()=>doGain(1.413);
+$('#eChap').onclick=()=>{$('#chapAdd').click();toast('Chapter added at '+fmt(headNow()/A.SR)+'. Name it in the list below.');};$('#eUndo').onclick=undo;$('#eRedo').onclick=redo;$('#eTight').onclick=doTighten;
+document.addEventListener('keydown',e=>{const t=e.target,tag=t&&t.tagName;if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||S.view!=='studio')return;
+  if(e.code==='Space'&&tag!=='BUTTON'){e.preventDefault();$('#tPlay').click();}
+  else if((e.key==='Delete'||e.key==='Backspace')&&A.sel){e.preventDefault();doCut();}
+  else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();if(e.shiftKey)redo();else undo();}});
+function setView(v){S.view=v;for(const k of['studio','publish','episodes']){$('#v-'+k).hidden=k!==v;$('#tab-'+k).setAttribute('aria-selected',k===v?'true':'false');}if(v==='studio')layout();if(v==='publish')entryText();if(v==='episodes')renderEpisodes();window.scrollTo(0,0);}
+for(const b of document.querySelectorAll('.tabs button'))b.onclick=()=>setView(b.dataset.view);
+
+/* ---------- start ---------- */
+if(micOK())$('#btnRec').hidden=false;else $('#micNote').hidden=false;
+if(!window.claude&&/^https?:$/.test(location.protocol))$('#backLink').hidden=false;
+if(!window.lamejs)$('#buildMsg').textContent='The MP3 encoder did not load. Check your connection and reload.';
+S.cur=seedEp();syncShow();syncDetails();renderChapters();layout();fit();refresh();renderEpisodes();
+store.init();
+if(window.ResizeObserver)new ResizeObserver(layout).observe($('#wave'));
+window.hotmic={S,A,addAudio,build,doTighten,entry,play,stop};
+})();
+</script>
+</body>
+</html>

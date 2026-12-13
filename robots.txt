@@ -1,0 +1,5 @@
+# djgolding.com - written by sports-hub/build.sh (2026-12-12)
+User-agent: *
+Disallow: /api/
+
+Sitemap: https://djgolding.com/sitemap-sports.xml

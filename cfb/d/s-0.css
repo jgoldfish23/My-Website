@@ -2691,6 +2691,25 @@ body.themed .pk-card,.pk-card{background:var(--surface)!important}
   .les-sign{padding:12px 14px 5px;letter-spacing:.08em}.les-half{gap:4px;padding:10px 4px}.les-go{display:none}.les-rec{font-size:10px;letter-spacing:.08em}
   .les-band{gap:6px;margin-top:7px}.les-led{min-width:0;padding:3px 6px 4px}.les-led i{font-size:7.5px;letter-spacing:.14em}.les-mid{letter-spacing:.08em}
   .les-legs{display:none}.jt.les .jt-ribbon{margin-top:7px;height:26px}.jt.les .jt-marq span{font-size:11px;line-height:26px}}
+/* 2026-12-12 (Jamo: "Update it to look like the Lavell Edwards stadium video screen"): closer to the real south end zone set-up
+   (Daktronics, 2021: a 48 x 131 ft video board with two 165 ft ribbon boards under it, wider than the board). Wide screen in the
+   board's own shape on bigger screens, a black LED bezel, a second ribbon board (static, team-color end caps), no camera corners,
+   every label 11px or more. */
+.jt.les.jsh-framed::after{display:none}
+.les-screen{box-shadow:0 0 0 3px #03070c,0 0 0 5px #1d3b60}
+@media (min-width:601px){.les-screen{aspect-ratio:131/48;min-height:150px}}
+.les-led i{font-size:11px;letter-spacing:.16em}
+.les-go{font-size:11px}
+.les-rib2{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:stretch;height:30px;margin-top:6px;border-radius:2px;overflow:hidden;background:#000;box-shadow:0 0 0 2px #00244a}
+.les-rib2::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,transparent 55%,rgba(0,0,0,.3) 62%);background-size:3px 3px}
+.les-rib2 .cap{display:flex;align-items:center;gap:7px;padding:0 12px;color:#fff;font:800 12px/1 "Inter Tight",var(--disp);letter-spacing:.12em;white-space:nowrap}
+.les-rib2 .cap img{width:20px;height:20px;object-fit:contain;padding:2px;border-radius:50%;background:#fff}
+.les-rib2 .cap b{font-family:"Orbitron",var(--disp);font-weight:800;font-size:13px;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.les-rib2 .cap.a{background:var(--ca)}.les-rib2 .cap.h{background:var(--ch);flex-direction:row-reverse}
+.les-rib2 .mid{display:flex;align-items:center;justify-content:center;min-width:0;padding:0 8px;background:linear-gradient(180deg,#0a70d3,var(--les-royal) 60%,#0052a0);color:#fff;font:800 12px/1 "Inter Tight",var(--disp);letter-spacing:.2em}
+.les-rib2 .mid span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:600px){.les-rec{font-size:11px;letter-spacing:.06em}.les-led i{font-size:11px;letter-spacing:.06em}
+  .les-rib2{height:28px}.les-rib2 .cap{gap:5px;padding:0 8px;font-size:11px;letter-spacing:.06em}.les-rib2 .cap img{width:18px;height:18px}.les-rib2 .mid{font-size:11px;letter-spacing:.1em}}
 /* patch110: phone tab bar (copied from the NBA hub) */
 .btab{display:none}
 @media (max-width:760px){

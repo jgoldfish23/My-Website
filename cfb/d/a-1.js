@@ -2744,7 +2744,8 @@ const JF_AB = loadJSON('d-abbr') || {};
 const jfAb = t => { if(t && JF_AB[t.name]) return JF_AB[t.name]; const n=tshort(t.name); return (/\s/.test(n) ? n.split(/\s+/).map(w=>w[0]).join('') : n.slice(0,5)).toUpperCase(); };
 function jfCdText(k){ const s=Math.max(0,Math.floor((k-Date.now())/1000)); const d=Math.floor(s/86400), hh=Math.floor(s%86400/3600), mm=Math.floor(s%3600/60), ss=s%60; const p=v=>String(v).padStart(2,'0'); return (d?d+'D ':'')+p(hh)+':'+p(mm)+':'+p(ss); }
 setInterval(()=>{ document.querySelectorAll('.jf-cd[data-k]').forEach(el=>{ el.innerHTML=jfDig(jfCdText(+el.dataset.k)); }); }, 1000);
-{ const _gd=renderGameday; renderGameday=function(id){ _gd(id); const m=(location.hash||'').match(/^#\/gameday\/([^\/#?]+)/); const g=m&&GI[dec(m[1])]; if(!g) return; const hero=view.querySelector('.gd-hero'); if(hero) hero.outerHTML=jfHTML(g); }; }
+/* 2026-12-12 (Jamo: "How come BYU football Jumbotron isn't the gameday screen anymore"): the 12-05 top section is .gd2-hero, and bowl/CFP games live in gd2Game, not GI - both had switched the jumbotron off */
+{ const _gd=renderGameday; renderGameday=function(id){ _gd(id); if(typeof gd2RpRoute==='function'&&gd2RpRoute()) return; const m=(location.hash||'').match(/^#\/gameday\/([^\/#?]+)/); const g=m&&((typeof gd2Game==='function'&&gd2Game(dec(m[1])))||GI[dec(m[1])]); if(!g) return; const hero=view.querySelector('.gd2-hero, .gd-hero'); if(hero) hero.outerHTML=jfHTML(g); }; }
 /* patch126 (2026-11-05, Jamo: "Do the Holy War rivalry card next"): a rivalry card on BYU–Utah game pages and the game-day
    screen: the all-time series in both schools' counts, the current streak, the last 10 meetings and (before kickoff) what the
    game decides, from this page's own season simulation. SOURCES (read 2026-11-05): Wikipedia "Holy War (BYU–Utah)" for the
@@ -2846,7 +2847,12 @@ jfHTML = function(g){ const a=team(g.away), h=team(g.home); const ca=lesColor(a)
     +'<div class="les-box"><div class="les-screen"><div class="les-split" aria-hidden="true"></div>'+half(a,g.as,'a')+'<div class="les-vs"><span>'+esc(g.played?'FINAL':g.live?C.per:(g.neutral?'VS':'AT'))+'</span></div>'+half(h,g.hs,'h')+'</div>'
     +'<div class="les-band">'+band+'</div>'+down+lines+stats+'</div>'
     +'<div class="les-legs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'
-    +'<div class="jt-ribbon les-rib" aria-hidden="true"><div class="jt-marq"><span>'+esc(ribbon)+'</span><span>'+esc(ribbon)+'</span></div></div></section>'; };
+    +'<div class="jt-ribbon les-rib" aria-hidden="true"><div class="jt-marq"><span>'+esc(ribbon)+'</span><span>'+esc(ribbon)+'</span></div></div>'
+    +les2Rib(g,a,h,on)+'</section>'; };
+/* 2026-12-12: the stadium's second ribbon board - team-color end caps (score once the game is on, record before), GO COUGS in the middle */
+function les2Rib(g,a,h,on){ const cap=(t,k,sc)=>{ const lg=logoOf(t); return '<span class="cap '+k+'">'+(lg?'<img src="'+lg.icon+'" alt="">':'')+'<span>'+esc(jfAb(t))+'</span><b>'+esc(on?String(sc==null?'':sc):(t.other?'':recStr(t.name)))+'</b></span>'; };
+  const byu=g.home==='BYU'||g.away==='BYU'; const lab=byu?'GO COUGS':(g.post&&g.postName?g.postName:'WEEK '+g.week).toUpperCase();
+  return '<div class="les-rib2" aria-hidden="true">'+cap(a,'a',g.as)+'<span class="mid"><span>'+esc(lab)+'</span></span>'+cap(h,'h',g.hs)+'</div>'; }
 /* patch110: bottom tab bar on phones (see patch110.pl) */
 const BT_GROUP = r => (['','week','scores','gameday','schedule','tv','lines','previews','board','game'].indexOf(r)>=0?'scores':['rankings','standings','playoff','scenarios','committee'].indexOf(r)>=0?'standings':['players','leaders','injuries','transfers','portal','recruiting','draft','player'].indexOf(r)>=0?'players':['teams','compare','coaches','history'].indexOf(r)>=0?'teams':r==='team'?'team':'more');
 const BT_ICON = {
@@ -2911,7 +2917,7 @@ function dtField(g){ const D=jfDown(g); const S=LIVE.sum[g.id]||{}; if(!g.live||
     +(D2&&D2.desc?'<div class="dt-drive"><b>This drive:</b> '+esc(D2.desc)+'</div>':'')
     +(plays.length?'<ol class="dt-plays">'+plays.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ol>':'')+'</div></div>'; }
 function getOrdDt(n){ return ({1:'st',2:'nd',3:'rd'})[n]||'th'; }
-{ const _gd=renderGameday; renderGameday=function(id){ _gd(id); const m=(location.hash||'').match(/^#\/gameday\/([^\/#?]+)/); const g=m&&GI[dec(m[1])]; if(!g||!g.live) return; const jt=view.querySelector('.jt'); if(!jt) return;
+{ const _gd=renderGameday; renderGameday=function(id){ _gd(id); const m=(location.hash||'').match(/^#\/gameday\/([^\/#?]+)/); const g=m&&((typeof gd2Game==='function'&&gd2Game(dec(m[1])))||GI[dec(m[1])]); if(!g||!g.live) return; const jt=view.querySelector('.jt'); if(!jt) return;
     jt.insertAdjacentHTML('afterend', dtField(g));
     /* the ribbon runs the drive's plays, newest first */
     const S=LIVE.sum[g.id]; const P=S&&S.drive&&S.drive.plays||[]; if(P.length){ const txt=['● LIVE · '+(S.drive.desc||'CURRENT DRIVE').toUpperCase()].concat(P.slice().reverse().map(p=>String(p).toUpperCase())).join('   ★   '); jt.querySelectorAll('.jt-marq span').forEach(sp=>{ sp.textContent=txt; }); } }; }
@@ -4868,7 +4874,7 @@ function gdxSeries(g, us){ const a=team(g.away), h=team(g.home); if(us!=='BYU') 
 { const _gdx=renderGameday; renderGameday=function(id){ _gdx(id); if(typeof gd2RpRoute==='function'&&gd2RpRoute()) return; const m=(location.hash||'').match(/^#\/gameday\/([^\/#?]+)/); const g=(id&&gd2Game(id))||(m&&gd2Game(dec(m[1]))); if(!g||view.querySelector('.gt, .gx-wrap, .gf')) return;
   const us=[g.home,g.away].indexOf('BYU')>=0?'BYU':(SETTINGS.fav&&[g.home,g.away].indexOf(SETTINGS.fav)>=0?SETTINGS.fav:g.home);
   try{
-    const hero=view.querySelector('.gd2-hero, .gd2, .gd-hero'); if(g.played&&hero) hero.insertAdjacentHTML('afterend', gdxFinalHTML(g,us));
+    const hero=view.querySelector('.jt, .gd2-hero, .gd2, .gd-hero'); if(g.played&&hero) hero.insertAdjacentHTML('afterend', gdxFinalHTML(g,us));
     /* a drive chart that is not there is not worth a card */
     view.querySelectorAll('.card').forEach(c=>{ if((/drive chart is not available/i.test(c.textContent)||(!g.live&&!g.played&&/^\s*Drive by drive/.test(c.textContent)))&&c.textContent.length<160) (c.parentElement&&c.parentElement.children.length===1&&!c.parentElement.classList.contains('gmain')?c.parentElement:c).remove(); });
     const links=view.querySelector('.gd-links'); if(links) links.insertAdjacentHTML('afterend', '<div class="gs gx-ser"></div>'); gdxSeries(g,us);

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Jamo Sports</title>
+<link>https://djgolding.com/sports/podcast/</link>
+<atom:link href="https://djgolding.com/sports/podcast/feed.xml" rel="self" type="application/rss+xml"/>
+<description>BYU football and Utah Jazz basketball from a fan who reads the numbers. Game previews, the stats that matter, the storylines, and a score prediction every week.</description>
+<language>en-us</language>
+<itunes:author>Jameson Golding</itunes:author>
+<itunes:image href="https://djgolding.com/sports/icons/jsh-n-512.png"/>
+<itunes:category text="Sports"/>
+<itunes:explicit>false</itunes:explicit>
+</channel>
+</rss>

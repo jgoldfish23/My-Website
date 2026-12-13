@@ -79,11 +79,13 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
     var line = S.pts.map(function(q, k){ return (k ? 'L' : 'M') + X(q.t).toFixed(1) + ' ' + Y(q.p).toFixed(1); }).join('');
     var area = line + 'L' + X(S.pts[S.pts.length - 1].t).toFixed(1) + ' ' + Y(0.5) + 'L' + X(0) + ' ' + Y(0.5) + 'Z';
     var id = 'wo' + Math.random().toString(36).slice(2, 8), s = spec(o.lg), grid = '';
-    for (var k = 1; k < s.n; k++) grid += '<line x1="' + X(k * s.len) + '" x2="' + X(k * s.len) + '" y1="' + pt + '" y2="' + (H - pb) + '" class="wo-g"/>';
+    for (var k = 1; k < s.n && k * s.len < S.endT; k++) grid += '<line x1="' + X(k * s.len) + '" x2="' + X(k * s.len) + '" y1="' + pt + '" y2="' + (H - pb) + '" class="wo-g"/>';
     if (S.endT > S.T) grid += '<line x1="' + X(S.T) + '" x2="' + X(S.T) + '" y1="' + pt + '" y2="' + (H - pb) + '" class="wo-g ot"/>';
     var lab = s.n === 2 ? ['1st half', '2nd half'] : ['Q1', 'Q2', 'Q3', 'Q4'], labs = '';
     var at = function(t){ return (X(t) / Wd * 100).toFixed(2) + '%'; };
-    lab.forEach(function(L, k){ labs += '<span style="left:' + at((k + 0.5) * s.len) + '">' + L + '</span>'; });
+    /* a live game's chart ends at "now": quarters not started yet get no label (they used to sit past the card's edge and
+       made the page scroll sideways on phones, 2026-12-12), and the quarter being played is labelled over its played part */
+    lab.forEach(function(L, k){ if (k * s.len >= S.endT) return; labs += '<span style="left:' + at((k * s.len + Math.min((k + 1) * s.len, S.endT)) / 2) + '">' + L + '</span>'; });
     if (S.endT > S.T) labs += '<span style="left:' + at((S.T + S.endT) / 2) + '">OT</span>';
     return '<div class="wo-wrap"><svg class="wo-svg" viewBox="0 0 ' + Wd + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="' + esc(o.hn) + ' win chance through the game">'
       + '<defs><clipPath id="' + id + 't"><rect x="0" y="0" width="' + Wd + '" height="' + Y(0.5) + '"/></clipPath><clipPath id="' + id + 'b"><rect x="0" y="' + Y(0.5) + '" width="' + Wd + '" height="' + H + '"/></clipPath></defs>'
@@ -118,7 +120,7 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
     + '.wo-ml b{font-size:22px;font-weight:800;color:var(--ink,#e8eef8);font-variant-numeric:tabular-nums;letter-spacing:-.01em}.wo-ml em{font-style:normal}'
     + '.wo-mb{display:flex;gap:3px;height:12px;margin:6px 0 2px;border-radius:7px;overflow:hidden}'
     + '.wo-mb i{display:block;height:100%;min-width:3px;border-radius:2px;transition:width 1s cubic-bezier(.2,.8,.2,1)}.wo-mb i.h{flex:1 1 0}'
-    + '.wo-wrap{margin:10px 0 6px}.wo-ax{position:relative;height:16px}.wo-ax span{position:absolute;top:2px;transform:translateX(-50%);font-size:11px;font-weight:600;color:var(--ink-3,#8f9aac);white-space:nowrap}'
+    + '.wo-wrap{margin:10px 0 6px}.wo-ax{position:relative;height:16px;overflow:hidden}.wo-ax span{position:absolute;top:2px;transform:translateX(-50%);font-size:11px;font-weight:600;color:var(--ink-3,#8f9aac);white-space:nowrap}'
     + '.wo-svg line{vector-effect:non-scaling-stroke}'
     + '.wo-svg{display:block;width:100%;height:132px;margin:0;overflow:visible}.wo-svg text{font-size:11px;fill:var(--ink-3,#8f9aac);font-weight:600}'
     + '.wo-g{stroke:var(--line,#2a3448);stroke-width:1;stroke-dasharray:3 4}.wo-g.ot{stroke-dasharray:none}.wo-mid{stroke:var(--ink-3,#8f9aac);stroke-width:1;opacity:.55}'

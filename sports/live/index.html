@@ -1033,7 +1033,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Explain: tap a dotted stat name for what it means; press and hold a column name that sorts (polish/explain.js, published by build.sh as /sports/explain.js) -->
 <script src="/sports/explain.js?v=20261110b" defer></script>
 <!-- Follow: up to two followed games in a slim scoreboard on every page, with the hub's own win chance (polish/winodds.js + polish/follow.js, published by build.sh as /sports/follow.js) -->
-<script src="/sports/follow.js?v=20261204a" defer></script>
+<script src="/sports/follow.js?v=20261212a" defer></script>
 <!-- Fluid: page changes inside view transitions (rows grow into headers, highlights slide, days and weeks slide sideways), swiping between days and weeks, rolling scores (polish/fluid.js, published by build.sh as /sports/fluid.js) -->
 <script src="/sports/fluid.js?v=20261119a" defer></script>
 <!-- Finish: the refined look - floating bottom menu, press feedback, card depth, steadier type, blocks that ease in as you scroll (polish/finish.js, published by build.sh as /sports/finish.js) -->
@@ -1052,6 +1052,8 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <script src="/sports/gameday.js?v=20261130a" defer></script>
 <!-- Cheer (polish/cheer.js, 2026-12-12): the board celebrates BYU scores and Jazz runs, leads and wins -->
 <script src="/sports/cheer.js?v=20261212a" defer></script>
+<!-- Catch me up (polish/catchup.js, 2026-12-12): the game so far in 15 seconds, on game pages and the Live Center -->
+<script src="/sports/catchup.js?v=20261212a" defer></script>
 <!-- Shell (polish/shell.js, 2026-11-24): phone dock, home-screen splash, night game pages -->
 <script src="/sports/shell.js?v=20261203a" defer></script>
 <!-- Holiday (polish/holiday.js, 2026-11-26): Thanksgiving for the day, then Christmas through December 26 -->
@@ -1189,11 +1191,13 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
     var line = S.pts.map(function(q, k){ return (k ? 'L' : 'M') + X(q.t).toFixed(1) + ' ' + Y(q.p).toFixed(1); }).join('');
     var area = line + 'L' + X(S.pts[S.pts.length - 1].t).toFixed(1) + ' ' + Y(0.5) + 'L' + X(0) + ' ' + Y(0.5) + 'Z';
     var id = 'wo' + Math.random().toString(36).slice(2, 8), s = spec(o.lg), grid = '';
-    for (var k = 1; k < s.n; k++) grid += '<line x1="' + X(k * s.len) + '" x2="' + X(k * s.len) + '" y1="' + pt + '" y2="' + (H - pb) + '" class="wo-g"/>';
+    for (var k = 1; k < s.n && k * s.len < S.endT; k++) grid += '<line x1="' + X(k * s.len) + '" x2="' + X(k * s.len) + '" y1="' + pt + '" y2="' + (H - pb) + '" class="wo-g"/>';
     if (S.endT > S.T) grid += '<line x1="' + X(S.T) + '" x2="' + X(S.T) + '" y1="' + pt + '" y2="' + (H - pb) + '" class="wo-g ot"/>';
     var lab = s.n === 2 ? ['1st half', '2nd half'] : ['Q1', 'Q2', 'Q3', 'Q4'], labs = '';
     var at = function(t){ return (X(t) / Wd * 100).toFixed(2) + '%'; };
-    lab.forEach(function(L, k){ labs += '<span style="left:' + at((k + 0.5) * s.len) + '">' + L + '</span>'; });
+    /* a live game's chart ends at "now": quarters not started yet get no label (they used to sit past the card's edge and
+       made the page scroll sideways on phones, 2026-12-12), and the quarter being played is labelled over its played part */
+    lab.forEach(function(L, k){ if (k * s.len >= S.endT) return; labs += '<span style="left:' + at((k * s.len + Math.min((k + 1) * s.len, S.endT)) / 2) + '">' + L + '</span>'; });
     if (S.endT > S.T) labs += '<span style="left:' + at((S.T + S.endT) / 2) + '">OT</span>';
     return '<div class="wo-wrap"><svg class="wo-svg" viewBox="0 0 ' + Wd + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="' + esc(o.hn) + ' win chance through the game">'
       + '<defs><clipPath id="' + id + 't"><rect x="0" y="0" width="' + Wd + '" height="' + Y(0.5) + '"/></clipPath><clipPath id="' + id + 'b"><rect x="0" y="' + Y(0.5) + '" width="' + Wd + '" height="' + H + '"/></clipPath></defs>'
@@ -1228,7 +1232,7 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
     + '.wo-ml b{font-size:22px;font-weight:800;color:var(--ink,#e8eef8);font-variant-numeric:tabular-nums;letter-spacing:-.01em}.wo-ml em{font-style:normal}'
     + '.wo-mb{display:flex;gap:3px;height:12px;margin:6px 0 2px;border-radius:7px;overflow:hidden}'
     + '.wo-mb i{display:block;height:100%;min-width:3px;border-radius:2px;transition:width 1s cubic-bezier(.2,.8,.2,1)}.wo-mb i.h{flex:1 1 0}'
-    + '.wo-wrap{margin:10px 0 6px}.wo-ax{position:relative;height:16px}.wo-ax span{position:absolute;top:2px;transform:translateX(-50%);font-size:11px;font-weight:600;color:var(--ink-3,#8f9aac);white-space:nowrap}'
+    + '.wo-wrap{margin:10px 0 6px}.wo-ax{position:relative;height:16px;overflow:hidden}.wo-ax span{position:absolute;top:2px;transform:translateX(-50%);font-size:11px;font-weight:600;color:var(--ink-3,#8f9aac);white-space:nowrap}'
     + '.wo-svg line{vector-effect:non-scaling-stroke}'
     + '.wo-svg{display:block;width:100%;height:132px;margin:0;overflow:visible}.wo-svg text{font-size:11px;fill:var(--ink-3,#8f9aac);font-weight:600}'
     + '.wo-g{stroke:var(--line,#2a3448);stroke-width:1;stroke-dasharray:3 4}.wo-g.ot{stroke-dasharray:none}.wo-mid{stroke:var(--ink-3,#8f9aac);stroke-width:1;opacity:.55}'
@@ -2698,6 +2702,9 @@ function sparkline(vals, ca, ch){ if (!vals || vals.length < 3) return ''; const
   return '<svg class="wp-sp" viewBox="0 0 ' + W + ' ' + Hh + '" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="spt"><rect x="0" y="0" width="' + W + '" height="' + Y(50) + '"/></clipPath><clipPath id="spb"><rect x="0" y="' + Y(50) + '" width="' + W + '" height="' + Hh + '"/></clipPath></defs>'
     + '<path d="' + d + ' L' + W + ' ' + Y(50) + ' L0 ' + Y(50) + 'Z" fill="' + ch + '" opacity=".28" clip-path="url(#spt)"/><path d="' + d + ' L' + W + ' ' + Y(50) + ' L0 ' + Y(50) + 'Z" fill="' + ca + '" opacity=".28" clip-path="url(#spb)"/>'
     + '<line x1="0" x2="' + W + '" y1="' + Y(50) + '" y2="' + Y(50) + '" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 4"/><path d="' + d + '" fill="none" stroke="#fff" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>'; }
+/* Catch me up (polish/catchup.js, 2026-12-12): the game so far in one sheet; the button carries what the sheet needs */
+function cmuBtn(G){ const u = sumUrl(G); if (!u || !window.JSHCatchUp) return ''; JSHCatchUp.css(); const id = u.split('event=')[1];
+  return '<button type="button" class="cmu-btn" data-cmu-lg="' + G.lg + '" data-cmu-id="' + esc(id) + '" data-cmu-a="' + esc(abOf(G, 'a')) + '" data-cmu-h="' + esc(abOf(G, 'h')) + '" data-cmu-an="' + esc(O[G.lg].name(G.a.t)) + '" data-cmu-hn="' + esc(O[G.lg].name(G.h.t)) + '" data-cmu-ac="' + esc(colorOf(G, 'a')) + '" data-cmu-hc="' + esc(colorOf(G, 'h')) + '" data-cmu-mu="' + (G.spread != null ? -G.spread : 0) + '" data-cmu-href="' + esc(G.href) + '">' + JSHCatchUp.icon + 'Catch me up</button>'; }
 function spotHTML(G, picked){ const o = O[G.lg], H = G.H || {show: 0}; const ca = deep(o.color(G.a.t), o.alt(G.a.t)), ch = deep(o.color(G.h.t), o.alt(G.h.t));
   const lose = s => (G.a.s || 0) !== (G.h.s || 0) && (G[s].s || 0) < (G[s === 'a' ? 'h' : 'a'].s || 0);
   const side = s => '<div class="st ' + s + (lose(s) ? ' lose' : '') + '">' + plate(bigLogo(logoOf(G, s))) + '<div class="st-n"><b>' + (G[s].rk ? '<span style="opacity:.6;font-size:.6em;margin-right:4px">' + G[s].rk + '</span>' : '') + esc(o.name(G[s].t)) + '</b><small>' + esc(o.sub(G[s].t) || o.full(G[s].t)) + (G.sit.pos === s ? ' · has the ball' : '') + '</small></div>' + scoreSpan(G, s, 'st-s') + '</div>';
@@ -2711,7 +2718,7 @@ function spotHTML(G, picked){ const o = O[G.lg], H = G.H || {show: 0}; const ca 
   return '<article class="spot jsh-framed' + (must ? ' must' : '') + '" style="--ca:' + ca + ';--ch:' + ch + '"><div class="spot-top"><span class="pill-live">LIVE</span><span>Spotlight</span><span class="lg-tag">' + LG[G.lg].n + '</span><span class="heat' + (must ? ' must' : '') + '" style="--hc:' + heatColor(H.show) + '" title="Excitement score, 0 to 100">\u{1F525} ' + H.show + ' · ' + esc(heatWord(H.show, G)) + '</span></div>'
     + '<a class="spot-board" href="' + esc(G.href) + '">' + side('a') + '<div class="spot-mid"><span class="clk">' + esc(clockStr(G)) + '</span><span class="sub">' + (G.neutral ? 'neutral site' : esc(abOf(G, 'a')) + ' at ' + esc(abOf(G, 'h'))) + '</span></div>' + side('h') + '</a>'
     + '<div class="spot-why">' + chips.join('') + '</div>' + sitHTML(G) + wp + last
-    + '<div class="spot-act"><a class="go" href="' + esc(G.href) + '">Open the game page ›</a>' + (tv ? '<span class="tvn">On ' + esc(tv) + '</span>' : '') + (picked ? '<button type="button" class="back" data-spot="">Back to the hottest game</button>' : '') + '</div></article>'; }
+    + '<div class="spot-act">' + cmuBtn(G) + '<a class="go" href="' + esc(G.href) + '">Open the game page ›</a>' + (tv ? '<span class="tvn">On ' + esc(tv) + '</span>' : '') + (picked ? '<button type="button" class="back" data-spot="">Back to the hottest game</button>' : '') + '</div></article>'; }
 function nextHTML(G, label){ const o = O[G.lg]; const ca = deep(o.color(G.a.t), o.alt(G.a.t)), ch = deep(o.color(G.h.t), o.alt(G.h.t)); const tv = tvOf(G);
   const side = s => '<div class="st ' + s + '">' + plate(bigLogo(logoOf(G, s))) + '<div class="st-n"><b>' + (G[s].rk ? '<span style="opacity:.6;font-size:.6em;margin-right:4px">' + G[s].rk + '</span>' : '') + esc(o.name(G[s].t)) + '</b><small>' + esc(o.sub(G[s].t) || o.full(G[s].t)) + '</small></div></div>';
   const line = G.spread != null ? (G.spread === 0 ? 'Pick ’em' : 'Line: ' + nameOf(G, G.spread < 0 ? 'h' : 'a') + ' by ' + Math.abs(G.spread)) : '';

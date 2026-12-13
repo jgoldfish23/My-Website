@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hot Mic studio</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0e1a">
+<meta name="apple-mobile-web-app-title" content="Hot Mic">
+<link rel="apple-touch-icon" href="/sports/icons/jsh-n-180.png">
 <meta name="claude:search" content="Hot Mic is a podcast studio for the Jamo Sports show. Import or record a take, cut and tighten it on a waveform, mark chapters, then build an MP3 with an episode entry and show notes ready for a website, Spotify and Apple Podcasts. Dark broadcast-console look. Also called an audio editor, podcast recorder or episode builder.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -92,6 +95,11 @@ button{cursor:pointer}
 .rectime{font:700 44px/1 var(--disp);letter-spacing:.02em}
 .meter{height:10px;background:var(--bg);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
 .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok) 0 70%,var(--amber) 70% 90%,var(--red) 90%);background-size:100vw 100%}
+.recseg{font-size:18px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.recseg b{font:700 22px var(--disp);letter-spacing:.02em}
+.recseg span{color:var(--dim)}
+.script{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;max-height:38vh;overflow:auto;font-size:18px;line-height:1.5}
+.recover{margin-top:12px;border:1px solid var(--amber);border-radius:10px;padding:12px;display:grid;gap:8px}
 </style>
 <div class="panel">
   <h2>Get audio in <small id="addHint"></small></h2>
@@ -101,13 +109,18 @@ button{cursor:pointer}
     <input id="fileIn" type="file" accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg,.webm" multiple hidden>
     <label class="field" style="flex:0 1 170px"><span>New audio goes</span>
       <select id="addAt"><option value="end">at the end</option><option value="head">at the playhead</option><option value="start">at the start</option></select></label>
+    <label class="field" id="micField" style="flex:0 1 230px" hidden><span>Microphone</span><select id="micSel"></select></label>
   </div>
+  <div class="recover" id="recover" hidden><span id="recoverMsg"></span>
+    <div class="row"><button class="btn pri" id="recoverGo">Recover it</button><button class="btn" id="recoverDrop">Discard</button></div></div>
   <div class="recbox" id="recBox" hidden>
     <div class="rectime num" id="recTime">0:00</div>
     <div class="meter" aria-hidden="true"><i id="recMeter"></i></div>
+    <div class="recseg"><b id="recSeg"></b><span class="num" id="recSegTime"></span></div>
+    <div class="script" id="recScript" hidden></div>
     <div class="row">
       <button class="btn" id="recPause">Pause</button>
-      <button class="btn" id="recChap">Drop a chapter here</button>
+      <button class="btn pri" id="recChap">Drop a chapter here</button>
       <button class="btn rec" id="recStop">Stop and add</button>
     </div>
   </div>
@@ -205,6 +218,10 @@ button{cursor:pointer}
 .bar i{display:block;height:100%;width:0;background:var(--blue)}
 pre.code{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin:10px 0 0;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;overflow:auto;max-height:260px;white-space:pre}
 audio{width:100%;margin-top:10px}
+.ready{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.ready li{display:flex;gap:8px;align-items:baseline;font-size:15px}
+.ready .chip{flex:none;min-width:62px;text-align:center}
+.ready small{color:var(--dim);font-size:14px}
 ol.steps{margin:0;padding-left:20px;display:grid;gap:8px;max-width:65ch}
 ol.steps a,.note a{color:var(--blue)}
 </style>
@@ -220,6 +237,7 @@ ol.steps a,.note a{color:var(--blue)}
   </div>
   <label class="field" style="margin-top:10px"><span>Summary (one or two sentences for the episode card)</span><textarea id="dSum" rows="3"></textarea></label>
   <label class="field" style="margin-top:10px"><span>Show notes (Markdown)</span><textarea id="dNotes" rows="7" placeholder="## What we covered&#10;- ..."></textarea></label>
+  <div class="row" style="margin-top:6px"><button class="btn sm" id="notesFromCh">Outline from chapters</button><span class="note" style="margin:0;flex:1 1 200px">Timestamps like [18:00] in the notes move to where your chapters really are when you save the package.</span></div>
   <label class="field" style="margin-top:10px"><span>Source links, one per line: Name | https://link</span><textarea id="dSrc" rows="3" spellcheck="false"></textarea></label>
 </div>
 
@@ -237,6 +255,7 @@ ol.steps a,.note a{color:var(--blue)}
 
 <div class="panel">
   <h2>Build the episode</h2>
+  <ul class="ready" id="readyList"></ul>
   <div class="row"><button class="btn pri" id="btnBuild" disabled>Build MP3</button><span class="note num" id="buildMsg" style="margin:0"></span></div>
   <div class="bar" id="buildBar" hidden><i id="buildFill"></i></div>
   <div id="built" hidden>
@@ -377,7 +396,7 @@ function gotEpisodes(list){const keep=S.cur;const next=new Map();
 /* ---------- audio files kept in this browser ---------- */
 const idb={p:null,open(){return this.p||(this.p=new Promise(res=>{try{const r=indexedDB.open('hotmic',1);r.onupgradeneeded=()=>{r.result.createObjectStore('blobs');};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null);}catch(e){res(null);}}));},
   async tx(mode,fn){const d=await this.open();if(!d)return null;return new Promise(res=>{try{const t=d.transaction('blobs',mode);const rq=fn(t.objectStore('blobs'));t.oncomplete=()=>res(rq?(rq.result===undefined?null:rq.result):true);t.onerror=t.onabort=()=>res(null);}catch(e){res(null);}});},
-  put(k,v){return this.tx('readwrite',s=>{s.put(v,k);});},get(k){return this.tx('readonly',s=>s.get(k));},del(k){return this.tx('readwrite',s=>{s.delete(k);});}};
+  put(k,v){return this.tx('readwrite',s=>{s.put(v,k);});},get(k){return this.tx('readonly',s=>s.get(k));},del(k){return this.tx('readwrite',s=>{s.delete(k);});},keys(){return this.tx('readonly',s=>s.getAllKeys());}};
 
 /* ---------- audio engine ---------- */
 function ac(){if(!A.ctx){const C=window.AudioContext||window.webkitAudioContext;try{A.ctx=new C({sampleRate:44100});}catch(e){A.ctx=new C();}A.SR=A.ctx.sampleRate;}return A.ctx;}
@@ -389,15 +408,15 @@ async function loadSource(id,name,blob){const ctx=ac();const dec=await decode(ct
   for(let b=0;b<rms.length;b++){let a=0;const s=b*RB,e=Math.min(n,s+RB);for(let i=s;i<e;i++)a+=d[i]*d[i];rms[b]=Math.sqrt(a/(e-s));}
   let top=0;for(let b=0;b<pk.length;b++)if(pk[b]>top)top=pk[b];const src={id,name,buf,pk,rms,top};A.srcs.set(id,src);return src;}
 
-async function addAudio(blob,name,recChaps){const e=S.cur;if(!e)return;stop();setBusy('Reading '+name+'…');let src;const id=uid('s');
-  try{src=await loadSource(id,name,blob);}catch(err){setBusy('');toast('Could not read '+name+'. MP3, M4A and WAV work best.');return;}
+async function addAudio(blob,name,recChaps){const e=S.cur;if(!e)return false;stop();setBusy('Reading '+name+'…');let src;const id=uid('s');
+  try{src=await loadSource(id,name,blob);}catch(err){setBusy('');toast('Could not read '+name+'. MP3, M4A and WAV work best.');return false;}
   setBusy('');if(A.missing){e.segs=[];e.srcs=[];for(const c of e.chapters)c.t=-1;A.missing=false;}
   const where=$('#addAt').value,total=epLen();const pos=where==='start'?0:where==='head'?clamp(Math.round(A.head),0,total):total;
   pushUndo();const i=splitAt(pos);e.segs.splice(i,0,{src:id,s:0,e:src.buf.length,g:1});e.srcs.push({id,name});e.sr=A.SR;
   for(const c of e.chapters)if(c.t>=0&&(c.t>pos||(c.t===pos&&pos>0)))c.t+=src.buf.length;
-  if(recChaps)for(const t of recChaps)e.chapters.push({id:uid('c'),label:'Chapter '+(e.chapters.length+1),t:pos+Math.round(t*A.SR),plan:-1});
+  if(recChaps)for(const m of recChaps){const at=pos+Math.min(src.buf.length,Math.round(m.t*A.SR)),c=m.id&&e.chapters.find(x=>x.id===m.id);if(c)c.t=at;else e.chapters.push({id:uid('c'),label:'Chapter '+(e.chapters.length+1),t:at,plan:-1});}
   A.head=pos;afterEdit(true);fit();
-  const ok=await idb.put('src:'+id,blob);if(!ok)toast('This browser will not keep the audio after you close the page. Build your MP3 before you leave.',7000);}
+  const ok=await idb.put('src:'+id,blob);if(!ok)toast('This browser will not keep the audio after you close the page. Build your MP3 before you leave.',7000);return true;}
 
 function splitAt(pos){const segs=S.cur.segs;let acc=0;for(let i=0;i<segs.length;i++){const L=segLen(segs[i]);if(pos<=acc)return i;if(pos<acc+L){const a=segs[i],k=pos-acc;segs.splice(i,1,{src:a.src,s:a.s,e:a.s+k,g:a.g},{src:a.src,s:a.s+k,e:a.e,g:a.g});return i+1;}acc+=L;}return segs.length;}
 function tidy(){const segs=S.cur.segs;for(let i=segs.length-1;i>=0;i--){if(segLen(segs[i])<=0){segs.splice(i,1);continue;}const n=segs[i+1];if(n&&n.src===segs[i].src&&n.s===segs[i].e&&n.g===segs[i].g){segs[i].e=n.e;segs.splice(i+1,1);}}}
@@ -510,7 +529,17 @@ function refresh(){const e=S.cur,total=epLen(),has=total>0&&!A.missing,sel=!!A.s
   $('#btnBuild').disabled=!has||building||!window.lamejs;
   const st=e.onHub?'On the hub':e.status==='built'?'Built':'Draft';
   const m=$('#epMeta');m.textContent='';m.append(h('span',{class:'chip'+(e.onHub?' ok':e.status==='built'?' amber':''),text:st}),' '+(total?fmt(total/A.SR)+' long':'No audio yet')+(e.segs.length>1?' · '+e.segs.length+' pieces':''));
-  syncPan();draw();sizeNote();entryText();}
+  syncPan();draw();sizeNote();entryText();ready();}
+/* what still stands between this episode and the hub */
+function ready(){const e=S.cur,total=epLen(),ul=$('#readyList');ul.textContent='';const unset=e.chapters.filter(c=>c.t<0).length,big=total/A.SR*e.kbps*125>HUB_MAX*0.97,built=e.status==='built'&&!!A.mix,ph=/placeholder/i.test(e.notes);
+  const rows=[[!!bare(e.title).trim(),'Title','Give the episode a title.'],
+    [e.summary.trim().length>20,'Summary','Write a sentence or two for the episode card.'],
+    [total>0&&!A.missing,'Audio','Record or import a take on the Studio tab.'],
+    [e.chapters.length>0&&!unset,'Chapters',e.chapters.length?unset+' of '+e.chapters.length+' still on planned times. Set them on the Studio tab.':'None yet. One at 0:00 is a good start.'],
+    [!!e.notes.trim()&&!ph,'Show notes',ph?'Still has the placeholder text.':'Empty. Outline from chapters gives you a start.'],
+    [!big,'File size','Over 25 MB. Pick a lower quality under Sound.'],
+    [built,'MP3',total?'Not built since your last edit.':'Build it once the audio is in.']];
+  for(const[ok,name,msg]of rows)ul.append(h('li',{},[h('span',{class:'chip'+(ok?' ok':' amber'),text:ok?'Ready':'Check'}),h('span',{},[h('b',{text:name}),ok?null:h('small',{text:' '+msg})])]));}
 function touch(){const e=S.cur;e.updated=Date.now();delete e._seed;if(e.slugAuto)e.slug=autoSlug(e);store.saveEp(e);ls.set('hotmic.cur',e.id);}
 
 function renderChapters(){const e=S.cur,ul=$('#chapList');ul.textContent='';
@@ -553,13 +582,24 @@ function sizeNote(){const sec=epLen()/A.SR,e=S.cur,n=$('#sizeNote');if(!sec){n.t
 
 /* the hub entry */
 function entry(){const e=S.cur,SR=A.SR,dur=Math.round((e.built&&e.status==='built'?e.built.dur:epLen()/SR)||0);
-  const ch=e.chapters.map(c=>({label:c.label,t:c.t>=0?Math.round(c.t/SR):c.plan})).filter(c=>c.t>=0).sort((a,b)=>a.t-b.t);
+  /* a chapter still on its planned time is left out once that time is past the end of the audio */
+  const ch=e.chapters.map(c=>({label:c.label,t:c.t>=0?Math.round(c.t/SR):c.plan,_p:c.t<0})).filter(c=>c.t>=0&&!(c._p&&dur&&c.t>=dur)).sort((a,b)=>a.t-b.t).map(c=>({label:c.label,t:c.t}));
   const sources=e.sources.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf('|');const label=(i<0?l:l.slice(0,i)).trim(),url=i<0?'':l.slice(i+1).trim();return /^https?:\/\//i.test(label)&&!url?{label:label.replace(/^https?:\/\/(www\.)?/i,'').split('/')[0],url:label}:{label,url};});
   const hb=HUB.episodes.find(x=>x.file===fileBase(e));let extra={};try{extra=hb?restOf(hb):JSON.parse(e.extra||'{}');}catch(x){}
   const o={number:e.num,slug:e.slug,title:e.title,date:e.date,duration:dur?fmt(dur):'',tags:e.tags.slice(),summary:e.summary,audio:'audio/'+audioName(e),chapters:ch,stats:Array.isArray(extra.stats)?extra.stats:[],sources};
   for(const k in extra)if(k!=='stats')o[k]=extra[k];return o;}
 function entryText(){$('#entryPre').textContent=JSON.stringify(entry(),null,2);}
-function notesText(){const e=S.cur;return(e.notes.trim()||'## In this episode\n\n'+(e.summary||''))+'\n';}
+function notesText(){const e=S.cur;let md=e.notes.trim()||'## In this episode\n\n'+(e.summary||'');
+  /* a [18:00] written for the planned time moves to where that chapter really starts */
+  const moved=e.chapters.filter(c=>c.plan>=0&&c.t>=0&&Math.round(c.t/A.SR)!==c.plan);
+  moved.forEach((c,i)=>{md=md.split('['+fmt(c.plan)+']').join('[@@'+i+'@@]');});
+  moved.forEach((c,i)=>{md=md.split('[@@'+i+'@@]').join('['+fmt(Math.round(c.t/A.SR))+']');});return md+'\n';}
+let outlineArm=0;
+$('#notesFromCh').onclick=()=>{const e=S.cur;if(!e.chapters.length){toast('Add chapters on the Studio tab first.');return;}
+  if(e.notes.trim()&&Date.now()-outlineArm>4000){outlineArm=Date.now();toast('This replaces the notes you have. Tap again to do it.');return;}outlineArm=0;
+  for(const c of e.chapters)if(c.plan<0&&c.t>=0)c.plan=Math.round(c.t/A.SR);
+  const ch=e.chapters.filter(c=>c.plan>=0).sort((a,b)=>a.plan-b.plan);
+  e.notes='## In this episode\n\n'+(e.summary||'')+'\n\n'+ch.map(c=>'## ['+fmt(c.plan)+'] '+c.label+'\n\n- ').join('\n\n')+'\n';$('#dNotes').value=e.notes;touch();refresh();};
 /* one zip, stored not squeezed (an MP3 does not shrink), with the files at their places in the hub's repo */
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
 function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0;}
@@ -581,7 +621,7 @@ function id3(tags){const frames=[];let size=0;for(const k in tags){const v=tags[
     const hd=new Uint8Array(10);for(let i=0;i<4;i++)hd[i]=k.charCodeAt(i);const n=body.length;hd[4]=n>>>24;hd[5]=(n>>>16)&255;hd[6]=(n>>>8)&255;hd[7]=n&255;frames.push(hd,body);size+=10+n;}
   const top=new Uint8Array([0x49,0x44,0x33,3,0,0,(size>>21)&127,(size>>14)&127,(size>>7)&127,size&127]);return[top,...frames];}
 async function build(){const e=S.cur,total=epLen();if(building||!total)return;if(!window.lamejs){toast('The MP3 encoder did not load. Check your connection and reload.');return;}
-  stop();building=true;refresh();const bar=$('#buildBar'),fill=$('#buildFill'),msg=$('#buildMsg');bar.hidden=false;$('#built').hidden=true;const P=v=>{fill.style.width=(v*100).toFixed(1)+'%';};
+  stop();building=true;awake(true);refresh();const bar=$('#buildBar'),fill=$('#buildFill'),msg=$('#buildMsg');bar.hidden=false;$('#built').hidden=true;const P=v=>{fill.style.width=(v*100).toFixed(1)+'%';};
   try{const o={polish:e.polish,gain:1,fi:e.fi,fo:e.fo,total};let share=0;
     if(e.norm){msg.textContent='Measuring levels…';share=0.25;let pk=0;await renderAll(o,d=>{for(let i=0;i<d.length;i++){const v=d[i]<0?-d[i]:d[i];if(v>pk)pk=v;}},v=>P(v*share));o.gain=pk>0.0005?Math.min(0.89/pk,8):1;}
     msg.textContent='Encoding MP3…';const enc=new lamejs.Mp3Encoder(1,A.SR,e.kbps);const parts=id3({TIT2:e.title||('Episode '+e.num),TPE1:S.show.host||S.show.network||S.show.name,TALB:S.show.name,TRCK:e.num,TCON:'Podcast',TYER:(e.date||today()).slice(0,4)});
@@ -590,7 +630,7 @@ async function build(){const e=S.cur,total=epLen();if(building||!total)return;if
     e.status='built';e.built={at:Date.now(),dur:Math.round(total/A.SR),size:blob.size,kbps:e.kbps};touch();setMix(e.id,blob);
     const kept=await idb.put('mix:'+e.id,blob);msg.textContent='Built: '+fmt(total/A.SR)+', '+(blob.size/1048576).toFixed(1)+' MB.'+(blob.size>HUB_MAX?' Too big for the hub (25 MB).':'')+(kept?'':' Save it now. This browser will not keep it.');
   }catch(err){msg.textContent='The build stopped: '+(err&&err.message||'unknown error')+'. Try again, or a lower quality.';}
-  bar.hidden=true;building=false;refresh();renderEpisodes();}
+  bar.hidden=true;building=false;if(!recOn)awake(false);refresh();renderEpisodes();}
 function setMix(id,blob){if(A.mix&&A.mix.url)URL.revokeObjectURL(A.mix.url);A.mix=blob?{id,blob,url:URL.createObjectURL(blob)}:null;const b=$('#built');b.hidden=!blob;if(blob)$('#builtAudio').src=A.mix.url;else $('#builtAudio').removeAttribute('src');}
 async function saveFile(name,data){try{if(window.claude&&claude.use){const dl=await claude.use('downloads');if(!dl){toast('Saving files is not available in this view. Open the studio on claude.ai.');return false;}await dl.save({filename:name,data});toast('Saved '+name);return true;}
     const a=h('a',{href:URL.createObjectURL(data instanceof Blob?data:new Blob([data])),download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),15000);toast('Saved '+name);return true;
@@ -645,22 +685,60 @@ $('#btnNew').onclick=()=>{openEp(blankEp());setView('studio');$('#epTitle').focu
 
 /* ---------- recording (only where the browser allows the microphone) ---------- */
 function micOK(){if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder))return false;try{const fp=document.featurePolicy||document.permissionsPolicy;if(fp&&fp.allowsFeature)return fp.allowsFeature('microphone');}catch(e){}return window.top===window.self;}
-let recOn=false,rec=null,recStream=null,recChunks=[],recT0=0,recAcc=0,recPaused=false,recMarks=[],recAn=null,recNode=null,recRaf=0,recDrop=false;
+let recOn=false,rec=null,recStream=null,recChunks=[],recT0=0,recAcc=0,recPaused=false,recMarks=[],recAn=null,recNode=null,recRaf=0,recDrop=false,recPlan=[],recIdx=-1,recSegT0=0,recId='',recN=0,wake=null;
 const recSecs=()=>recAcc+(recPaused?0:(performance.now()-recT0)/1000);
+/* keep the phone's screen on while it records or builds (a sleeping phone stops both) */
+async function awake(on){try{if(on){if(navigator.wakeLock&&!wake)wake=await navigator.wakeLock.request('screen');}else if(wake){const w=wake;wake=null;await w.release();}}catch(e){wake=null;}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(recOn||building)){wake=null;awake(true);}});
+/* the part of the show notes that belongs to a chapter: the lines under the heading that names it or carries its time */
+function scriptFor(c){if(!c)return'';const lines=S.cur.notes.split('\n'),lab=c.label.toLowerCase(),st=c.plan>=0?'['+fmt(c.plan)+']':'';
+  let i=lines.findIndex(l=>/^#+\s/.test(l)&&(l.toLowerCase().includes(lab)||(st&&l.includes(st))));if(i<0)return'';const out=[];
+  for(i++;i<lines.length&&!/^#+\s/.test(lines[i]);i++)out.push(lines[i].replace(/^\s*>\s?/,'').replace(/\*\*/g,'').replace(/(^|[\s(])_(?=\S)/g,'$1').replace(/(\S)_(?=[\s.,:;)]|$)/g,'$1'));
+  return out.join('\n').trim();}
+function recUI(){const cur=recPlan[recIdx],next=recPlan[recIdx+1];$('#recSeg').textContent=cur?cur.label:(recPlan.length?'Before your first segment':'Recording');
+  $('#recChap').textContent=next?'Next: '+next.label:'Drop a chapter here';const sc=scriptFor(cur),box=$('#recScript');box.hidden=!sc;box.textContent=sc;box.scrollTop=0;}
+async function micList(){try{const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput'&&d.label&&d.deviceId&&d.deviceId!=='default'&&d.deviceId!=='communications');
+    const sel=$('#micSel'),want=ls.get('hotmic.mic')||'';sel.textContent='';sel.append(h('option',{value:'',text:'Default microphone'}));for(const d of ds)sel.append(h('option',{value:d.deviceId,text:d.label}));
+    sel.value=ds.some(d=>d.deviceId===want)?want:'';$('#micField').hidden=ds.length<2;}catch(e){}}
+$('#micSel').addEventListener('change',e=>ls.set('hotmic.mic',e.target.value));
 async function recStart(){if(recOn)return;stop();const ctx=ac();if(ctx.state==='suspended')ctx.resume().catch(()=>{});
-  try{recStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}});}catch(err){toast(err&&err.name==='NotAllowedError'?'The microphone is blocked. Allow it in the browser’s site settings and try again.':'No microphone found.');return;}
+  const want=ls.get('hotmic.mic')||'',base={echoCancellation:false,noiseSuppression:true,autoGainControl:true};
+  try{recStream=await navigator.mediaDevices.getUserMedia({audio:want?Object.assign({deviceId:{exact:want}},base):base});}
+  catch(err){try{if(!want)throw err;recStream=await navigator.mediaDevices.getUserMedia({audio:base});}
+    catch(e2){toast(e2&&e2.name==='NotAllowedError'?'The microphone is blocked. Allow it in the browser’s site settings and try again.':'No microphone found.');return;}}
+  micList();
   const mime=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg;codecs=opus'].find(m=>MediaRecorder.isTypeSupported(m));
   try{rec=new MediaRecorder(recStream,mime?{mimeType:mime,audioBitsPerSecond:192000}:{});}catch(e){rec=new MediaRecorder(recStream);}
-  recChunks=[];recMarks=[];recAcc=0;recPaused=false;recDrop=false;recT0=performance.now();rec.ondataavailable=e=>{if(e.data&&e.data.size)recChunks.push(e.data);};
-  rec.onstop=()=>{const type=rec.mimeType||mime||'audio/webm',blob=new Blob(recChunks,{type}),marks=recMarks.slice(),drop=recDrop;recStream.getTracks().forEach(t=>t.stop());try{recNode.disconnect();}catch(e){}cancelAnimationFrame(recRaf);recOn=false;$('#recBox').hidden=true;$('#btnRec').disabled=false;
-    if(!drop&&blob.size>0)addAudio(blob,'Take '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}),marks);};
+  recChunks=[];recMarks=[];recAcc=0;recPaused=false;recDrop=false;recT0=performance.now();recId=uid('r');recN=0;
+  /* the run of show: chapters not placed yet, in planned order. "Next" puts each one where you really start it. */
+  recPlan=S.cur.chapters.filter(c=>c.t<0).sort((a,b)=>(a.plan<0?1e9:a.plan)-(b.plan<0?1e9:b.plan));recIdx=-1;recSegT0=0;
+  if(!epLen()&&recPlan.length){recMarks.push({t:0,id:recPlan[0].id});recIdx=0;}
+  const type=rec.mimeType||mime||'audio/webm',id=recId;ls.set('hotmic.rec',JSON.stringify({id,type,at:Date.now()}));
+  /* every few seconds of the take is put away as it is recorded, so a closed tab or a dead battery does not lose it */
+  rec.ondataavailable=e=>{if(e.data&&e.data.size){recChunks.push(e.data);idb.put('rec:'+id+':'+String(recN++).padStart(6,'0'),e.data);}};
+  rec.onstop=async()=>{const blob=new Blob(recChunks,{type}),marks=recMarks.slice(),drop=recDrop;recStream.getTracks().forEach(t=>t.stop());try{recNode.disconnect();}catch(e){}cancelAnimationFrame(recRaf);recOn=false;if(!building)awake(false);$('#recBox').hidden=true;$('#btnRec').disabled=false;
+    const kept=drop||!blob.size||await addAudio(blob,'Take '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}),marks);if(kept)await recClear(id);recCheck();};
   recNode=ctx.createMediaStreamSource(recStream);recAn=ctx.createAnalyser();recAn.fftSize=1024;recNode.connect(recAn);const buf=new Float32Array(1024);
-  const loop=()=>{recAn.getFloatTimeDomainData(buf);let m=0;for(let i=0;i<buf.length;i++){const v=Math.abs(buf[i]);if(v>m)m=v;}$('#recMeter').style.width=(recPaused?0:Math.min(100,Math.pow(m,0.5)*100))+'%';$('#recTime').textContent=fmt(recSecs());recRaf=requestAnimationFrame(loop);};
-  rec.start(1000);recOn=true;$('#recBox').hidden=false;$('#btnRec').disabled=true;$('#recPause').textContent='Pause';loop();}
+  const loop=()=>{recAn.getFloatTimeDomainData(buf);let m=0;for(let i=0;i<buf.length;i++){const v=Math.abs(buf[i]);if(v>m)m=v;}$('#recMeter').style.width=(recPaused?0:Math.min(100,Math.pow(m,0.5)*100))+'%';const t=recSecs();$('#recTime').textContent=fmt(t);
+    const cur=recPlan[recIdx],next=recPlan[recIdx+1],plan=cur&&next&&cur.plan>=0&&next.plan>cur.plan?next.plan-cur.plan:0;$('#recSegTime').textContent=recIdx>=0?fmt(t-recSegT0)+(plan?' of '+fmt(plan)+' planned':''):'';
+    recRaf=requestAnimationFrame(loop);};
+  rec.start(3000);recOn=true;awake(true);$('#recover').hidden=true;$('#recBox').hidden=false;$('#btnRec').disabled=true;$('#recPause').textContent='Pause';recUI();loop();try{$('#recBox').scrollIntoView({block:'start',behavior:'smooth'});}catch(e){}}
 function recStop(drop){if(!recOn||!rec)return;recDrop=!!drop;try{rec.stop();}catch(e){}}
+async function recClear(id){try{const m=JSON.parse(ls.get('hotmic.rec')||'null');if(m&&m.id===id)localStorage.removeItem('hotmic.rec');}catch(e){}
+  const ks=(await idb.keys())||[];await Promise.all(ks.map(String).filter(k=>k.indexOf('rec:'+id+':')===0).map(k=>idb.del(k)));}
+/* a take that never got its Stop (the page closed, the phone died): offer it back */
+let dropArm=0;
+async function recCheck(){const box=$('#recover');if(recOn){box.hidden=true;return;}const ks=((await idb.keys())||[]).map(String).filter(k=>k.indexOf('rec:')===0).sort();if(!ks.length){box.hidden=true;return;}
+  const id=ks[0].split(':')[1],mine=ks.filter(k=>k.split(':')[1]===id);let meta=null;try{meta=JSON.parse(ls.get('hotmic.rec')||'null');}catch(e){}if(!meta||meta.id!==id)meta=null;
+  const when=meta&&meta.at?new Date(meta.at).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'earlier';
+  $('#recoverMsg').textContent='A recording from '+when+' never got its Stop, about '+fmt(mine.length*3)+' of it. It is still here.';$('#recoverDrop').textContent='Discard';dropArm=0;box.hidden=false;
+  $('#recoverGo').onclick=async()=>{box.hidden=true;const parts=[];for(const k of mine){const b=await idb.get(k);if(b instanceof Blob)parts.push(b);}
+    const ok=parts.length&&await addAudio(new Blob(parts,{type:(meta&&meta.type)||parts[0].type||'audio/webm'}),'Recovered take');if(ok)await recClear(id);recCheck();};
+  $('#recoverDrop').onclick=async()=>{if(Date.now()-dropArm>4000){dropArm=Date.now();$('#recoverDrop').textContent='Tap again to discard';return;}await recClear(id);recCheck();};}
 $('#btnRec').onclick=recStart;$('#recStop').onclick=()=>recStop(false);
 $('#recPause').onclick=()=>{if(!recOn)return;if(recPaused){rec.resume();recT0=performance.now();recPaused=false;$('#recPause').textContent='Pause';}else{rec.pause();recAcc=recSecs();recPaused=true;$('#recPause').textContent='Resume';}};
-$('#recChap').onclick=()=>{if(recOn){recMarks.push(recSecs());toast('Chapter dropped at '+fmt(recSecs())+'. Name it after you stop.');}};
+$('#recChap').onclick=()=>{if(!recOn)return;const t=recSecs(),next=recPlan[recIdx+1];if(next){recMarks.push({t,id:next.id});recIdx++;recSegT0=t;recUI();}else{recMarks.push({t,id:''});toast('Chapter dropped at '+fmt(t)+'. Name it after you stop.');}};
+window.addEventListener('beforeunload',e=>{if(recOn||building){e.preventDefault();e.returnValue='';}});
 
 /* ---------- wiring ---------- */
 $('#btnImport').onclick=()=>$('#fileIn').click();
@@ -682,13 +760,14 @@ function setView(v){S.view=v;for(const k of['studio','publish','episodes']){$('#
 for(const b of document.querySelectorAll('.tabs button'))b.onclick=()=>setView(b.dataset.view);
 
 /* ---------- start ---------- */
-if(micOK())$('#btnRec').hidden=false;else $('#micNote').hidden=false;
+if(micOK()){$('#btnRec').hidden=false;micList();}else $('#micNote').hidden=false;
+recCheck();
 if(!window.claude&&/^https?:$/.test(location.protocol))$('#backLink').hidden=false;
 if(!window.lamejs)$('#buildMsg').textContent='The MP3 encoder did not load. Check your connection and reload.';
 S.cur=seedEp();syncShow();syncDetails();renderChapters();layout();fit();refresh();renderEpisodes();
 store.init();
 if(window.ResizeObserver)new ResizeObserver(layout).observe($('#wave'));
-window.hotmic={S,A,addAudio,build,doTighten,entry,play,stop};
+window.hotmic={S,A,addAudio,build,doTighten,entry,notesText,play,stop};
 })();
 </script>
 </body>

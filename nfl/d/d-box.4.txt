@@ -1098,4 +1098,105 @@ P|206|H|kickReturns|Tory Horton||4597703|1;23;23.0;23;0
 P|206|H|puntReturns|Rashid Shaheed||4032473|3;54;18.0;39;0
 P|206|H|kicking|Jason Myers||2473037|1/1;100.0;30;5/5;8
 P|206|H|punting|Michael Dickson||3929851|2;96;48.0;0;1;52
+G|207|401873122|2026-12-13|BUF|GB
+T|207|A|firstDowns=27;firstDownsPassing=16;firstDownsRushing=8;firstDownsPenalty=3;thirdDownEff=6-9;fourthDownEff=0-0;totalOffensivePlays=62;totalYards=395;yardsPerPlay=6.4;totalDrives=10;netPassingYards=256;completionAttempts=28/34;yardsPerPass=7.5;interceptions=1;sacksYardsLost=0-0;rushingYards=139;rushingAttempts=28;yardsPerRushAttempt=5.0;redZoneAttempts=5-5;totalPenaltiesYards=7-50;turnovers=2;fumblesLost=1;interceptions=1;defensiveTouchdowns=0;possessionTime=27:58;defSacks=0;defTfl=3
+T|207|H|firstDowns=26;firstDownsPassing=14;firstDownsRushing=10;firstDownsPenalty=2;thirdDownEff=6-11;fourthDownEff=0-0;totalOffensivePlays=61;totalYards=420;yardsPerPlay=6.9;totalDrives=11;netPassingYards=282;completionAttempts=25/35;yardsPerPass=8.1;interceptions=0;sacksYardsLost=0-0;rushingYards=138;rushingAttempts=26;yardsPerRushAttempt=5.3;redZoneAttempts=3-4;totalPenaltiesYards=8-59;turnovers=0;fumblesLost=0;interceptions=0;defensiveTouchdowns=0;possessionTime=32:02;defSacks=0;defTfl=4
+S|207|1|12:51|GB|Trey Smack 33 Yd Field Goal|0|3
+S|207|1|10:17|BUF|James Cook III 13 Yd pass from Josh Allen (Tyler Bass Kick)|7|3
+S|207|2|14:57|GB|Josh Jacobs 3 Yd Rush (Trey Smack Kick)|7|10
+S|207|2|7:12|GB|Jordan Love 1 Yd Rush (Trey Smack Kick)|7|17
+S|207|2|2:49|GB|Matthew Golden 38 Yd pass from Jordan Love (Trey Smack PAT Failed)|7|23
+S|207|2|0:08|BUF|Khalil Shakir 5 Yd pass from Josh Allen (Tyler Bass PAT Failed)|13|23
+S|207|3|10:23|GB|Christian Watson 9 Yd pass from Jordan Love (Trey Smack Kick)|13|30
+S|207|3|6:13|BUF|DJ Moore 9 Yd pass from Josh Allen (Tyler Bass Kick)|20|30
+S|207|3|1:25|BUF|James Cook III 34 Yd Rush (Tyler Bass Kick)|27|30
+S|207|4|9:59|GB|Matthew Golden 30 Yd pass from Jordan Love (Trey Smack Kick)|27|37
+S|207|4|6:54|BUF|Tyrell Shavers 10 Yd pass from Josh Allen (Tyler Bass Kick)|34|37
+S|207|4|0:21|BUF|Josh Allen 1 Yd Rush (Tyler Bass PAT Failed)|40|37
+W|207|40;50;46;45;32;35;31;30;35;44;45;47;48;50;51;60;70;66;77;79;86;82;81;81;75;76;82;92;89;87;85;84;77;59;60;64;74;87;83;68;60;58;45;33;23;0;4;0
+P|207|A|passing|Josh Allen||3918298|28/34;256;7.5;4;1;0-0;96.7;125.0
+P|207|A|rushing|James Cook III||4379399|14;96;6.9;1;34
+P|207|A|rushing|Josh Allen||3918298|10;49;4.9;1;16
+P|207|A|rushing|Ray Davis||4429501|1;6;6.0;0;6
+P|207|A|rushing|Ty Johnson||3915411|1;1;1.0;0;1
+P|207|A|rushing|Khalil Shakir||4373678|1;-5;-5.0;0;-5
+P|207|A|rushing|DJ Moore||3915416|1;-8;-8.0;0;-8
+P|207|A|receiving|DJ Moore||3915416|7;98;14.0;1;18;8
+P|207|A|receiving|Khalil Shakir||4373678|9;68;7.6;1;26;9
+P|207|A|receiving|Dalton Kincaid||4385690|4;38;9.5;0;14;5
+P|207|A|receiving|James Cook III||4379399|3;21;7.0;1;13;3
+P|207|A|receiving|Keon Coleman||4635008|1;15;15.0;0;15;4
+P|207|A|receiving|Tyrell Shavers||4241476|1;10;10.0;1;10;1
+P|207|A|receiving|Dawson Knox||3930086|2;6;3.0;0;5;2
+P|207|A|receiving|Ty Johnson||3915411|1;0;0.0;0;0;1
+P|207|A|fumbles|DJ Moore||3915416|1;1;0
+P|207|A|fumbles|Josh Allen||3918298|1;0;1
+P|207|A|defensive|Dorian Williams||4568624|8;2;0;0;0;0;0
+P|207|A|defensive|Jordan Hancock||4596480|7;5;0;0;1;0;0
+P|207|A|defensive|Terrel Bernard||4259166|7;3;0;1;0;0;0
+P|207|A|defensive|Amani Hooker||4036134|6;3;0;0;1;0;0
+P|207|A|defensive|Cole Bishop||4676004|5;4;0;0;2;1;0
+P|207|A|defensive|Deone Walker||4831989|4;2;0;1;0;0;0
+P|207|A|defensive|Davison Igbinosun||4832035|4;2;0;0;0;0;0
+P|207|A|defensive|Kaleb Elarms-Orr||4594321|3;2;0;0;0;0;0
+P|207|A|defensive|Ed Oliver||4039303|3;1;0;0;0;0;0
+P|207|A|defensive|Christian Benford||4379778|2;2;0;0;0;0;0
+P|207|A|defensive|Dee Alford||4401823|2;2;0;0;0;0;0
+P|207|A|defensive|Javon Solomon||4428548|2;2;0;0;0;0;0
+P|207|A|defensive|TJ Parker||4870886|2;2;0;0;0;1;0
+P|207|A|defensive|Sam Franklin Jr.||4044133|2;0;0;0;0;0;0
+P|207|A|defensive|Joe Andreessen||4366349|2;0;0;0;0;0;0
+P|207|A|defensive|Damar Hamlin||4036060|1;1;0;1;0;0;0
+P|207|A|defensive|Khalil Shakir||4373678|1;1;0;0;0;0;0
+P|207|A|defensive|T.J. Sanders||4684527|1;1;0;0;0;0;0
+P|207|A|defensive|Maxwell Hairston||4688931|1;1;0;0;1;0;0
+P|207|A|defensive|Bradley Chubb||3116733|1;0;0;0;0;0;0
+P|207|A|defensive|Michael Hoecht||4033234|1;0;0;0;0;0;0
+P|207|A|defensive|Keleki Latu||4688552|1;0;0;0;0;0;0
+P|207|A|kickReturns|Ray Davis||4429501|4;141;35.3;49;0
+P|207|A|kickReturns|Greg Dortch||4037235|1;29;29.0;29;0
+P|207|A|kicking|Tyler Bass||3917232|0/0;0.0;0;4/6;4
+P|207|A|punting|Tommy Doman Jr.||4682758|2;90;45.0;0;1;52
+P|207|H|passing|Jordan Love||4036378|25/35;282;8.1;3;0;0-0;66.7;123.8
+P|207|H|rushing|Josh Jacobs||4047365|19;76;4.0;1;17
+P|207|H|rushing|Savion Williams||4431487|3;28;9.3;0;24
+P|207|H|rushing|Bo Melton||4259305|1;25;25.0;0;25
+P|207|H|rushing|Chris Brooks||3149687|1;9;9.0;0;9
+P|207|H|rushing|Jordan Love||4036378|2;0;0.0;1;1
+P|207|H|receiving|Matthew Golden||4701936|4;94;23.5;2;38;6
+P|207|H|receiving|Christian Watson||4248528|6;48;8.0;1;10;11
+P|207|H|receiving|Tucker Kraft||4572680|4;47;11.8;0;18;4
+P|207|H|receiving|Savion Williams||4431487|3;34;11.3;0;19;5
+P|207|H|receiving|Coleman Owen||4578436|1;23;23.0;0;23;1
+P|207|H|receiving|Josh Jacobs||4047365|3;15;5.0;0;12;3
+P|207|H|receiving|Mark Redman||4431346|1;12;12.0;0;12;1
+P|207|H|receiving|Chris Brooks||3149687|3;9;3.0;0;6;3
+P|207|H|receiving|Jonnu Smith||3054212|0;0;0.0;0;0;1
+P|207|H|fumbles|Micah Parsons||4361423|0;0;1
+P|207|H|defensive|Xavier McKinney||4241470|7;6;0;0;1;0;0
+P|207|H|defensive|Javon Bullard||4688930|7;5;0;0;0;0;0
+P|207|H|defensive|Keisean Nixon||4259493|6;5;0;0;0;0;0
+P|207|H|defensive|Zaire Franklin||3124005|6;4;0;0;0;0;0
+P|207|H|defensive|Evan Williams||4428863|5;2;0;0;0;0;0
+P|207|H|defensive|Brenton Cox Jr.||4361776|4;3;0;1;0;0;0
+P|207|H|defensive|Ty'Ron Hopper||4567406|4;3;0;0;0;0;0
+P|207|H|defensive|Lukas Van Ness||4686906|4;3;0;0;0;1;0
+P|207|H|defensive|Micah Parsons||4361423|3;3;0;1;0;1;0
+P|207|H|defensive|Kamal Hadden||4427356|3;1;0;0;0;0;0
+P|207|H|defensive|Isaiah McDuffie||4239947|2;2;0;0;0;0;0
+P|207|H|defensive|Chris McClellan||4820574|2;2;0;0;0;0;0
+P|207|H|defensive|Devonte Wyatt||4361791|2;1;0;0;0;0;0
+P|207|H|defensive|Carrington Valentine||4430965|2;1;0;1;0;0;0
+P|207|H|defensive|Barryn Sorrell||4683643|2;1;0;0;0;0;0
+P|207|H|defensive|Mazi Smith||4426347|2;0;0;0;0;0;0
+P|207|H|defensive|Kitan Oladapo||4374037|1;1;0;0;0;0;0
+P|207|H|defensive|J. Michael Sturdivant||4635009|1;1;0;0;0;0;0
+P|207|H|defensive|Brandon Cisse||5076652|1;1;0;1;0;0;0
+P|207|H|defensive|Nick Niemann||4036141|1;0;0;0;0;0;0
+P|207|H|interceptions|Xavier McKinney||4241470|1;23;0
+P|207|H|kickReturns|J. Michael Sturdivant||4635009|2;48;24.0;25;0
+P|207|H|kickReturns|Bo Melton||4259305|2;46;23.0;24;0
+P|207|H|puntReturns|Coleman Owen||4578436|1;17;17.0;17;0
+P|207|H|kicking|Trey Smack||4869461|1/2;50.0;33;4/5;7
+P|207|H|punting|Daniel Whelan||4248789|2;93;46.5;0;1;47
 

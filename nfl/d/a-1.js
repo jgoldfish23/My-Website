@@ -4,8 +4,8 @@
 /* =========================================================
    Jamo Sports Hub · NFL Gameday Zone — 2026 NFL hub (formerly its own site)
    ========================================================= */
-const AS_OF = 'Sun Dec 13, 2026 · 8:39 PM ET';
-const AS_OF_DATE = '2026-12-13';
+const AS_OF = 'Mon Dec 14, 2026 · 2:06 AM ET';
+const AS_OF_DATE = '2026-12-14';
 const SEASON = 2026;
 const HFA = 1.6;          // home-field points
 const SD = 13.5;          // std dev of margin vs projection

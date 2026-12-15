@@ -1199,4 +1199,100 @@ P|207|H|kickReturns|Bo Melton||4259305|2;46;23.0;24;0
 P|207|H|puntReturns|Coleman Owen||4578436|1;17;17.0;17;0
 P|207|H|kicking|Trey Smack||4869461|1/2;50.0;33;4/5;7
 P|207|H|punting|Daniel Whelan||4248789|2;93;46.5;0;1;47
+G|208|401873123|2026-12-14|PIT|JAX
+T|208|A|firstDowns=9;firstDownsPassing=7;firstDownsRushing=1;firstDownsPenalty=1;thirdDownEff=5-14;fourthDownEff=0-3;totalOffensivePlays=54;totalYards=270;yardsPerPlay=5.0;totalDrives=10;netPassingYards=214;completionAttempts=19/30;yardsPerPass=6.5;interceptions=1;sacksYardsLost=3-17;rushingYards=56;rushingAttempts=21;yardsPerRushAttempt=2.7;redZoneAttempts=0-2;totalPenaltiesYards=7-62;turnovers=1;fumblesLost=0;interceptions=1;defensiveTouchdowns=0;possessionTime=26:03;defSacks=0;defTfl=6
+T|208|H|firstDowns=20;firstDownsPassing=11;firstDownsRushing=8;firstDownsPenalty=1;thirdDownEff=8-15;fourthDownEff=1-1;totalOffensivePlays=64;totalYards=303;yardsPerPlay=4.7;totalDrives=10;netPassingYards=175;completionAttempts=17/28;yardsPerPass=6.3;interceptions=1;sacksYardsLost=0-0;rushingYards=128;rushingAttempts=36;yardsPerRushAttempt=3.6;redZoneAttempts=3-5;totalPenaltiesYards=4-20;turnovers=2;fumblesLost=1;interceptions=1;defensiveTouchdowns=0;possessionTime=33:57;defSacks=3;defTfl=7
+S|208|1|7:05|PIT|Chris Boswell 32 Yd Field Goal|3|0
+S|208|1|2:13|JAX|Cam Little 28 Yd Field Goal|3|3
+S|208|2|12:01|PIT|Chris Boswell 36 Yd Field Goal|6|3
+S|208|2|6:53|JAX|J.K. Dobbins 8 Yd Rush (Cam Little Kick)|6|10
+S|208|2|1:07|JAX|Bhayshul Tuten 5 Yd Rush (Cam Little Kick)|6|17
+S|208|3|10:49|PIT|Chris Boswell 54 Yd Field Goal|9|17
+S|208|3|0:52|JAX|Cam Little 22 Yd Field Goal|9|20
+S|208|4|7:27|JAX|Jakobi Meyers 5 Yd pass from Trevor Lawrence (Cam Little Kick)|9|27
+W|208|67;66;72;69;70;55;60;64;64;63;65;65;56;58;58;70;72;75;77;82;85;86;84;89;86;86;86;89;89;90;91;91;91;96;94;94;98;100;100;100;100;100;100;100
+P|208|A|passing|Mason Rudolph||3116407|19/30;231;7.7;0;1;3-17;22.8;73.1
+P|208|A|rushing|Jaylen Warren||4569987|13;42;3.2;0;8
+P|208|A|rushing|Rico Dowdle||4038815|6;8;1.3;0;7
+P|208|A|rushing|Mason Rudolph||3116407|2;6;3.0;0;6
+P|208|A|receiving|DK Metcalf||4047650|3;91;30.3;0;54;6
+P|208|A|receiving|Pat Freiermuth||4361411|4;52;13.0;0;33;4
+P|208|A|receiving|Germie Bernard||4685261|3;26;8.7;0;20;4
+P|208|A|receiving|Jaylen Warren||4569987|3;22;7.3;0;17;5
+P|208|A|receiving|Roman Wilson||4431492|1;20;20.0;0;20;1
+P|208|A|receiving|Michael Pittman Jr.||4035687|1;7;7.0;0;7;1
+P|208|A|receiving|Rico Dowdle||4038815|3;7;2.3;0;6;3
+P|208|A|receiving|Darnell Washington||4430802|1;6;6.0;0;6;2
+P|208|A|fumbles|Cameron Heyward||13977|1;0;0
+P|208|A|fumbles|Mason Rudolph||3116407|1;0;0
+P|208|A|fumbles|Payton Wilson||4361652|0;0;1
+P|208|A|fumbles|Alex Highsmith||4037333|0;0;1
+P|208|A|fumbles|Zach Frazier||4429775|0;0;1
+P|208|A|defensive|Patrick Queen||4242207|9;4;0;2;0;1;0
+P|208|A|defensive|Jamel Dean||3873935|7;5;0;1;2;0;0
+P|208|A|defensive|Jalen Ramsey||3045373|7;4;0;0;0;0;0
+P|208|A|defensive|Daylen Everette||4685327|7;4;0;0;0;0;0
+P|208|A|defensive|Payton Wilson||4361652|7;3;0;0;0;0;0
+P|208|A|defensive|Jaquan Brisker||4570044|6;3;0;0;0;0;0
+P|208|A|defensive|T.J. Watt||3045282|4;2;0;1;0;0;0
+P|208|A|defensive|Cameron Heyward||13977|4;1;0;0;2;0;0
+P|208|A|defensive|Esezi Otomewo||4240759|3;1;0;0;0;0;0
+P|208|A|defensive|Yahya Black||4430947|3;1;0;0;0;0;0
+P|208|A|defensive|Keeanu Benton||4426694|3;0;0;0;0;0;0
+P|208|A|defensive|Alex Highsmith||4037333|2;1;0;1;1;0;0
+P|208|A|defensive|Robert Spears-Jennings||4820584|2;1;0;0;0;0;0
+P|208|A|defensive|Kevin Jobity Jr.||5084849|2;1;0;0;0;0;0
+P|208|A|defensive|Nick Herbig||4429164|1;1;0;1;0;0;0
+P|208|A|defensive|Doneiko Slaughter||4692628|1;1;0;0;0;0;0
+P|208|A|defensive|Riley Nowakowski||4693370|1;1;0;0;0;0;0
+P|208|A|defensive|Mason Rudolph||3116407|1;0;0;0;0;0;0
+P|208|A|defensive|Cole Holcomb||3116689|1;0;0;0;0;0;0
+P|208|A|defensive|Rico Dowdle||4038815|1;0;0;0;0;0;0
+P|208|A|defensive|Carson Bruener||4429490|1;0;0;0;0;0;0
+P|208|A|interceptions|Cameron Heyward||13977|1;7;0
+P|208|A|kickReturns|Max Hurleman||4694237|6;145;24.2;27;0
+P|208|A|kicking|Chris Boswell||17372|3/3;100.0;54;0/0;9
+P|208|A|punting|Cameron Johnston||3051397|2;88;44.0;0;1;44
+P|208|H|passing|Trevor Lawrence||4360310|17/28;175;6.3;1;1;0-0;59.3;75.7
+P|208|H|rushing|Bhayshul Tuten||4882093|20;79;4.0;1;17
+P|208|H|rushing|J.K. Dobbins||4241985|9;47;5.2;1;17
+P|208|H|rushing|Trevor Lawrence||4360310|7;2;0.3;0;12
+P|208|H|receiving|Jakobi Meyers||3916433|9;88;9.8;1;24;12
+P|208|H|receiving|Josh Cameron||4879194|5;49;9.8;0;24;6
+P|208|H|receiving|Nate Boerkircher||4686248|1;17;17.0;0;17;1
+P|208|H|receiving|LeQuint Allen Jr.||4911851|1;11;11.0;0;11;1
+P|208|H|receiving|Brian Thomas Jr.||4432773|1;10;10.0;0;10;4
+P|208|H|receiving|Brenton Strange||4430539|0;0;0.0;0;0;1
+P|208|H|receiving|Bhayshul Tuten||4882093|0;0;0.0;0;0;1
+P|208|H|fumbles|Trevor Lawrence||4360310|1;1;0
+P|208|H|defensive|Foyesade Oluokun||3050073|8;3;0;0;0;0;0
+P|208|H|defensive|Travis Hunter||4685415|5;5;0;0;2;0;0
+P|208|H|defensive|Travon Walker||4426349|5;4;2;2;0;2;0
+P|208|H|defensive|Jourdan Lewis||3045207|4;2;0;0;0;0;0
+P|208|H|defensive|Jessie Bates III||3919512|4;2;0;1;0;0;0
+P|208|H|defensive|Antonio Johnson||4429168|3;3;0;0;0;0;0
+P|208|H|defensive|Josh Hines-Allen||3915239|3;2;1;1;1;2;0
+P|208|H|defensive|Montaric Brown||4242149|3;2;0;1;2;0;0
+P|208|H|defensive|Dennis Gardeck||4334300|3;2;0;1;0;0;0
+P|208|H|defensive|Branson Combs||4572704|3;2;0;0;0;0;0
+P|208|H|defensive|Davon Godchaux||3115383|3;1;0;1;0;0;0
+P|208|H|defensive|Wesley Williams||4832922|3;1;0;0;0;0;0
+P|208|H|defensive|Arik Armstead||2971275|2;2;0;0;0;0;0
+P|208|H|defensive|Jordan Davis||4381558|2;2;0;0;0;0;0
+P|208|H|defensive|Jahlani Tavai||3124587|2;1;0;0;0;0;0
+P|208|H|defensive|Ventrell Miller||4240610|2;1;0;0;0;0;0
+P|208|H|defensive|Danny Striggow||4573319|2;0;0;0;0;1;0
+P|208|H|defensive|Caleb Ransaw||4683347|2;0;0;0;0;0;0
+P|208|H|defensive|Rayuan Lane III||4880675|2;0;0;0;0;0;0
+P|208|H|defensive|Trevor Lawrence||4360310|1;1;0;0;0;0;0
+P|208|H|defensive|Ruke Orhorhoro||4430271|1;1;0;0;0;1;0
+P|208|H|defensive|Jaylon Jones||4047655|1;0;0;0;0;0;0
+P|208|H|defensive|Brenton Strange||4430539|1;0;0;0;0;0;0
+P|208|H|defensive|Emmanuel Pregnon||4608929|1;0;0;0;0;0;0
+P|208|H|interceptions|Travis Hunter||4685415|1;28;0
+P|208|H|kickReturns|Ameer Abdullah||2576336|2;65;32.5;38;0
+P|208|H|kickReturns|Austin Trammell||4244856|2;50;25.0;27;0
+P|208|H|puntReturns|Austin Trammell||4244856|1;-2;-2.0;-2;0
+P|208|H|kicking|Cam Little||4686361|2/2;100.0;28;3/3;9
+P|208|H|punting|Logan Cooke||3115480|2;80;40.0;0;2;42
 

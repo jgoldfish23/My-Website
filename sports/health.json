@@ -1,12 +1,12 @@
 {
- "at": "2026-12-14T21:36:03.716Z",
+ "at": "2026-12-15T11:37:02.153Z",
  "checks": [
   {
    "id": "build",
    "hub": "cfb",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Mon Dec 14, 2026 · 4:08 PM ET (0 hours ago)",
+   "detail": "Tue Dec 15, 2026 · 1:56 AM ET (5 hours ago)",
    "fix": ""
   },
   {
@@ -14,7 +14,7 @@
    "hub": "nfl",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Mon Dec 14, 2026 · 8:15 AM ET (8 hours ago)",
+   "detail": "Tue Dec 15, 2026 · 1:57 AM ET (5 hours ago)",
    "fix": ""
   },
   {
@@ -22,7 +22,7 @@
    "hub": "nba",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Mon Dec 14, 2026 · 8:16 AM ET (8 hours ago)",
+   "detail": "Tue Dec 15, 2026 · 1:58 AM ET (5 hours ago)",
    "fix": ""
   },
   {
@@ -30,7 +30,7 @@
    "hub": "cbb",
    "name": "Page last rebuilt",
    "status": "ok",
-   "detail": "Mon Dec 14, 2026 · 8:16 AM ET (8 hours ago)",
+   "detail": "Tue Dec 15, 2026 · 1:58 AM ET (5 hours ago)",
    "fix": ""
   },
   {
@@ -54,7 +54,7 @@
    "hub": "nba",
    "name": "Live-score feed",
    "status": "ok",
-   "detail": "answering (11 games in the test day)",
+   "detail": "answering (2 games in the test day)",
    "fix": ""
   },
   {
@@ -62,7 +62,7 @@
    "hub": "cbb",
    "name": "Live-score feed",
    "status": "ok",
-   "detail": "answering (16 games in the test day)",
+   "detail": "answering (45 games in the test day)",
    "fix": ""
   },
   {
@@ -93,17 +93,17 @@
    "id": "polls-ap",
    "hub": "cbb",
    "name": "AP poll",
-   "status": "bad",
-   "detail": "hub has Week 6, ESPN has Week 7",
-   "fix": "refresh"
+   "status": "ok",
+   "detail": "Week 7, same as ESPN",
+   "fix": ""
   },
   {
    "id": "polls-coaches",
    "hub": "cbb",
    "name": "Coaches poll",
-   "status": "bad",
-   "detail": "hub has Week 6, ESPN has Week 7",
-   "fix": "refresh"
+   "status": "ok",
+   "detail": "Week 7, same as ESPN",
+   "fix": ""
   },
   {
    "id": "injuries",
@@ -118,7 +118,7 @@
    "hub": "nfl",
    "name": "Injury list",
    "status": "ok",
-   "detail": "newest update 2026-12-14",
+   "detail": "newest update 2026-12-15",
    "fix": ""
   },
   {
@@ -126,7 +126,7 @@
    "hub": "cbb",
    "name": "Player season stats",
    "status": "ok",
-   "detail": "as of 2026-12-14",
+   "detail": "as of 2026-12-15",
    "fix": ""
   },
   {
@@ -134,7 +134,7 @@
    "hub": "nba",
    "name": "Draft picks (trade machine, saved by hand)",
    "status": "info",
-   "detail": "last saved 2026-11-04 (40 days ago)",
+   "detail": "last saved 2026-11-04 (41 days ago)",
    "fix": ""
   },
   {
@@ -142,7 +142,7 @@
    "hub": "cfb",
    "name": "NFL Draft consensus board (saved by hand)",
    "status": "info",
-   "detail": "last saved 2026-10-09 (66 days ago)",
+   "detail": "last saved 2026-10-09 (67 days ago)",
    "fix": ""
   },
   {
@@ -150,14 +150,9 @@
    "hub": "cfb",
    "name": "Depth charts (fetch_depth.pl, run by hand)",
    "status": "info",
-   "detail": "last saved 2026-11-23 (21 days ago)",
+   "detail": "last saved 2026-11-23 (22 days ago)",
    "fix": ""
   }
  ],
- "refresh": [
-  "cbb"
- ],
- "started": [
-  "cbb"
- ]
+ "refresh": []
 }

@@ -3171,6 +3171,14 @@ html.jsh-dk .bw-pk-go{color:#f3c14b}
 .tvq-sub .off{color:var(--bad);font-weight:600}
 .tvq.done .tvq-sub{color:var(--ink-3)}
 .tvq-sub .why{font-weight:600;color:#8dffad}
+/* 12-16 bowls and the Playoff on the TV guide and the Schedule tab */
+.tvq-sub .tvq-bowl{font-weight:600;color:var(--ink-2);text-transform:none}
+.tvg-strip.bowl{background:#2a3140;color:#e9eef6}
+details.sch-done{margin:12px 0 4px}
+details.sch-done>summary{cursor:pointer;padding:12px 14px;list-style:revert}
+details.sch-done>.bd{padding-top:0}
+.bw-name a{color:inherit;text-decoration:none}
+.bw-name a:hover,.bw-name a:focus-visible{text-decoration:underline}
 .tvflip-w .nw,.tvq-sub b{white-space:nowrap}
 @media (min-width:900px){.tvq-rows{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}.tvq{border-right:1px solid rgba(120,170,255,.08)}}
 /* the scoreboard's Live now band: the best six, the rest one tap away */

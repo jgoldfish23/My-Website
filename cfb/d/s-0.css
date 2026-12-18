@@ -3179,6 +3179,15 @@ details.sch-done>summary{cursor:pointer;padding:12px 14px;list-style:revert}
 details.sch-done>.bd{padding-top:0}
 .bw-name a{color:inherit;text-decoration:none}
 .bw-name a:hover,.bw-name a:focus-visible{text-decoration:underline}
+/* 12-17 bowl season on the scoreboard: the bowl's name above each game row */
+.gmlist .bb-nm{margin:10px 2px 4px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.gmlist .bb-nm:first-child{margin-top:2px}
+.gmlist .bb-nm span{font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--ink-3)}
+.gmlist .bb-nm.cfp{color:var(--accent-text)}
+.gmlist .gmsub+.bb-nm{margin-top:4px}
+.bw-race{margin-top:18px}
+.bb-links{display:flex;gap:6px 16px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-4px 0 12px;padding:2px 0;font-size:13.5px;font-weight:600;white-space:nowrap}
+.bb-links::-webkit-scrollbar{display:none}
 .tvflip-w .nw,.tvq-sub b{white-space:nowrap}
 @media (min-width:900px){.tvq-rows{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}.tvq{border-right:1px solid rgba(120,170,255,.08)}}
 /* the scoreboard's Live now band: the best six, the rest one tap away */

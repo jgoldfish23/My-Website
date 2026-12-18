@@ -131,6 +131,7 @@ body.jbl-on{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   function tick(t){ requestAnimationFrame(tick); if (bar.hidden || reduced || !mVis) { last = 0; return; } const dt = last ? Math.min(64, t - last) : 16; last = t; if (paused || hover || document.hidden) return; const half = mHalf; if (half <= mVp / 2) return; x -= dt * 0.055; if (-x >= half) x += half; tr.style.transform = 'translateX(' + x.toFixed(1) + 'px)'; if (t - lastLab > 250) { lastLab = t; label(); } }
   async function load(){ try { const r = await fetch(API, {cache:'no-store'}); if (r.ok) { const j = await r.json(); if (j && j.games) DATA = j; } } catch (e) {}
     if (!LAT.length) { try { const r = await fetch(LATEST); if (r.ok) LAT = await r.json(); } catch (e) {} }
+    window.__jshBLData = DATA; /* 12-18: the game-day takeover (polish/takeover.js) reads the last answer when it starts after this one */
     try { document.dispatchEvent(new CustomEvent('jsh:bl', {detail: DATA})); } catch (e) {} /* the top bar's Live dot listens (2026-10-27) */
     build(); clearTimeout(timer); const live = DATA && (DATA.games || []).some(g => g.st === 'in'); timer = setTimeout(() => { if (document.hidden) { document.addEventListener('visibilitychange', function f(){ if (!document.hidden) { document.removeEventListener('visibilitychange', f); load(); } }); } else load(); }, live ? 60e3 : 300e3); }
   vp.addEventListener('mouseenter', () => hover = true); vp.addEventListener('mouseleave', () => hover = false);

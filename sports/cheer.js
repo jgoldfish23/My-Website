@@ -6,7 +6,14 @@
      JAZZ WIN at the final, "TAKE NOTE" under it.
    Reads only the score the board already shows (its aria-label), so it never invents anything. Never fires on the first look at
    a game (only on a change seen while the page is open), never in a replay, about 3.5 seconds and gone; with reduced motion it
-   just appears and disappears. A screen-reader line says the same thing once. */
+   just appears and disappears. A screen-reader line says the same thing once.
+   12-18 (Jamo: "Since it's gameday for BYU, do a fun BYU football ... upgrade"): the defense and the big plays get theirs too.
+   The college hub announces each fresh play-by-play read on Game Day ("jsh:gdsum", the same /api/cfb/game answer the page
+   draws); a play the page had not seen before can set off PICK SIX / SCOOP AND SCORE, INTERCEPTION, FUMBLE RECOVERY, BLOCKED
+   KICK, SACK (all on the other team's snaps), FOURTH-DOWN STOP or NO GOOD (the other team's drive ending on downs or a missed
+   field goal) and BIG PLAY (BYU gains of 30+ yards that do not score; the score has its own). The plays already there on the
+   first read are remembered, never celebrated; one moment a read (the biggest), never two within four seconds, never in a
+   replay. A BYU score that takes the lead reads "BYU TAKES THE LEAD" above it. */
 (function () {
   'use strict';
   var W = window, D = document;
@@ -95,7 +102,9 @@
     if (CFB && du > 0) {
       /* 6-8 touchdown (with or without the try), 3 field goal, 2 a safety or a two-point try, 1 the kick after (no party) */
       var big = du >= 6 && du <= 8 ? 'TOUCHDOWN' : du === 3 ? 'FIELD GOAL' : du === 2 ? 'TWO POINTS' : du > 1 ? 'SCORE' : '';
-      if (big) show(big, TAG, NAME + ' ' + r.us + ' · ' + r.them, color);
+      var took = g.us <= g.them && r.us > r.them;   /* 12-18 */
+      if (big && Date.now() - lastBig < 4500) big = '';   /* a PICK SIX / SCOOP AND SCORE banner already owns this score */
+      if (big) { show(big, TAG, took ? NAME + ' TAKES THE LEAD · ' + r.us + '-' + r.them : NAME + ' ' + r.us + ' · ' + r.them, color); lastShow = Date.now(); }
     }
     if (NBA) {
       if (dt > 0) { g.run = 0; g.ran = 0; }
@@ -109,4 +118,49 @@
     g.us = r.us; g.them = r.them; g.live = r.live;
   }
   setInterval(tick, 1500);
+
+  /* ---------- 12-18: defense and big plays, from the play-by-play the college hub reads (jsh:gdsum) ---------- */
+  var lastShow = 0, lastBig = 0, later = 0, PL = {};
+  var USID = '252';   /* BYU's id in the college feed */
+  function playMoment(p) {
+    var ty = String(p.ty || ''), them = String(p.tm || '') !== USID && String(p.tm || '') !== '';
+    if (them && p.to) {
+      if (/interception/i.test(ty) && /touchdown/i.test(ty)) return { w: 10, big: 'PICK SIX' };
+      if (/fumble/i.test(ty) && /touchdown/i.test(ty)) return { w: 10, big: 'SCOOP AND SCORE' };
+      if (/interception/i.test(ty)) return { w: 8, big: 'INTERCEPTION' };
+      if (/fumble/i.test(ty)) return { w: 8, big: 'FUMBLE RECOVERY' };
+      return { w: 7, big: 'TAKEAWAY' };
+    }
+    if (them && /blocked/i.test(ty)) return { w: 8, big: 'BLOCKED KICK' };
+    if (them && /^sack/i.test(ty)) return { w: 5, big: 'SACK' };
+    if (!them && !p.sc && !p.pen && +p.yd >= 30 && /^(rush|pass reception|pass completion)/i.test(ty)) return { w: 3, big: 'BIG PLAY', sub: (+p.yd) + ' YARDS' };
+    return null;
+  }
+  function driveMoment(x) {
+    if (String(x.team || '') === USID || !x.team) return null;
+    var res = String(x.res || '');
+    if (/^downs$/i.test(res)) return { w: 7, big: 'FOURTH-DOWN STOP' };
+    if (/missed fg|^missed field goal/i.test(res)) return { w: 4, big: 'NO GOOD' };
+    return null;
+  }
+  function dkey(x) { return [x.team, x.per, x.clk, x.from].join('|'); }
+  if (CFB) D.addEventListener('jsh:gdsum', function (e) {
+    var d = e.detail || {}, j = d.j; if (!j || !d.eid) return;
+    var st = PL[d.eid], plays = j.plays || [], drives = j.drives || [], fresh = !st;
+    if (fresh) st = PL[d.eid] = { seen: {}, dr: {}, t: 0 };
+    /* only what just happened: a read 2+ minutes after the last one (a phone that slept) is a first look again, and only the
+       newest plays and drives of a read can celebrate (an older one the page missed is just recorded) */
+    var now = Date.now(); if (!fresh && now - st.t > 120000) fresh = true; st.t = now;
+    var newest = {}; plays.slice(-4).forEach(function (p) { if (p && p.id) newest[p.id] = 1; });
+    var best = null, pick = function (m) { if (m && (!best || m.w > best.w)) best = m; };
+    plays.forEach(function (p) { if (!p || !p.id || st.seen[p.id]) return; st.seen[p.id] = 1; if (!fresh && newest[p.id]) pick(playMoment(p)); });
+    drives.forEach(function (x, i) { if (!x || x.cur) return; var k = dkey(x), old = st.dr[k]; if (old === x.res) return; st.dr[k] = x.res; if (!fresh && i >= drives.length - 3) pick(driveMoment(x)); });   /* a drive's result can arrive a read after the drive does */
+    var byu = (j.ls || []).some(function (x) { return String(x && x.id) === USID; });   /* BYU's Game Day only: the moments are BYU's view */
+    if (!best || !byu || !isArm() || D.hidden || !/IN_PROGRESS|HALFTIME|END_PERIOD/.test(String(j.st || ''))) return;
+    var fire = function () { var jt = D.querySelector('.jt'), r = jt ? read(jt) : null;   /* the score when it shows, not when it was read */
+      if (!r) return;   /* the board is not BYU's (read() needs BYU on one side) */
+      show(best.big, best.sub || TAG, r && r.has ? NAME + ' ' + r.us + ' · ' + r.them : '', '#0062b8'); lastShow = Date.now(); if (best.w >= 10) lastBig = lastShow; };
+    var wait = 4000 - (Date.now() - lastShow);
+    if (wait > 0 && best.w < 10) { clearTimeout(later); later = setTimeout(function () { if (isArm() && !D.hidden) fire(); }, wait); } else fire();
+  });
 })();

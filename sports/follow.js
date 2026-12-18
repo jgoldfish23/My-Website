@@ -398,7 +398,7 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
   var OFF = 'jsh-follow-off', LATE = {cfb: 5 * 3600e3, nfl: 4.5 * 3600e3, nba: 3.5 * 3600e3, cbb: 3.5 * 3600e3}, autoBusy = false;
   function cfbEid(g){ /* the CFB schedule has no ESPN id: find the game on that week's live scoreboard */
     var ids = get('jsh-cfb-eid', {}, sessionStorage), k = g.date + '|' + g.away + '|' + g.home; if (ids[k]) return Promise.resolve(ids[k]); if (!g.week) return Promise.resolve('');
-    return Promise.all(['80', '81'].map(function(gr){ return fetch('/api/cfb/scoreboard?week=' + g.week + '&groups=' + gr, {cache: 'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); }))
+    return Promise.all((g.week > 16 ? ['post'] : ['80', '81']).map(function(gr){ return fetch('/api/cfb/scoreboard?' + (gr === 'post' ? 'stype=3' : 'week=' + g.week + '&groups=' + gr), {cache: 'no-store'})   /* 12-18: bowls are on the postseason scoreboard */.then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); }))
       .then(function(js){ js.forEach(function(j){ ((j && j.games) || []).forEach(function(e){ if (e && e.id && e.away && e.home) ids[e.date + '|' + e.away.n + '|' + e.home.n] = String(e.id); }); }); put('jsh-cfb-eid', ids, sessionStorage); return ids[k] || ''; }); }
   function autoFollow(){
     if (autoBusy) return; var fav = get('jsh-favgames', null); if (!fav || !fav.g || !fav.g.length) return;

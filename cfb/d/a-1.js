@@ -1119,8 +1119,9 @@ function cfpkWalk(F, picks){ const by={}, out={};
 /* exact round-by-round chances: for every game, each team's chance to win it (sum over who it would face) */
 function cfpkOdds(F){ const d={};
   const dist=k=>typeof k==='number'?new Map([[F[k-1],1]]):d[k];
+  const one=M=>{ let k=null, n=0; M.forEach((p,x)=>{ if(p>1e-9){ n++; k=x; } }); return n===1?k:null; };   /* 12-18: as cfpoDists, a decided feeder keeps its loser at 0% */
   CFPK_GAMES.forEach(([id,a,b,adv])=>{ const A=dist(a), B=dist(b), m=new Map();
-    const real=(A.size===1&&B.size===1)?cfpxReal([...A.keys()][0],[...B.keys()][0]):null;
+    const xa=one(A), xb=one(B), real=(xa&&xb)?cfpxReal(xa, xb):null;
     A.forEach((pa,x)=>{ let s=0; B.forEach((pb,y)=>{ s+=pb*(real?(real.xs>real.ys?1:0):cfpkP(x,y,adv)); }); m.set(x,(m.get(x)||0)+pa*s); });
     B.forEach((pb,y)=>{ let s=0; A.forEach((pa,x)=>{ s+=pa*(real?(real.xs>real.ys?0:1):1-cfpkP(x,y,adv)); }); m.set(y,(m.get(y)||0)+pb*s); });
     d[id]=m; });
@@ -5205,7 +5206,7 @@ const BG_POOL=[
   ['ufg', u=>u+' field goal', {p:(p,C)=>p.tm===C.U&&/field goal good/i.test(p.ty)}, 'L'],
   ['fg40', ()=>'Field goal from 40+ yards', {p:p=>/field goal good/i.test(p.ty)&&bgYds(p.tx,/from (\d+) y/i)>=40}, 'M'],
   ['fgx', ()=>'Missed or blocked field goal', {p:p=>/field goal missed|blocked field goal/i.test(p.ty)}, 'M'],
-  ['uint', u=>u+' picks one off', {p:(p,C)=>p.tm===C.O&&/interception/i.test(p.ty)}, 'M'],   /* the play type: ESPN does not always set the turnover flag on picks */
+  ['uint', u=>u+' picks one off', {p:(p,C)=>p.tm===C.O&&/interception/i.test(p.ty)&&String(p.et||C.U)===C.U}, 'M'],   /* the play type: ESPN does not always set the turnover flag on picks */
   ['fum', ()=>'Lost fumble', {p:p=>p.to&&/fumble/i.test(p.ty)||/fumble recovery \(opponent\)|fumble return/i.test(p.ty)}, 'M'],
   ['usack', u=>u+' sack', {p:(p,C)=>p.tm===C.O&&/^sack/i.test(p.ty)}, 'L'],
   ['osack', (u,o)=>o+' sacks the QB', {p:(p,C)=>p.tm===C.U&&/^sack/i.test(p.ty)}, 'L'],

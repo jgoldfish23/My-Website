@@ -125,8 +125,9 @@
   function playMoment(p) {
     var ty = String(p.ty || ''), them = String(p.tm || '') !== USID && String(p.tm || '') !== '';
     if (them && /blocked/i.test(ty)) return { w: 8, big: 'BLOCKED KICK' };
-    /* ESPN does not always set the turnover flag on an "Interception" play, so the play type counts too */
-    if (them && (p.to || /interception/i.test(ty) || /fumble recovery \(opponent\)|fumble return/i.test(ty))) {
+    /* ESPN does not always set the turnover flag on an "Interception" play, so the play type counts too; and only a play
+       BYU ends with the ball (et) is a BYU takeaway (on a kick, tm is the kicking team: their recovery of BYU's muff is not) */
+    if (them && String(p.et || '') === USID && (p.to || /interception/i.test(ty) || /fumble recovery \(opponent\)|fumble return/i.test(ty))) {
       var td = p.sc || /touchdown/i.test(ty);
       if (/interception/i.test(ty) && td) return { w: 10, big: 'PICK SIX' };
       if (/fumble/i.test(ty) && td) return { w: 10, big: 'SCOOP AND SCORE' };

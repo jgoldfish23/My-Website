@@ -5403,7 +5403,7 @@ document.addEventListener('click', e=>{ const b=e.target.closest&&e.target.close
    screen with the bowl scoreboard, the Bowls page or a bowl's Game Day open; then one quiet redraw), or from the Game Day's own
    read. A timeline whose last score is not the final is not used. Saved in localStorage jsh-thrill as
    {eid: [thrill, winner's low, 'away-home']}, redone when the final changes. Never the feed's wp field. */
-const TH_KEY='jsh-thrill'; let TH_N=0, TH_BUSY=false, TH_NEW=false; const TH_TRIED={};
+const TH_KEY='jsh-thrill'; let TH_N=0, TH_BUSY=false, TH_NEW=false; const TH_TRIED={}, TH_TRY={};   /* TH_TRIED: true = done, or a time = ask again after a minute */
 function thLoad(){ try{ return JSON.parse(localStorage.getItem(TH_KEY)||'{}')||{}; }catch(e){ return {}; } }
 function thSave(o){ try{ localStorage.setItem(TH_KEY, JSON.stringify(o)); }catch(e){} }
 function thFinals(){ return BOWLS.filter(b=>b.st==='FINAL'&&b.as!=null&&b.hs!=null&&b.as!==b.hs&&T[b.away]&&T[b.home]&&T[b.away].level!=='FCS'&&T[b.home].level!=='FCS'); }
@@ -5412,19 +5412,24 @@ function thCalc(b, tl){ try{ if(!window.JSHOdds||!tl||!tl.length) return null; c
     const g=typeof gd2Game==='function'?gd2Game('post-'+b.id):null; let mu=0; try{ if(g) mu=projAt(g).diff; }catch(e){} if(!isFinite(mu)) mu=0;
     const r=JSHOdds.series({lg:'cfb', mu, sd:SD}, tl, null), P=r.pts||[]; if(P.length<2) return null; let s=0, low=1; const hw=b.hs>b.as;
     for(let i=0;i<P.length;i++){ if(i) s+=Math.abs(P[i].p-P[i-1].p); const w=hw?P[i].p:1-P[i].p; if(w<low) low=w; }
-    return [Math.round(s*100)/100, Math.round(low*100)/100, b.as+'-'+b.hs]; }catch(e){ return null; } }
+    return [Math.round(s*100)/100, Math.round(low*1e4)/1e4, b.as+'-'+b.hs]; }catch(e){ return null; } }
+const thPc=p=>p<0.005?'under 1%':Math.round(p*100)+'%';   /* a last-second comeback is "under 1%", as the Win chance card's <1% */
 function thBars(v){ return v<1?1:v<1.6?2:v<2.3?3:v<3?4:5; }
 function thChip(v){ const n=thBars(v[0]); return '<span class="th" title="How far the hub’s win chance swung during this game" aria-label="Thrill Index '+v[0].toFixed(1)+': how far the hub’s win chance swung during this game">Thrill <b>'+v[0].toFixed(1)+'</b><span class="th-b" aria-hidden="true">'+[1,2,3,4,5].map(i=>'<i'+(i<=n?' class="on"':'')+'></i>').join('')+'</span></span>'; }
 function thAll(){ const C=thLoad(); return thFinals().map(b=>({b, v:thGet(C,b)})).filter(x=>x.v); }
 function thOn(){ const h=location.hash||'#/'; return !document.hidden&&(/^#\/(bowls|gameday\/post-|week\/bowls)/.test(h)||!!view.querySelector('.gmlist .bb-nm')); }
 /* fetch what is missing, the open Game Day's game first; one quiet redraw when the batch is done */
-function thTick(first){ if(TH_BUSY||TH_N>=4||!window.JSHOdds||!thOn()) return; const C=thLoad();
-  const need=thFinals().filter(b=>!thGet(C,b)&&!TH_TRIED[b.id]).sort((a,b)=>(b.id===first)-(a.id===first)); if(!need.length) return;
-  const b=need[0]; TH_BUSY=true; TH_N++; TH_TRIED[b.id]=1;
-  fetch(LIVE_API+'/game?event='+encodeURIComponent(b.id),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ TH_BUSY=false;
-      if(j&&j.st==='FINAL'){ const v=thCalc(b, j.tl); if(v){ const C2=thLoad(); C2[b.id]=v; thSave(C2); TH_NEW=true; } }
+function thTick(first){ if(TH_BUSY||!window.JSHOdds||!thOn()) return; const C=thLoad(), now=Date.now();
+  const need=thFinals().filter(b=>!thGet(C,b)&&TH_TRIED[b.id]!==true&&!(TH_TRIED[b.id]>now-6e4)).sort((a,b)=>(b.id===first)-(a.id===first)); if(!need.length) return;
+  const b=need[0]; if(TH_N>=4&&b.id!==first) return; TH_BUSY=true; TH_N++;   /* the open Game Day's game is never shut out by the cap */
+  /* the relay caches /scoreboard and /game apart, so the first /game read after the final can still be the live one: ask
+     again a minute later, three tries in all */
+  const miss=()=>{ TH_TRY[b.id]=(TH_TRY[b.id]||0)+1; if(TH_TRY[b.id]>=3){ TH_TRIED[b.id]=true; return; } TH_TRIED[b.id]=Date.now(); setTimeout(()=>thTick(b.id), 61e3); };
+  fetch(LIVE_API+'/game?event='+encodeURIComponent(b.id),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ TH_BUSY=false; let ok=false;
+      if(j&&j.st==='FINAL'){ const v=thCalc(b, j.tl); if(v){ const C2=thLoad(); C2[b.id]=v; thSave(C2); TH_NEW=true; ok=true; } }
+      if(ok) TH_TRIED[b.id]=true; else miss();
       if(need.length>1&&TH_N<4&&thOn()) thTick(first); else if(TH_NEW&&thOn()){ TH_NEW=false; rerenderQuiet(); } })
-    .catch(()=>{ TH_BUSY=false; }); }
+    .catch(()=>{ TH_BUSY=false; miss(); }); }
 /* (1) the bowl scoreboard: a Thrill chip on the bowl label above each finished game */
 { const _th=renderBowlBoard; renderBowlBoard=function(f){ _th(f); try{ const C=thLoad(), by={}; thFinals().forEach(b=>{ const v=thGet(C,b); if(v) by[b.id]=v; });
     view.querySelectorAll('.gmlist .bb-nm').forEach(nm=>{ const row=nm.nextElementSibling, m=row&&/post-(\d+)/.exec(row.getAttribute('data-href')||''); if(m&&by[m[1]]&&!nm.querySelector('.th')) nm.insertAdjacentHTML('beforeend', thChip(by[m[1]])); });
@@ -5432,7 +5437,7 @@ function thTick(first){ if(TH_BUSY||TH_N>=4||!window.JSHOdds||!thOn()) return; c
 /* (2) the Bowls page: the most thrilling finals so far, once 3 are measured */
 { const _th2=renderBowls; renderBowls=function(){ _th2(); try{ const A=thAll(); thTick(); if(A.length<3||view.querySelector('.th-top')) return; const at=view.querySelector('.bw-conf'), wrap=at&&at.closest('.tblwrap'); if(!wrap) return;
     A.sort((x,y)=>y.v[0]-x.v[0]); const row=x=>{ const b=x.b, hw=b.hs>b.as, W=hw?b.home:b.away, L=hw?b.away:b.home;
-      return '<li><b>'+esc(bowlShort(b.name))+'</b> <span class="muted">'+esc(tshort(W))+' '+Math.max(b.as,b.hs)+', '+esc(tshort(L))+' '+Math.min(b.as,b.hs)+'</span>'+thChip(x.v)+(x.v[1]<0.35?'<div class="mini">'+esc(tshort(W))+' was down to '+Math.round(x.v[1]*100)+'%</div>':'')+'</li>'; };
+      return '<li><b>'+esc(bowlShort(b.name))+'</b> <span class="muted">'+esc(tshort(W))+' '+Math.max(b.as,b.hs)+', '+esc(tshort(L))+' '+Math.min(b.as,b.hs)+'</span>'+thChip(x.v)+(x.v[1]<0.35?'<div class="mini">'+esc(tshort(W))+' was down to '+thPc(x.v[1])+'</div>':'')+'</li>'; };
     const lo=A[A.length-1];
     wrap.insertAdjacentHTML('afterend', '<section class="card th-top"><div class="hd"><h3>Most thrilling so far</h3><span class="mini">'+plur(A.length,'FBS final')+' measured</span></div><div class="bd"><ol>'+A.slice(0,5).map(row).join('')+'</ol>'
       +(A.length>5?'<div class="th-lo"><span class="muted">Biggest snoozer:</span> '+esc(bowlShort(lo.b.name))+thChip(lo.v)+'</div>':'')
@@ -5442,7 +5447,7 @@ function thTick(first){ if(TH_BUSY||TH_N>=4||!window.JSHOdds||!thOn()) return; c
     if(!g||!g.post||!g.played||view.querySelector('.gd-th')) return; const eid=String(g.eid||'').replace(/^post-/,''), b=BOWLS.find(x=>x.id===eid); if(!b||thFinals().indexOf(b)<0) return;
     let C=thLoad(), v=thGet(C,b); const sum=LIVE.sum&&LIVE.sum[g.id]; if(!v&&sum&&sum.st==='FINAL'){ v=thCalc(b, sum.tl); if(v){ C[b.id]=v; thSave(C); } }
     if(!v){ thTick(b.id); return; } const A=thAll().sort((x,y)=>y.v[0]-x.v[0]), k=A.findIndex(x=>x.b.id===b.id)+1, hw=b.hs>b.as, W=hw?b.home:b.away;
-    const line='<div class="gd-th">'+thChip(v)+' <span>'+(k&&A.length>1?'No. '+k+' of '+A.length+' bowl and Playoff games measured so far':'')+(v[1]<0.35?(k&&A.length>1?' · ':'')+esc(tshort(W))+' was down to '+Math.round(v[1]*100)+'%':'')+'</span></div>';
+    const line='<div class="gd-th">'+thChip(v)+' <span>'+(k&&A.length>1?'No. '+k+' of '+A.length+' bowl and Playoff games measured so far':'')+(v[1]<0.35?(k&&A.length>1?' · ':'')+esc(tshort(W))+' was down to '+thPc(v[1]):'')+'</span></div>';
     const gf=view.querySelector('.gf'); if(gf) gf.insertAdjacentHTML('afterend', line); thTick(); }catch(e){} }; }
 route();
 if(LIVE.on){ setTimeout(()=>{ livePoll(true).then(liveSchedule); }, 30); }

@@ -104,7 +104,7 @@
       var big = du >= 6 && du <= 8 ? 'TOUCHDOWN' : du === 3 ? 'FIELD GOAL' : du === 2 ? 'TWO POINTS' : du > 1 ? 'SCORE' : '';
       var took = g.us <= g.them && r.us > r.them;   /* 12-18 */
       if (big && Date.now() - lastBig < 4500) big = '';   /* a PICK SIX / SCOOP AND SCORE banner already owns this score */
-      if (big) { show(big, TAG, took ? NAME + ' TAKES THE LEAD · ' + r.us + '-' + r.them : NAME + ' ' + r.us + ' · ' + r.them, color); lastShow = Date.now(); }
+      if (big) { show(big, TAG, took ? NAME + ' TAKES THE LEAD · ' + r.us + '-' + r.them : NAME + ' ' + r.us + ' · ' + r.them, color); lastShow = lastScore = Date.now(); }
     }
     if (NBA) {
       if (dt > 0) { g.run = 0; g.ran = 0; }
@@ -120,18 +120,20 @@
   setInterval(tick, 1500);
 
   /* ---------- 12-18: defense and big plays, from the play-by-play the college hub reads (jsh:gdsum) ---------- */
-  var lastShow = 0, lastBig = 0, later = 0, PL = {};
+  var lastShow = 0, lastBig = 0, lastScore = 0, later = 0, PL = {};
   var USID = '252';   /* BYU's id in the college feed */
   function playMoment(p) {
     var ty = String(p.ty || ''), them = String(p.tm || '') !== USID && String(p.tm || '') !== '';
-    if (them && p.to) {
-      if (/interception/i.test(ty) && /touchdown/i.test(ty)) return { w: 10, big: 'PICK SIX' };
-      if (/fumble/i.test(ty) && /touchdown/i.test(ty)) return { w: 10, big: 'SCOOP AND SCORE' };
+    if (them && /blocked/i.test(ty)) return { w: 8, big: 'BLOCKED KICK' };
+    /* ESPN does not always set the turnover flag on an "Interception" play, so the play type counts too */
+    if (them && (p.to || /interception/i.test(ty) || /fumble recovery \(opponent\)|fumble return/i.test(ty))) {
+      var td = p.sc || /touchdown/i.test(ty);
+      if (/interception/i.test(ty) && td) return { w: 10, big: 'PICK SIX' };
+      if (/fumble/i.test(ty) && td) return { w: 10, big: 'SCOOP AND SCORE' };
       if (/interception/i.test(ty)) return { w: 8, big: 'INTERCEPTION' };
       if (/fumble/i.test(ty)) return { w: 8, big: 'FUMBLE RECOVERY' };
       return { w: 7, big: 'TAKEAWAY' };
     }
-    if (them && /blocked/i.test(ty)) return { w: 8, big: 'BLOCKED KICK' };
     if (them && /^sack/i.test(ty)) return { w: 5, big: 'SACK' };
     if (!them && !p.sc && !p.pen && +p.yd >= 30 && /^(rush|pass reception|pass completion)/i.test(ty)) return { w: 3, big: 'BIG PLAY', sub: (+p.yd) + ' YARDS' };
     return null;
@@ -156,6 +158,7 @@
     plays.forEach(function (p) { if (!p || !p.id || st.seen[p.id]) return; st.seen[p.id] = 1; if (!fresh && newest[p.id]) pick(playMoment(p)); });
     drives.forEach(function (x, i) { if (!x || x.cur) return; var k = dkey(x), old = st.dr[k]; if (old === x.res) return; st.dr[k] = x.res; if (!fresh && i >= drives.length - 3) pick(driveMoment(x)); });   /* a drive's result can arrive a read after the drive does */
     var byu = (j.ls || []).some(function (x) { return String(x && x.id) === USID; });   /* BYU's Game Day only: the moments are BYU's view */
+    if (best && best.w <= 3 && Date.now() - lastScore < 15000) best = null;   /* a BIG PLAY on the drive the TOUCHDOWN banner just celebrated */
     if (!best || !byu || !isArm() || D.hidden || !/IN_PROGRESS|HALFTIME|END_PERIOD/.test(String(j.st || ''))) return;
     var fire = function () { var jt = D.querySelector('.jt'), r = jt ? read(jt) : null;   /* the score when it shows, not when it was read */
       if (!r) return;   /* the board is not BYU's (read() needs BYU on one side) */

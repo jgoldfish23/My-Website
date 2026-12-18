@@ -1234,7 +1234,8 @@ function cfpoSite(b, id){ if(!b) return id[0]==='s'?'Orange or Sugar Bowl':''; c
 /* 12-18: ov(x, y) = the live chance x beats y for a game in progress (else null), noReal = as if nothing had been played (the
    title-odds board's starting point); both optional, so every older caller gets exactly what it got before */
 function cfpoDists(F, ov, noReal){ const d={}; const dist=k=>typeof k==='number'?new Map([[F[k-1],1]]):d[k].W; const pp=(x,y,adv)=>{ const o=ov?ov(x,y):null; return o!=null?o:cfpkP(x,y,adv); };
-  CFPK_GAMES.forEach(([id,a,b,adv])=>{ const A=dist(a), B=dist(b), m=new Map(); const real=(!noReal&&A.size===1&&B.size===1)?cfpxReal([...A.keys()][0],[...B.keys()][0]):null;
+  const one=M=>{ let k=null, n=0; M.forEach((p,x)=>{ if(p>1e-9){ n++; k=x; } }); return n===1?k:null; };   /* 12-18: a decided feeder keeps its loser at 0%, so "one team left" means one with a chance */
+  CFPK_GAMES.forEach(([id,a,b,adv])=>{ const A=dist(a), B=dist(b), m=new Map(); const xa=one(A), xb=one(B); const real=(!noReal&&xa&&xb)?cfpxReal(xa, xb):null;
     A.forEach((pa,x)=>{ let s=0; B.forEach((pb,y)=>{ s+=pb*(real?(real.xs>real.ys?1:0):pp(x,y,adv)); }); m.set(x,(m.get(x)||0)+pa*s); });
     B.forEach((pb,y)=>{ let s=0; A.forEach((pa,x)=>{ s+=pa*(real?(real.xs>real.ys?0:1):1-pp(x,y,adv)); }); m.set(y,(m.get(y)||0)+pb*s); });
     d[id]={A, B, W:m}; });
@@ -5204,8 +5205,8 @@ const BG_POOL=[
   ['ufg', u=>u+' field goal', {p:(p,C)=>p.tm===C.U&&/field goal good/i.test(p.ty)}, 'L'],
   ['fg40', ()=>'Field goal from 40+ yards', {p:p=>/field goal good/i.test(p.ty)&&bgYds(p.tx,/from (\d+) y/i)>=40}, 'M'],
   ['fgx', ()=>'Missed or blocked field goal', {p:p=>/field goal missed|blocked field goal/i.test(p.ty)}, 'M'],
-  ['uint', u=>u+' picks one off', {p:(p,C)=>p.tm===C.O&&p.to&&/interception/i.test(p.ty)}, 'M'],
-  ['fum', ()=>'Lost fumble', {p:p=>p.to&&/fumble/i.test(p.ty)}, 'M'],
+  ['uint', u=>u+' picks one off', {p:(p,C)=>p.tm===C.O&&/interception/i.test(p.ty)}, 'M'],   /* the play type: ESPN does not always set the turnover flag on picks */
+  ['fum', ()=>'Lost fumble', {p:p=>p.to&&/fumble/i.test(p.ty)||/fumble recovery \(opponent\)|fumble return/i.test(p.ty)}, 'M'],
   ['usack', u=>u+' sack', {p:(p,C)=>p.tm===C.O&&/^sack/i.test(p.ty)}, 'L'],
   ['osack', (u,o)=>o+' sacks the QB', {p:(p,C)=>p.tm===C.U&&/^sack/i.test(p.ty)}, 'L'],
   ['big40', ()=>'A 40+ yard play', {p:p=>BG_GAIN.test(p.ty)&&+p.yd>=40}, 'L'],
@@ -5218,9 +5219,9 @@ const BG_POOL=[
   ['pi', ()=>'Pass interference', {p:p=>/pass interference/i.test(p.tx)}, 'M'],
   ['pf', ()=>'Personal foul flag', {p:p=>/personal foul|unsportsmanlike/i.test(p.tx)}, 'M'],
   ['two', ()=>'Two-point try', {p:p=>/two-point|two point|2-point/i.test(p.tx)}, 'R'],
-  ['saf', ()=>'Safety', {p:p=>/safety/i.test(p.ty)}, 'R'],
+  ['saf', ()=>'Safety', {p:p=>/safety/i.test(p.ty)||!!p.sc&&/\bsafety\b/i.test(p.tx)}, 'R'],
   ['ret', ()=>'Kick or punt return TD', {p:p=>/(kickoff|punt) return touchdown/i.test(p.ty)}, 'R'],
-  ['p6', ()=>'Pick six', {p:p=>/interception return touchdown/i.test(p.ty)}, 'R'],
+  ['p6', ()=>'Pick six', {p:p=>/interception/i.test(p.ty)&&(/touchdown/i.test(p.ty)||!!p.sc)}, 'R'],
   ['lc', ()=>'A lead change', {G:C=>{ let s=0; for(const t of C.tl){ const d=Math.sign(t[3]-t[2]); if(d&&s&&d!==s&&C.aft(t)) return t; if(d) s=d; } return null; }}, 'M'],
   ['tie', ()=>'Tied after a score', {G:C=>C.tl.find(t=>t[2]===t[3]&&t[2]>0&&C.aft(t))||null}, 'M'],
   ['ten', ()=>'A 10-point lead', {G:C=>C.tl.find((t,i)=>Math.abs(t[2]-t[3])>=10&&(i===0||Math.abs(C.tl[i-1][2]-C.tl[i-1][3])<10)&&C.aft(t))||null}, 'L'],
@@ -5301,10 +5302,14 @@ document.addEventListener('keydown', e=>{ if(e.key!=='Enter'&&e.key!==' ') retur
    postseason game: no earlier bowl or Playoff game at home; the home winning streak, counted back from the last home game). */
 function pnRound(g){ const n=String((g&&g.postName)||''); return /First Round/i.test(n)?'First Round':/Quarterfinal/i.test(n)?'Quarterfinal':/Semifinal/i.test(n)?'Semifinal':/Championship/i.test(n)?'National Championship':''; }
 function pnCrown(g){ if(!g||!g.post||!/Playoff/i.test(g.postName||'')) return ''; const r=pnRound(g); return '<div class="les-cfp">College Football Playoff'+(r?' · '+esc(r):'')+'</div>'; }
+/* this season's earlier Playoff games for a team, before game g (byu_history.json only has earlier seasons' bowls) */
+function pnPrior(us, g){ const me=BOWLS.find(x=>'post-'+x.id===(g&&g.id)), t=me?Date.parse(me.iso):NaN; if(!isFinite(t)) return [];
+  return BOWLS.filter(b=>/College Football Playoff/i.test(b.name)&&b.st==='FINAL'&&b.as!=null&&b.hs!=null&&b!==me&&Date.parse(b.iso)<t&&(norm(b.away)===us||norm(b.home)===us)); }
+const pnWonB=(b,us)=>norm(b.home)===us?b.hs>b.as:b.as>b.hs;
 function pnFacts(g){ if(!g||(g.home!=='BYU'&&g.away!=='BYU')) return []; const H=pnHist(); if(!H||!H.S||!H.S.length) return []; const maxY=Math.max(...H.S.map(s=>s.y)), out=[];
-  if(!H.S.some(s=>s.y<maxY&&/Playoff/i.test(s.bowl||''))) out.push('BYU’S FIRST COLLEGE FOOTBALL PLAYOFF GAME');
+  if(!H.S.some(s=>s.y<maxY&&/Playoff/i.test(s.bowl||''))&&!pnPrior('BYU', g).length) out.push('BYU’S FIRST COLLEGE FOOTBALL PLAYOFF GAME');
   const all=[]; H.S.forEach(s=>(s.games||[]).forEach(x=>all.push(x)));
-  if(g.home==='BYU'){ const post=all.filter(x=>x.d<g.date&&/bowl|playoff/i.test(x.note||'')); if(post.length&&!post.some(x=>!x.site||x.site==='H')) out.push('FIRST HOME POSTSEASON GAME IN BYU HISTORY');
+  if(g.home==='BYU'&&!g.neutral){ const post=all.filter(x=>x.d<g.date&&/bowl|playoff|\bCFP\b/i.test(x.note||'')); if(post.length&&!post.some(x=>!x.site||x.site==='H')) out.push('FIRST HOME POSTSEASON GAME IN BYU HISTORY');
     const home=all.filter(x=>(!x.site||x.site==='H')&&x.res&&x.res!=='C'&&x.d<g.date).sort((p,q)=>p.d<q.d?-1:1); let n=0; for(let i=home.length-1;i>=0&&home[i].res==='W';i--) n++; if(n>=5) out.push(n+' STRAIGHT HOME WINS'); }
   return out; }
 function pnRib(g){ try{ if(!g||!g.post||!/Playoff/i.test(g.postName||'')) return []; const out=[]; const r=pnRound(g); if(r) out.push('CFP '+r.toUpperCase());
@@ -5328,7 +5333,9 @@ function pnBowl(b){ const m=(String((b&&b.name)||'').match(/at the (.+?)(?: Pres
 function pnFoe(O, S, cur, nx){ const def=CFPK_GAMES.find(x=>x[0]===nx); if(!def) return null; const other=def[1]===cur?def[2]:def[1];
   if(typeof other==='number'){ const f=O.F[other-1]; return f?'No. '+f.seed+' seed '+esc(tshort(f.t.name)):null; }
   const w=S.W[other]; if(!w) return null; if(w.how==='real'&&w.w) return 'No. '+w.w.seed+' seed '+esc(tshort(w.w.t.name));
-  return w.x&&w.y?'the '+esc(tshort(w.x.t.name))+'–'+esc(tshort(w.y.t.name))+' winner':null; }
+  const od=CFPK_GAMES.find(x=>x[0]===other), set=k=>typeof k==='number'||!!(S.W[k]&&S.W[k].how==='real');   /* both teams known, not the bracket's projection */
+  if(od&&set(od[1])&&set(od[2])&&w.x&&w.y) return 'the '+esc(tshort(w.x.t.name))+'–'+esc(tshort(w.y.t.name))+' winner';
+  const bn=pnBowl(O.slot&&O.slot[other]); return 'the '+esc(bn||CFPO_ROUND[other[0]].toLowerCase())+' winner'; }
 /* one dry line for the group-chat message, from the game state only */
 function pnQuip(g, us, state){ if(state==='pre') return 'Phones charged, expectations managed.'; if(state==='won') return 'Treat yo self.'; if(state==='out') return 'Not the ending we wanted.';
   if(state!=='live') return ''; if(g.brk==='half') return 'Halftime. Hydrate.'; const me=us===g.home?+g.hs:+g.as, them=us===g.home?+g.as:+g.hs, d=me-them;
@@ -5343,33 +5350,38 @@ function pnHTML(g){
   const D=cfpoDists(O.F), pc=x=>x<0.005?'under 1%':Math.round(x*100)+'%', tc=uiColor(T[us]||team(us));
   let kick='', head='', meta='', odds='', foot='', state='pre', shareNext='';
   if(S.out&&S.out.id===cur){ const gg=S.out.g, ms=gg.x===S.me?gg.real.xs:gg.real.ys, os=gg.x===S.me?gg.real.ys:gg.real.xs, s=stats(us);
-    state='out'; kick='Season over'; head=nm+' falls '+ms+'-'+os+' to '+esc(tshort(opp)); meta=s?'Final record '+s.w+'-'+(s.l+1)+' · '+esc(CFPO_ROUND[cur[0]].toLowerCase()):''; }
+    state='out'; kick='Season over'; head=nm+' falls '+ms+'-'+os+' to '+esc(tshort(opp)); const cw=pnPrior(us, g).filter(b=>pnWonB(b,us)).length; meta=s?'Final record '+(s.w+cw)+'-'+(s.l+1)+' · '+esc(CFPO_ROUND[cur[0]].toLowerCase()):''; }
   else if(S.champ&&cur==='f'){ state='champ'; kick='National champions'; head=nm+' wins the national championship'; }
-  else if(S.last&&S.last.id===cur&&S.next){ const gg=S.last.g, ms=gg.x===S.me?gg.real.xs:gg.real.ys, os=gg.x===S.me?gg.real.ys:gg.real.xs, nx=S.next.id, b2=O.slot[nx], o=S.next.g.x===S.me?S.next.g.y:S.next.g.x;
+  else if(S.last&&S.last.id===cur&&cur!=='f'&&(S.next||PN_NEXT[cur])){ const gg=S.last.g, ms=gg.x===S.me?gg.real.xs:gg.real.ys, os=gg.x===S.me?gg.real.ys:gg.real.xs, nx=S.next?S.next.id:PN_NEXT[cur], b2=O.slot[nx], o=S.next?(S.next.g.x===S.me?S.next.g.y:S.next.g.x):null;
+    const foe=o?'No. '+o.seed+' seed '+esc(tshort(o.t.name)):pnFoe(O,S,cur,nx);   /* 12-18: after a quarterfinal win the other semifinal team can still be undecided */
     state='won'; kick=b2&&b2.city?'On to '+esc(b2.city):'On to the '+esc(CFPO_ROUND[nx[0]].toLowerCase()); head=nm+' beats '+esc(tshort(opp))+' '+ms+'-'+os;
-    meta='Next: No. '+o.seed+' seed '+esc(tshort(o.t.name))+(pnBowl(b2)?' in the '+esc(pnBowl(b2)):' in the '+esc(CFPO_ROUND[nx[0]].toLowerCase()))+(pnWhere(b2,nx)?' · '+pnWhere(b2,nx):'');
-    shareNext='Next: No. '+o.seed+' '+tshort(o.t.name)+(pnBowl(b2)?' in the '+pnBowl(b2):'')+(b2?', '+bowlWhen(b2.iso).d:'')+'.';
+    meta='Next: '+(foe||'to be set')+(pnBowl(b2)?' in the '+esc(pnBowl(b2)):' in the '+esc(CFPO_ROUND[nx[0]].toLowerCase()))+(pnWhere(b2,nx)?' · '+pnWhere(b2,nx):'');
+    shareNext='Next: '+(foe||'to be set').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&')+(pnBowl(b2)?' in the '+pnBowl(b2):'')+(b2?', '+bowlWhen(b2.iso).d:'')+'.';
     odds='The hub’s chance to win it all: <b>'+pc(D.f.W.get(S.me)||0)+'</b>'; }
   else if(S.next&&S.next.id===cur){ const nx=PN_NEXT[cur], b2=nx?O.slot[nx]:null, foe=nx?pnFoe(O,S,cur,nx):null, pw=(D[cur]&&D[cur].W.get(S.me))||0, ch=D.f.W.get(S.me)||0;
-    state=g.live?'live':'pre'; kick='CFP '+esc(CFPO_ROUND[cur[0]].toLowerCase())+(city?' · Playoff night in '+city:'');
+    const kw=here?bowlWhen(here.iso):null, today=!!kw&&kw.key===bowlWhen(new Date().toISOString()).key, hr=kw?(parseInt(kw.tm,10)%12)+(/PM/.test(kw.tm)?12:0):0, eve=hr>=17;
+    state=g.live?'live':'pre'; kick='CFP '+esc(CFPO_ROUND[cur[0]].toLowerCase())+(city?' · Playoff '+(eve?'night':'day')+' in '+city:'');
     head=nx?'Win and '+nm+' plays '+(foe||'the next round')+(pnBowl(b2)?' in the '+esc(pnBowl(b2)):''):'Win and '+nm+' is the national champion';
     shareNext=head.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&')+'.';
     meta=nx&&pnWhere(b2,nx)?pnWhere(b2,nx):'';
-    if(pw>0) odds='The hub’s chance to win it all: <b>'+pc(ch)+'</b> now, <b>'+pc(Math.min(1,ch/pw))+'</b> with a win tonight <span class="dim">(before kickoff)</span>';
+    if(pw>0) odds=g.live?'The hub’s chance to win it all before kickoff: <b>'+pc(ch)+'</b>, <b>'+pc(Math.min(1,ch/pw))+'</b> with a win <span class="dim">(live odds: <a href="#/week/bowls">title odds board</a>)</span>'
+      :'The hub’s chance to win it all: <b>'+pc(ch)+'</b> now, <b>'+pc(Math.min(1,ch/pw))+'</b> with a win'+(today?(eve?' tonight':' today'):'')+' <span class="dim">(before kickoff)</span>';
     const first=O.firstKick, mine=here&&Date.parse(here.iso)===first;   /* the bracket challenge locks at the first Playoff kickoff; Pick'em locks game by game */
     if(!g.live&&!g.played&&isFinite(first)&&Date.now()<first) foot='Your Playoff bracket locks '+(mine?'at this kickoff':'at the first Playoff kickoff')+': <a href="#/playoff">fill it in ›</a> · <a href="/pickem/">Bowl Pick’em ›</a> <span class="dim">(each pick locks at its own kickoff)</span>'; }
   else return '';
   let hist='';
-  if(us==='BYU'){ const H=pnHist(); if(H&&H.S&&H.S.length){ const maxY=Math.max(...H.S.map(s=>s.y)); const first=!H.S.some(s=>s.y<maxY&&/Playoff/i.test(s.bowl||''));
+  if(us==='BYU'){ const H=pnHist(); if(H&&H.S&&H.S.length){ const maxY=Math.max(...H.S.map(s=>s.y)), pri=pnPrior(us, g); const ever=!H.S.some(s=>s.y<maxY&&/Playoff/i.test(s.bowl||''));
+      const first=ever&&(state==='won'?!pri.some(b=>pnWonB(b,us)):!pri.length);
       const G=[]; H.S.forEach(s=>(s.games||[]).forEach(x=>{ if(x.o===opp&&x.res&&x.res!=='C'&&x.d!==g.date) G.push(x); })); const L=G[G.length-1];
       const bits=[];
       if(first) bits.push(state==='won'?'BYU’s first College Football Playoff win.':state==='out'?'BYU’s first College Football Playoff trip.':'BYU’s first College Football Playoff game.');
       if(L&&state!=='won'&&state!=='out'){ const y=+String(L.d||'').slice(0,4), w=L.res==='W'; const sc=w?'BYU '+L.us+', '+esc(tshort(opp))+' '+L.them:esc(tshort(opp))+' '+L.them+', BYU '+L.us;
-        bits.push((G.length===1?'The only other meeting':'The last meeting')+': '+sc+(L.note?' in the '+y+' '+esc(L.note):' in '+y)+'.'+(L.hl&&L.hl.t?' <span class="pn-hl">“'+(L.hl.url?'<a href="'+esc(L.hl.url)+'" target="_blank" rel="noopener">'+esc(L.hl.t)+'</a>':esc(L.hl.t))+'”'+(L.hl.src?' — '+esc(L.hl.src):'')+'</span>':'')
+        bits.push((G.length===1?'The only other meeting':'The last meeting')+': '+sc+(L.note?' in the '+y+' '+esc(L.note):' in '+y)+'.'+(L.hl&&L.hl.t?' <span class="pn-hl">“'+(L.hl.url?'<a href="'+esc(L.hl.url)+'" target="_blank" rel="noopener">'+esc(L.hl.t)+'</a>':esc(L.hl.t))+'”'+(L.hl.src?' — '+esc(L.hl.src):'')+(!w&&y&&maxY-y>=10?'.':'')+'</span>':'')
           +(!w&&y&&maxY-y>=10?' '+(maxY-y)+' years is a long time to wait for a rematch.':'')); }
       if(bits.length) hist='<div class="pn-h">'+bits.join(' ')+'</div>'; } }
   const A=team(g.away), Hh=team(g.home), rk=t=>t.ap?'No. '+t.ap+' ':'', url='https://djgolding.com'+(us==='BYU'?'/1984':'/cfb/#/gameday/'+g.id);
-  const share=(state==='pre'?(here&&here.city?'Playoff night in '+here.city+': ':'')+rk(A)+tshort(g.away)+(g.neutral?' vs ':' at ')+rk(Hh)+tshort(g.home)+(here?', '+bowlWhen(here.iso).tm:'')+(g.tv?' on '+tvShort(g.tv):'')+'. '+shareNext
+  const kw2=here?bowlWhen(here.iso):null, hr2=kw2?(parseInt(kw2.tm,10)%12)+(/PM/.test(kw2.tm)?12:0):0;
+  const share=(state==='pre'?(here&&here.city?'Playoff '+(hr2>=17?'night':'day')+' in '+here.city+': ':'')+rk(A)+tshort(g.away)+(g.neutral?' vs ':' at ')+rk(Hh)+tshort(g.home)+(here?', '+(bowlWhen(here.iso).key===bowlWhen(new Date().toISOString()).key?'':bowlWhen(here.iso).d+', ')+bowlWhen(here.iso).tm:'')+(g.tv?' on '+tvShort(g.tv):'')+'. '+shareNext
     :state==='live'?tshort(g.away)+' '+g.as+', '+tshort(g.home)+' '+g.hs+(g.clk?' ('+g.clk+')':'')+' in the College Football Playoff.'+(()=>{ const w=gd2WinUs(g, us); return w!=null?' Hub win chance: '+tshort(us)+' '+Math.round(w*100)+'%.':''; })()+' '+shareNext
     :state==='won'?head.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&')+(PN_H&&us==='BYU'&&hist.indexOf('first College Football Playoff win')>=0?' in its first College Football Playoff game':'')+'! '+shareNext
     :'Final: '+tshort(g.away)+' '+g.as+', '+tshort(g.home)+' '+g.hs+'.')+' '+pnQuip(g, us, state)+' '+url;
@@ -5380,6 +5392,57 @@ document.addEventListener('click', e=>{ const b=e.target.closest&&e.target.close
   if(navigator.share){ navigator.share({text}).catch(()=>{}); return; } if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(()=>done('Copied: paste it in the chat'),()=>done('Copy failed')); return; } done('Sharing is not available here'); });
 { const _pn=renderGameday; renderGameday=function(id){ _pn(id); try{ if(typeof gd2RpRoute==='function'&&gd2RpRoute()) return; const m=(location.hash||'').match(/^#\/gameday\/([^\/#?]+)/); const g=(id&&gd2Game(id))||(m&&gd2Game(dec(m[1])));
     const html=pnHTML(g); if(!html||view.querySelector('.pn')) return; const at=view.querySelector('.gd-links')||view.querySelector('.jt'); if(at) at.insertAdjacentHTML(at.classList.contains('jt')?'afterend':'beforebegin', html); }catch(e){} }; }
+/* ---------- Thrill Index (2026-12-18, the design judge's add-on for BYU's Playoff game day; college football wide) ----------
+   How far the hub's own win-chance line traveled during a finished bowl or Playoff game: the sum of every change along
+   JSHOdds.series, the same line the Win chance card draws (mu = projAt(g).diff, sd = SD), and the winner's lowest chance on
+   it. Checked on real finals: BYU 42, Cincinnati 10 scores 0.69 (BYU never below 73%); Kennesaw State 23, Tulsa 29 scores 2.5
+   (Tulsa down to 13%); South Alabama 7, Fresno State 38 scores 0.4-0.8; a made-up game with four lead changes about 2.8.
+   Bars: under 1.0 one, under 1.6 two, under 2.3 three, under 3.0 four, else five. FBS-vs-FBS finals only (as bowlScore).
+   Each final's scoring timeline comes from /api/cfb/game (at most 4 a page view, one at a time, only while the page is on
+   screen with the bowl scoreboard, the Bowls page or a bowl's Game Day open; then one quiet redraw), or from the Game Day's own
+   read. A timeline whose last score is not the final is not used. Saved in localStorage jsh-thrill as
+   {eid: [thrill, winner's low, 'away-home']}, redone when the final changes. Never the feed's wp field. */
+const TH_KEY='jsh-thrill'; let TH_N=0, TH_BUSY=false, TH_NEW=false; const TH_TRIED={};
+function thLoad(){ try{ return JSON.parse(localStorage.getItem(TH_KEY)||'{}')||{}; }catch(e){ return {}; } }
+function thSave(o){ try{ localStorage.setItem(TH_KEY, JSON.stringify(o)); }catch(e){} }
+function thFinals(){ return BOWLS.filter(b=>b.st==='FINAL'&&b.as!=null&&b.hs!=null&&b.as!==b.hs&&T[b.away]&&T[b.home]&&T[b.away].level!=='FCS'&&T[b.home].level!=='FCS'); }
+function thGet(C, b){ const v=C[b.id]; return v&&v[2]===b.as+'-'+b.hs?v:null; }
+function thCalc(b, tl){ try{ if(!window.JSHOdds||!tl||!tl.length) return null; const z=tl[tl.length-1]; if(+z[2]!==b.as||+z[3]!==b.hs) return null;
+    const g=typeof gd2Game==='function'?gd2Game('post-'+b.id):null; let mu=0; try{ if(g) mu=projAt(g).diff; }catch(e){} if(!isFinite(mu)) mu=0;
+    const r=JSHOdds.series({lg:'cfb', mu, sd:SD}, tl, null), P=r.pts||[]; if(P.length<2) return null; let s=0, low=1; const hw=b.hs>b.as;
+    for(let i=0;i<P.length;i++){ if(i) s+=Math.abs(P[i].p-P[i-1].p); const w=hw?P[i].p:1-P[i].p; if(w<low) low=w; }
+    return [Math.round(s*100)/100, Math.round(low*100)/100, b.as+'-'+b.hs]; }catch(e){ return null; } }
+function thBars(v){ return v<1?1:v<1.6?2:v<2.3?3:v<3?4:5; }
+function thChip(v){ const n=thBars(v[0]); return '<span class="th" title="How far the hub’s win chance swung during this game" aria-label="Thrill Index '+v[0].toFixed(1)+': how far the hub’s win chance swung during this game">Thrill <b>'+v[0].toFixed(1)+'</b><span class="th-b" aria-hidden="true">'+[1,2,3,4,5].map(i=>'<i'+(i<=n?' class="on"':'')+'></i>').join('')+'</span></span>'; }
+function thAll(){ const C=thLoad(); return thFinals().map(b=>({b, v:thGet(C,b)})).filter(x=>x.v); }
+function thOn(){ const h=location.hash||'#/'; return !document.hidden&&(/^#\/(bowls|gameday\/post-|week\/bowls)/.test(h)||!!view.querySelector('.gmlist .bb-nm')); }
+/* fetch what is missing, the open Game Day's game first; one quiet redraw when the batch is done */
+function thTick(first){ if(TH_BUSY||TH_N>=4||!window.JSHOdds||!thOn()) return; const C=thLoad();
+  const need=thFinals().filter(b=>!thGet(C,b)&&!TH_TRIED[b.id]).sort((a,b)=>(b.id===first)-(a.id===first)); if(!need.length) return;
+  const b=need[0]; TH_BUSY=true; TH_N++; TH_TRIED[b.id]=1;
+  fetch(LIVE_API+'/game?event='+encodeURIComponent(b.id),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ TH_BUSY=false;
+      if(j&&j.st==='FINAL'){ const v=thCalc(b, j.tl); if(v){ const C2=thLoad(); C2[b.id]=v; thSave(C2); TH_NEW=true; } }
+      if(need.length>1&&TH_N<4&&thOn()) thTick(first); else if(TH_NEW&&thOn()){ TH_NEW=false; rerenderQuiet(); } })
+    .catch(()=>{ TH_BUSY=false; }); }
+/* (1) the bowl scoreboard: a Thrill chip on the bowl label above each finished game */
+{ const _th=renderBowlBoard; renderBowlBoard=function(f){ _th(f); try{ const C=thLoad(), by={}; thFinals().forEach(b=>{ const v=thGet(C,b); if(v) by[b.id]=v; });
+    view.querySelectorAll('.gmlist .bb-nm').forEach(nm=>{ const row=nm.nextElementSibling, m=row&&/post-(\d+)/.exec(row.getAttribute('data-href')||''); if(m&&by[m[1]]&&!nm.querySelector('.th')) nm.insertAdjacentHTML('beforeend', thChip(by[m[1]])); });
+    thTick(); }catch(e){} }; }
+/* (2) the Bowls page: the most thrilling finals so far, once 3 are measured */
+{ const _th2=renderBowls; renderBowls=function(){ _th2(); try{ const A=thAll(); thTick(); if(A.length<3||view.querySelector('.th-top')) return; const at=view.querySelector('.bw-conf'), wrap=at&&at.closest('.tblwrap'); if(!wrap) return;
+    A.sort((x,y)=>y.v[0]-x.v[0]); const row=x=>{ const b=x.b, hw=b.hs>b.as, W=hw?b.home:b.away, L=hw?b.away:b.home;
+      return '<li><b>'+esc(bowlShort(b.name))+'</b> <span class="muted">'+esc(tshort(W))+' '+Math.max(b.as,b.hs)+', '+esc(tshort(L))+' '+Math.min(b.as,b.hs)+'</span>'+thChip(x.v)+(x.v[1]<0.35?'<div class="mini">'+esc(tshort(W))+' was down to '+Math.round(x.v[1]*100)+'%</div>':'')+'</li>'; };
+    const lo=A[A.length-1];
+    wrap.insertAdjacentHTML('afterend', '<section class="card th-top"><div class="hd"><h3>Most thrilling so far</h3><span class="mini">'+plur(A.length,'FBS final')+' measured</span></div><div class="bd"><ol>'+A.slice(0,5).map(row).join('')+'</ol>'
+      +(A.length>5?'<div class="th-lo"><span class="muted">Biggest snoozer:</span> '+esc(bowlShort(lo.b.name))+thChip(lo.v)+'</div>':'')
+      +'<p class="mini">How far the hub’s own win chance swung during the game. A wire-to-wire blowout scores under 1; several lead changes score 3 or more. Bars: 1 snoozer, 2 comfortable, 3 competitive, 4 thriller, 5 instant classic.</p></div></section>'); }catch(e){} }; }
+/* (3) a bowl or Playoff Game Day after the final: one line under the winner banner */
+{ const _th3=renderGameday; renderGameday=function(id){ _th3(id); try{ if(typeof gd2RpRoute==='function'&&gd2RpRoute()) return; const m=(location.hash||'').match(/^#\/gameday\/([^\/#?]+)/); const g=(id&&gd2Game(id))||(m&&gd2Game(dec(m[1])));
+    if(!g||!g.post||!g.played||view.querySelector('.gd-th')) return; const eid=String(g.eid||'').replace(/^post-/,''), b=BOWLS.find(x=>x.id===eid); if(!b||thFinals().indexOf(b)<0) return;
+    let C=thLoad(), v=thGet(C,b); const sum=LIVE.sum&&LIVE.sum[g.id]; if(!v&&sum&&sum.st==='FINAL'){ v=thCalc(b, sum.tl); if(v){ C[b.id]=v; thSave(C); } }
+    if(!v){ thTick(b.id); return; } const A=thAll().sort((x,y)=>y.v[0]-x.v[0]), k=A.findIndex(x=>x.b.id===b.id)+1, hw=b.hs>b.as, W=hw?b.home:b.away;
+    const line='<div class="gd-th">'+thChip(v)+' <span>'+(k&&A.length>1?'No. '+k+' of '+A.length+' bowl and Playoff games measured so far':'')+(v[1]<0.35?(k&&A.length>1?' · ':'')+esc(tshort(W))+' was down to '+Math.round(v[1]*100)+'%':'')+'</span></div>';
+    const gf=view.querySelector('.gf'); if(gf) gf.insertAdjacentHTML('afterend', line); thTick(); }catch(e){} }; }
 route();
 if(LIVE.on){ setTimeout(()=>{ livePoll(true).then(liveSchedule); }, 30); }
 connectDb();

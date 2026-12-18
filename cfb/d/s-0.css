@@ -3219,6 +3219,19 @@ details.sch-done>.bd{padding-top:0}
 .bg-c.sel{outline:2px solid var(--ink-2);outline-offset:2px}
 .card.bg .bg-tip{min-height:1.4em;margin-top:8px;font-size:12px;line-height:1.35;color:var(--ink-2)}
 .card.bg .bg-tip:empty{min-height:0;margin-top:0}
+/* 12-18 Thrill Index: a chip on the bowl scoreboard's labels, the Bowls page card, one line on a bowl's Game Day after the final */
+.th{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--ink-3) 14%,transparent);font-size:11px;font-weight:700;letter-spacing:.02em;text-transform:none;color:var(--ink-2);white-space:nowrap;vertical-align:1px}
+.th b{color:var(--ink);font-variant-numeric:tabular-nums}
+.th-b{display:inline-flex;gap:2px;align-items:flex-end;height:11px}
+.th-b i{display:block;width:3px;border-radius:1px;background:color-mix(in srgb,var(--ink-3) 45%,transparent)}
+.th-b i:nth-child(1){height:3px}.th-b i:nth-child(2){height:5px}.th-b i:nth-child(3){height:7px}.th-b i:nth-child(4){height:9px}.th-b i:nth-child(5){height:11px}
+.th-b i.on{background:#e0a100}
+.card.th-top{margin:0 0 14px}
+.card.th-top ol{margin:0 0 8px;padding-left:22px}
+.card.th-top li{margin:7px 0;line-height:1.4}
+.card.th-top .th-lo{margin:6px 0 8px}
+.gd-th{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 2px 0;font-size:13px;color:var(--ink-2)}
+.gd-th .th{margin-left:0}
 @media (min-width:700px){.bg-c{min-height:76px;font-size:12.5px}}
 /* 12-18 Playoff night card on Game Day */
 #view .card.pn{position:relative;overflow:hidden;margin:12px 0;padding:14px 16px 12px;border:0!important;color:#fff!important;text-align:left;background:linear-gradient(120deg,#001d3d,var(--pn,#0062b8) 62%,#0b2a52)!important;background-color:#002e5d!important;box-shadow:0 10px 26px -14px rgba(0,30,80,.8)}

@@ -3630,6 +3630,7 @@ tr.bh-nat td{background:color-mix(in srgb,#d9a520 12%,transparent)}
 .gd2-wp .bar{display:flex;height:26px;border-radius:13px;overflow:hidden;font-weight:800;font-size:13px}
 .gd2-wp .b{display:flex;align-items:center;padding-left:10px;white-space:nowrap;background:linear-gradient(90deg,#0062B8,#5aa9ff);transition:width .5s ease}
 .gd2-wp .o{flex:1;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;background:var(--c);min-width:0}
+.gd2-wpk{display:flex;justify-content:space-between;margin-top:5px;font-size:12px;color:#8aa0bb}.gd2-wpk b{color:#e8eef7;font-weight:800}html.jsh-lt .gd2-wpk b,:root[data-theme="light"] .gd2-wpk b{color:#0b1a2e}
 .gd2-swing{font-size:12px;margin-top:6px}
 .gd2-swing.up{color:#5ff09b}.gd2-swing.dn{color:#ff8a8a}
 .gd2-last{margin:12px 12px 0;border-left:3px solid #5aa9ff;padding:3px 0 3px 10px;font-size:13.5px;line-height:1.35}

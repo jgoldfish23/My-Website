@@ -5823,7 +5823,7 @@ function boardHTML(){ const el = $('#h-board'); if (!el) return;
     let big, k, sub;
     if (!gs.length) { const nd = LIST[s].map(g => g.date).filter(d => d > TODAY).sort()[0]; big = '0'; k = 'games today'; sub = nd ? 'next: ' + wd(nd) : ''; }
     else if (live) { big = live; k = 'live now'; sub = [fin ? fin + ' final' : '', later ? later + ' later' : ''].filter(Boolean).join(' · ') || 'all under way'; }
-    else if (later) { big = later; k = later === 1 ? 'game later' : 'games later'; sub = [next ? 'first at ' + fmt({hour: 'numeric', minute: '2-digit'}, new Date(next)) : '', fin ? fin + ' final' : ''].filter(Boolean).join(' · '); }
+    else if (later) { big = later; k = later === 1 ? 'game later' : 'games later'; sub = [next ? 'first at ' + fmt({hour: 'numeric', minute: '2-digit'}, new Date(next)).replace(/\s(AM|PM)/, '\u00a0$1') : '', fin ? fin + ' final' : ''].filter(Boolean).join(' · '); }
     else { big = fin; k = fin === 1 ? 'final' : 'finals'; sub = 'all done today'; }
     const pct = gs.length ? Math.round((fin + live * .5) / gs.length * 100) : 0;
     return '<a class="hx-t' + (live ? ' on' : '') + '" style="--c:var(--' + s + ')" href="' + href[s] + '" aria-label="' + esc(SPORT[s].short + ': ' + big + ' ' + k + (sub ? ', ' + sub : '')) + '"><span class="hx-lg">' + SPORT[s].short + '</span><span class="hx-n">' + big + '</span><span class="hx-k">' + k + '</span><span class="hx-s">' + esc(sub) + '</span><i class="hx-bar"><b style="width:' + pct + '%"></b></i></a>'; });
@@ -5884,8 +5884,8 @@ function bigHTML(){ const el = $('#big'); if (!el) return; const P = bigPick(); 
   /* the hub's own win chance: live from the score and clock, before the game from the line */
   let wp = '';
   if (window.JSHOdds && JSHOdds.SPEC[g.sport] && !played(g)) { const mu = g.spread == null || isNaN(g.spread) ? 0 : -g.spread; let pH = null;
-    if (g.live && g.as != null && g.hs != null) pH = JSHOdds.now({lg: g.sport, mu: mu, sd: JSHOdds.SPEC[g.sport].sd, as: g.as, hs: g.hs, per: L.per, det: L.det || liveClock(g)});
-    else if (!(g.spread == null || isNaN(g.spread))) pH = JSHOdds.prob(g.sport, 0, 1, mu, JSHOdds.SPEC[g.sport].sd);
+    if (g.live && g.as != null && g.hs != null) pH = JSHOdds.now({lg: g.sport, mu: mu, sd: lineSd(g.sport), as: g.as, hs: g.hs, per: L.per, det: L.det || liveClock(g)});
+    else if (!(g.spread == null || isNaN(g.spread))) pH = JSHOdds.prob(g.sport, 0, 1, mu, lineSd(g.sport));
     if (pH != null && !isNaN(pH)) { const h = Math.max(1, Math.min(99, Math.round(pH * 100)));
       wp = '<div class="big-wp" role="img" aria-label="Hub win chance: ' + esc(o.name(g.away)) + ' ' + (100 - h) + ' percent, ' + esc(o.name(g.home)) + ' ' + h + ' percent"><div class="big-wl"><b>' + (100 - h) + '%</b><span>Hub win chance</span><b>' + h + '%</b></div><div class="big-wb"><i class="' + (h < 50 ? 'up' : '') + '" style="flex:' + (100 - h) + '"></i><i class="' + (h >= 50 ? 'up' : '') + '" style="flex:' + h + '"></i></div></div>'; } }
   const meta = [net(g) && !played(g) ? 'On ' + net(g) : '', !on && lineStr(g, o) ? lineStr(g, o) : '', !on && tier !== 1 && k > Date.now() ? '<span class="big-cd" data-cd="' + k + '">' + cdHTML(k) + '</span>' : ''].filter(Boolean);
@@ -5902,14 +5902,17 @@ function bigHTML(){ const el = $('#big'); if (!el) return; const P = bigPick(); 
     + (also ? '<div class="big-also"><span>Also today</span>' + also + '</div>' : '');
   el.hidden = false; }
 
+/* 2026-12-19: these home-page chances are line-only, so they use the spread each hub uses for its own line-led chances
+   (CFB SD_MKT 15, NFL SD_MKT 12); with the default spreads the home card and the hub read a point or more apart. */
+function lineSd(sport){ const L = {cfb: 15, nfl: 12}; return L[sport] || JSHOdds.SPEC[sport].sd; }
 /* ---------- your teams: a card per favorite, in its colors ---------- */
 /* hub win % for this team in a game (live clock from LIVE when available; else pregame from the line). Needs JSHOdds from follow.js. */
 function hubWinChip(sport, g, team){ if (!g || !window.JSHOdds || !JSHOdds.SPEC[sport]) return '';
   const mu = g.spread == null || isNaN(g.spread) ? 0 : -g.spread; const L = LIVE[sport][g.id] || {};
   let pHome;
-  if (g.live && g.as != null && g.hs != null) pHome = JSHOdds.now({lg: sport, mu: mu, sd: JSHOdds.SPEC[sport].sd, as: g.as, hs: g.hs, per: L.per, det: L.det || liveClock(g)});
+  if (g.live && g.as != null && g.hs != null) pHome = JSHOdds.now({lg: sport, mu: mu, sd: lineSd(sport), as: g.as, hs: g.hs, per: L.per, det: L.det || liveClock(g)});
   else if (g.spread == null || isNaN(g.spread)) return '';
-  else pHome = JSHOdds.prob(sport, 0, 1, mu, JSHOdds.SPEC[sport].sd);
+  else pHome = JSHOdds.prob(sport, 0, 1, mu, lineSd(sport));
   const mine = team === g.home ? pHome : 1 - pHome; return '<span class="wo" title="Hub win chance">Win ' + JSHOdds.pc(mine) + '</span>'; }
 /* BYU injury chip: OUT / DOUBTFUL from injuries_featured.json only (never Covers) */
 function injChip(f){ if (f.sport !== 'cfb') return ''; const block = (INJ.teams || {})[f.team]; if (!block || !Array.isArray(block.players)) return '';
@@ -6289,7 +6292,7 @@ function daySum(s){ const LIST = {cfb: CFB, nfl: NFL, nba: NBA, cbb: CBB}; const
   const live = gs.filter(g => g.live).length, fin = gs.filter(played).length, later = gs.length - live - fin, now = Date.now();
   const next = gs.filter(g => !g.live && !played(g) && timed(g)).map(g => kickMs(g.date, g.time)).filter(k => k > now).sort((a, b) => a - b)[0];
   if (!gs.length) { const nd = (LIST[s] || []).map(g => g.date).filter(d => d > TODAY).sort()[0]; return 'No games today' + (nd ? ' · next ' + new Date(nd + 'T12:00:00').toLocaleDateString('en-US', {weekday: 'long'}) : ''); }
-  const bits = []; if (live) bits.push('<b class="lv">' + live + ' live now</b>'); if (later) bits.push(later + (later === 1 ? ' game' : ' games') + ' later' + (!live && next ? ' · first at ' + fmt({hour: 'numeric', minute: '2-digit'}, new Date(next)) : ''));
+  const bits = []; if (live) bits.push('<b class="lv">' + live + ' live now</b>'); if (later) bits.push(later + (later === 1 ? ' game' : ' games') + ' later' + (!live && next ? ' · first at ' + fmt({hour: 'numeric', minute: '2-digit'}, new Date(next)).replace(/\s(AM|PM)/, '\u00a0$1') : ''));
   if (fin) bits.push(fin + ' final'); return 'Today: ' + bits.join(' · '); }
 function sportPanel(k, i, ctx, links, label, games){ const s = SPORT[k]; return '<article class="sp ' + k + ' rise" style="--c:' + s.c + ';--i:' + i + '"><a class="sp-h" href="' + s.url + '"><span class="sp-ic">' + s.icon + '</span><div style="min-width:0"><div class="sp-n">' + s.name + '</div><div class="sp-x">' + ctx + '</div><div class="sp-today">' + daySum(k) + '</div></div><span class="sp-go">Open &rsaquo;</span></a><nav class="ql" aria-label="' + s.name + ' pages">' + links.map(l => '<a href="' + s.url + l[1] + '">' + l[0] + '</a>').join('') + '</nav></article>'; } /* fd_simplify: just the way in and the quick links; the games are already in On TV and the tickers */
 function sportsHTML(){

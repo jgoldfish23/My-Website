@@ -4,8 +4,8 @@
 /* =========================================================
    Jamo Sports Hub · NBA Courtside Zone — 2026-27 NBA hub (formerly its own site)
    ========================================================= */
-const AS_OF = 'Fri Dec 18, 2026 · 12:17 PM ET';
-const AS_OF_DATE = '2026-12-18';
+const AS_OF = 'Sat Dec 19, 2026 · 1:44 AM ET';
+const AS_OF_DATE = '2026-12-19';
 const SEASON = 2027;            // ESPN names a season by the year it ends
 const SEASON_LABEL = '2026-27';
 const PREV_LABEL = '2025-26';

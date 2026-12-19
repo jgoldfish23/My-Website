@@ -3098,11 +3098,13 @@ function lesCrown(a, h){ const fav=(SETTINGS.fav&&T[SETTINGS.fav])?SETTINGS.fav:
 function lesColor(t){ const raw=(t&&t.color)||'#4a5563'; const c=hexRgb(raw); if(!c) return '#4a5563'; return lum(c)>0.42?rgbHex(mix(c,[18,26,36],0.4)):rgbHex(c); }
 jfHTML = function(g){ const a=team(g.away), h=team(g.home); const ca=lesColor(a), ch=lesColor(h); const on=g.live||g.played; const S=LIVE.sum[g.id]||null;
   const lead=g.played?(g.as>g.hs?'a':g.hs>g.as?'h':''):''; const cr=lesCrown(a,h);
+  /* 2026-12-19: timeouts left under each live score (the 12-05 top section had them; the stadium board that replaced it did not) */
+  const TO=(S&&S.to)||g.to; const toPips=k=>{ if(!g.live||!TO||TO.home==null||TO.away==null) return ''; const n=Math.max(0,Math.min(3,+(k==='a'?TO.away:TO.home)||0)); let x=''; for(let i=0;i<3;i++) x+='<i'+(i<n?'':' class="used"')+'></i>'; return '<div class="les-to" title="'+n+' timeout'+(n===1?'':'s')+' left">'+x+'</div>'; };
   const half=(t,sc,k)=>{ const lg=logoOf(t); const ball=g.live&&g.pos===(k==='a'?'away':'home');
     return '<div class="les-half '+k+(lead&&lead!==k?' dim':'')+'">'+(!on&&t.name==='BYU'?'<span class="les-go" aria-hidden="true">GO COUGS</span>':'')
       +'<div class="les-disc">'+(lg?'<img src="'+lg.icon+'" alt="">':'<b>'+esc(jfAb(t))+'</b>')+'</div>'
       +'<div class="les-tn">'+(t.ap?'<small>#'+t.ap+'</small>':'')+'<span>'+esc(tshort(t.name).toUpperCase())+'</span></div>'
-      +(on?'<div class="les-sc">'+(k==='h'&&ball?'<i class="jf-ball l" title="has the ball">&#9664;</i>':'')+'<span>'+esc(String(sc==null?'':sc))+'</span>'+(k==='a'&&ball?'<i class="jf-ball r" title="has the ball">&#9654;</i>':'')+'</div>':'')
+      +(on?'<div class="les-sc">'+(k==='h'&&ball?'<i class="jf-ball l" title="has the ball">&#9664;</i>':'')+'<span>'+esc(String(sc==null?'':sc))+'</span>'+(k==='a'&&ball?'<i class="jf-ball r" title="has the ball">&#9654;</i>':'')+'</div>':'')+toPips(k)
       +'<div class="les-rec">'+esc(t.other?'':recStr(t.name))+'</div></div>'; };
   const C=on?jfClock(g):null; const km=on?0:kickMs(g); const soon=km&&km>Date.now();
   const box=(lab,val)=>'<div class="les-led"><i>'+lab+'</i><b>'+val+'</b></div>';

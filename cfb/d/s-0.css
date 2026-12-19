@@ -2669,6 +2669,7 @@ body.themed .pk-card,.pk-card{background:var(--surface)!important}
 .les-tn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.les-tn small{font-size:.68em;opacity:.9}
 .les-sc{display:flex;align-items:center;gap:6px;font-family:"Inter Tight",var(--disp);font-weight:800;font-size:clamp(46px,11.5vw,104px);line-height:.95;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 3px 12px rgba(0,0,0,.6)}
 .les-sc .jf-ball{font-size:.28em;color:#fff;text-shadow:0 0 8px rgba(255,255,255,.9)}
+.les-to{display:flex;justify-content:center;gap:4px;margin:4px 0 2px}.les-to i{display:block;width:14px;height:5px;border-radius:3px;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.5)}.les-to i.used{background:rgba(255,255,255,.2);box-shadow:none}
 .les-rec{font-family:"Inter Tight",var(--disp);font-weight:700;font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.88);text-shadow:0 1px 4px rgba(0,0,0,.7)}
 .les-vs{position:relative;z-index:1;display:grid;place-items:center;width:clamp(46px,8vw,66px);aspect-ratio:1;border-radius:50%;background:var(--les-navy);border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 .les-vs span{font-family:"Inter Tight",var(--disp);font-weight:800;font-size:clamp(11px,1.9vw,16px);letter-spacing:.03em;color:#fff;white-space:nowrap}

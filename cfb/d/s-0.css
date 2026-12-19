@@ -2340,12 +2340,15 @@ body:has(.tvframe) header.top.top{top:0}
 .gd-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .gd-col>.card+.card{margin-top:14px}
 .gd-drs{max-height:720px;overflow:auto}
-.gd-dr{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:8px 4px 8px 10px;border-left:3px solid var(--tc);border-bottom:1px solid var(--line);font-size:13.5px}
+.gd-dr{display:grid;grid-template-columns:124px minmax(0,1fr);gap:10px;padding:8px 4px 8px 10px;border-left:3px solid var(--tc);border-bottom:1px solid var(--line);font-size:13.5px}
 .gd-dt{display:flex;align-items:center;gap:6px;min-width:0}
-.gd-dt img{width:20px;height:20px;object-fit:contain}
+.gd-dt img{flex:none;width:20px;height:20px;object-fit:contain}
+.gd-dt b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gd-dt .gd-ta{display:none}
+html.jsh-dk .gd-dt img{filter:drop-shadow(0 0 .7px rgba(255,255,255,.9)) drop-shadow(0 0 1.6px rgba(255,255,255,.45))}   /* 12-19: dark logos (Iowa) on the dark theme */
 .gd-res{font-weight:700}
-.gd-dr.sc .gd-res{color:var(--good)} .gd-dr.to .gd-res{color:var(--bad)} .gd-dr.pt .gd-res{color:var(--ink-3)}
-.gd-dr.cur{background:var(--surface-2)}
+.gd-dr.dr-sc .gd-res{color:var(--good)} .gd-dr.dr-to .gd-res{color:var(--bad)} .gd-dr.dr-pt .gd-res{color:var(--ink-3)} .gd-dr.dr-end .gd-res{color:var(--ink-3)}
+.gd-dr.dr-cur{background:var(--surface-2)}
 .gd-play{padding-left:8px;border-left:2px solid var(--line);margin-top:3px}
 .gd-ts td,.gd-ts th{padding:5px 6px}
 .gd-ts .c{text-align:center}
@@ -2357,7 +2360,7 @@ body:has(.tvframe) header.top.top{top:0}
 .gd-ld .lbl{display:inline-block;min-width:62px;color:var(--ink-3);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
 .gd-stake{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13.5px}
 .gd-stake .lbl{font-size:11px;text-transform:uppercase;color:var(--ink-3);letter-spacing:.04em;margin-bottom:2px;font-weight:700}
-@media (max-width:520px){.gd-sc{font-size:38px}.gd-side img{width:42px;height:42px}.gd-nm{font-size:14px}.gd-dr{grid-template-columns:72px minmax(0,1fr)}}
+@media (max-width:520px){.gd-sc{font-size:38px}.gd-side img{width:42px;height:42px}.gd-nm{font-size:14px}.gd-dr{grid-template-columns:66px minmax(0,1fr);gap:8px}.gd-dt .gd-ta{display:inline}.gd-dt .gd-tn{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 
 /* official highlight videos (sports-hub/highlights) */
 .hl-card{margin-bottom:14px}

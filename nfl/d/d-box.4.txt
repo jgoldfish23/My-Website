@@ -1396,4 +1396,99 @@ P|209|H|kickReturns|Keaton Mitchell||4596334|2;54;27.0;30;0
 P|209|H|puntReturns|Derius Davis||4362477|1;3;3.0;3;0
 P|209|H|kicking|Cameron Dicker||4362081|0/1;0.0;0;1/1;1
 P|209|H|punting|JK Scott||3126368|5;252;50.4;0;4;54
+G|210|401873125|2026-12-19|SEA|PHI
+T|210|A|firstDowns=21;firstDownsPassing=13;firstDownsRushing=6;firstDownsPenalty=2;thirdDownEff=6-11;fourthDownEff=0-0;totalOffensivePlays=57;totalYards=332;yardsPerPlay=5.8;totalDrives=8;netPassingYards=204;completionAttempts=21/28;yardsPerPass=6.8;interceptions=0;sacksYardsLost=2-17;rushingYards=128;rushingAttempts=27;yardsPerRushAttempt=4.7;redZoneAttempts=2-4;totalPenaltiesYards=3-20;turnovers=0;fumblesLost=0;interceptions=0;defensiveTouchdowns=0;possessionTime=32:15;defSacks=4;defTfl=5
+T|210|H|firstDowns=18;firstDownsPassing=10;firstDownsRushing=7;firstDownsPenalty=1;thirdDownEff=4-11;fourthDownEff=1-4;totalOffensivePlays=60;totalYards=363;yardsPerPlay=6.0;totalDrives=8;netPassingYards=231;completionAttempts=18/30;yardsPerPass=6.8;interceptions=1;sacksYardsLost=4-23;rushingYards=132;rushingAttempts=26;yardsPerRushAttempt=5.1;redZoneAttempts=1-3;totalPenaltiesYards=6-30;turnovers=1;fumblesLost=0;interceptions=1;defensiveTouchdowns=0;possessionTime=27:45;defSacks=2;defTfl=3
+S|210|1|8:50|PHI|Jake Elliott 29 Yd Field Goal|0|3
+S|210|1|4:00|SEA|Jason Myers 45 Yd Field Goal|3|3
+S|210|2|11:13|PHI|Joe Milton III 16 Yd Rush (Jake Elliott Kick)|3|10
+S|210|2|6:41|SEA|Jason Myers 27 Yd Field Goal|6|10
+S|210|3|8:06|SEA|Jason Myers 44 Yd Field Goal|9|10
+S|210|3|7:14|PHI|DeVonta Smith 73 Yd pass from Joe Milton III (Jake Elliott Kick)|9|17
+S|210|3|1:29|SEA|Jaxon Smith-Njigba 15 Yd pass from Sam Darnold (Two-Point Pass Conversion Failed)|15|17
+S|210|4|10:07|SEA|Cooper Kupp 4 Yd pass from Sam Darnold (Jason Myers Kick)|22|17
+S|210|4|1:14|SEA|Jason Myers 25 Yd Field Goal|25|17
+W|210|12;15;18;16;16;15;15;16;19;23;29;27;23;27;33;30;41;37;31;31;29;25;26;26;26;49;49;50;42;36;33;32;27;15;13;17;8;6;3;0;1;3;2;0;0
+P|210|A|passing|Sam Darnold||3912547|21/28;221;7.9;2;0;2-17;76.6;121.3
+P|210|A|rushing|Zach Charbonnet||4426385|15;60;4.0;0;15
+P|210|A|rushing|Emanuel Wilson||4887558|9;49;5.4;0;12
+P|210|A|rushing|Rashid Shaheed||4032473|1;18;18.0;0;18
+P|210|A|rushing|AJ Barner||4576297|1;2;2.0;0;2
+P|210|A|rushing|Sam Darnold||3912547|1;-1;-1.0;0;-1
+P|210|A|receiving|Jaxon Smith-Njigba||4430878|5;65;13.0;1;15;8
+P|210|A|receiving|AJ Barner||4576297|3;48;16.0;0;28;3
+P|210|A|receiving|Cooper Kupp||2977187|6;46;7.7;1;14;7
+P|210|A|receiving|Emanuel Wilson||4887558|3;37;12.3;0;16;4
+P|210|A|receiving|Tory Horton||4597703|1;9;9.0;0;9;1
+P|210|A|receiving|Zach Charbonnet||4426385|1;7;7.0;0;7;2
+P|210|A|receiving|Nick Kallerup||4569547|1;7;7.0;0;7;1
+P|210|A|receiving|Eric Saubert||2975863|1;2;2.0;0;2;2
+P|210|A|fumbles|Emanuel Wilson||4887558|1;0;0
+P|210|A|fumbles|Grey Zabel||4693346|0;0;1
+P|210|A|defensive|Drake Thomas||4428659|9;3;0;0;0;0;0
+P|210|A|defensive|Byron Murphy II||4570040|7;3;2;2;0;2;0
+P|210|A|defensive|Ernest Jones IV||4362851|6;3;0;0;0;0;0
+P|210|A|defensive|Julian Love||4046675|6;2;0;0;0;0;0
+P|210|A|defensive|Devon Witherspoon||4575431|5;4;1;0;1;0;0
+P|210|A|defensive|Nick Emmanwori||4869523|5;2;0;0;1;0;0
+P|210|A|defensive|Uchenna Nwosu||3120358|4;4;1;2;0;2;0
+P|210|A|defensive|Rodney Thomas II||4248455|4;3;0;0;0;0;0
+P|210|A|defensive|Leonard Williams||2971622|4;2;0;0;0;1;0
+P|210|A|defensive|Eric Saubert||2975863|2;2;0;0;0;0;0
+P|210|A|defensive|Trevon Diggs||4040966|2;1;0;0;0;0;0
+P|210|A|defensive|Connor O'Toole||4605491|2;1;0;1;0;0;0
+P|210|A|defensive|Michael Dansby||2094390|1;1;0;0;1;0;0
+P|210|A|defensive|Dante Fowler Jr.||2980100|1;1;0;0;0;1;0
+P|210|A|defensive|Irv Charles||3929636|1;1;0;0;0;0;0
+P|210|A|defensive|Brady Russell||4243176|1;1;0;0;0;0;0
+P|210|A|defensive|Josh Jobe||4372020|1;1;0;0;0;0;0
+P|210|A|defensive|Derick Hall||4567226|1;1;0;0;0;0;0
+P|210|A|defensive|Mike Morris||4572055|1;1;0;0;0;0;0
+P|210|A|defensive|Tyrice Knight||4686540|1;1;0;0;0;0;0
+P|210|A|defensive|Jarran Reed||3115312|1;0;0;0;0;0;0
+P|210|A|defensive|Maxen Hook||4431145|1;0;0;0;0;0;0
+P|210|A|interceptions|Nick Emmanwori||4869523|1;0;0
+P|210|A|kickReturns|Rashid Shaheed||4032473|2;53;26.5;30;0
+P|210|A|kickReturns|Velus Jones Jr.||4035693|1;24;24.0;24;0
+P|210|A|kicking|Jason Myers||2473037|4/4;100.0;45;1/1;13
+P|210|A|punting|Michael Dickson||3929851|1;47;47.0;0;0;47
+P|210|H|passing|Joe Milton III||4360698|16/24;235;9.8;1;0;4-23;91.1;112.3
+P|210|H|passing|Tanner McKee||4685201|2/6;19;3.2;0;1;0-0;87.2;3.5
+P|210|H|rushing|Saquon Barkley||3929630|11;37;3.4;0;11
+P|210|H|rushing|Joe Milton III||4360698|3;34;11.3;1;18
+P|210|H|rushing|Tanner McKee||4685201|2;20;10.0;0;20
+P|210|H|rushing|Will Shipley||4431545|5;17;3.4;0;5
+P|210|H|rushing|Tank Bigsby||4429013|4;13;3.3;0;5
+P|210|H|rushing|Britain Covey||3926231|1;11;11.0;0;11
+P|210|H|receiving|DeVonta Smith||4241478|4;99;24.8;1;73;7
+P|210|H|receiving|Makai Lemon||4870795|4;64;16.0;0;29;5
+P|210|H|receiving|Eli Stowers||4431574|4;38;9.5;0;16;5
+P|210|H|receiving|Elijah Moore||4372414|2;22;11.0;0;16;2
+P|210|H|receiving|Saquon Barkley||3929630|2;19;9.5;0;19;2
+P|210|H|receiving|Zach Ertz||15835|2;12;6.0;0;7;2
+P|210|H|receiving|Tank Bigsby||4429013|0;0;0.0;0;0;1
+P|210|H|receiving|Will Shipley||4431545|0;0;0.0;0;0;2
+P|210|H|fumbles|Tanner McKee||4685201|1;0;1
+P|210|H|defensive|Jeremiah Trotter Jr.||4432777|16;11;0;0;0;0;0
+P|210|H|defensive|Quinyon Mitchell||4686273|9;6;0;0;1;0;0
+P|210|H|defensive|Jihaad Campbell||4685287|9;4;0;0;0;0;0
+P|210|H|defensive|Cooper DeJean||4682618|5;2;0;0;1;0;0
+P|210|H|defensive|Andrew Mukuba||4602197|4;3;0;0;0;0;0
+P|210|H|defensive|Moro Ojomo||4362116|4;1;1;1;0;3;0
+P|210|H|defensive|Mason Reiger||4691903|4;1;0;0;0;0;0
+P|210|H|defensive|Jalen Carter||4685759|3;2;0;0;0;0;0
+P|210|H|defensive|Jonathan Jones||2971027|2;1;0;0;1;0;0
+P|210|H|defensive|Gabe Hall||4429731|1;1;1;1;0;1;0
+P|210|H|defensive|A.J. Epenesa||4240585|1;1;0;1;0;0;0
+P|210|H|defensive|Byron Young||4567123|1;1;0;0;0;0;0
+P|210|H|defensive|Makai Lemon||4870795|1;1;0;0;0;0;0
+P|210|H|defensive|Keyshawn James-Newby||5165139|1;1;0;0;0;0;0
+P|210|H|defensive|Kenny Moore II||4218312|1;0;0;0;0;0;0
+P|210|H|defensive|Nolan Smith Jr.||4426331|1;0;0;0;0;0;0
+P|210|H|defensive|Cole Wisniewski||4693345|1;0;0;0;0;0;0
+P|210|H|kickReturns|Will Shipley||4431545|4;102;25.5;28;0
+P|210|H|kickReturns|Tank Bigsby||4429013|2;37;18.5;19;0
+P|210|H|kickReturns|Britain Covey||3926231|1;24;24.0;24;0
+P|210|H|kicking|Jake Elliott||3050478|1/1;100.0;29;2/2;5
+P|210|H|punting|Braden Mann||4035239|1;29;29.0;0;0;29
 

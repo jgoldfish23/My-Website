@@ -4108,3 +4108,160 @@ P|1664|H|kickReturns|James Basinger||1;20;20.0;20;0
 P|1664|H|kickReturns|Greyton Gannon||1;10;10.0;10;0
 P|1664|H|kicking|Tristan Alvano||1/2;50.0;45;5/5;8
 P|1664|H|punting|Max Pelham||2;81;40.5;1;0;41
+G|1665|2026-12-19|Stephen F. Austin|Montana State
+T|1665|A|firstDowns=24;thirdDownEff=8-16;fourthDownEff=1-2;totalYards=414;netPassingYards=247;completionAttempts=33/43;yardsPerPass=5.7;rushingYards=167;rushingAttempts=35;yardsPerRushAttempt=4.8;totalPenaltiesYards=7-56;turnovers=1;fumblesLost=1;interceptions=0;possessionTime=34:19;defSacks=0;defTfl=4
+T|1665|H|firstDowns=20;thirdDownEff=4-10;fourthDownEff=0-0;totalYards=353;netPassingYards=221;completionAttempts=18/28;yardsPerPass=7.9;rushingYards=132;rushingAttempts=31;yardsPerRushAttempt=4.3;totalPenaltiesYards=1-4;turnovers=1;fumblesLost=0;interceptions=1;possessionTime=25:41;defSacks=3;defTfl=5
+P|1665|A|passing|Gavin Rutherford||33/43;247;5.7;1;0
+P|1665|A|rushing|Jaylen Jenkins||18;115;6.4;1;42
+P|1665|A|rushing|Gavin Rutherford||10;29;2.9;0;11
+P|1665|A|rushing|Speedy Jones||2;16;8.0;0;8
+P|1665|A|rushing|Preston Alford||3;4;1.3;0;7
+P|1665|A|rushing|JT Kitna||2;3;1.5;1;2
+P|1665|A|receiving|Bugs Mortimer||16;96;6.0;0;19
+P|1665|A|receiving|Clayton Wayland||5;53;10.6;1;23
+P|1665|A|receiving|Cameron Kelley||3;30;10.0;0;17
+P|1665|A|receiving|Jaylen Jenkins||3;27;9.0;0;14
+P|1665|A|receiving|Speedy Jones||2;13;6.5;0;10
+P|1665|A|receiving|Preston Alford||2;12;6.0;0;7
+P|1665|A|receiving|Stetson Sarratt||1;9;9.0;0;9
+P|1665|A|receiving|Derrick Bohler||1;7;7.0;0;7
+P|1665|A|fumbles|Preston Alford||1;1;0
+P|1665|A|defensive|Eli Ennis||9;6;0;0;0;1;0
+P|1665|A|defensive|Jamel Acosta-Lewis||6;5;0;0.5;1;0;0
+P|1665|A|defensive|Kyran Moore||5;4;0;0;1;0;0
+P|1665|A|defensive|K'Mard Kimble||4;4;0;1;0;0;0
+P|1665|A|defensive|Cam Brooks||4;4;0;0;0;0;0
+P|1665|A|defensive|Lowote Jurkin||4;3;0;0.5;0;0;0
+P|1665|A|defensive|Cam Vandible||3;1;0;0;0;0;0
+P|1665|A|defensive|Chance Sautter||2;2;0;0;0;0;0
+P|1665|A|defensive|Makai Frisby||2;2;0;0;0;0;0
+P|1665|A|defensive|Emmanuel Harris||2;2;0;0;0;0;0
+P|1665|A|defensive|Tim Muhammad||2;1;0;0.5;0;0;0
+P|1665|A|defensive|Chris Martinez||2;0;0;0;0;0;0
+P|1665|A|defensive|A'Amear Walton||2;0;0;1;0;0;0
+P|1665|A|defensive|Davonta Morgan Collins||1;1;0;0;0;0;0
+P|1665|A|defensive|Travon Sylvester||1;0;0;0;0;1;0
+P|1665|A|defensive|Malachi Williams||1;0;0;0.5;0;0;0
+P|1665|A|defensive|Blake Robinson||1;0;0;0;0;0;0
+P|1665|A|defensive|Jaydon Eason||0;0;0;0;0;1;0
+P|1665|A|interceptions|Jaiydyn Johnson||1;0;0
+P|1665|A|kickReturns|Stetson Sarratt||1;19;19.0;19;0
+P|1665|A|kickReturns|Bugs Mortimer||1;16;16.0;16;0
+P|1665|A|kicking|Carlos Alvarado||0/0;0.0;0;2/2;2
+P|1665|A|punting|Dillon McDougal||4;156;39.0;0;0;42
+P|1665|A|punting|Breck Chambers||1;16;16.0;0;0;16
+P|1665|H|passing|Justin Lamson||18/28;221;7.9;1;1
+P|1665|H|rushing|Adam Jones||22;100;4.5;2;20
+P|1665|H|rushing|Justin Lamson||6;27;4.5;1;17
+P|1665|H|rushing|Jared White||3;5;1.7;0;5
+P|1665|H|receiving|Dane Steel||4;63;15.8;0;35
+P|1665|H|receiving|Carter Dahlke||6;58;9.7;0;15
+P|1665|H|receiving|Parker Mady||2;40;20.0;0;27
+P|1665|H|receiving|Rocky Lencioni||5;33;6.6;1;11
+P|1665|H|receiving|Rylan Schlepp||1;27;27.0;0;27
+P|1665|H|fumbles|Dane Steel||1;0;0
+P|1665|H|fumbles|Bryce Grebe||0;0;1
+P|1665|H|defensive|Brian Harris||8;7;0;0;1;0;0
+P|1665|H|defensive|Cole Taylor||8;5;0;0;0;0;0
+P|1665|H|defensive|Bryce Grebe||6;5;0;0;1;0;0
+P|1665|H|defensive|Blaine Downing||6;1;1.5;2;0;1;0
+P|1665|H|defensive|Zac Crews||5;3;1;1;0;0;0
+P|1665|H|defensive|Takhari Carr||4;4;0;0;2;0;0
+P|1665|H|defensive|JJ Dolan||4;4;0;0;0;0;0
+P|1665|H|defensive|Caden Dowler||4;3;0;0;1;0;0
+P|1665|H|defensive|Zack Black||3;3;0;0;0;0;0
+P|1665|H|defensive|Seth Brock||3;2;0;1;0;0;0
+P|1665|H|defensive|Xavier Ahrens||3;2;0;0;0;0;0
+P|1665|H|defensive|John Hurst-Daniels||3;0;0;0;0;0;0
+P|1665|H|defensive|Tayden Gray||2;2;0;0;0;0;0
+P|1665|H|defensive|Bryant Meredith||2;1;0;0.5;0;0;0
+P|1665|H|defensive|Talon Marsh||2;1;0;0;0;0;0
+P|1665|H|defensive|Josaiah Asuega||2;0;0;0;0;0;0
+P|1665|H|defensive|Neil Daily||1;1;0;0;0;0;0
+P|1665|H|defensive|Brock Steel||1;1;0;0;0;0;0
+P|1665|H|defensive|Mason Dethman||1;1;0;0;0;0;0
+P|1665|H|defensive|Colter Petre||1;0;0;0;0;0;0
+P|1665|H|defensive|Hunter Sharbono||1;0;0.5;0.5;0;0;0
+P|1665|H|kickReturns|Bruin Fleischmann||1;7;7.0;7;0
+P|1665|H|puntReturns|Dane Steel||2;4;2.0;2;0
+P|1665|H|kicking|Myles Sansted||2/2;100.0;47;2/2;8
+P|1665|H|punting|Colby Frokjer||4;174;43.5;0;3;54
+G|1666|2026-12-19|Texas Tech|Miami
+T|1666|A|firstDowns=22;thirdDownEff=3-15;fourthDownEff=2-2;totalYards=405;netPassingYards=240;completionAttempts=18/36;yardsPerPass=6.7;rushingYards=165;rushingAttempts=38;yardsPerRushAttempt=4.3;totalPenaltiesYards=8-86;turnovers=2;fumblesLost=0;interceptions=2;possessionTime=26:32;defSacks=5;defTfl=8
+T|1666|H|firstDowns=27;thirdDownEff=6-17;fourthDownEff=2-3;totalYards=388;netPassingYards=360;completionAttempts=41/55;yardsPerPass=6.5;rushingYards=28;rushingAttempts=33;yardsPerRushAttempt=0.8;totalPenaltiesYards=8-67;turnovers=0;fumblesLost=0;interceptions=0;possessionTime=33:28;defSacks=5;defTfl=10
+P|1666|A|passing|Thomas Castellanos||18/36;240;6.7;3;2
+P|1666|A|rushing|Thomas Castellanos||19;69;3.6;1;38
+P|1666|A|rushing|Cameron Dickey||13;69;5.3;0;19
+P|1666|A|rushing|J'Koby Williams||5;30;6.0;0;24
+P|1666|A|receiving|Kenny Johnson||7;105;15.0;0;26
+P|1666|A|receiving|Micah Hudson||3;56;18.7;1;33
+P|1666|A|receiving|Terrance Carter Jr.||4;50;12.5;2;17
+P|1666|A|receiving|Coy Eakin||2;24;12.0;0;17
+P|1666|A|receiving|Cameron Dickey||1;7;7.0;0;7
+P|1666|A|receiving|J'Koby Williams||1;-2;-2.0;0;0
+P|1666|A|defensive|Austin Romaine||14;7;0;0;1;0;0
+P|1666|A|defensive|Brenden Jordan||8;2;0;0;1;0;0
+P|1666|A|defensive|John Curry||7;4;1;1;0;0;0
+P|1666|A|defensive|Ben Roberts||6;4;0;0;2;0;0
+P|1666|A|defensive|Brice Pollock||6;4;0;0;1;0;0
+P|1666|A|defensive|Peyton Morgan||5;5;0;0;0;0;0
+P|1666|A|defensive|A.J. Holmes Jr.||5;2;1;1;0;0;0
+P|1666|A|defensive|LaDamion Guyton||4;3;0.5;0.5;0;0;0
+P|1666|A|defensive|Amier Boyd||3;3;0;0;0;0;0
+P|1666|A|defensive|Bryce Butler||3;2;0;0;0;0;0
+P|1666|A|defensive|Jamond Mathis||2;2;1;2;0;0;0
+P|1666|A|defensive|Adam Trick||2;2;0;1;0;0;0
+P|1666|A|defensive|Jayden Cofield||2;2;0;1;0;0;0
+P|1666|A|defensive|Malik Esquerra||2;2;0;0;0;0;0
+P|1666|A|defensive|Trey White||2;1;1;1;1;0;0
+P|1666|A|defensive|Davin Martin||2;1;0;0;2;0;0
+P|1666|A|defensive|Mateen Ibirogba||2;1;0.5;0.5;0;0;0
+P|1666|A|defensive|Terrance Carter Jr.||1;1;0;0;0;0;0
+P|1666|A|defensive|Oliver Miles III||1;1;0;0;0;0;0
+P|1666|A|defensive|Wesley Smith||1;0;0;0;0;0;0
+P|1666|A|defensive|Brock Golwas||1;0;0;0;0;0;0
+P|1666|A|defensive|Cord Nolan||1;0;0;0;0;0;0
+P|1666|A|defensive|Julien Laventure||1;0;0;0;0;0;0
+P|1666|A|kickReturns|Malcolm Simmons||1;21;21.0;21;0
+P|1666|A|puntReturns|Malcolm Simmons||1;8;8.0;8;0
+P|1666|A|kicking|Stone Harrington||2/2;100.0;44;3/3;9
+P|1666|A|punting|Will Karoll||5;198;39.6;0;1;49
+P|1666|H|passing|Darian Mensah||41/52;360;6.9;2;0
+P|1666|H|passing|Malachi Toney||0/1;0;0.0;0;0
+P|1666|H|rushing|Mark Fletcher Jr.||12;28;2.3;1;11
+P|1666|H|rushing|Javian Mallory||7;15;2.1;0;4
+P|1666|H|rushing|Malachi Toney||1;-1;-1.0;0;0
+P|1666|H|rushing|Darian Mensah||13;-14;-1.1;1;9
+P|1666|H|receiving|Malachi Toney||12;90;7.5;0;13
+P|1666|H|receiving|Mark Fletcher Jr.||7;58;8.3;0;17
+P|1666|H|receiving|Javian Mallory||4;56;14.0;0;26
+P|1666|H|receiving|Vandrevius Jacobs||4;55;13.8;0;23
+P|1666|H|receiving|Cooper Barkate||6;45;7.5;1;12
+P|1666|H|receiving|Elija Lofton||6;42;7.0;1;12
+P|1666|H|receiving|Israel Briggs||1;9;9.0;0;9
+P|1666|H|receiving|Jordan Lyle||1;5;5.0;0;5
+P|1666|H|fumbles|Darian Mensah||1;0;0
+P|1666|H|fumbles|Malachi Toney||1;0;0
+P|1666|H|defensive|Marquise Lightfoot||9;6;2;3;1;0;0
+P|1666|H|defensive|Chase Smith||8;5;1;1;0;0;0
+P|1666|H|defensive|Bryce Fitzgerald||5;5;0;0;0;0;0
+P|1666|H|defensive|Armondo Blount||4;3;1;2;0;0;0
+P|1666|H|defensive|Omar Thornton||4;3;0;0;0;0;0
+P|1666|H|defensive|Mohamed Toure||3;2;0;1;0;1;0
+P|1666|H|defensive|Ja'Boree Antoine||3;2;0;0;0;0;0
+P|1666|H|defensive|Zechariah Poyser||3;2;0;0;0;2;0
+P|1666|H|defensive|Dylan Day||2;2;0;0;0;0;0
+P|1666|H|defensive|Justin Scott||2;1;1;1;1;0;0
+P|1666|H|defensive|Xavier Lucas||2;1;0;0;0;0;0
+P|1666|H|defensive|Ezekiel Marcelin Jr.||2;1;0;1;0;0;0
+P|1666|H|defensive|JJ Dunnigan||2;1;0;1;0;0;0
+P|1666|H|defensive|Herbert Scroggins III||1;1;0;0;0;0;0
+P|1666|H|defensive|Kellen Wiley Jr.||1;1;0;0;0;1;0
+P|1666|H|defensive|Ahmad Moten Sr.||1;0;0;0;0;0;0
+P|1666|H|interceptions|JJ Dunnigan||1;2;0
+P|1666|H|interceptions|Ja'Boree Antoine||1;-1;0
+P|1666|H|kickReturns|Somourian Wingo||1;23;23.0;23;0
+P|1666|H|kickReturns|Chris Wheatley-Humphrey||1;15;15.0;15;0
+P|1666|H|puntReturns|Malachi Toney||2;1;0.5;2;0
+P|1666|H|kicking|Jake Weinberg||2/2;100.0;34;3/3;9
+P|1666|H|punting|Dylan Joyce||7;299;42.7;0;3;56

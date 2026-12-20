@@ -73,6 +73,7 @@ BAL||Justice Hill|RB|Active||||2026-12-14|Hill rushed four times for 84 yards an
 BAL||Jacoby Brissett|QB|Active||||2026-12-14|Brissett completed 19 of 28 passes for 303 yards with three touchdowns and one interception while adding two rushes for minus-6 yards in the Ravens' 33-32 loss to the Buccaneers on Sunday.
 BAL||Ja'Kobi Lane|WR|Active||||2026-12-14|Lane caught three of four targets for 80 yards during the Ravens' 33-32 loss to the Buccaneers on Sunday.
 BAL||Josh Cuevas|TE|Active||||2026-12-14|Cuevas brought in all four of his targets for 25 yards and two touchdowns during the Ravens' 33-32 loss to the Buccaneers on Sunday.
+BUF||Khalil Shakir|WR|Active||||2026-12-20|Shakir hauled in all five of his targets for 130 yards and one touchdown and rushed once for 10 yards during Saturday's 34-28 win against the Bears.
 BUF||DJ Moore|WR|Active||||2026-12-20|Moore secured six of eight targets for 113 yards and two touchdowns in the Bills' 34-28 win over the Bears on Saturday.
 BUF||James Cook III|RB|Active||||2026-12-20|Cook rushed 20 times for 115 yards in the Bills' 34-28 win over the Bears on Saturday.
 BUF||Josh Allen|QB|Active||||2026-12-20|Allen completed 17 of 28 passes for 296 yards with four touchdowns and one interception while adding seven rushes for 47 yards in the Bills' 34-28 win over the Bears on Saturday. He added a two-point conversion run.
@@ -93,7 +94,6 @@ BUF||Ty Johnson|RB|Active||||2026-12-15|Johnson logged one rush for one yard and
 BUF||Tyler Bass|PK|Active||||2026-12-15|Bass went 4-for-6 on point-after tries during the Bills' 40-37 win over the Packers on Sunday.
 BUF||Keon Coleman|WR|Active||||2026-12-14|Coleman caught one pass for 15 yards on four targets in Sunday night's 40-37 win over the Packers.
 BUF||Dalton Kincaid|TE|Active||||2026-12-14|Kincaid caught four of five targets for 38 yards in Sunday's 40-37 win over the Packers.
-BUF||Khalil Shakir|WR|Active||||2026-12-14|Shakir caught all nine of his targets for 68 yards and a touchdown in Sunday's 40-37 win over the Packers. He also rushed once for minus-5 yards.
 BUF||Connor McGovern|C|Active||||2026-12-14|McGovern (ribs) returned to Sunday's game against the Packers, Sal Capaccio of WGR Sports Radio 550 Buffalo reports.
 BUF||Ed Oliver|DT|Active||||2026-12-10|Oliver recorded six tackles (three solo), including 1.5 sacks, in Sunday's loss to the Patriots.
 BUF||Terrel Bernard|LB|Active||||2026-12-10|Bernard (hip) was not listed on Wednesday's injury report.
@@ -173,8 +173,8 @@ CIN||Tahj Brooks|RB|Active||||2026-12-09|Brooks finished with 18 yards from five
 CIN||Dalton Risner|G|Active||||2026-12-03|Risner (knee) was a full participant at the Bengals' practice Wednesday, Zac Jackson of The Athletic reports.
 CIN||Boye Mafe|DE|Active||||2026-12-02|Mafe registered a pair of sacks among his three tackles in Sunday's 19-9 win over the Saints.
 CIN||Bryan Cook|S|Active||||2026-12-02|Cook finished Sunday's 19-9 win over New Orleans with five tackles (three solo) and two defensed passes, including an interception.
+CLE||Denzel Boston|WR|Questionable|Quadriceps||2026-12-20|2026-12-20|Boston (quad) is expected to play Sunday against the Giants, Tom Pelissero of Netflix reports.
 CLE||Hassan Haskins|RB|Active||||2026-12-19|Haskins was elevated from the Browns' practice squad to their active roster Saturday.
-CLE||Denzel Boston|WR|Questionable|Quadriceps||2026-12-20|2026-12-19|Boston (quadriceps) has cleared the league's concussion protocol but remains questionable for Sunday's game against the Giants.
 CLE||Mike Hall Jr.|DT|Out|Concussion|Concussion|2026-12-27|2026-12-19|Hall (concussion) is out for Sunday's game against the Giants, Zac Jackson of The Athletic reports.
 CLE||Harold Fannin Jr.|TE|Active||||2026-12-18|Fannin (groin) was a full participant in Friday's practice and doesn't have an injury designation for Sunday's game against the Giants, Chris Easterling of the Akron Beacon Journal reports.
 CLE||Elgton Jenkins|C|Active||||2026-12-18|
@@ -473,6 +473,7 @@ LAR||Ty Simpson|QB|Active||||2026-12-13|Simpson (coach's decision) is inactive a
 LAR||Emmanuel Forbes Jr.|CB|Active||||2026-12-11|
 LAR||Coleman Shelton|C|Active||||2026-12-11|Shelton (hamstring) was a full participant in Thursday's practice, Adam Caplan of SiriusXM NFL Radio reports.
 LAR||Kam Curl|S|Active||||2026-12-11|Curl (toe) was a full participant in Thursday's practice, Adam Caplan of SiriusXM NFL Radio reports.
+MIA||Ollie Gordon II|RB|Questionable|Ankle|Soreness|2026-12-20|2026-12-20|Gordon (ankle) isn't expected to play Sunday against the Packers, Ian Rapoport of NFL Network reports.
 MIA||Trey Moore|LB|Injured Reserve|Ankle|Surgery|2026-12-27|2026-12-20|The Dolphins did not activate Moore (ankle) from injured reserve Saturday, which means he has been ruled out for Sunday's game against the Packers.
 MIA||Kyle McCord|QB|Active||||2026-12-19|McCord will be the Dolphins' QB2 against the Packers on Sunday after Malik Willis (groin) was activated from injured reserve Saturday, Jeremy Fowler of ESPN.com reports.
 MIA||Carlos Washington Jr.|RB|Active||||2026-12-19|The Dolphins signed Washington off the practice squad to the active roster Saturday.
@@ -482,7 +483,6 @@ MIA||Dante Trader Jr.|S|Doubtful|Groin||2026-12-20|2026-12-19|Trade (groin) is l
 MIA||Caleb Douglas|WR|Active||||2026-12-19|Douglas (quadriceps) does not have an injury designation for Sunday's game against the Packers.
 MIA||Greg Dulcich|TE|Active||||2026-12-18|Dulcich (ankle) doesn't have an injury designation for Sunday's game at Green Bay, David Furones of the South Florida Sun Sentinel reports.
 MIA||Zayne Anderson|S|Questionable|Neck||2026-12-20|2026-12-18|questionable
-MIA||Ollie Gordon II|RB|Questionable|Ankle|Soreness|2026-12-20|2026-12-18|Gordon (ankle) is listed as questionable for Sunday's game against the Packers, Barry Jackson of the Miami Herald reports.
 MIA||Josh Uche|LB|Active||||2026-12-17|Uche (hand) was a full participant in Thursday's practice, C. Isaiah Smalls II of the Miami Herald reports.
 MIA||Chop Robinson|LB|Active||||2026-12-17|
 MIA||Jaylin Simpson|S|Active||||2026-12-17|Simpson (illness) is not on the injury report headed into Sunday's game against the Packers.
@@ -498,8 +498,8 @@ MIA||Daniel Carlson|PK|Active||||2026-12-14|Carlson went 3-for-3 on field-goal t
 MIA||Kaytron Allen|RB|Active||||2026-12-14|Allen rushed 15 times for 55 yards and brought in one of two targets for 10 yards in the Dolphins' 29-23 loss to the Bears on Sunday.
 MIA||Jaylen Wright|RB|Active||||2026-12-14|Wright rushed nine times for 21 yards and a touchdown and brought in all three targets for 36 yards in the Dolphins' 29-23 loss to the Bears on Sunday.
 MIA||Kevin Coleman Jr.|WR|Active||||2026-12-14|Coleman caught three of four passes for 70 yards during the Dolphins' 29-23 loss to the Bears on Sunday.
+MIN||T.J. Hockenson|TE|Questionable|Illness||2026-12-20|2026-12-20|Hockenson (chest/illness) is expected to play Sunday night against the Lions, Tom Pelissero of Netflix reports.
 MIN||Myles Price|WR|Active||||2026-12-18|Price (groin) does not have an injury designation for Sunday's game against the Lions, Craig Peters of the Vikings' official site reports.
-MIN||T.J. Hockenson|TE|Questionable|Illness||2026-12-20|2026-12-18|Hockenson (chest/illness) is listed as questionable for Sunday's game against the Lions.
 MIN||Isaiah Rodgers|CB|Active||||2026-12-17|Rodgers (thigh) was a full participant at the Vikings' practice Wednesday.
 MIN||Devin Culp|TE|Active||||2026-12-17|The Vikings signed Culp off their practice squad Wednesday.
 MIN||Kyler Murray|QB|Active||||2026-12-16|Murray was active as Minnesota's backup quarterback but didn't play any snaps during the Vikings' 10-9 win over the Patriots on Thursday night.
@@ -703,7 +703,6 @@ SEA||Emanuel Wilson|RB|Active||||2026-12-20|Wilson rushed nine times for 49 yard
 SEA||Sam Darnold|QB|Active||||2026-12-20|Darnold completed 21 of 28 passes for 221 yards with two touchdowns and no interceptions and rushed once for minus-1 yard in the Seahawks' 25-17 win over the Eagles on Saturday.
 SEA||Jaxon Smith-Njigba|WR|Active||||2026-12-20|Smith-Njigba brought in five of eight targets for 65 yards and a touchdown in the Seahawks' 25-17 win over the Eagles on Saturday.
 SEA||Josh Jobe|CB|Questionable|Knee - MCL|Sprain|2026-12-25|2026-12-20|Head coach Mike Macdonald told reporters that the Seahawks believe Jobe suffered an MCL sprain during Saturday's 25-17 win over the Eagles, Curtis Crabtree of Fox 13 Seattle reports.
-SEA||Zach Charbonnet|RB|Questionable|Concussion|Concussion|2026-12-25|2026-12-20|questionable
 SEA||Tyrice Knight|LB|Questionable|Ankle||2026-12-25|2026-12-20|Knight is dealing with an ankle injury and is questionable to return to Saturday's matchup against Philadelphia, John Boyle of the Seahawks' official site reports.
 SEA||Jarran Reed|DT|Active||||2026-12-19|Reed (toe) is active for Saturday's game against Philadelphia.
 SEA||Nick Mullens|QB|Out|Coach's Decision||2026-12-25|2026-12-19|Mullens (coach's decision) is inactive but will operate as the Seahawks' emergency third quarterback against the Eagles on Saturday.
@@ -713,6 +712,7 @@ SEA||Chase Lundt|OT|Out|Coach's Decision||2026-12-25|2026-12-19|inactive
 SEA||Ty Okada|S|Out|Knee|Fracture|2026-12-25|2026-12-19|inactive
 SEA||Bobby Hart|OT|Out|Coach's Decision||2026-12-25|2026-12-19|inactive
 SEA||Deven Eastern|DT|Out|Coach's Decision||2026-12-25|2026-12-19|inactive
+SEA||Zach Charbonnet|RB|Questionable|Concussion|Concussion|2026-12-25|2026-12-19|Charbonnet (knee) is listed as active Saturday at Philadelphia.
 SEA||Quenton Nelson|G|Active||||2026-12-18|Nelson (knee) does not carry an official injury designation ahead of Saturday's game at Philadelphia, John Boyle of the Seahawks' official site reports.
 SEA||Irv Charles|WR|Active||||2026-12-18|Charles (concussion/knee) does not carry an official injury designation ahead of Saturday's game at Philadelphia, John Boyle of the Seahawks' official site reports.
 SEA||Abraham Lucas|OT|Active||||2026-12-17|Lucas (ankle) was a full participant in Wednesday's practice, John Boyle of the Seahawks' official site reports.
@@ -773,6 +773,7 @@ TEN||Xavier Restrepo|WR|Active||||2026-12-14|Restrepo caught four of five target
 TEN||Elic Ayomanor|WR|Active||||2026-12-14|Ayomanor caught all four targets for 38 yards in Sunday's 31-24 loss to the Lions.
 TEN||Gunnar Helm|TE|Active||||2026-12-14|Helm caught eight of 10 targets for 63 yards during Sunday's 31-24 loss to the Lions.
 TEN||Cam Ward|QB|Active||||2026-12-14|Ward completed 29 of 40 passes for 256 yards with two touchdowns and no interceptions and rushed five times for 33 yards in the Titans' 31-24 loss to the Lions on Sunday. He also fumbled once but recovered.
+WSH||Antonio Williams|WR|Questionable|Knee - Meniscus|Surgery|2026-12-20|2026-12-20|Williams (knee) is considered "likely to play" Sunday against the Falcons, according to Ian Rapoport of NFL Network.
 WSH||Jaden Bradley|WR|Active||||2026-12-20|The Commanders signed Bradley off the practice squad to the active roster Saturday.
 WSH||Dyami Brown|WR|Injured Reserve|Knee|Sprain|2027-01-16|2026-12-19|The Commanders placed Brown (knee) on injured reserve Saturday.
 WSH||Sam Cosmi|G|Questionable|Ankle|Soreness|2026-12-20|2026-12-19|Cosmi (ankle) is listed as questionable for Sunday's game against the Falcons.
@@ -782,7 +783,6 @@ WSH||K'Lavon Chaisson|LB|Active||||2026-12-18|
 WSH||Lucas Patrick|G|Active||||2026-12-18|
 WSH||Jordan Magee|LB|Active||||2026-12-18|
 WSH||Colson Yankoff|TE|Active||||2026-12-18|
-WSH||Antonio Williams|WR|Questionable|Knee - Meniscus|Surgery|2026-12-20|2026-12-18|Williams (knee) is listed as questionable for Sunday's game against the Falcons.
 WSH||Rachaad White|RB|Active||||2026-12-17|White (illness) was a full participant at Thursday's practice.
 WSH||Ben Sinnott|TE|Active||||2026-12-16|Sinnott did not garner a target during Sunday's 22-19 overtime win over Houston.
 WSH||Van Jefferson|WR|Active||||2026-12-16|Jefferson caught his only target for four yards during Sunday's 22-19 overtime win against the Texans.

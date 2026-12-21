@@ -4658,1052 +4658,842 @@ BYU|Zak Yamauchi|12|0|2026-09-05,2026-09-12,2026-09-19,2026-10-09,2026-10-17,202
 }
 </script>
 <script type="application/json" id="d-injfeat">{
-  "_note" : "Hand-checked injury data for BYU and its next opponent (2026-12-18: BYU hosts Indiana in the CFP first round tonight; statuses below from the official CFP availability reports of Dec. 15, 16 and 17, plus Sitake's and Cignetti's comments) and Kalani Sitake's comments after the Nov. 28 game). Every player line cites its source. Statuses come only from official availability reports or what the head coach/team said; anything else is marked unclear. Updated by the 'BYU injury report' scheduled task. Do not fill gaps from Covers - it was wrong about BYU when checked.",
-  "teams" : {
-    "BYU" : {
-      "game" : {
-        "date" : "2026-12-18",
-        "label" : "vs. Indiana, College Football Playoff first round (Fri., Dec. 18, 6 PM MT, ESPN)",
-        "opp" : "Indiana"
+   "_note" : "Hand-checked injury data for BYU and its next opponent (2026-12-21: BYU beat Indiana 31-21 on Dec. 18 and plays Georgia in the Peach Bowl, a CFP quarterfinal, on Jan. 1; first official report due Tue., Dec. 29; statuses below from the Dec. 15-17 CFP reports, reporting from the Dec. 18 game, and Sitake's and Smart's Dec. 21 comments). Every player line cites its source. Statuses come only from official availability reports or what the head coach/team said; anything else is marked unclear. Updated by the 'BYU injury report' scheduled task. Do not fill gaps from Covers - it was wrong about BYU when checked.",
+   "teams" : {
+      "BYU" : {
+         "game" : {
+            "date" : "2027-01-01",
+            "label" : "vs. Georgia, Peach Bowl - College Football Playoff quarterfinal (Fri., Jan. 1, 2 PM MT, ABC/ESPN), Mercedes-Benz Stadium, Atlanta",
+            "opp" : "Georgia"
+         },
+         "official" : {
+            "how" : "Under College Football Playoff rules each team posts an initial availability report three days before the game, updates it daily, and posts a final one 90 minutes before kickoff. Players are listed OUT, DOUBTFUL, QUESTIONABLE or PROBABLE; a player not listed has no designation.",
+            "name" : "College Football Playoff availability report",
+            "next" : "No report yet for the Georgia game. Under College Football Playoff rules, each team posts its first availability report three days before the game - Tue., Dec. 29 (by 6 PM MT) - then updates daily, with a final report 90 minutes before kickoff. Until then, statuses below come from the last official report found (Dec. 17, before Indiana) and reporting after the Dec. 18 game. Sitake gave no specifics on Dec. 21.",
+            "url" : "https://collegefootballplayoff.com/sports/2026/12/8/reports"
+         },
+         "players" : [
+            {
+               "cls" : "info",
+               "history" : "Hurt vs. Indiana (Dec. 18), late third quarter, right leg; did not return",
+               "name" : "Bott Mulitalo",
+               "note" : "Freshman starting right tackle. He was helped off late in the third quarter against Indiana with a right leg injury and could not put weight on it (CBS Sports); Andrew Gentry replaced him. Sitake gave no specifics on Dec. 21. The Deseret News says the \"prevailing notion\" after the game was that the injury was serious - that is the reporter's read, not BYU's word. The first Georgia report (Dec. 29) will give his status.",
+               "num" : "",
+               "pos" : "OT",
+               "src" : [
+                  {
+                     "d" : "Dec. 21",
+                     "t" : "Deseret News (Jay Drew): Sitake Monday briefing before Georgia",
+                     "u" : "https://www.deseret.com/sports/2026/12/21/byu-football-kalani-sitake-news-conference-presser-georgia-peach-bowl-cfp/"
+                  },
+                  {
+                     "d" : "Dec. 18",
+                     "t" : "CBS Sports (Brandon Marcello): BYU 31, Indiana 21 live updates",
+                     "u" : "https://www.cbssports.com/college-football/news/indiana-byu-live-updates-score-college-football-playoff-2026/live/"
+                  }
+               ],
+               "status" : "Unclear - left the Indiana game (right leg)"
+            },
+            {
+               "cls" : "info",
+               "history" : "Hurt vs. Indiana (Dec. 18); did not finish the game",
+               "name" : "Legend Glasker",
+               "note" : "Freshman starting receiver. He was not able to finish the Indiana game (Deseret News). Sitake gave no specifics on Dec. 21; the Deseret News says his injury was thought to be less severe than Mulitalo's. BYU hasn't named the injury.",
+               "num" : "",
+               "pos" : "WR",
+               "src" : [
+                  {
+                     "d" : "Dec. 21",
+                     "t" : "Deseret News (Jay Drew): Sitake Monday briefing before Georgia",
+                     "u" : "https://www.deseret.com/sports/2026/12/21/byu-football-kalani-sitake-news-conference-presser-georgia-peach-bowl-cfp/"
+                  }
+               ],
+               "status" : "Unclear - did not finish the Indiana game"
+            },
+            {
+               "cls" : "info",
+               "history" : "OUT vs. Indiana (CFP reports Dec. 15, 16 and 17); did not play Dec. 18; hurt vs. Cincinnati (Nov. 28)",
+               "name" : "Bodie Schoonover",
+               "note" : "Listed OUT on every CFP report before Indiana (Dec. 15-17) and watched the Indiana game in street clothes (Deseret News, Dec. 21). He suffered a leg injury against Cincinnati (Nov. 28) and left that game in a boot on his left foot. Sitake gave no update on Dec. 21. The first Georgia report (Dec. 29) will give his status.",
+               "num" : "48",
+               "pos" : "DE",
+               "src" : [
+                  {
+                     "d" : "Dec. 21",
+                     "t" : "Deseret News (Jay Drew): Sitake Monday briefing before Georgia",
+                     "u" : "https://www.deseret.com/sports/2026/12/21/byu-football-kalani-sitake-news-conference-presser-georgia-peach-bowl-cfp/"
+                  },
+                  {
+                     "d" : "Dec. 17",
+                     "t" : "CFP availability report, Thursday update (official graphic, via The Daily Hoosier)",
+                     "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
+                  },
+                  {
+                     "d" : "Dec. 15",
+                     "t" : "CFP availability report, initial (official graphic, via The Daily Hoosier)",
+                     "u" : "https://www.thedailyhoosier.com/no-surprises-on-first-availability-report-for-iu-vs-byu/"
+                  },
+                  {
+                     "d" : "Dec. 14",
+                     "t" : "KSL Sports (Mitch Harper): BYU personnel notes before Indiana (Sitake Monday briefing)",
+                     "u" : "https://sports.ksl.com/ncaa/byu-football/byu-football-personnel-notes-entering-cfp-clash-with-indiana/579571"
+                  },
+                  {
+                     "d" : "Dec. 15",
+                     "t" : "BYU Cougars On SI (Casey Lundquist): key players back for the CFP",
+                     "u" : "https://www.si.com/college/byu/football/byu-football-will-get-some-key-players-back-ahead-of-cfp"
+                  }
+               ],
+               "status" : "Unclear - OUT vs. Indiana"
+            },
+            {
+               "cls" : "info",
+               "history" : "Did not play vs. Indiana (Dec. 18); QUESTIONABLE vs. Indiana (CFP reports Dec. 15, 16 and 17); DOUBTFUL vs. Cincinnati (initial report, Nov. 25); OUT on the game-day report at Kansas (Nov. 21; DOUBTFUL on the Nov. 18 initial report); OUT vs. Baylor (Nov. 13 update); did not play at Utah (Nov. 7); hurt vs. Arizona State (Oct. 31)",
+               "name" : "Roger Saleapaga II",
+               "note" : "QUESTIONABLE on the CFP reports of Dec. 15, 16 and 17 and did not play against Indiana. The Deseret News says he was a game-time decision; CBS Sports says BYU ruled him out on the game-day report. He hasn't played since the Arizona State game (Oct. 31). No update from Sitake on Dec. 21.",
+               "num" : "2",
+               "pos" : "TE",
+               "src" : [
+                  {
+                     "d" : "Dec. 21",
+                     "t" : "Deseret News (Jay Drew): Sitake Monday briefing before Georgia",
+                     "u" : "https://www.deseret.com/sports/2026/12/21/byu-football-kalani-sitake-news-conference-presser-georgia-peach-bowl-cfp/"
+                  },
+                  {
+                     "d" : "Dec. 18",
+                     "t" : "CBS Sports (Brandon Marcello): BYU 31, Indiana 21 live updates",
+                     "u" : "https://www.cbssports.com/college-football/news/indiana-byu-live-updates-score-college-football-playoff-2026/live/"
+                  },
+                  {
+                     "d" : "Dec. 17",
+                     "t" : "CFP availability report, Thursday update (official graphic, via The Daily Hoosier)",
+                     "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
+                  },
+                  {
+                     "d" : "Dec. 15",
+                     "t" : "CFP availability report, initial (official graphic, via The Daily Hoosier)",
+                     "u" : "https://www.thedailyhoosier.com/no-surprises-on-first-availability-report-for-iu-vs-byu/"
+                  },
+                  {
+                     "d" : "Dec. 14",
+                     "t" : "KSL Sports (Mitch Harper): BYU personnel notes before Indiana (Sitake Monday briefing)",
+                     "u" : "https://sports.ksl.com/ncaa/byu-football/byu-football-personnel-notes-entering-cfp-clash-with-indiana/579571"
+                  },
+                  {
+                     "d" : "Dec. 15",
+                     "t" : "BYU Cougars On SI (Casey Lundquist): key players back for the CFP",
+                     "u" : "https://www.si.com/college/byu/football/byu-football-will-get-some-key-players-back-ahead-of-cfp"
+                  },
+                  {
+                     "d" : "Nov. 29",
+                     "t" : "Daily Herald (Brandon Gurney): Sitake after the 42-10 win over Cincinnati",
+                     "u" : "https://www.heraldextra.com/sports/2026/nov/29/fine-form-cougars-look-the-part-of-a-cfp-worthy-team-during-42-10-win-over-cincinnati"
+                  },
+                  {
+                     "d" : "Nov. 25",
+                     "t" : "KSL Sports (Mitch Harper): BYU availability report for Cincinnati",
+                     "u" : "https://sports.ksl.com/ncaa/byu-football/byu-cincinnati-availability-report/579199"
+                  },
+                  {
+                     "d" : "Nov. 25",
+                     "t" : "Big 12 availability report (official)",
+                     "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
+                  },
+                  {
+                     "d" : "Nov. 23",
+                     "t" : "Daily Herald: Sitake Monday (hopes to get Gentry, Johnson, Saleapaga back)",
+                     "u" : "https://www.heraldextra.com/sports/2026/nov/23/scratching-the-surface-byu-players-and-coaches-believe-the-best-is-yet-to-come"
+                  },
+                  {
+                     "d" : "Nov. 23",
+                     "t" : "Deseret News (Jay Drew), via Yahoo Sports: Sitake after Kansas - Saleapaga, Gentry, Johnson close to returning",
+                     "u" : "https://sports.yahoo.com/articles/senior-day-byu-honor-21-225539946.html"
+                  },
+                  {
+                     "d" : "Nov. 21",
+                     "t" : "BYU Cougars Wire: Tanuvasa out vs. Kansas; game-day report",
+                     "u" : "https://byucougarswire.usatoday.com/story/sports/college/cougars/football/2026/11/21/byu-football-keanu-tanuvasa-out-vs-kansas-injury-report/92897702007/"
+                  },
+                  {
+                     "d" : "Nov. 18",
+                     "t" : "Big 12 availability report (official)",
+                     "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
+                  },
+                  {
+                     "d" : "Nov. 18",
+                     "t" : "Deseret News (Jackson Payne): BYU's injury report before Kansas",
+                     "u" : "https://www.deseret.com/sports/2026/11/18/byu-cougars-kansas-jayhawks-injury-report-2026/"
+                  },
+                  {
+                     "d" : "Nov. 13",
+                     "t" : "Big 12 availability report (official)",
+                     "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
+                  },
+                  {
+                     "d" : "Nov. 13",
+                     "t" : "KSL Sports (Mitch Harper): BYU rules out Glasker for Baylor (Friday update)",
+                     "u" : "https://sports.ksl.com/ncaa/byu-football/byu-baylor-availability-isaiah-glasker/578961"
+                  },
+                  {
+                     "d" : "Nov. 11",
+                     "t" : "Big 12 availability report (official)",
+                     "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
+                  },
+                  {
+                     "d" : "Nov. 11",
+                     "t" : "KSL Sports (Mitch Harper): Big 12 availability report",
+                     "u" : "https://sports.ksl.com/ncaa/byu-football/byu-baylor-availability-report/578920"
+                  },
+                  {
+                     "d" : "Nov. 11",
+                     "t" : "Deseret News (Jackson Payne): Big 12 availability report",
+                     "u" : "https://www.deseret.com/sports/2026/11/11/byu-football-injury-report-baylor-2026/"
+                  },
+                  {
+                     "d" : "Nov. 9",
+                     "t" : "Deseret News (Jay Drew): Sitake Monday briefing",
+                     "u" : "https://www.deseret.com/sports/2026/11/09/byu-football-scores-kalani-sitake-post-utah-mistakes-baylor-look-ahead-perspective/"
+                  }
+               ],
+               "status" : "Unclear - did not play vs. Indiana"
+            },
+            {
+               "cls" : "likely",
+               "history" : "PROBABLE vs. Indiana (Dec. 17 update; QUESTIONABLE Dec. 15 and 16); OUT vs. Cincinnati (initial report, Nov. 25); OUT vs. Kansas (Nov. 18 and Nov. 21 reports); OUT vs. Baylor (Nov. 13); hurt at Utah (Nov. 7) covering a punt return",
+               "name" : "Will Zundel",
+               "note" : "Moved up to PROBABLE on the Dec. 17 CFP update after being QUESTIONABLE on Dec. 15 and 16 and OUT the three games before that. We could not confirm in text the final game-day report or whether he played on Dec. 18. He was hurt covering a punt return at Utah (Nov. 7); BYU hasn't named the injury.",
+               "num" : "83",
+               "pos" : "TE",
+               "src" : [
+                  {
+                     "d" : "Dec. 17",
+                     "t" : "CFP availability report, Thursday update (official graphic, via The Daily Hoosier)",
+                     "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
+                  },
+                  {
+                     "d" : "Dec. 15",
+                     "t" : "CFP availability report, initial (official graphic, via The Daily Hoosier)",
+                     "u" : "https://www.thedailyhoosier.com/no-surprises-on-first-availability-report-for-iu-vs-byu/"
+                  },
+                  {
+                     "d" : "Nov. 25",
+                     "t" : "KSL Sports (Mitch Harper): BYU availability report for Cincinnati",
+                     "u" : "https://sports.ksl.com/ncaa/byu-football/byu-cincinnati-availability-report/579199"
+                  },
+                  {
+                     "d" : "Nov. 25",
+                     "t" : "Big 12 availability report (official)",
+                     "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
+                  },
+                  {
+                     "d" : "Nov. 21",
+                     "t" : "BYU Cougars Wire: Tanuvasa out vs. Kansas; game-day report",
+                     "u" : "https://byucougarswire.usatoday.com/story/sports/college/cougars/football/2026/11/21/byu-football-keanu-tanuvasa-out-vs-kansas-injury-report/92897702007/"
+                  },
+                  {
+                     "d" : "Nov. 19",
+                     "t" : "KSL Sports (Mitch Harper): BYU availability report for Kansas",
+                     "u" : "https://sports.ksl.com/ncaa/byu-football/byu-kansas-availability-report-2026/579066"
+                  },
+                  {
+                     "d" : "Nov. 18",
+                     "t" : "Big 12 availability report (official)",
+                     "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
+                  },
+                  {
+                     "d" : "Nov. 18",
+                     "t" : "Deseret News (Jackson Payne): BYU's injury report before Kansas",
+                     "u" : "https://www.deseret.com/sports/2026/11/18/byu-cougars-kansas-jayhawks-injury-report-2026/"
+                  },
+                  {
+                     "d" : "Nov. 13",
+                     "t" : "Big 12 availability report (official)",
+                     "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
+                  },
+                  {
+                     "d" : "Nov. 13",
+                     "t" : "KSL Sports (Mitch Harper): BYU rules out Glasker for Baylor (Friday update)",
+                     "u" : "https://sports.ksl.com/ncaa/byu-football/byu-baylor-availability-isaiah-glasker/578961"
+                  },
+                  {
+                     "d" : "Nov. 11",
+                     "t" : "Big 12 availability report (official)",
+                     "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
+                  },
+                  {
+                     "d" : "Nov. 11",
+                     "t" : "KSL Sports (Mitch Harper): Big 12 availability report",
+                     "u" : "https://sports.ksl.com/ncaa/byu-football/byu-baylor-availability-report/578920"
+                  },
+                  {
+                     "d" : "Nov. 11",
+                     "t" : "Deseret News (Jackson Payne): Big 12 availability report",
+                     "u" : "https://www.deseret.com/sports/2026/11/11/byu-football-injury-report-baylor-2026/"
+                  },
+                  {
+                     "d" : "Nov. 9",
+                     "t" : "Deseret News (Jay Drew): Sitake Monday briefing",
+                     "u" : "https://www.deseret.com/sports/2026/11/09/byu-football-scores-kalani-sitake-post-utah-mistakes-baylor-look-ahead-perspective/"
+                  }
+               ],
+               "status" : "Probable on the last report found (Dec. 17)"
+            },
+            {
+               "cls" : "info",
+               "history" : "OUT vs. Indiana (CFP reports Dec. 15, 16 and 17); OUT vs. Cincinnati (initial report, Nov. 25); OUT vs. Kansas (initial Nov. 18 and game-day Nov. 21 reports); left vs. Baylor (Nov. 14), third quarter, left knee; MCL/PCL injury in Week 1",
+               "name" : "Sione Moa",
+               "note" : "OUT on every CFP report before Indiana (Dec. 15-17), his fourth straight missed game after a left knee injury against Baylor (Nov. 14). BYU took him off its depth chart (KSL, Nov. 24), and Sitake said on his coaches show Moa would likely \"have an announcement\" (KSL); none found as of Dec. 21.",
+               "num" : "30",
+               "pos" : "RB",
+               "src" : [
+                  {
+                     "d" : "Dec. 17",
+                     "t" : "CFP availability report, Thursday update (official graphic, via The Daily Hoosier)",
+                     "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
+                  },
+                  {
+                     "d" : "Dec. 15",
+                     "t" : "CFP availability report, initial (official graphic, via The Daily Hoosier)",
+                     "u" : "https://www.thedailyhoosier.com/no-surprises-on-first-availability-report-for-iu-vs-byu/"
+                  },
+                  {
+                     "d" : "Nov. 25",
+                     "t" : "KSL Sports (Mitch Harper): BYU availability report for Cincinnati",
+                     "u" : "https://sports.ksl.com/ncaa/byu-football/byu-cincinnati-availability-report/579199"
+                  },
+                  {
+                     "d" : "Nov. 25",
+                     "t" : "Big 12 availability report (official)",
+                     "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
+                  },
+                  {
+                     "d" : "Nov. 24",
+                     "t" : "KSL Sports (Mitch Harper): BYU depth chart for Cincinnati",
+                     "u" : "https://sports.ksl.com/ncaa/byu-football/byu-football-depth-chart-cincinnati/579171"
+                  },
+                  {
+                     "d" : "Nov. 21",
+                     "t" : "BYU Cougars Wire: Tanuvasa out vs. Kansas; game-day report",
+                     "u" : "https://byucougarswire.usatoday.com/story/sports/college/cougars/football/2026/11/21/byu-football-keanu-tanuvasa-out-vs-kansas-injury-report/92897702007/"
+                  },
+                  {
+                     "d" : "Nov. 19",
+                     "t" : "KSL Sports (Mitch Harper): BYU availability report for Kansas",
+                     "u" : "https://sports.ksl.com/ncaa/byu-football/byu-kansas-availability-report-2026/579066"
+                  },
+                  {
+                     "d" : "Nov. 18",
+                     "t" : "Big 12 availability report (official)",
+                     "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
+                  },
+                  {
+                     "d" : "Nov. 18",
+                     "t" : "Deseret News (Jackson Payne): BYU's injury report before Kansas",
+                     "u" : "https://www.deseret.com/sports/2026/11/18/byu-cougars-kansas-jayhawks-injury-report-2026/"
+                  },
+                  {
+                     "d" : "Nov. 18",
+                     "t" : "BYU Cougars On SI: first official update on Sione Moa since Baylor",
+                     "u" : "https://www.si.com/college/byu/football/byu-provides-first-official-injury-update-on-sione-moa-since-baylor-game"
+                  },
+                  {
+                     "d" : "Nov. 16",
+                     "t" : "Deseret News (Jay Drew): Sitake Monday briefing",
+                     "u" : "https://www.deseret.com/sports/2026/11/16/byu-football-big-12-kalani-sitake-race-cfp-playoffs-commitee-kansas/"
+                  },
+                  {
+                     "d" : "Nov. 15",
+                     "t" : "Deseret News (Dick Harmon), via Yahoo Sports: BYU answers questions in bounce-back win",
+                     "u" : "https://sports.yahoo.com/articles/byu-answers-questions-bounce-back-110000674.html"
+                  },
+                  {
+                     "d" : "Nov. 14",
+                     "t" : "BYU Cougars Wire (Jeremy Mauss): Sitake update on Martin and Moa",
+                     "u" : "https://byucougarswire.usatoday.com/story/sports/college/cougars/football/2026/11/14/kalani-sitake-gives-updates-to-rbs-lj-martin-and-sione-moa/92792022007"
+                  },
+                  {
+                     "d" : "Nov. 15",
+                     "t" : "Daily Herald: BYU's run game revived in 28-7 win over Baylor",
+                     "u" : "https://www.heraldextra.com/sports/2026/nov/15/a-mixed-bag-byus-run-game-revived-but-other-question-marks-persist-in-28-7-win-over-baylor"
+                  }
+               ],
+               "status" : "Unclear - OUT on the last report found (Dec. 17)"
+            },
+            {
+               "cls" : "info",
+               "history" : "OUT vs. Indiana (CFP reports Dec. 15, 16 and 17)",
+               "name" : "Vincent Tautua",
+               "note" : "Listed OUT on all three CFP reports found before the Indiana game (Dec. 15-17). BYU hasn't said why or given a return date.",
+               "num" : "52",
+               "pos" : "DE",
+               "src" : [
+                  {
+                     "d" : "Dec. 17",
+                     "t" : "CFP availability report, Thursday update (official graphic, via The Daily Hoosier)",
+                     "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
+                  },
+                  {
+                     "d" : "Dec. 15",
+                     "t" : "CFP availability report, initial (official graphic, via The Daily Hoosier)",
+                     "u" : "https://www.thedailyhoosier.com/no-surprises-on-first-availability-report-for-iu-vs-byu/"
+                  },
+                  {
+                     "d" : "Dec. 15",
+                     "t" : "Deseret News (Jackson Payne): BYU and Indiana availability for the CFP opener",
+                     "u" : "https://www.deseret.com/sports/2026/12/15/which-byu-players-are-on-the-latest-injury-report-ahead-of-cougars-cfp-matchup-with-indiana/"
+                  }
+               ],
+               "status" : "Unclear - OUT on the last report found (Dec. 17)"
+            },
+            {
+               "cls" : "likely",
+               "history" : "Not on the Indiana reports (Dec. 15, 16 and 17); Sitake expected him to play (Dec. 14); DOUBTFUL vs. Cincinnati (initial report, Nov. 25); OUT vs. Kansas (initial Nov. 18 and game-day Nov. 21 reports); OUT vs. Baylor (Friday update, Nov. 13); shaken up on the first play at Utah (Nov. 7)",
+               "name" : "Isaiah Glasker",
+               "note" : "Not listed on any of BYU's CFP reports before Indiana (Dec. 15-17), which means he was expected to be available against Indiana; Sitake had said he \"will be fine\" (BYU Cougars On SI). He had been out since the Nov. 7 game at Utah. BYU never named the injury. (Not to be confused with freshman WR Legend Glasker, who left the Indiana game.)",
+               "num" : "16",
+               "pos" : "LB",
+               "src" : [
+                  {
+                     "d" : "Dec. 17",
+                     "t" : "CFP availability report, Thursday update (official graphic, via The Daily Hoosier)",
+                     "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
+                  },
+                  {
+                     "d" : "Dec. 15",
+                     "t" : "BYU Cougars On SI (Casey Lundquist): key players back for the CFP",
+                     "u" : "https://www.si.com/college/byu/football/byu-football-will-get-some-key-players-back-ahead-of-cfp"
+                  },
+                  {
+                     "d" : "Dec. 14",
+                     "t" : "KSL Sports (Mitch Harper): BYU personnel notes before Indiana (Sitake Monday briefing)",
+                     "u" : "https://sports.ksl.com/ncaa/byu-football/byu-football-personnel-notes-entering-cfp-clash-with-indiana/579571"
+                  },
+                  {
+                     "d" : "Nov. 29",
+                     "t" : "Daily Herald (Brandon Gurney): Sitake after the 42-10 win over Cincinnati",
+                     "u" : "https://www.heraldextra.com/sports/2026/nov/29/fine-form-cougars-look-the-part-of-a-cfp-worthy-team-during-42-10-win-over-cincinnati"
+                  },
+                  {
+                     "d" : "Nov. 25",
+                     "t" : "KSL Sports (Mitch Harper): BYU availability report for Cincinnati",
+                     "u" : "https://sports.ksl.com/ncaa/byu-football/byu-cincinnati-availability-report/579199"
+                  },
+                  {
+                     "d" : "Nov. 25",
+                     "t" : "Big 12 availability report (official)",
+                     "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
+                  },
+                  {
+                     "d" : "Nov. 23",
+                     "t" : "Deseret News (Jay Drew): Senior Day list and Sitake Monday briefing",
+                     "u" : "https://www.deseret.com/sports/2026/11/23/byu-football-seniors-honored-list-day-cincinnati-final-sitake-bachmeier-uluave-glasker"
+                  },
+                  {
+                     "d" : "Nov. 21",
+                     "t" : "BYU Cougars Wire: Tanuvasa out vs. Kansas; game-day report",
+                     "u" : "https://byucougarswire.usatoday.com/story/sports/college/cougars/football/2026/11/21/byu-football-keanu-tanuvasa-out-vs-kansas-injury-report/92897702007/"
+                  },
+                  {
+                     "d" : "Nov. 19",
+                     "t" : "KSL Sports (Mitch Harper): BYU availability report for Kansas",
+                     "u" : "https://sports.ksl.com/ncaa/byu-football/byu-kansas-availability-report-2026/579066"
+                  },
+                  {
+                     "d" : "Nov. 18",
+                     "t" : "Big 12 availability report (official)",
+                     "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
+                  },
+                  {
+                     "d" : "Nov. 18",
+                     "t" : "Deseret News (Jackson Payne): BYU's injury report before Kansas",
+                     "u" : "https://www.deseret.com/sports/2026/11/18/byu-cougars-kansas-jayhawks-injury-report-2026/"
+                  },
+                  {
+                     "d" : "Nov. 16",
+                     "t" : "Deseret News (Jay Drew): Sitake Monday briefing",
+                     "u" : "https://www.deseret.com/sports/2026/11/16/byu-football-big-12-kalani-sitake-race-cfp-playoffs-commitee-kansas/"
+                  },
+                  {
+                     "d" : "Nov. 13",
+                     "t" : "Big 12 availability report (official)",
+                     "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
+                  },
+                  {
+                     "d" : "Nov. 13",
+                     "t" : "KSL Sports (Mitch Harper): BYU rules out Glasker for Baylor (Friday update)",
+                     "u" : "https://sports.ksl.com/ncaa/byu-football/byu-baylor-availability-isaiah-glasker/578961"
+                  },
+                  {
+                     "d" : "Nov. 11",
+                     "t" : "Big 12 availability report (official)",
+                     "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
+                  },
+                  {
+                     "d" : "Nov. 11",
+                     "t" : "KSL Sports (Mitch Harper): Big 12 availability report",
+                     "u" : "https://sports.ksl.com/ncaa/byu-football/byu-baylor-availability-report/578920"
+                  },
+                  {
+                     "d" : "Nov. 11",
+                     "t" : "Deseret News (Jackson Payne): Big 12 availability report",
+                     "u" : "https://www.deseret.com/sports/2026/11/11/byu-football-injury-report-baylor-2026/"
+                  },
+                  {
+                     "d" : "Nov. 9",
+                     "t" : "Deseret News (Jay Drew): Sitake Monday briefing",
+                     "u" : "https://www.deseret.com/sports/2026/11/09/byu-football-scores-kalani-sitake-post-utah-mistakes-baylor-look-ahead-perspective/"
+                  }
+               ],
+               "status" : "Not on the Indiana reports (Dec. 15-17) - expected to play"
+            },
+            {
+               "cls" : "likely",
+               "history" : "Not on the Indiana reports (Dec. 15, 16 and 17); back per Sitake (Dec. 14)",
+               "name" : "LJ Martin",
+               "note" : "Not listed on any of BYU's CFP reports before Indiana (Dec. 15-17). Sitake said Dec. 14, \"Having L.J. Martin back will be great\" (KSL). He missed four games and was limited in others with a lower-body injury.",
+               "num" : "4",
+               "pos" : "RB",
+               "src" : [
+                  {
+                     "d" : "Dec. 17",
+                     "t" : "CFP availability report, Thursday update (official graphic, via The Daily Hoosier)",
+                     "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
+                  },
+                  {
+                     "d" : "Dec. 14",
+                     "t" : "KSL Sports (Mitch Harper): BYU personnel notes before Indiana (Sitake Monday briefing)",
+                     "u" : "https://sports.ksl.com/ncaa/byu-football/byu-football-personnel-notes-entering-cfp-clash-with-indiana/579571"
+                  }
+               ],
+               "status" : "Not on the Indiana reports (Dec. 15-17) - expected to play"
+            },
+            {
+               "cls" : "out",
+               "history" : "Not on the Kansas (Nov. 18), Baylor (Nov. 11) or Utah (Nov. 4) reports; OUT vs. Arizona State (initial report, Oct. 28)",
+               "name" : "Trevin Ostler",
+               "note" : "Out for the season. Ostler announced on social media (Oct. 29) that he tore his ACL, MCL and meniscus on one play at UCF (Deseret News). He isn't on the recent reports; players already lost for the season can be left off.",
+               "num" : "74",
+               "pos" : "OL",
+               "src" : [
+                  {
+                     "d" : "Oct. 30",
+                     "t" : "Deseret News (Jay Drew), via Yahoo Sports",
+                     "u" : "https://sports.yahoo.com/articles/no-8-byu-determined-not-230000714.html"
+                  },
+                  {
+                     "d" : "Oct. 28",
+                     "t" : "Deseret News (Jackson Payne): Big 12 availability report",
+                     "u" : "https://www.deseret.com/sports/2026/10/28/byu-football-injury-report-arizona-state-2026/"
+                  }
+               ],
+               "status" : "Out for season"
+            }
+         ],
+         "reports" : [
+            {
+               "doubtful" : [],
+               "game" : "vs. Indiana (Fri., Dec. 18, CFP first round)",
+               "kind" : "Thursday update, posted Thu., Dec. 17, 6:10 PM MT (Zundel up from QUESTIONABLE to PROBABLE)",
+               "out" : [
+                  "RB #30 Sione Moa",
+                  "DE #48 Bodie Schoonover",
+                  "DE #52 Vincent Tautua"
+               ],
+               "probable" : [
+                  "TE #83 Will Zundel"
+               ],
+               "questionable" : [
+                  "TE #2 Roger Saleapaga II"
+               ],
+               "src" : {
+                  "t" : "College Football Playoff (official graphic); relayed by The Daily Hoosier",
+                  "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
+               }
+            },
+            {
+               "doubtful" : [],
+               "game" : "vs. Indiana (Fri., Dec. 18, CFP first round)",
+               "kind" : "Wednesday update, Wed., Dec. 16, 6:10 PM MT (no change)",
+               "out" : [
+                  "RB #30 Sione Moa",
+                  "DE #48 Bodie Schoonover",
+                  "DE #52 Vincent Tautua"
+               ],
+               "probable" : [],
+               "questionable" : [
+                  "TE #2 Roger Saleapaga II",
+                  "TE #83 Will Zundel"
+               ],
+               "src" : {
+                  "t" : "College Football Playoff report as quoted by Inside the Hall",
+                  "u" : "https://www.insidethehall.com/2026/12/18/game-preview-iu-football-set-to-take-on-byu-in-cfp-first-round-matchup/"
+               }
+            },
+            {
+               "doubtful" : [],
+               "game" : "vs. Indiana (Fri., Dec. 18, CFP first round)",
+               "kind" : "Initial report, posted Tue., Dec. 15, 6:10 PM MT",
+               "out" : [
+                  "RB #30 Sione Moa",
+                  "DE #48 Bodie Schoonover",
+                  "DE #52 Vincent Tautua"
+               ],
+               "probable" : [],
+               "questionable" : [
+                  "TE #2 Roger Saleapaga II",
+                  "TE #83 Will Zundel"
+               ],
+               "src" : {
+                  "t" : "College Football Playoff (official graphic); also The Daily Hoosier and the Deseret News",
+                  "u" : "https://www.thedailyhoosier.com/no-surprises-on-first-availability-report-for-iu-vs-byu/"
+               }
+            }
+         ],
+         "summary" : "BYU beat Indiana 31-21 on Dec. 18 and plays No. 1 Georgia in the Peach Bowl (CFP quarterfinal) on Fri., Jan. 1 (2 PM MT, ABC/ESPN). Freshman starters RT Bott Mulitalo (right leg) and WR Legend Glasker did not finish the Indiana game, and DE Bodie Schoonover, RB Sione Moa and TE Roger Saleapaga did not play. Sitake gave no specifics on Dec. 21; the first official report for Georgia is due Tue., Dec. 29.",
+         "watch" : {
+            "note" : "BYU hasn't said these players are back, and none is on a recent report (players with long-term injuries are sometimes left off). Esera, McKee and Thomason were last listed OUT on the TCU report (Sept. 30).",
+            "players" : [
+               {
+                  "name" : "Siale Esera",
+                  "note" : "Hurt in the first quarter against Arizona (Sept. 12). Listed as a backup ROVER linebacker on BYU's depth chart for Cincinnati (KSL, Nov. 24); BYU hasn't said he's back.",
+                  "num" : "54",
+                  "pos" : "LB"
+               },
+               {
+                  "name" : "Caden McKee",
+                  "note" : "",
+                  "num" : "73",
+                  "pos" : "OL"
+               },
+               {
+                  "name" : "Ethan Thomason",
+                  "note" : "OL coach TJ Woods expects him back at some point this season.",
+                  "num" : "78",
+                  "pos" : "OT"
+               },
+               {
+                  "name" : "Keayen Nead",
+                  "note" : "Not on BYU's depth chart for Arizona State, and no reason has been given (Roundtable, Oct. 27). BYU hasn't said he's hurt.",
+                  "num" : "",
+                  "pos" : "TE"
+               },
+               {
+                  "name" : "Faletau Satuala",
+                  "note" : "Playing through an injury (Deseret News, Nov. 2). Not on any official report.",
+                  "num" : "",
+                  "pos" : "S"
+               },
+               {
+                  "name" : "Cade Uluave",
+                  "note" : "Playing through an injury (Deseret News, Nov. 2). Not on any official report.",
+                  "num" : "",
+                  "pos" : "LB"
+               }
+            ],
+            "src" : [
+               {
+                  "d" : "Dec. 21",
+                  "t" : "Deseret News (Jay Drew): Sitake Monday briefing before Georgia",
+                  "u" : "https://www.deseret.com/sports/2026/12/21/byu-football-kalani-sitake-news-conference-presser-georgia-peach-bowl-cfp/"
+               },
+               {
+                  "d" : "Dec. 14",
+                  "t" : "KSL Sports (Mitch Harper): BYU personnel notes before Indiana (Sitake Monday briefing)",
+                  "u" : "https://sports.ksl.com/ncaa/byu-football/byu-football-personnel-notes-entering-cfp-clash-with-indiana/579571"
+               },
+               {
+                  "d" : "Dec. 7",
+                  "t" : "ABC4 Utah via Yahoo Sports (Travis Green): Sitake after the playoff selection",
+                  "u" : "https://sports.yahoo.com/college-football/articles/byu-embraces-cfp-opportunity-preps-051552139.html"
+               },
+               {
+                  "d" : "Nov. 29",
+                  "t" : "Daily Herald (Brandon Gurney): Sitake after the 42-10 win over Cincinnati",
+                  "u" : "https://www.heraldextra.com/sports/2026/nov/29/fine-form-cougars-look-the-part-of-a-cfp-worthy-team-during-42-10-win-over-cincinnati"
+               },
+               {
+                  "d" : "Nov. 25",
+                  "t" : "KSL Sports (Mitch Harper): BYU availability report for Cincinnati",
+                  "u" : "https://sports.ksl.com/ncaa/byu-football/byu-cincinnati-availability-report/579199"
+               },
+               {
+                  "d" : "Nov. 24",
+                  "t" : "KSL Sports (Mitch Harper): BYU depth chart for Cincinnati",
+                  "u" : "https://sports.ksl.com/ncaa/byu-football/byu-football-depth-chart-cincinnati/579171"
+               },
+               {
+                  "d" : "Nov. 23",
+                  "t" : "Daily Herald: Sitake Monday (hopes to get Gentry, Johnson, Saleapaga back)",
+                  "u" : "https://www.heraldextra.com/sports/2026/nov/23/scratching-the-surface-byu-players-and-coaches-believe-the-best-is-yet-to-come"
+               },
+               {
+                  "d" : "Nov. 18",
+                  "t" : "Big 12 availability report (official)",
+                  "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
+               },
+               {
+                  "d" : "Nov. 16",
+                  "t" : "Deseret News (Jay Drew): Sitake Monday briefing",
+                  "u" : "https://www.deseret.com/sports/2026/11/16/byu-football-big-12-kalani-sitake-race-cfp-playoffs-commitee-kansas/"
+               },
+               {
+                  "d" : "Nov. 15",
+                  "t" : "Daily Herald: BYU's run game revived in 28-7 win over Baylor",
+                  "u" : "https://www.heraldextra.com/sports/2026/nov/15/a-mixed-bag-byus-run-game-revived-but-other-question-marks-persist-in-28-7-win-over-baylor"
+               },
+               {
+                  "d" : "Nov. 11",
+                  "t" : "Big 12 availability report (official)",
+                  "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
+               },
+               {
+                  "d" : "Nov. 9",
+                  "t" : "Deseret News (Jay Drew): Sitake Monday briefing",
+                  "u" : "https://www.deseret.com/sports/2026/11/09/byu-football-scores-kalani-sitake-post-utah-mistakes-baylor-look-ahead-perspective/"
+               },
+               {
+                  "d" : "Nov. 8",
+                  "t" : "Daily Herald (Brandon Gurney)",
+                  "u" : "https://www.heraldextra.com/sports/2026/nov/08/opportunity-lost-byus-four-turnovers-prove-pivotal-during-28-20-loss-to-utah"
+               },
+               {
+                  "d" : "Nov. 4",
+                  "t" : "Big 12 availability report (official)",
+                  "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
+               },
+               {
+                  "d" : "Nov. 4",
+                  "t" : "Salt Lake Tribune (Sean Walker)",
+                  "u" : "https://sltrib.com/sports/byu-cougars/2026/11/04/can-lj-martin-return-help-byus"
+               },
+               {
+                  "d" : "Nov. 2",
+                  "t" : "Deseret News (Jay Drew): Sitake Monday briefing",
+                  "u" : "https://www.deseret.com/sports/2026/11/02/byu-football-rivalry-game-monday-press-briefing-sitake-scalley-relationship/"
+               },
+               {
+                  "d" : "Oct. 27",
+                  "t" : "Roundtable / Yahoo Sports (BYU depth chart)",
+                  "u" : "https://sports.yahoo.com/articles/byu-football-releases-updated-depth-051830685.html"
+               },
+               {
+                  "d" : "Sept. 30",
+                  "t" : "KSL Sports",
+                  "u" : "https://sports.ksl.com/ncaa/byu-football/byu-tcu-availability-report/577735"
+               }
+            ],
+            "title" : "Unconfirmed: longer-term injuries and players playing hurt"
+         }
       },
-      "official" : {
-        "how" : "Under College Football Playoff rules each team posts an initial availability report three days before the game, updates it daily, and posts a final one 90 minutes before kickoff. Players are listed OUT, DOUBTFUL, QUESTIONABLE or PROBABLE; a player not listed has no designation.",
-        "name" : "College Football Playoff availability report",
-        "next" : "Latest: the Thursday update (Dec. 17, 6:10 PM MT). The final report comes 90 minutes before kickoff, about 4:30 PM MT today, and replaces it.",
-        "url" : "https://collegefootballplayoff.com/sports/2026/12/8/reports"
-      },
-      "players" : [
-        {
-          "cls" : "likely",
-          "history" : "vs. Indiana (Dec. 18): not on the CFP reports of Dec. 15, 16 and 17; Sitake expects him to play (Dec. 14); DOUBTFUL vs. Cincinnati (initial report, Nov. 25); OUT vs. Kansas (initial Nov. 18 and game-day Nov. 21 reports); OUT vs. Baylor (Friday update, Nov. 13); shaken up on the first play at Utah (Nov. 7)",
-          "name" : "Isaiah Glasker",
-          "note" : "Sitake said Glasker \"will be fine\" to play Indiana (BYU Cougars On SI), and he was in drills at Monday's open practice (KSL, Dec. 14). He hasn't played since the Nov. 7 game at Utah and was DOUBTFUL on the last report (Nov. 25). BYU hasn't named the injury. He isn't on any of the three CFP reports (Dec. 15-17).",
-          "num" : "16",
-          "pos" : "LB",
-          "src" : [
+      "Georgia" : {
+         "players" : [
             {
-              "d" : "Dec. 17",
-              "t" : "CFP availability report, Thursday update (official graphic, via The Daily Hoosier)",
-              "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
+               "cls" : "info",
+               "history" : "vs. BYU (Jan. 1): no report yet; QUESTIONABLE vs. Texas, SEC Championship (first report, Dec. 3); left vs. Georgia Tech (Nov. 28), ankle",
+               "name" : "Nate Frazier",
+               "note" : "Hurt his ankle against Georgia Tech (Nov. 28) and was QUESTIONABLE on the first report before the SEC Championship Game (DawgNation). Kirby Smart said Dec. 21: \"He's doing great, and I'm sure we'll find out more with the injury report when it comes out\" - he declined to say whether Frazier will play against BYU.",
+               "num" : "",
+               "pos" : "RB",
+               "src" : [
+                  {
+                     "d" : "Dec. 21",
+                     "t" : "Saturday Down South (Mark Kern): Kirby Smart on Nate Frazier",
+                     "u" : "https://www.saturdaydownsouth.com/news/college-football/kirby-smart-shares-encouraging-news-on-nate-frazier-declines-to-update-georgia-rbs-status-for-peach-bowl/"
+                  },
+                  {
+                     "d" : "Dec. 3",
+                     "t" : "DawgNation (Connor Riley): first SEC availability report before the SEC title game",
+                     "u" : "https://www.dawgnation.com/football/georgia-football-injury-report-sec-updates-status-nate-frazier-drew-bobo/WSIPB4TFG5BZDEGRJWO6S4KV24/"
+                  }
+               ],
+               "status" : "Unclear - Smart: \"He's doing great\""
             },
             {
-              "d" : "Dec. 15",
-              "t" : "BYU Cougars On SI (Casey Lundquist): key players back for the CFP",
-              "u" : "https://www.si.com/college/byu/football/byu-football-will-get-some-key-players-back-ahead-of-cfp"
+               "cls" : "likely",
+               "history" : "Went down vs. Texas, SEC Championship (Dec. 5)",
+               "name" : "Valdin Sone",
+               "note" : "Freshman defensive lineman who went down in the SEC Championship Game. Smart said after the bracket came out: \"He's dealing with a little bit, maybe of a slight, MCL... Then he had a little bit of a hip flexor strain but should be fine\" (UGA Wire).",
+               "num" : "",
+               "pos" : "DL",
+               "src" : [
+                  {
+                     "d" : "Dec. 9",
+                     "t" : "UGA Wire via Yahoo Sports (James Morgan): Smart on Valdin Sone",
+                     "u" : "https://sports.yahoo.com/college-football/articles/georgia-football-updates-status-injured-113039975.html"
+                  }
+               ],
+               "status" : "Expected back - Smart: \"should be fine\""
             },
             {
-              "d" : "Dec. 14",
-              "t" : "KSL Sports (Mitch Harper): BYU personnel notes before Indiana (Sitake Monday briefing)",
-              "u" : "https://sports.ksl.com/ncaa/byu-football/byu-football-personnel-notes-entering-cfp-clash-with-indiana/579571"
+               "cls" : "info",
+               "history" : "OUT vs. Texas, SEC Championship (first report, Dec. 3)",
+               "name" : "Amaris Williams",
+               "note" : "Listed OUT (knee) on Georgia's first SEC availability report before the Dec. 5 SEC Championship Game. That report is nearly four weeks old by the Peach Bowl; no newer status found.",
+               "num" : "",
+               "pos" : "OLB",
+               "src" : [
+                  {
+                     "d" : "Dec. 3",
+                     "t" : "DawgNation (Connor Riley): first SEC availability report before the SEC title game",
+                     "u" : "https://www.dawgnation.com/football/georgia-football-injury-report-sec-updates-status-nate-frazier-drew-bobo/WSIPB4TFG5BZDEGRJWO6S4KV24/"
+                  }
+               ],
+               "status" : "Unclear - OUT on the last report found (Dec. 3)"
             },
             {
-              "d" : "Nov. 29",
-              "t" : "Daily Herald (Brandon Gurney): Sitake after the 42-10 win over Cincinnati",
-              "u" : "https://www.heraldextra.com/sports/2026/nov/29/fine-form-cougars-look-the-part-of-a-cfp-worthy-team-during-42-10-win-over-cincinnati"
+               "cls" : "info",
+               "history" : "OUT vs. Texas, SEC Championship (first report, Dec. 3)",
+               "name" : "Kyron Jones",
+               "note" : "Listed OUT (foot) on Georgia's first SEC availability report before the Dec. 5 SEC Championship Game. That report is nearly four weeks old by the Peach Bowl; no newer status found.",
+               "num" : "",
+               "pos" : "S",
+               "src" : [
+                  {
+                     "d" : "Dec. 3",
+                     "t" : "DawgNation (Connor Riley): first SEC availability report before the SEC title game",
+                     "u" : "https://www.dawgnation.com/football/georgia-football-injury-report-sec-updates-status-nate-frazier-drew-bobo/WSIPB4TFG5BZDEGRJWO6S4KV24/"
+                  }
+               ],
+               "status" : "Unclear - OUT on the last report found (Dec. 3)"
             },
             {
-              "d" : "Nov. 25",
-              "t" : "KSL Sports (Mitch Harper): BYU availability report for Cincinnati",
-              "u" : "https://sports.ksl.com/ncaa/byu-football/byu-cincinnati-availability-report/579199"
-            },
-            {
-              "d" : "Nov. 25",
-              "t" : "Big 12 availability report (official)",
-              "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
-            },
-            {
-              "d" : "Nov. 23",
-              "t" : "Deseret News (Jay Drew): Senior Day list and Sitake Monday briefing",
-              "u" : "https://www.deseret.com/sports/2026/11/23/byu-football-seniors-honored-list-day-cincinnati-final-sitake-bachmeier-uluave-glasker"
-            },
-            {
-              "d" : "Nov. 21",
-              "t" : "BYU Cougars Wire: Tanuvasa out vs. Kansas; game-day report",
-              "u" : "https://byucougarswire.usatoday.com/story/sports/college/cougars/football/2026/11/21/byu-football-keanu-tanuvasa-out-vs-kansas-injury-report/92897702007/"
-            },
-            {
-              "d" : "Nov. 19",
-              "t" : "KSL Sports (Mitch Harper): BYU availability report for Kansas",
-              "u" : "https://sports.ksl.com/ncaa/byu-football/byu-kansas-availability-report-2026/579066"
-            },
-            {
-              "d" : "Nov. 18",
-              "t" : "Big 12 availability report (official)",
-              "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
-            },
-            {
-              "d" : "Nov. 18",
-              "t" : "Deseret News (Jackson Payne): BYU's injury report before Kansas",
-              "u" : "https://www.deseret.com/sports/2026/11/18/byu-cougars-kansas-jayhawks-injury-report-2026/"
-            },
-            {
-              "d" : "Nov. 16",
-              "t" : "Deseret News (Jay Drew): Sitake Monday briefing",
-              "u" : "https://www.deseret.com/sports/2026/11/16/byu-football-big-12-kalani-sitake-race-cfp-playoffs-commitee-kansas/"
-            },
-            {
-              "d" : "Nov. 13",
-              "t" : "Big 12 availability report (official)",
-              "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
-            },
-            {
-              "d" : "Nov. 13",
-              "t" : "KSL Sports (Mitch Harper): BYU rules out Glasker for Baylor (Friday update)",
-              "u" : "https://sports.ksl.com/ncaa/byu-football/byu-baylor-availability-isaiah-glasker/578961"
-            },
-            {
-              "d" : "Nov. 11",
-              "t" : "Big 12 availability report (official)",
-              "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
-            },
-            {
-              "d" : "Nov. 11",
-              "t" : "KSL Sports (Mitch Harper): Big 12 availability report",
-              "u" : "https://sports.ksl.com/ncaa/byu-football/byu-baylor-availability-report/578920"
-            },
-            {
-              "d" : "Nov. 11",
-              "t" : "Deseret News (Jackson Payne): Big 12 availability report",
-              "u" : "https://www.deseret.com/sports/2026/11/11/byu-football-injury-report-baylor-2026/"
-            },
-            {
-              "d" : "Nov. 9",
-              "t" : "Deseret News (Jay Drew): Sitake Monday briefing",
-              "u" : "https://www.deseret.com/sports/2026/11/09/byu-football-scores-kalani-sitake-post-utah-mistakes-baylor-look-ahead-perspective/"
+               "cls" : "info",
+               "history" : "OUT vs. Texas, SEC Championship (first report, Dec. 3)",
+               "name" : "AJ Kruah",
+               "note" : "Listed OUT (lower leg) on Georgia's first SEC availability report before the Dec. 5 SEC Championship Game. That report is nearly four weeks old by the Peach Bowl; no newer status found.",
+               "num" : "",
+               "pos" : "",
+               "src" : [
+                  {
+                     "d" : "Dec. 3",
+                     "t" : "DawgNation (Connor Riley): first SEC availability report before the SEC title game",
+                     "u" : "https://www.dawgnation.com/football/georgia-football-injury-report-sec-updates-status-nate-frazier-drew-bobo/WSIPB4TFG5BZDEGRJWO6S4KV24/"
+                  }
+               ],
+               "status" : "Unclear - OUT on the last report found (Dec. 3)"
             }
-          ],
-          "status" : "Expected to play - not on the CFP reports; Sitake: he \"will be fine\""
-        },
-        {
-          "cls" : "out",
-          "history" : "vs. Indiana (Dec. 18): OUT on the initial CFP report (Dec. 15) and the Dec. 16 and 17 updates; Sitake said Dec. 14 he would more than likely miss it; hurt vs. Cincinnati (Nov. 28)",
-          "name" : "Bodie Schoonover",
-          "note" : "Hurt against Cincinnati (Nov. 28) and left in a boot on his left foot; KSL calls it a lower-body injury. Sitake said Dec. 14: \"Probably more than likely he will miss this one\" (KSL). Not on the depth chart; Viliami Po'uha leads at DE. He is OUT on every CFP report for Indiana (Dec. 15-17).",
-          "num" : "48",
-          "pos" : "DE",
-          "src" : [
+         ],
+         "src" : [
             {
-              "d" : "Dec. 17",
-              "t" : "CFP availability report, Thursday update (official graphic, via The Daily Hoosier)",
-              "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
+               "d" : "Dec. 21",
+               "t" : "Saturday Down South (Mark Kern): Kirby Smart on Nate Frazier",
+               "u" : "https://www.saturdaydownsouth.com/news/college-football/kirby-smart-shares-encouraging-news-on-nate-frazier-declines-to-update-georgia-rbs-status-for-peach-bowl/"
             },
             {
-              "d" : "Dec. 15",
-              "t" : "CFP availability report, initial (official graphic, via The Daily Hoosier)",
-              "u" : "https://www.thedailyhoosier.com/no-surprises-on-first-availability-report-for-iu-vs-byu/"
+               "d" : "Dec. 9",
+               "t" : "UGA Wire via Yahoo Sports (James Morgan): Smart on Valdin Sone",
+               "u" : "https://sports.yahoo.com/college-football/articles/georgia-football-updates-status-injured-113039975.html"
             },
             {
-              "d" : "Dec. 14",
-              "t" : "KSL Sports (Mitch Harper): BYU personnel notes before Indiana (Sitake Monday briefing)",
-              "u" : "https://sports.ksl.com/ncaa/byu-football/byu-football-personnel-notes-entering-cfp-clash-with-indiana/579571"
-            },
-            {
-              "d" : "Dec. 15",
-              "t" : "BYU Cougars On SI (Casey Lundquist): key players back for the CFP",
-              "u" : "https://www.si.com/college/byu/football/byu-football-will-get-some-key-players-back-ahead-of-cfp"
+               "d" : "Dec. 3",
+               "t" : "DawgNation (Connor Riley): first SEC availability report before the SEC title game",
+               "u" : "https://www.dawgnation.com/football/georgia-football-injury-report-sec-updates-status-nate-frazier-drew-bobo/WSIPB4TFG5BZDEGRJWO6S4KV24/"
             }
-          ],
-          "status" : "OUT - CFP reports Dec. 15, 16 and 17"
-        },
-        {
-          "cls" : "out",
-          "history" : "vs. Indiana (Dec. 18): OUT on the initial CFP report (Dec. 15) and the Dec. 16 and 17 updates; OUT vs. Cincinnati (initial report, Nov. 25); OUT vs. Kansas (initial Nov. 18 and game-day Nov. 21 reports); left vs. Baylor (Nov. 14), third quarter, left knee; MCL/PCL injury in Week 1",
-          "name" : "Sione Moa",
-          "note" : "OUT for Cincinnati (Nov. 25 report), his second straight missed game after a left knee injury against Baylor (Nov. 14). BYU took him off its depth chart (KSL, Nov. 24), and Sitake said on his coaches show Moa would likely \"have an announcement\" (KSL); none found as of Nov. 30. He is OUT on every CFP report for Indiana (Dec. 15-17).",
-          "num" : "30",
-          "pos" : "RB",
-          "src" : [
-            {
-              "d" : "Dec. 17",
-              "t" : "CFP availability report, Thursday update (official graphic, via The Daily Hoosier)",
-              "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
-            },
-            {
-              "d" : "Dec. 15",
-              "t" : "CFP availability report, initial (official graphic, via The Daily Hoosier)",
-              "u" : "https://www.thedailyhoosier.com/no-surprises-on-first-availability-report-for-iu-vs-byu/"
-            },
-            {
-              "d" : "Nov. 25",
-              "t" : "KSL Sports (Mitch Harper): BYU availability report for Cincinnati",
-              "u" : "https://sports.ksl.com/ncaa/byu-football/byu-cincinnati-availability-report/579199"
-            },
-            {
-              "d" : "Nov. 25",
-              "t" : "Big 12 availability report (official)",
-              "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
-            },
-            {
-              "d" : "Nov. 24",
-              "t" : "KSL Sports (Mitch Harper): BYU depth chart for Cincinnati",
-              "u" : "https://sports.ksl.com/ncaa/byu-football/byu-football-depth-chart-cincinnati/579171"
-            },
-            {
-              "d" : "Nov. 21",
-              "t" : "BYU Cougars Wire: Tanuvasa out vs. Kansas; game-day report",
-              "u" : "https://byucougarswire.usatoday.com/story/sports/college/cougars/football/2026/11/21/byu-football-keanu-tanuvasa-out-vs-kansas-injury-report/92897702007/"
-            },
-            {
-              "d" : "Nov. 19",
-              "t" : "KSL Sports (Mitch Harper): BYU availability report for Kansas",
-              "u" : "https://sports.ksl.com/ncaa/byu-football/byu-kansas-availability-report-2026/579066"
-            },
-            {
-              "d" : "Nov. 18",
-              "t" : "Big 12 availability report (official)",
-              "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
-            },
-            {
-              "d" : "Nov. 18",
-              "t" : "Deseret News (Jackson Payne): BYU's injury report before Kansas",
-              "u" : "https://www.deseret.com/sports/2026/11/18/byu-cougars-kansas-jayhawks-injury-report-2026/"
-            },
-            {
-              "d" : "Nov. 18",
-              "t" : "BYU Cougars On SI: first official update on Sione Moa since Baylor",
-              "u" : "https://www.si.com/college/byu/football/byu-provides-first-official-injury-update-on-sione-moa-since-baylor-game"
-            },
-            {
-              "d" : "Nov. 16",
-              "t" : "Deseret News (Jay Drew): Sitake Monday briefing",
-              "u" : "https://www.deseret.com/sports/2026/11/16/byu-football-big-12-kalani-sitake-race-cfp-playoffs-commitee-kansas/"
-            },
-            {
-              "d" : "Nov. 15",
-              "t" : "Deseret News (Dick Harmon), via Yahoo Sports: BYU answers questions in bounce-back win",
-              "u" : "https://sports.yahoo.com/articles/byu-answers-questions-bounce-back-110000674.html"
-            },
-            {
-              "d" : "Nov. 14",
-              "t" : "BYU Cougars Wire (Jeremy Mauss): Sitake update on Martin and Moa",
-              "u" : "https://byucougarswire.usatoday.com/story/sports/college/cougars/football/2026/11/14/kalani-sitake-gives-updates-to-rbs-lj-martin-and-sione-moa/92792022007"
-            },
-            {
-              "d" : "Nov. 15",
-              "t" : "Daily Herald: BYU's run game revived in 28-7 win over Baylor",
-              "u" : "https://www.heraldextra.com/sports/2026/nov/15/a-mixed-bag-byus-run-game-revived-but-other-question-marks-persist-in-28-7-win-over-baylor"
-            }
-          ],
-          "status" : "OUT - CFP reports Dec. 15, 16 and 17"
-        },
-        {
-          "cls" : "likely",
-          "history" : "vs. Indiana (Dec. 18): PROBABLE on the Dec. 17 update, up from QUESTIONABLE on the Dec. 15 and 16 reports; OUT vs. Cincinnati (initial report, Nov. 25); OUT vs. Kansas (Nov. 18 and Nov. 21 reports); OUT vs. Baylor (Nov. 13); hurt at Utah (Nov. 7) covering a punt return",
-          "name" : "Will Zundel",
-          "note" : "OUT for Cincinnati (Nov. 25 report), his third straight missed game. He was hurt covering a punt return at Utah (Nov. 7) and came up holding his left arm (KSL); BYU hasn't named the injury or given a return date. The CFP reports listed him QUESTIONABLE on Dec. 15 and 16 and PROBABLE on Dec. 17.",
-          "num" : "83",
-          "pos" : "TE",
-          "src" : [
-            {
-              "d" : "Dec. 17",
-              "t" : "CFP availability report, Thursday update (official graphic, via The Daily Hoosier)",
-              "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
-            },
-            {
-              "d" : "Dec. 15",
-              "t" : "CFP availability report, initial (official graphic, via The Daily Hoosier)",
-              "u" : "https://www.thedailyhoosier.com/no-surprises-on-first-availability-report-for-iu-vs-byu/"
-            },
-            {
-              "d" : "Nov. 25",
-              "t" : "KSL Sports (Mitch Harper): BYU availability report for Cincinnati",
-              "u" : "https://sports.ksl.com/ncaa/byu-football/byu-cincinnati-availability-report/579199"
-            },
-            {
-              "d" : "Nov. 25",
-              "t" : "Big 12 availability report (official)",
-              "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
-            },
-            {
-              "d" : "Nov. 21",
-              "t" : "BYU Cougars Wire: Tanuvasa out vs. Kansas; game-day report",
-              "u" : "https://byucougarswire.usatoday.com/story/sports/college/cougars/football/2026/11/21/byu-football-keanu-tanuvasa-out-vs-kansas-injury-report/92897702007/"
-            },
-            {
-              "d" : "Nov. 19",
-              "t" : "KSL Sports (Mitch Harper): BYU availability report for Kansas",
-              "u" : "https://sports.ksl.com/ncaa/byu-football/byu-kansas-availability-report-2026/579066"
-            },
-            {
-              "d" : "Nov. 18",
-              "t" : "Big 12 availability report (official)",
-              "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
-            },
-            {
-              "d" : "Nov. 18",
-              "t" : "Deseret News (Jackson Payne): BYU's injury report before Kansas",
-              "u" : "https://www.deseret.com/sports/2026/11/18/byu-cougars-kansas-jayhawks-injury-report-2026/"
-            },
-            {
-              "d" : "Nov. 13",
-              "t" : "Big 12 availability report (official)",
-              "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
-            },
-            {
-              "d" : "Nov. 13",
-              "t" : "KSL Sports (Mitch Harper): BYU rules out Glasker for Baylor (Friday update)",
-              "u" : "https://sports.ksl.com/ncaa/byu-football/byu-baylor-availability-isaiah-glasker/578961"
-            },
-            {
-              "d" : "Nov. 11",
-              "t" : "Big 12 availability report (official)",
-              "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
-            },
-            {
-              "d" : "Nov. 11",
-              "t" : "KSL Sports (Mitch Harper): Big 12 availability report",
-              "u" : "https://sports.ksl.com/ncaa/byu-football/byu-baylor-availability-report/578920"
-            },
-            {
-              "d" : "Nov. 11",
-              "t" : "Deseret News (Jackson Payne): Big 12 availability report",
-              "u" : "https://www.deseret.com/sports/2026/11/11/byu-football-injury-report-baylor-2026/"
-            },
-            {
-              "d" : "Nov. 9",
-              "t" : "Deseret News (Jay Drew): Sitake Monday briefing",
-              "u" : "https://www.deseret.com/sports/2026/11/09/byu-football-scores-kalani-sitake-post-utah-mistakes-baylor-look-ahead-perspective/"
-            }
-          ],
-          "status" : "Probable - CFP Thursday update (Dec. 17)"
-        },
-        {
-          "cls" : "likely",
-          "history" : "vs. Indiana (Dec. 18): not on the CFP reports of Dec. 15, 16 and 17; Played vs. Cincinnati (Nov. 28; Daily Herald); PROBABLE vs. Cincinnati (initial report, Nov. 25); OUT on the game-day report at Kansas (Nov. 21; DOUBTFUL on the Nov. 18 initial report); OUT vs. Baylor (Nov. 13); did not play at Utah (Nov. 7); OUT vs. Arizona State (Oct. 28)",
-          "name" : "Evan Johnson",
-          "note" : "Returned against Cincinnati after missing four games with an ankle injury from the UCF game (Oct. 24). He was PROBABLE on the Nov. 25 report, and Sitake confirmed after the game that BYU got its top cornerback back (Daily Herald). On Dec. 8 he said, \"I feel great now\" (Deseret News). The Salt Lake Tribune (Dec. 15) says he's expected to be in the lineup against Indiana. He isn't on any of the three CFP reports (Dec. 15-17).",
-          "num" : "0",
-          "pos" : "CB",
-          "src" : [
-            {
-              "d" : "Dec. 17",
-              "t" : "CFP availability report, Thursday update (official graphic, via The Daily Hoosier)",
-              "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
-            },
-            {
-              "d" : "Dec. 15",
-              "t" : "Salt Lake Tribune (Sean Walker): Evan Johnson back for the playoff",
-              "u" : "https://www.sltrib.com/sports/byu-cougars/2026/12/15/byus-footballs-shmev-is-back-after/"
-            },
-            {
-              "d" : "Dec. 8",
-              "t" : "Deseret News (Jay Drew): BYU players on facing Indiana",
-              "u" : "https://www.deseret.com/sports/2026/12/08/byu-cougars-players-indiana-cfp-playoffs-football-college-hoosiers-cignetti/"
-            },
-            {
-              "d" : "Nov. 29",
-              "t" : "Daily Herald (Brandon Gurney): Sitake after the 42-10 win over Cincinnati",
-              "u" : "https://www.heraldextra.com/sports/2026/nov/29/fine-form-cougars-look-the-part-of-a-cfp-worthy-team-during-42-10-win-over-cincinnati"
-            },
-            {
-              "d" : "Nov. 25",
-              "t" : "KSL Sports (Mitch Harper): BYU availability report for Cincinnati",
-              "u" : "https://sports.ksl.com/ncaa/byu-football/byu-cincinnati-availability-report/579199"
-            },
-            {
-              "d" : "Nov. 25",
-              "t" : "Big 12 availability report (official)",
-              "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
-            },
-            {
-              "d" : "Nov. 23",
-              "t" : "Daily Herald: Sitake Monday (hopes to get Gentry, Johnson, Saleapaga back)",
-              "u" : "https://www.heraldextra.com/sports/2026/nov/23/scratching-the-surface-byu-players-and-coaches-believe-the-best-is-yet-to-come"
-            },
-            {
-              "d" : "Nov. 23",
-              "t" : "Deseret News (Jay Drew), via Yahoo Sports: Sitake after Kansas - Saleapaga, Gentry, Johnson close to returning",
-              "u" : "https://sports.yahoo.com/articles/senior-day-byu-honor-21-225539946.html"
-            },
-            {
-              "d" : "Nov. 21",
-              "t" : "BYU Cougars Wire: Tanuvasa out vs. Kansas; game-day report",
-              "u" : "https://byucougarswire.usatoday.com/story/sports/college/cougars/football/2026/11/21/byu-football-keanu-tanuvasa-out-vs-kansas-injury-report/92897702007/"
-            },
-            {
-              "d" : "Nov. 20",
-              "t" : "Deseret News (Jay Drew): Poppinga on Evan Johnson",
-              "u" : "https://www.deseret.com/sports/2026/11/20/byu-football-kansas-quarterback-defense-glasker-poppinga-jayhawks-lawrence/"
-            },
-            {
-              "d" : "Nov. 18",
-              "t" : "Big 12 availability report (official)",
-              "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
-            },
-            {
-              "d" : "Nov. 18",
-              "t" : "Deseret News (Jackson Payne): BYU's injury report before Kansas",
-              "u" : "https://www.deseret.com/sports/2026/11/18/byu-cougars-kansas-jayhawks-injury-report-2026/"
-            },
-            {
-              "d" : "Nov. 16",
-              "t" : "Deseret News (Jay Drew): Sitake Monday briefing",
-              "u" : "https://www.deseret.com/sports/2026/11/16/byu-football-big-12-kalani-sitake-race-cfp-playoffs-commitee-kansas/"
-            },
-            {
-              "d" : "Nov. 13",
-              "t" : "Big 12 availability report (official)",
-              "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
-            },
-            {
-              "d" : "Nov. 13",
-              "t" : "KSL Sports (Mitch Harper): BYU rules out Glasker for Baylor (Friday update)",
-              "u" : "https://sports.ksl.com/ncaa/byu-football/byu-baylor-availability-isaiah-glasker/578961"
-            },
-            {
-              "d" : "Nov. 11",
-              "t" : "Big 12 availability report (official)",
-              "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
-            },
-            {
-              "d" : "Nov. 11",
-              "t" : "KSL Sports (Mitch Harper): Big 12 availability report",
-              "u" : "https://sports.ksl.com/ncaa/byu-football/byu-baylor-availability-report/578920"
-            },
-            {
-              "d" : "Nov. 11",
-              "t" : "Deseret News (Jackson Payne): Big 12 availability report",
-              "u" : "https://www.deseret.com/sports/2026/11/11/byu-football-injury-report-baylor-2026/"
-            },
-            {
-              "d" : "Nov. 9",
-              "t" : "Deseret News (Jay Drew): Sitake Monday briefing",
-              "u" : "https://www.deseret.com/sports/2026/11/09/byu-football-scores-kalani-sitake-post-utah-mistakes-baylor-look-ahead-perspective/"
-            }
-          ],
-          "status" : "Back - played vs. Cincinnati (Nov. 28)"
-        },
-        {
-          "cls" : "quest",
-          "history" : "vs. Indiana (Dec. 18): QUESTIONABLE on the initial CFP report (Dec. 15) and the Dec. 16 and 17 updates; practicing, up in the air per Sitake (Dec. 14); DOUBTFUL vs. Cincinnati (initial report, Nov. 25); OUT on the game-day report at Kansas (Nov. 21; DOUBTFUL on the Nov. 18 initial report); OUT vs. Baylor (Nov. 13 update); did not play at Utah (Nov. 7); hurt vs. Arizona State (Oct. 31)",
-          "name" : "Roger Saleapaga II",
-          "note" : "Practicing, but Sitake said Dec. 14: \"We'll see how it looks... But being able to practice and being able to go through contact is two different things\" (KSL). KSL calls his status up in the air; Sitake said \"a couple\" of players will be game-time decisions. He hasn't played since the Arizona State game (Oct. 31) and was DOUBTFUL on the last report (Nov. 25). He is QUESTIONABLE on all three CFP reports (Dec. 15-17).",
-          "num" : "2",
-          "pos" : "TE",
-          "src" : [
-            {
-              "d" : "Dec. 17",
-              "t" : "CFP availability report, Thursday update (official graphic, via The Daily Hoosier)",
-              "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
-            },
-            {
-              "d" : "Dec. 15",
-              "t" : "CFP availability report, initial (official graphic, via The Daily Hoosier)",
-              "u" : "https://www.thedailyhoosier.com/no-surprises-on-first-availability-report-for-iu-vs-byu/"
-            },
-            {
-              "d" : "Dec. 14",
-              "t" : "KSL Sports (Mitch Harper): BYU personnel notes before Indiana (Sitake Monday briefing)",
-              "u" : "https://sports.ksl.com/ncaa/byu-football/byu-football-personnel-notes-entering-cfp-clash-with-indiana/579571"
-            },
-            {
-              "d" : "Dec. 15",
-              "t" : "BYU Cougars On SI (Casey Lundquist): key players back for the CFP",
-              "u" : "https://www.si.com/college/byu/football/byu-football-will-get-some-key-players-back-ahead-of-cfp"
-            },
-            {
-              "d" : "Nov. 29",
-              "t" : "Daily Herald (Brandon Gurney): Sitake after the 42-10 win over Cincinnati",
-              "u" : "https://www.heraldextra.com/sports/2026/nov/29/fine-form-cougars-look-the-part-of-a-cfp-worthy-team-during-42-10-win-over-cincinnati"
-            },
-            {
-              "d" : "Nov. 25",
-              "t" : "KSL Sports (Mitch Harper): BYU availability report for Cincinnati",
-              "u" : "https://sports.ksl.com/ncaa/byu-football/byu-cincinnati-availability-report/579199"
-            },
-            {
-              "d" : "Nov. 25",
-              "t" : "Big 12 availability report (official)",
-              "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
-            },
-            {
-              "d" : "Nov. 23",
-              "t" : "Daily Herald: Sitake Monday (hopes to get Gentry, Johnson, Saleapaga back)",
-              "u" : "https://www.heraldextra.com/sports/2026/nov/23/scratching-the-surface-byu-players-and-coaches-believe-the-best-is-yet-to-come"
-            },
-            {
-              "d" : "Nov. 23",
-              "t" : "Deseret News (Jay Drew), via Yahoo Sports: Sitake after Kansas - Saleapaga, Gentry, Johnson close to returning",
-              "u" : "https://sports.yahoo.com/articles/senior-day-byu-honor-21-225539946.html"
-            },
-            {
-              "d" : "Nov. 21",
-              "t" : "BYU Cougars Wire: Tanuvasa out vs. Kansas; game-day report",
-              "u" : "https://byucougarswire.usatoday.com/story/sports/college/cougars/football/2026/11/21/byu-football-keanu-tanuvasa-out-vs-kansas-injury-report/92897702007/"
-            },
-            {
-              "d" : "Nov. 18",
-              "t" : "Big 12 availability report (official)",
-              "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
-            },
-            {
-              "d" : "Nov. 18",
-              "t" : "Deseret News (Jackson Payne): BYU's injury report before Kansas",
-              "u" : "https://www.deseret.com/sports/2026/11/18/byu-cougars-kansas-jayhawks-injury-report-2026/"
-            },
-            {
-              "d" : "Nov. 13",
-              "t" : "Big 12 availability report (official)",
-              "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
-            },
-            {
-              "d" : "Nov. 13",
-              "t" : "KSL Sports (Mitch Harper): BYU rules out Glasker for Baylor (Friday update)",
-              "u" : "https://sports.ksl.com/ncaa/byu-football/byu-baylor-availability-isaiah-glasker/578961"
-            },
-            {
-              "d" : "Nov. 11",
-              "t" : "Big 12 availability report (official)",
-              "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
-            },
-            {
-              "d" : "Nov. 11",
-              "t" : "KSL Sports (Mitch Harper): Big 12 availability report",
-              "u" : "https://sports.ksl.com/ncaa/byu-football/byu-baylor-availability-report/578920"
-            },
-            {
-              "d" : "Nov. 11",
-              "t" : "Deseret News (Jackson Payne): Big 12 availability report",
-              "u" : "https://www.deseret.com/sports/2026/11/11/byu-football-injury-report-baylor-2026/"
-            },
-            {
-              "d" : "Nov. 9",
-              "t" : "Deseret News (Jay Drew): Sitake Monday briefing",
-              "u" : "https://www.deseret.com/sports/2026/11/09/byu-football-scores-kalani-sitake-post-utah-mistakes-baylor-look-ahead-perspective/"
-            }
-          ],
-          "status" : "Questionable - CFP reports Dec. 15, 16 and 17"
-        },
-        {
-          "cls" : "likely",
-          "history" : "vs. Indiana (Dec. 18): not on the CFP reports of Dec. 15, 16 and 17; Played vs. Cincinnati (Nov. 28; Daily Herald); PROBABLE vs. Cincinnati (initial report, Nov. 25); Out since ankle surgery the week of Sept. 28; not on any report since the TCU game (Sept. 30)",
-          "name" : "Andrew Gentry",
-          "note" : "Returned against Cincinnati for the first time since rupturing the deltoid ligament in his ankle at Colorado State in Week 3. Sitake: \"It was good to see Andrew Gentry back in there\" (Daily Herald).",
-          "num" : "75",
-          "pos" : "OT",
-          "src" : [
-            {
-              "d" : "Dec. 17",
-              "t" : "CFP availability report, Thursday update (official graphic, via The Daily Hoosier)",
-              "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
-            },
-            {
-              "d" : "Nov. 29",
-              "t" : "Daily Herald (Brandon Gurney): Sitake after the 42-10 win over Cincinnati",
-              "u" : "https://www.heraldextra.com/sports/2026/nov/29/fine-form-cougars-look-the-part-of-a-cfp-worthy-team-during-42-10-win-over-cincinnati"
-            },
-            {
-              "d" : "Nov. 25",
-              "t" : "KSL Sports (Mitch Harper): BYU availability report for Cincinnati",
-              "u" : "https://sports.ksl.com/ncaa/byu-football/byu-cincinnati-availability-report/579199"
-            },
-            {
-              "d" : "Nov. 25",
-              "t" : "Big 12 availability report (official)",
-              "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
-            },
-            {
-              "d" : "Nov. 23",
-              "t" : "Daily Herald: Sitake Monday (hopes to get Gentry, Johnson, Saleapaga back)",
-              "u" : "https://www.heraldextra.com/sports/2026/nov/23/scratching-the-surface-byu-players-and-coaches-believe-the-best-is-yet-to-come"
-            },
-            {
-              "d" : "Nov. 23",
-              "t" : "Deseret News (Jay Drew), via Yahoo Sports: Sitake after Kansas - Saleapaga, Gentry, Johnson close to returning",
-              "u" : "https://sports.yahoo.com/articles/senior-day-byu-honor-21-225539946.html"
-            },
-            {
-              "d" : "Nov. 16",
-              "t" : "Deseret News (Jay Drew): Sitake Monday briefing",
-              "u" : "https://www.deseret.com/sports/2026/11/16/byu-football-big-12-kalani-sitake-race-cfp-playoffs-commitee-kansas/"
-            }
-          ],
-          "status" : "Back - played vs. Cincinnati (Nov. 28)"
-        },
-        {
-          "cls" : "likely",
-          "history" : "vs. Indiana (Dec. 18): not on the CFP reports of Dec. 15, 16 and 17; back per Sitake (Dec. 14)",
-          "name" : "LJ Martin",
-          "note" : "Sitake said Dec. 14, \"Having L.J. Martin back will be great,\" and that he \"looked like himself the second half of the game against Cincinnati\" (KSL). He missed four games and was limited in others with a lower-body injury. He isn't on any of the three CFP reports (Dec. 15-17).",
-          "num" : "4",
-          "pos" : "RB",
-          "src" : [
-            {
-              "d" : "Dec. 17",
-              "t" : "CFP availability report, Thursday update (official graphic, via The Daily Hoosier)",
-              "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
-            },
-            {
-              "d" : "Dec. 14",
-              "t" : "KSL Sports (Mitch Harper): BYU personnel notes before Indiana (Sitake Monday briefing)",
-              "u" : "https://sports.ksl.com/ncaa/byu-football/byu-football-personnel-notes-entering-cfp-clash-with-indiana/579571"
-            }
-          ],
-          "status" : "Back - Sitake: \"Having L.J. Martin back will be great\""
-        },
-        {
-          "cls" : "out",
-          "history" : "Not on the Kansas (Nov. 18), Baylor (Nov. 11) or Utah (Nov. 4) reports; OUT vs. Arizona State (initial report, Oct. 28)",
-          "name" : "Trevin Ostler",
-          "note" : "Out for the season. Ostler announced on social media (Oct. 29) that he tore his ACL, MCL and meniscus on one play at UCF (Deseret News). He isn't on the recent reports; players already lost for the season can be left off.",
-          "num" : "74",
-          "pos" : "OL",
-          "src" : [
-            {
-              "d" : "Oct. 30",
-              "t" : "Deseret News (Jay Drew), via Yahoo Sports",
-              "u" : "https://sports.yahoo.com/articles/no-8-byu-determined-not-230000714.html"
-            },
-            {
-              "d" : "Oct. 28",
-              "t" : "Deseret News (Jackson Payne): Big 12 availability report",
-              "u" : "https://www.deseret.com/sports/2026/10/28/byu-football-injury-report-arizona-state-2026/"
-            }
-          ],
-          "status" : "Out for season"
-        },
-        {
-          "cls" : "out",
-          "history" : "vs. Indiana (Dec. 18): OUT on the initial CFP report (Dec. 15) and the Dec. 16 and 17 updates",
-          "name" : "Vincent Tautua",
-          "note" : "Listed OUT on BYU's first CFP availability report (Dec. 15) and on both updates. BYU hasn't said why.",
-          "num" : "52",
-          "pos" : "DE",
-          "src" : [
-            {
-              "d" : "Dec. 17",
-              "t" : "CFP availability report, Thursday update (official graphic, via The Daily Hoosier)",
-              "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
-            },
-            {
-              "d" : "Dec. 15",
-              "t" : "CFP availability report, initial (official graphic, via The Daily Hoosier)",
-              "u" : "https://www.thedailyhoosier.com/no-surprises-on-first-availability-report-for-iu-vs-byu/"
-            },
-            {
-              "d" : "Dec. 15",
-              "t" : "Deseret News (Jackson Payne): BYU and Indiana availability for the CFP opener",
-              "u" : "https://www.deseret.com/sports/2026/12/15/which-byu-players-are-on-the-latest-injury-report-ahead-of-cougars-cfp-matchup-with-indiana/"
-            }
-          ],
-          "status" : "OUT - CFP reports Dec. 15, 16 and 17"
-        }
-      ],
-      "reports" : [
-        {
-          "doubtful" : [],
-          "game" : "vs. Indiana (Fri., Dec. 18, CFP first round)",
-          "kind" : "Thursday update, posted Thu., Dec. 17, 6:10 PM MT (Zundel up from QUESTIONABLE to PROBABLE)",
-          "out" : [
-            "RB #30 Sione Moa",
-            "DE #48 Bodie Schoonover",
-            "DE #52 Vincent Tautua"
-          ],
-          "probable" : [
-            "TE #83 Will Zundel"
-          ],
-          "questionable" : [
-            "TE #2 Roger Saleapaga II"
-          ],
-          "src" : {
-            "t" : "College Football Playoff (official graphic); relayed by The Daily Hoosier",
-            "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
-          }
-        },
-        {
-          "doubtful" : [],
-          "game" : "vs. Indiana (Fri., Dec. 18, CFP first round)",
-          "kind" : "Wednesday update, Wed., Dec. 16, 6:10 PM MT (no change)",
-          "out" : [
-            "RB #30 Sione Moa",
-            "DE #48 Bodie Schoonover",
-            "DE #52 Vincent Tautua"
-          ],
-          "probable" : [],
-          "questionable" : [
-            "TE #2 Roger Saleapaga II",
-            "TE #83 Will Zundel"
-          ],
-          "src" : {
-            "t" : "College Football Playoff report as quoted by Inside the Hall",
-            "u" : "https://www.insidethehall.com/2026/12/18/game-preview-iu-football-set-to-take-on-byu-in-cfp-first-round-matchup/"
-          }
-        },
-        {
-          "doubtful" : [],
-          "game" : "vs. Indiana (Fri., Dec. 18, CFP first round)",
-          "kind" : "Initial report, posted Tue., Dec. 15, 6:10 PM MT",
-          "out" : [
-            "RB #30 Sione Moa",
-            "DE #48 Bodie Schoonover",
-            "DE #52 Vincent Tautua"
-          ],
-          "probable" : [],
-          "questionable" : [
-            "TE #2 Roger Saleapaga II",
-            "TE #83 Will Zundel"
-          ],
-          "src" : {
-            "t" : "College Football Playoff (official graphic); also The Daily Hoosier and the Deseret News",
-            "u" : "https://www.thedailyhoosier.com/no-surprises-on-first-availability-report-for-iu-vs-byu/"
-          }
-        },
-        {
-          "doubtful" : [
-            "TE #2 Roger Saleapaga II",
-            "LB #16 Isaiah Glasker"
-          ],
-          "game" : "vs. Cincinnati (Sat., Nov. 28)",
-          "kind" : "Initial report, released Wed., Nov. 25 (Tanuvasa off the report; Johnson and Gentry PROBABLE; Glasker and Saleapaga DOUBTFUL)",
-          "out" : [
-            "RB #30 Sione Moa",
-            "TE #83 Will Zundel"
-          ],
-          "probable" : [
-            "CB #0 Evan Johnson",
-            "OL #75 Andrew Gentry"
-          ],
-          "questionable" : [],
-          "src" : {
-            "t" : "Big 12 (official report); also KSL Sports",
-            "u" : "https://sports.ksl.com/ncaa/byu-football/byu-cincinnati-availability-report/579199"
-          }
-        },
-        {
-          "doubtful" : [],
-          "game" : "at Kansas (Sat., Nov. 21)",
-          "kind" : "Game-day report, Sat., Nov. 21 (Johnson and Saleapaga moved from DOUBTFUL to OUT; DT Keanu Tanuvasa added - birth of his son, not an injury)",
-          "out" : [
-            "LB #16 Isaiah Glasker",
-            "RB #30 Sione Moa",
-            "TE #83 Will Zundel",
-            "CB #0 Evan Johnson",
-            "TE #2 Roger Saleapaga II",
-            "DT #57 Keanu Tanuvasa"
-          ],
-          "probable" : [],
-          "questionable" : [],
-          "src" : {
-            "t" : "Big 12 (official report); also BYU Cougars Wire",
-            "u" : "https://byucougarswire.usatoday.com/story/sports/college/cougars/football/2026/11/21/byu-football-keanu-tanuvasa-out-vs-kansas-injury-report/92897702007/"
-          }
-        },
-        {
-          "doubtful" : [
-            "CB #0 Evan Johnson",
-            "TE #2 Roger Saleapaga II"
-          ],
-          "game" : "at Kansas (Sat., Nov. 21)",
-          "kind" : "Initial report, released Wed., Nov. 18",
-          "out" : [
-            "LB #16 Isaiah Glasker",
-            "RB #30 Sione Moa",
-            "TE #83 Will Zundel"
-          ],
-          "probable" : [],
-          "questionable" : [],
-          "src" : {
-            "t" : "Big 12 (official report); also Deseret News",
-            "u" : "https://www.deseret.com/sports/2026/11/18/byu-cougars-kansas-jayhawks-injury-report-2026/"
-          }
-        }
-      ],
-      "summary" : "BYU hosts Indiana in the College Football Playoff first round tonight, Fri., Dec. 18 (6 PM MT, ESPN). On the latest official CFP report (Thursday, Dec. 17), DE Bodie Schoonover, DE Vincent Tautua and RB Sione Moa are OUT, TE Roger Saleapaga II is QUESTIONABLE and TE Will Zundel is PROBABLE (up from questionable). Isaiah Glasker and LJ Martin aren't on the report; Sitake said Dec. 14 both are back. The final report comes about 4:30 PM MT.",
-      "watch" : {
-        "note" : "BYU hasn't said these players are back, and none is on a recent report (players with long-term injuries are sometimes left off). Esera, McKee and Thomason were last listed OUT on the TCU report (Sept. 30).",
-        "players" : [
-          {
-            "name" : "Siale Esera",
-            "note" : "Hurt in the first quarter against Arizona (Sept. 12). Listed as a backup ROVER linebacker on BYU's depth chart for Cincinnati (KSL, Nov. 24); BYU hasn't said he's back.",
-            "num" : "54",
-            "pos" : "LB"
-          },
-          {
-            "name" : "Caden McKee",
-            "note" : "",
-            "num" : "73",
-            "pos" : "OL"
-          },
-          {
-            "name" : "Ethan Thomason",
-            "note" : "OL coach TJ Woods expects him back at some point this season.",
-            "num" : "78",
-            "pos" : "OT"
-          },
-          {
-            "name" : "Keayen Nead",
-            "note" : "Not on BYU's depth chart for Arizona State, and no reason has been given (Roundtable, Oct. 27). BYU hasn't said he's hurt.",
-            "num" : "",
-            "pos" : "TE"
-          },
-          {
-            "name" : "Faletau Satuala",
-            "note" : "Playing through an injury (Deseret News, Nov. 2). Not on any official report.",
-            "num" : "",
-            "pos" : "S"
-          },
-          {
-            "name" : "Cade Uluave",
-            "note" : "Playing through an injury (Deseret News, Nov. 2). Not on any official report.",
-            "num" : "",
-            "pos" : "LB"
-          }
-        ],
-        "src" : [
-          {
-            "d" : "Dec. 14",
-            "t" : "KSL Sports (Mitch Harper): BYU personnel notes before Indiana (Sitake Monday briefing)",
-            "u" : "https://sports.ksl.com/ncaa/byu-football/byu-football-personnel-notes-entering-cfp-clash-with-indiana/579571"
-          },
-          {
-            "d" : "Dec. 7",
-            "t" : "ABC4 Utah via Yahoo Sports (Travis Green): Sitake after the playoff selection",
-            "u" : "https://sports.yahoo.com/college-football/articles/byu-embraces-cfp-opportunity-preps-051552139.html"
-          },
-          {
-            "d" : "Nov. 29",
-            "t" : "Daily Herald (Brandon Gurney): Sitake after the 42-10 win over Cincinnati",
-            "u" : "https://www.heraldextra.com/sports/2026/nov/29/fine-form-cougars-look-the-part-of-a-cfp-worthy-team-during-42-10-win-over-cincinnati"
-          },
-          {
-            "d" : "Nov. 25",
-            "t" : "KSL Sports (Mitch Harper): BYU availability report for Cincinnati",
-            "u" : "https://sports.ksl.com/ncaa/byu-football/byu-cincinnati-availability-report/579199"
-          },
-          {
-            "d" : "Nov. 24",
-            "t" : "KSL Sports (Mitch Harper): BYU depth chart for Cincinnati",
-            "u" : "https://sports.ksl.com/ncaa/byu-football/byu-football-depth-chart-cincinnati/579171"
-          },
-          {
-            "d" : "Nov. 23",
-            "t" : "Daily Herald: Sitake Monday (hopes to get Gentry, Johnson, Saleapaga back)",
-            "u" : "https://www.heraldextra.com/sports/2026/nov/23/scratching-the-surface-byu-players-and-coaches-believe-the-best-is-yet-to-come"
-          },
-          {
-            "d" : "Nov. 18",
-            "t" : "Big 12 availability report (official)",
-            "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
-          },
-          {
-            "d" : "Nov. 16",
-            "t" : "Deseret News (Jay Drew): Sitake Monday briefing",
-            "u" : "https://www.deseret.com/sports/2026/11/16/byu-football-big-12-kalani-sitake-race-cfp-playoffs-commitee-kansas/"
-          },
-          {
-            "d" : "Nov. 15",
-            "t" : "Daily Herald: BYU's run game revived in 28-7 win over Baylor",
-            "u" : "https://www.heraldextra.com/sports/2026/nov/15/a-mixed-bag-byus-run-game-revived-but-other-question-marks-persist-in-28-7-win-over-baylor"
-          },
-          {
-            "d" : "Nov. 11",
-            "t" : "Big 12 availability report (official)",
-            "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
-          },
-          {
-            "d" : "Nov. 9",
-            "t" : "Deseret News (Jay Drew): Sitake Monday briefing",
-            "u" : "https://www.deseret.com/sports/2026/11/09/byu-football-scores-kalani-sitake-post-utah-mistakes-baylor-look-ahead-perspective/"
-          },
-          {
-            "d" : "Nov. 8",
-            "t" : "Daily Herald (Brandon Gurney)",
-            "u" : "https://www.heraldextra.com/sports/2026/nov/08/opportunity-lost-byus-four-turnovers-prove-pivotal-during-28-20-loss-to-utah"
-          },
-          {
-            "d" : "Nov. 4",
-            "t" : "Big 12 availability report (official)",
-            "u" : "https://big12sports.com/sports/2025/8/14/FBreporting.aspx"
-          },
-          {
-            "d" : "Nov. 4",
-            "t" : "Salt Lake Tribune (Sean Walker)",
-            "u" : "https://sltrib.com/sports/byu-cougars/2026/11/04/can-lj-martin-return-help-byus"
-          },
-          {
-            "d" : "Nov. 2",
-            "t" : "Deseret News (Jay Drew): Sitake Monday briefing",
-            "u" : "https://www.deseret.com/sports/2026/11/02/byu-football-rivalry-game-monday-press-briefing-sitake-scalley-relationship/"
-          },
-          {
-            "d" : "Oct. 27",
-            "t" : "Roundtable / Yahoo Sports (BYU depth chart)",
-            "u" : "https://sports.yahoo.com/articles/byu-football-releases-updated-depth-051830685.html"
-          },
-          {
-            "d" : "Sept. 30",
-            "t" : "KSL Sports",
-            "u" : "https://sports.ksl.com/ncaa/byu-football/byu-tcu-availability-report/577735"
-          }
-        ],
-        "title" : "Unconfirmed: longer-term injuries and players playing hurt"
+         ],
+         "summary" : "No official availability report for Georgia yet; the first one is due Tue., Dec. 29. Kirby Smart said Dec. 21 that RB Nate Frazier (ankle) is \"doing great\" but would not say whether he plays. Georgia has been off since the Dec. 5 SEC Championship Game, so the last official report (Dec. 3) is old."
       }
-    },
-    "Indiana" : {
-      "players" : [
-        {
-          "cls" : "out",
-          "history" : "vs. BYU (Dec. 18): OUT on every CFP report (Dec. 15-17); out for the season per Cignetti (Dec. 14); missed the last two games",
-          "name" : "Bray Lynch",
-          "note" : "Starting center. Cignetti said Dec. 14: \"Bray Lynch is out. He's done for the year\" (Hoosier Huddle). Hurt in the second half at Washington; Austin Leibfried has started the last two games at center.",
-          "num" : "74",
-          "pos" : "C",
-          "src" : [
-            {
-              "d" : "Dec. 17",
-              "t" : "CFP availability report, Thursday update (official graphic, via The Daily Hoosier)",
-              "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
-            },
-            {
-              "d" : "Dec. 14",
-              "t" : "Hoosier Huddle (Sammy Jacobs): Cignetti Monday injury update",
-              "u" : "https://hoosierhuddle.com/2026/12/14/cignetti-announces-bray-lynch-out-for-the-year-aj-harris-doubtful-to-be-back/"
-            },
-            {
-              "d" : "Dec. 14",
-              "t" : "Indiana On SI (Zach Browning): Cignetti on Lynch and Harris",
-              "u" : "https://www.si.com/college/indiana/football/curt-cignetti-bray-lynch-aj-harris-indiana-football-byu-availability-udpates"
-            }
-          ],
-          "status" : "OUT - CFP reports Dec. 15, 16 and 17"
-        },
-        {
-          "cls" : "out",
-          "history" : "vs. BYU (Dec. 18): OUT on every CFP report (Dec. 15-17); not expected back per Cignetti (Dec. 14); missed the last three games",
-          "name" : "A.J. Harris",
-          "note" : "Cignetti said Dec. 14: \"A.J. Harris is dealing with some things. I do not expect him back. He hasn't been with us. I doubt he'll be back\" (Indiana On SI). He has missed the last three games; Rylan Gandy has started in his place. Indiana hasn't named the issue.",
-          "num" : "4",
-          "pos" : "DB",
-          "src" : [
-            {
-              "d" : "Dec. 17",
-              "t" : "CFP availability report, Thursday update (official graphic, via The Daily Hoosier)",
-              "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
-            },
-            {
-              "d" : "Dec. 14",
-              "t" : "Indiana On SI (Zach Browning): Cignetti on Lynch and Harris",
-              "u" : "https://www.si.com/college/indiana/football/curt-cignetti-bray-lynch-aj-harris-indiana-football-byu-availability-udpates"
-            },
-            {
-              "d" : "Dec. 14",
-              "t" : "Hoosier Huddle (Sammy Jacobs): Cignetti Monday injury update",
-              "u" : "https://hoosierhuddle.com/2026/12/14/cignetti-announces-bray-lynch-out-for-the-year-aj-harris-doubtful-to-be-back/"
-            }
-          ],
-          "status" : "OUT - CFP reports Dec. 15, 16 and 17"
-        },
-        {
-          "cls" : "out",
-          "history" : "vs. BYU (Dec. 18): OUT on every CFP report (Dec. 15-17); reported season-ending ACL (Indiana On SI, Dec. 14)",
-          "name" : "Joe Brunner",
-          "note" : "OUT on every CFP report. Indiana On SI reports a season-ending ACL injury; we haven't found Cignetti or the team saying what it is.",
-          "num" : "56",
-          "pos" : "OL",
-          "src" : [
-            {
-              "d" : "Dec. 17",
-              "t" : "CFP availability report, Thursday update (official graphic, via The Daily Hoosier)",
-              "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
-            },
-            {
-              "d" : "Dec. 14",
-              "t" : "Indiana On SI (Zach Browning): Cignetti on Lynch and Harris",
-              "u" : "https://www.si.com/college/indiana/football/curt-cignetti-bray-lynch-aj-harris-indiana-football-byu-availability-udpates"
-            }
-          ],
-          "status" : "OUT - CFP reports Dec. 15, 16 and 17"
-        },
-        {
-          "cls" : "out",
-          "history" : "vs. BYU (Dec. 18): added as OUT on the Dec. 16 update; OUT on the Dec. 17 update",
-          "name" : "Parker Elmore",
-          "note" : "Not on the initial report (Dec. 15); listed OUT on the Wednesday and Thursday updates. Indiana hasn't said why.",
-          "num" : "18",
-          "pos" : "TE",
-          "src" : [
-            {
-              "d" : "Dec. 17",
-              "t" : "CFP availability report, Thursday update (official graphic, via The Daily Hoosier)",
-              "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
-            },
-            {
-              "d" : "Dec. 16",
-              "t" : "CFP availability report, Wednesday update (as quoted by Inside the Hall)",
-              "u" : "https://www.insidethehall.com/2026/12/18/game-preview-iu-football-set-to-take-on-byu-in-cfp-first-round-matchup/"
-            }
-          ],
-          "status" : "OUT - CFP updates Dec. 16 and 17"
-        },
-        {
-          "cls" : "out",
-          "history" : "vs. BYU (Dec. 18): OUT on every CFP report (Dec. 15-17)",
-          "name" : "Drew Clausen",
-          "note" : "Indiana's long snapper (the report lists him LS #49). Indiana hasn't said why he is out.",
-          "num" : "49",
-          "pos" : "LS",
-          "src" : [
-            {
-              "d" : "Dec. 17",
-              "t" : "CFP availability report, Thursday update (official graphic, via The Daily Hoosier)",
-              "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
-            },
-            {
-              "d" : "Dec. 15",
-              "t" : "CFP availability report, initial (official graphic, via The Daily Hoosier)",
-              "u" : "https://www.thedailyhoosier.com/no-surprises-on-first-availability-report-for-iu-vs-byu/"
-            }
-          ],
-          "status" : "OUT - CFP reports Dec. 15, 16 and 17"
-        },
-        {
-          "cls" : "likely",
-          "history" : "vs. BYU (Dec. 18): not on the CFP reports (Dec. 15-17); Cignetti said Dec. 16 he is healthy",
-          "name" : "Josh Hoover",
-          "note" : "Not on any CFP report. Asked about his quarterback on Wednesday (Dec. 16), Cignetti said, \"He’s 100 percent\" (The Daily Hoosier transcript).",
-          "num" : "10",
-          "pos" : "QB",
-          "src" : [
-            {
-              "d" : "Dec. 16",
-              "t" : "The Daily Hoosier: transcript, Cignetti final Q&A before BYU",
-              "u" : "https://www.thedailyhoosier.com/transcript-final-qa-with-curt-cignetti-ahead-of-cfp-matchup-with-byu/"
-            }
-          ],
-          "status" : "Healthy - Cignetti: \"He’s 100 percent\""
-        }
-      ],
-      "src" : [
-        {
-          "d" : "Dec. 17",
-          "t" : "CFP availability report, Thursday update (official graphic, via The Daily Hoosier)",
-          "u" : "https://www.thedailyhoosier.com/iu-football-game-day-indiana-at-byu-cfp-first-round-primer-and-prediction/"
-        },
-        {
-          "d" : "Dec. 15",
-          "t" : "CFP availability report, initial (official graphic, via The Daily Hoosier)",
-          "u" : "https://www.thedailyhoosier.com/no-surprises-on-first-availability-report-for-iu-vs-byu/"
-        },
-        {
-          "d" : "Dec. 14",
-          "t" : "Hoosier Huddle (Sammy Jacobs): Cignetti Monday injury update",
-          "u" : "https://hoosierhuddle.com/2026/12/14/cignetti-announces-bray-lynch-out-for-the-year-aj-harris-doubtful-to-be-back/"
-        },
-        {
-          "d" : "Dec. 14",
-          "t" : "Indiana On SI (Zach Browning): Cignetti on Lynch and Harris",
-          "u" : "https://www.si.com/college/indiana/football/curt-cignetti-bray-lynch-aj-harris-indiana-football-byu-availability-udpates"
-        },
-        {
-          "d" : "Dec. 8",
-          "t" : "The Bloomingtonian: Cignetti shifts focus to BYU",
-          "u" : "https://bloomingtonian.com/2026/12/08/cignetti-shifts-focus-to-byu-says-indiana-must-clean-up-mistakes-before-playoff/"
-        }
-      ],
-      "summary" : "On the latest official CFP report (Thursday, Dec. 17), Indiana lists five players OUT: DB A.J. Harris, TE Parker Elmore, LS Drew Clausen, OL Joe Brunner and OL Bray Lynch, the starting center Cignetti said is done for the year. QB Josh Hoover is not on the report; Cignetti said Wednesday, \"He’s 100 percent.\" The final report comes about 4:30 PM MT."
-    }
-  },
-  "updated" : "Fri., Dec. 18, 2026 (official CFP reports through the Thursday, Dec. 17 update; the final report comes about 4:30 PM MT)"
+   },
+   "updated" : "Mon., Dec. 21, 2026 (after the 31-21 win over Indiana; Georgia next, first report due Dec. 29)"
 }
 </script>
 <script type="text/plain" id="d-injcfb">Air Force|S. Maiava-Alaimalo|WR|Questionable|Undisclosed|Oct 18

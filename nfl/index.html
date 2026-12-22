@@ -33,7 +33,7 @@
 </head>
 <body>
 <script>/* jsh-speed loader (sports-hub/speed/split.pl) */(function(){
-var URLS=["d/d-injuries.txt?v=f990f982eb","d/d-rosters.txt?v=e3cb0d71bb","d/d-teamstats.txt?v=7f97e8e5b5","d/d-box.0.txt?v=4d774dbb41","d/d-box.1.txt?v=d343bd62c5","d/d-box.2.txt?v=9b0980efb1","d/d-box.3.txt?v=dbf1f97903","d/d-box.4.txt?v=f08a40ac7b","d/a-0.js?v=8b0f4b6d47","d/a-1.js?v=4960c4f193"], P={};
+var URLS=["d/d-injuries.txt?v=f990f982eb","d/d-rosters.txt?v=e3cb0d71bb","d/d-teamstats.txt?v=7f97e8e5b5","d/d-box.0.txt?v=4d774dbb41","d/d-box.1.txt?v=d343bd62c5","d/d-box.2.txt?v=9b0980efb1","d/d-box.3.txt?v=dbf1f97903","d/d-box.4.txt?v=f08a40ac7b","d/a-0.js?v=2974a5540b","d/a-1.js?v=4c90caacef"], P={};
 function one(u,tries){ return fetch(u).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); }).catch(function(err){ if(tries>0) return one(u,tries-1); throw err; }); }
 /* a block may come in pieces (space-separated, in order): fetched together, joined back exactly */
 /* every file starts downloading right away (2026-12-03: the loader sits at the top of the page), each fetched once */
@@ -98,6 +98,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
   else if (m === 11 && d === tg) kind = 'thanks';
   else if ((m === 11 && d > tg) || (m === 12 && d <= 26)) kind = 'xmas';
   if (!kind) return;
+  if (/^\/sports\/?(index\.html)?$/.test(location.pathname)) document.documentElement.classList.add('jsh-front');
   /* 11-29 (Jamo: "Have the Christmas theme be optional"): the tree button in the top bar turns it off and on (localStorage jsh-xmas - a key of its own, because the hubs rewrite jsh-shared from their settings).
      The season is noted either way, so the button shows; ?hol=xmas still forces a look at it. */
   if (kind === 'xmas') { document.documentElement.dataset.jshSeason = 'xmas'; var off = false; try { off = localStorage.getItem('jsh-xmas') === 'off'; } catch (e) {} if (off && !q) return; }
@@ -120,6 +121,21 @@ html.jsh-xmas :is(.jsh-dock,.btab,.jbl){background:#081b12!important;border-colo
      phone (localStorage jsh-text). The class is set here, before the page draws; the page content is scaled with CSS zoom so
      every size on the page grows together (the hubs set sizes in px). The top bar and bottom menu stay the same size.
      polish/prefs.js adds the chooser and the team-page calendar buttons. -->
+<script>
+/* Dark logos on the dark theme (2026-12-22): 116 college marks and 9 NFL ones (Penn State, Iowa, Notre Dame, Auburn, the Rams...) are
+   mostly near-black or navy and vanished into the dark cards. Each was measured against the card color; the ones under a readable
+   contrast get a thin light edge, so their own colors stay true. Zero-specificity rule: any logo that already has its own filter keeps it.
+   D = the ones still dark in ESPN's 500-dark set, which the college basketball hub asks for first. */
+(function () {
+  var C = '2239 46 96 213 87 68 2127 61 305 2747 194 242 2193 179 225 245 2755 77 135 221 127 2122 270 2005 302 257 2636 2011 2751 193 294 154 198 264 2226 2628 2294 2022 2405 325 8 613 300 279 2572 110242 2619 149 2739 258 161 2507 204 2599 2501 2638 55 2623 326 2477 99 2603 2198 299 324 2492 2306 60 2031 2130 239 166 222 2630 2579 2184 2296 2272 2253 2752 2583 2 112334 2511 2032 171 2117 47 2440 2540 2459 2006 328 2210 2335 25 2046 2230 2697 43 2132 21 2724 339 2439 2142 2856 202 5 28 2026 2323 2463 2348 38 277'.split(' '), D = '46 213 68 2127 61 305 2747 2193 225 2755 77 135 270 2011 2751 294 264 2226 2022 2405 325 8 300 2572 2619 149 161 2507 204 55 2623 326 2477 2603 2492 2306 60 222 2630 2579 2296 2583 112334 2032 47 2540 2459 2210 2046 2230 43 339 2856 5 28 2026 38'.split(' '), N = 'CAR CHI DAL HOU IND LAR LV NYG WSH'.split(' '), q = [];
+  C.forEach(function (i) { q.push('[src*="logos/' + i + '.png"]', '[src*="ncaa/500/' + i + '.png"]'); });
+  D.forEach(function (i) { q.push('[src*="500-dark/' + i + '.png"]'); });
+  N.forEach(function (i) { q.push('[src*="nfl/img/logos/' + i + '.png"]', '[src*="nfl/500/' + i.toLowerCase() + '.png"]'); });
+  var s = document.createElement('style'); s.id = 'jsh-logos';
+  s.textContent = ':where(html.jsh-dk) img:where(' + q.join(',') + '){filter:drop-shadow(0 0 .7px rgba(255,255,255,.95)) drop-shadow(0 0 1px rgba(255,255,255,.7))}';
+  document.head.appendChild(s);
+})();
+</script>
 <script>(function(){ try { var v = localStorage.getItem('jsh-text'); if (v === '1' || v === '2') document.documentElement.classList.add('jsh-t' + v); } catch (e) {} })();</script>
 <style>
 html.jsh-t1 :is(#view,#fd,#lv){zoom:1.12}
@@ -150,7 +166,9 @@ html.jsh-t2 :is(#view,#fd,#lv){zoom:1.25}
 header.top .nav:not(.navg){min-height:96px}
 #asof.asof:empty{box-sizing:border-box;min-height:22px}
 @media (min-width:761px){header.top:has(.nav:not(.navg)) #ticker[hidden]{display:block!important;visibility:hidden;height:35px}}
-@media (max-width:760px){header.top .nav:not(.navg){min-height:47px}}
+@media (max-width:760px){header.top .nav:not(.navg){min-height:47px}#asof.asof:empty{display:none}#view{min-height:calc(100vh - 110px)}}   /* 12-22: phones keep the updated-at line in the menu, so nothing to hold for it */
+/* 12-22: the Christmas strip arrives with holiday.js; its height is held from the first paint, so the page no longer drops when it lands */
+.jsh-hol-hold{display:none}html.jsh-xmas .jsh-hol-hold{display:block;height:36px}html.jsh-xmas.jsh-front .jsh-hol-hold{height:58px}html.jsh-xmas .jsh-hol+.jsh-hol-hold{display:none}
 .jsh-gl{flex:none;display:grid;place-items:center;width:34px;height:30px;margin-left:6px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.08);color:#dfe6f3;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .jsh-gl:hover{background:rgba(255,255,255,.16);color:#fff}
 .jsh-gl:focus-visible{outline:2px solid #7cb6ff;outline-offset:2px}
@@ -321,6 +339,96 @@ body .jbl{transition:transform .28s ease,opacity .28s ease}
 @media (max-height:560px){html.jsh-bl-dn body .jbl{transform:translateY(calc(100% + 64px + env(safe-area-inset-bottom)))!important;opacity:0;pointer-events:none}}
 /* ticker tags at a readable size */
 body .jbl .lgt{font-size:10.5px}body .jbl .src{font-size:11px}body .jbl .jbl-sec{font-size:11px}
+/* ===== One bar on phones (2026-12-22, Jamo: "Lets really really improve UI/UX. Make it next level") =====
+   One pinned row on every page: home, where you are, search, menu (polish/bar.js runs it). The hub's own name + search row and the
+   loose buttons step aside on phones; the section pills pin right under the bar. --jsh-h is the bar's height, 0 on bigger screens:
+   anything that pins under the bar adds it (holo.js chip, winodds.js score strip, pocket.js jump bar, the TV guide's time row). */
+:root{--jsh-h:0px}
+.jsh-ti,.jsh-mb{display:none}
+@media (max-width:760px){
+  :root{--jsh-h:calc(50px + env(safe-area-inset-top,0px))}
+  body>.jsh.jsh.jsh{position:sticky;top:0;z-index:80;gap:2px;height:var(--jsh-h);padding:env(safe-area-inset-top,0px) 6px 0 12px}
+  .jsh .jsh-gl,.jsh .jsh-th,.jsh .jsh-xm,.jsh>.asof-i{display:none!important}
+  .jsh .jsh-brand{display:flex}.jsh .jsh-brand span{display:none}.jsh .jsh-brand img{width:28px;height:28px;border-radius:8px}
+  .jsh-ti{display:grid;flex:1;min-width:0;height:44px;margin:0;padding:0 8px;border:0;background:none;color:#fff;font:inherit;font-size:17px;font-weight:700;letter-spacing:-.015em;text-align:left;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent}
+  .jsh-ti>span{grid-area:1/1;display:flex;align-items:center;gap:7px;min-width:0;transition:transform .2s cubic-bezier(.2,.8,.2,1),opacity .14s}
+  .jsh-ti b{font-weight:700;white-space:nowrap}
+  .jsh-ti-l svg{flex:none;width:12px;height:12px;opacity:.7;transition:transform .2s}
+  html.jsh-nav-open .jsh-ti-l svg{transform:rotate(180deg)}
+  .jsh-ti.lv .jsh-ti-l::after{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#ff4d6a}
+  .jsh-ti .jsh-ti-p{opacity:0;transform:translateY(14px);pointer-events:none}
+  .jsh-ti.pg .jsh-ti-p{opacity:1;transform:none}
+  .jsh-ti.pg .jsh-ti-l{opacity:0;transform:translateY(-14px)}
+  .jsh-ti-p em{font-style:normal;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .jsh-ti-p img{flex:none;width:24px;height:24px;object-fit:contain}
+  .jsh-ti-g{display:flex;align-items:center;gap:7px;min-width:0;font-size:15px}
+  .jsh-ti-g>b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .jsh-ti-g>.d{opacity:.4}.jsh-ti-g>.ab{display:none}
+  .jsh-ti-g>.c{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;font-weight:600;color:#c3ccdb;margin-left:3px}
+  .jsh-ti-g>.wo-tag{flex:none;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+  .jsh .jsh-sb,.jsh-mb{display:grid!important;place-items:center;flex:none;width:44px;height:44px;margin:0!important;padding:0;border:0;border-radius:12px;background:none!important;color:#e6ecf6;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .jsh .jsh-sb svg,.jsh-mb svg{width:22px;height:22px}
+  .jsh .jsh-sb::after{content:none!important}
+  .jsh-ti:active,.jsh .jsh-sb:active,.jsh-mb:active{opacity:.6}
+  :is(.jsh-ti,.jsh-mb,.jsh .jsh-sb):focus-visible{outline:2px solid #7cb6ff;outline-offset:-3px;border-radius:12px}
+  .jsh-mb[aria-expanded="true"]{background:rgba(255,255,255,.14)!important}
+  #jsh-mini{display:none!important}
+  /* the hub's own header is just its section pills now */
+  header.top.top.top .brand,header.top.top.top .search{display:none}
+  html body header.top.top.top{top:var(--jsh-h)}
+  html body header.top .navg .ng-sub{padding:7px 0;border-top:0}
+  /* --hdr-h is "where the pinned rows end": both rows on a hub, just the bar elsewhere. Jump targets, sticky rows and the replay bar all read it */
+  :root:root{--hdr-h:calc(var(--jsh-h) + 51px)!important}
+  :root:root:not(:has(header.top)){--hdr-h:var(--jsh-h)!important}
+  html:root{scroll-padding-top:calc(var(--hdr-h) + 12px)}
+  #view .gd2-rp{top:calc(var(--hdr-h) + 6px)}
+  :is(#view .confhead,#view .pbp,#tv-h,#tv){scroll-margin-top:0}
+  /* page tops: the bar and the lit pill already say which league and section this is, so the small label above the title steps aside;
+     long explanations fold behind the (i) next to the title (polish/fresh.js) */
+  #view .page-head>div>.eyebrow,#view .sbh-l>.sbh-eb{display:none}
+  /* the filter row and the row-size button share one line; anything else in the row becomes a plain link under it */
+  #view .toolbar:has(>#dense-btn){display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px 8px}
+  #view .toolbar:has(>#dense-btn)>*{grid-column:1/-1;justify-self:start}
+  #view .toolbar:has(>#dense-btn)>.seg{grid-area:1/1;justify-self:stretch;min-width:0}
+  #view .toolbar>#dense-btn{grid-area:1/2;align-self:stretch;width:44px;min-width:0;min-height:44px;padding:0;display:flex;align-items:center;justify-content:center;gap:0;font-size:0;border-radius:14px}
+  #view .toolbar>#dense-btn::before{content:"";flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 5h16M4 10h16'/%3E%3Crect x='4' y='14.5' width='16' height='5.5' rx='1.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 5h16M4 10h16'/%3E%3Crect x='4' y='14.5' width='16' height='5.5' rx='1.5'/%3E%3C/svg%3E") center/contain no-repeat}
+  #view .toolbar:has(>#dense-btn)>a.btn{min-height:32px;padding:0 2px;border:0;background:none;box-shadow:none;color:var(--ink-2);font-size:13.5px}
+  #view .toolbar:has(>#dense-btn)>a.btn::after{content:"\00a0›"}
+  /* text size lives in the menu on phones */
+  :is(#asof,.foot) .jts{display:none}
+  /* three stat tiles in a row read as one strip instead of three full-width boxes */
+  #view .grid.g3:has(>.tile:nth-child(3):last-child):not(:has(>:not(.tile))){grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+  #view .grid.g3:has(>.tile:nth-child(3):last-child):not(:has(>:not(.tile)))>.tile{border:0;border-radius:0;box-shadow:none;background:none;padding:11px 10px 12px}
+  #view .grid.g3:has(>.tile:nth-child(3):last-child):not(:has(>:not(.tile)))>.tile+.tile{border-left:1px solid var(--line)}
+  #view .grid.g3:has(>.tile:nth-child(3):last-child):not(:has(>:not(.tile)))>.tile .lbl{font-size:12px;letter-spacing:0;text-transform:none;white-space:normal}
+  #view .grid.g3:has(>.tile:nth-child(3):last-child):not(:has(>:not(.tile)))>.tile .val{font-size:19px;margin-top:3px}
+  #view .grid.g3:has(>.tile:nth-child(3):last-child):not(:has(>:not(.tile)))>.tile .val.sm{font-size:16px}
+  #view .grid.g3:has(>.tile:nth-child(3):last-child):not(:has(>:not(.tile)))>.tile .sub{font-size:12px;line-height:1.3}
+  /* the league switcher: two rows of four */
+  html.jsh-nav-open .jsh .jsh-nav.jsh-nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 12px 14px;margin:0;transform:none;background:#0b111c;border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 24px 40px -20px rgba(0,0,0,.7)}
+  html.jsh-nav-open .jsh .jsh-nav.jsh-nav a{flex-direction:column;justify-content:center;gap:7px!important;height:68px;padding:0 4px!important;border-radius:14px;background:rgba(255,255,255,.06);color:#dbe3f0!important;font-size:13px!important;font-weight:600;box-shadow:none}
+  html.jsh-nav-open .jsh .jsh-nav.jsh-nav a .jsh-lg{width:24px;height:24px}
+  html.jsh-nav-open .jsh .jsh-nav.jsh-nav a.on{background:rgba(255,255,255,.16);color:#fff!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+  html.jsh-xmas.jsh-nav-open .jsh .jsh-nav.jsh-nav{background:#07190f}
+  html.jsh-thanks.jsh-nav-open .jsh .jsh-nav.jsh-nav{background:#2a160c}
+  /* the menu */
+  .jsh-mp{position:absolute;top:calc(100% + 6px);right:8px;width:min(340px,calc(100vw - 16px));padding:6px;border-radius:18px;background:#121a28;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px -18px rgba(0,0,0,.8);color:#eaf0fa}
+  .jsh-mp[hidden]{display:none}
+  .jsh-mp .jsh-mr{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:4px 10px;border:0;border-radius:12px;background:none;color:inherit!important;font:inherit;font-size:15.5px;font-weight:600;text-align:left;cursor:pointer}
+  .jsh-mp .jsh-mr>span{flex:1;line-height:1.25}
+  .jsh-mp .jsh-mr>svg{flex:none;width:20px;height:20px;color:#9fb0ca}
+  .jsh-mp a.jsh-mr:active,.jsh-mp button.jsh-mr:active{background:rgba(255,255,255,.08)}
+  .jsh-ms{display:flex;gap:2px;padding:3px;border-radius:11px;background:rgba(255,255,255,.08)}
+  .jsh-ms button{min-height:36px;padding:0 11px;border:0;border-radius:9px;background:none;color:#b9c5d8;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+  .jsh-ms button[aria-pressed="true"]{background:#eaf0fa;color:#10192a}
+  .jsh-sw{flex:none;position:relative;width:46px;height:28px;border-radius:99px;background:rgba(255,255,255,.18);transition:background-color .16s}
+  .jsh-sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .16s}
+  [aria-checked="true"]>.jsh-sw{background:#2ea062}[aria-checked="true"]>.jsh-sw::after{transform:translateX(18px)}
+  .jsh-mp .jsh-mu{margin:4px 10px 8px;padding-top:9px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;line-height:1.35;color:#9fb0ca}
+  .jsh-mp :is(button,a):focus-visible{outline:2px solid #7cb6ff;outline-offset:-2px}
+}
+@media (max-width:380px){.jsh-ti{font-size:16px;padding:0 5px}.jsh-ti-g>.wo-tag{display:none}.jsh-ms button{padding:0 8px}}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.jsh-ti>span,.jsh-sw,.jsh-sw::after{transition:none}}
 /* 2026-11-06: sideways rows (day strips, tabs, wide tables, quick links) fade at the edge that has more to swipe; the
    script below sets .jsh-xs plus .jsh-xl / .jsh-xr while there is more on the left / right */
 body .jsh-xs.jsh-xr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
@@ -341,6 +449,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
     if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'start' }); }); })();</script>
 <div class="jsh" role="navigation" aria-label="Jamo Sports Hub">
   <a class="jsh-brand" href="/sports/" title="Jamo Sports Hub home"><img src="/sports/icons/jsh-n.svg" alt="" width="26" height="26"><span>Jamo <b>Sports Hub</b></span></a>
+  <button type="button" class="jsh-ti" aria-expanded="false" aria-label="Sports Hub. Switch league"><span class="jsh-ti-l"><b>Sports Hub</b><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4.200 6 8.200l4-4"/></svg></span><span class="jsh-ti-p"></span></button>
   <nav class="jsh-nav">
     <a href="/sports/" data-s="sports" style="--c:#475569"><svg class="jsh-lg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg>Home</a>
     <a href="/cfb/" data-s="cfb" style="--c:#1d5fd8"><img class="jsh-lg" src="https://a.espncdn.com/combiner/i?img=/redesign/assets/img/icons/ESPN-icon-football-college.png&amp;w=48&amp;h=48" alt="" width="18" height="18" decoding="async">CFB</a>
@@ -354,13 +463,17 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
   <button type="button" class="jsh-gl" title="Glance mode: fit more on the screen" aria-label="Glance mode: fit more on the screen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg></button>
   <button type="button" class="jsh-th" title="Switch between light and dark" aria-label="Switch between light and dark"><svg class="sn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="mn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
   <button type="button" class="jsh-xm" hidden aria-pressed="false" title="Christmas theme" aria-label="Christmas theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.6 8.2 9.6h2L6.6 14.4h2.6L5 19.4h14l-4.2-5h2.6l-3.600-4.800h2Z"/><path d="M12 19.4V22"/><path class="st" stroke="none" d="M12 1.200l.9 1.900 2.100.2-1.600 1.400.5 2-1.900-1.100-1.900 1.100.5-2L9 3.300l2.100-.2Z"/></svg></button>
+  <button type="button" class="jsh-mb" aria-label="Menu" aria-expanded="false" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button>
 </div>
+<div class="jsh-hol-hold" aria-hidden="true"></div>
 <script>
 /* Jamo Sports Hub: light/dark and the time zone follow you between CFB, NFL and NBA (each keeps its own favourite team).
    Runs before the hub's own script, so a choice made in one hub is in place before the next one reads its settings. */
 (function(){ try {
   var s = (location.pathname.indexOf('/sports/articles') === 0 ? 'articles' : location.pathname.indexOf('/sports/live') === 0 ? 'live' : location.pathname.indexOf('/sports/alerts') === 0 ? 'alerts' : location.pathname.indexOf('/sports/podcast') === 0 ? 'podcast' : location.pathname.indexOf('/sports/daily') === 0 ? 'daily' : (location.pathname.split('/')[1] || 'sports')).toLowerCase(), a = document.querySelector('.jsh-nav a[data-s="' + s + '"]');
   if (a) { a.className = 'on'; a.setAttribute('aria-current', 'page'); }
+  var nm = {cfb:'College football', nfl:'NFL', nba:'NBA', cbb:'College basketball', live:'Live Center', podcast:'Podcast', daily:'Mystery Player', alerts:'Game alerts'}[s], tb = nm && document.querySelector('.jsh-ti-l b');   /* phones: the bar says where you are (polish/bar.js) */
+  if (tb) { tb.textContent = nm; tb.closest('button').setAttribute('aria-label', nm + '. Switch league'); }
   if (s === 'sports' || s === 'articles' || s === 'live' || s === 'alerts' || s === 'podcast' || s === 'daily') return;
   var key = s + '-settings', sh = JSON.parse(localStorage.getItem('jsh-shared') || 'null');
   if (sh) { var own = JSON.parse(localStorage.getItem(key) || '{}'), ch = false;
@@ -491,7 +604,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- BottomLine: the ESPN-style scores and headlines ticker (bottomline/bl.js, published by build.sh as /sports/bl.js) -->
 <script src="/sports/bl.js?v=20261218a" defer></script>
 <!-- Holo: the UX-first futuristic layer on every page (polish/holo.js, published by build.sh as /sports/holo.js) -->
-<script src="/sports/holo.js?v=20261128a" defer></script>
+<script src="/sports/holo.js?v=20261222a" defer></script>
 <!-- Stage: the clean team-color gradient behind every CFB, NFL and NBA page (polish/stage.js, published by build.sh as /sports/stage.js) -->
 <script src="/sports/stage.js?v=20261127a" defer></script>
 <!-- Glow: spotlight, tap light, header sweeps, live glow and win confetti on every page (polish/glow.js, published by build.sh as /sports/glow.js) -->
@@ -499,9 +612,11 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Vibe: glowing numbers, live breathe and a declutter pass (arena beams removed 2026-11-24; polish/vibe.js) -->
 <script src="/sports/vibe.js?v=20261124a" defer></script>
 <!-- Touch: the phone tune-up on every page - bigger tap areas, nothing under 11 px, names not cut off (polish/touch.js, published by build.sh as /sports/touch.js) -->
-<script src="/sports/touch.js?v=20261109a" defer></script>
+<script src="/sports/touch.js?v=20261222a" defer></script>
 <!-- App: smooth page changes, saved copies for weak signal (registers /sw.js) and pull down to refresh in the home-screen app (polish/app.js, published by build.sh as /sports/app.js) -->
 <script src="/sports/app.js?v=20261205a" defer></script>
+<!-- One bar on phones: league, page title or score in the pinned bar, plus the menu (polish/bar.js, published by build.sh as /sports/bar.js, 2026-12-22) -->
+<script src="/sports/bar.js?v=20261222c" defer></script>
 <!-- Explain: tap a dotted stat name for what it means; press and hold a column name that sorts (polish/explain.js, published by build.sh as /sports/explain.js) -->
 <script src="/sports/explain.js?v=20261110b" defer></script>
 <!-- Follow: up to two followed games in a slim scoreboard on every page, with the hub's own win chance (polish/winodds.js + polish/follow.js, published by build.sh as /sports/follow.js) -->
@@ -509,7 +624,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Fluid: page changes inside view transitions (rows grow into headers, highlights slide, days and weeks slide sideways), swiping between days and weeks, rolling scores (polish/fluid.js, published by build.sh as /sports/fluid.js) -->
 <script src="/sports/fluid.js?v=20261119a" defer></script>
 <!-- Finish: the refined look - floating bottom menu, press feedback, card depth, steadier type, blocks that ease in as you scroll (polish/finish.js, published by build.sh as /sports/finish.js) -->
-<script src="/sports/finish.js?v=20261206a" defer></script>
+<script src="/sports/finish.js?v=20261222a" defer></script>
 <!-- Team pages in tabs: Overview, Schedule, Stats, Players, More (polish/tabs.js, published by build.sh as /sports/tabs.js, 2026-11-18) -->
 <script src="/sports/tabs.js?v=20261210a" defer></script>
 <!-- Moments (polish/moments.js, 2026-11-19): win celebrations, upset ribbons, league-best glow, loading bars, chart draw-in and tap tips -->
@@ -519,7 +634,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Season badges (polish/badges.js, 2026-12-10): earned badges on team pages, from each hub's played games -->
 <script src="/sports/badges.js?v=20261210a" defer></script>
 <!-- Night (polish/night.js, 2026-11-24): Live night feel + heat motion on Live Center and home; still backdrop, no beams/grids -->
-<script src="/sports/night.js?v=20261126p" defer></script>
+<script src="/sports/night.js?v=20261222a" defer></script>
 <!-- Gameday (polish/gameday.js, 2026-11-24): BYU Game day + Jazz Game night — night wash, HUD, TV mode, now-strip focus -->
 <script src="/sports/gameday.js?v=20261130a" defer></script>
 <!-- Cheer (polish/cheer.js, 2026-12-12): the board celebrates BYU scores and Jazz runs, leads and wins -->
@@ -533,17 +648,17 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- The bolder scoreboard (polish/bold.js, 2026-12-12): bigger scores, team-color washes and bars in place of outlines -->
 <script src="/sports/bold.js?v=20261212a" defer></script>
 <!-- Shell (polish/shell.js, 2026-11-24): phone dock, home-screen splash, night game pages -->
-<script src="/sports/shell.js?v=20261203a" defer></script>
+<script src="/sports/shell.js?v=20261222a" defer></script>
 <!-- Holiday (polish/holiday.js, 2026-11-26): Thanksgiving for the day, then Christmas through December 26 -->
-<script src="/sports/holiday.js?v=20261208a" defer></script>
+<script src="/sports/holiday.js?v=20261222a" defer></script>
 <!-- BYU game-day takeover (polish/takeover.js, 2026-12-18): on a BYU football game day the band under the top bar turns royal blue (countdown, live score, final) -->
 <script src="/sports/takeover.js?v=20261218b" defer></script>
 <!-- Search: one search box for every team, player and page across the three hubs (search/search.js, published by build.sh as /sports/search.js) -->
-<script src="/sports/search.js?v=20261205a" defer></script>
+<script src="/sports/search.js?v=20261222a" defer></script>
 <!-- TV Guide full-screen TV mode (polish/tvfull.js, 2026-11-28): the "TV mode" button on each hub's TV Guide; /cfb/?tvfull=1#/tv opens straight into it -->
 <script src="/sports/tvfull.js?v=20261128a" defer></script>
 <!-- Pocket: the phone feel layer - press feedback, rails that settle on a card, bigger tap reach, home jump bar (polish/pocket.js, 2026-12-11) -->
-<script src="/sports/pocket.js?v=20261212b" defer></script>
+<script src="/sports/pocket.js?v=20261222a" defer></script>
 <!-- Ask the Hub (the AI analyst, ask/ask.js published as /sports/ask.js) is switched OFF at Jamo's request (2026-10-27, "Hide the AI assistant for now").
      To bring it back, put this tag back in (and bump ?v=): <script src="/sports/ask.js?v=20261027c" defer></script> -->
 <title>NFL · Jamo Sports Hub</title>
@@ -552,7 +667,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Inter+Tight:wght@500..800&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="d/s-0.css?v=5f217d8802">
 
-<link rel="stylesheet" href="d/s-1.css?v=1fb86953af">
+<link rel="stylesheet" href="d/s-1.css?v=42b272ad87">
 
 <header class="top">
   <div class="top-in">
@@ -4017,7 +4132,7 @@ M|401873171|||||||||58.5||||
 </script>
 <script type="text/plain" id="d-frank">data:image/webp;base64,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
 </script>
-<script type="text/x-jsh-app" data-src="d/a-0.js?v=8b0f4b6d47"></script>
+<script type="text/x-jsh-app" data-src="d/a-0.js?v=2974a5540b"></script>
 <script type="text/x-jsh-app">
 /* drives:start - the drive chart (2026-12-03, Jamo picked "Drive chart"). Inlined by the CFB and NFL builds next to
    winodds.js. Every football game page that has the win-chance card (.wo[data-lg=cfb|nfl]) gets a "Drive chart" card
@@ -4177,7 +4292,7 @@ var JSHTrend = window.JSHTrend || (window.JSHTrend = (function(){
 })());
 /* trend:end */
 </script>
-<script type="text/x-jsh-app" data-src="d/a-1.js?v=4960c4f193"></script>
+<script type="text/x-jsh-app" data-src="d/a-1.js?v=4c90caacef"></script>
 <script type="text/x-jsh-app">
 /* Jamo Sports Hub grouped navigation (2026-10-07): the long row of tabs on the college, NFL and NBA pages becomes four or
    five sections (Scores, Standings, Players, Teams, More), with the section's pages as small tabs underneath. Nothing is
@@ -4383,6 +4498,8 @@ var JSHTrend = window.JSHTrend || (window.JSHTrend = (function(){
   +'#view .homeband>*{min-width:0}'
   +'#view .page-head .sub.fr-clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}'
   +'#view .fr-more{display:inline-flex;align-items:center;gap:4px;margin:6px 0 0;padding:3px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font:inherit;font-size:12px;font-weight:700;cursor:pointer}'
+  +'#view .page-head .sub.fr-off{display:none}'
+  +'#view h1 .fr-i{position:relative;display:inline-grid;place-items:center;width:26px;height:26px;margin:0 0 0 9px;padding:0;border:0;background:none;color:var(--ink-3);vertical-align:middle;cursor:pointer}#view h1 .fr-i::after{content:"";position:absolute;inset:-9px}#view h1 .fr-i svg{width:22px;height:22px}#view h1 .fr-i[aria-expanded="true"]{color:var(--accent)}'
   +'#view .fr-more:hover{color:var(--ink);border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}'
   +'#view{scrollbar-color:color-mix(in srgb,var(--ink-3) 45%,transparent) transparent}'
   +'#view *{scrollbar-width:thin}'
@@ -4403,10 +4520,15 @@ var JSHTrend = window.JSHTrend || (window.JSHTrend = (function(){
   /* long page-title explainers: two lines, a "More" button when there is more, tap either to open */
   const btn=s=>{ const b=s.nextElementSibling; return b&&b.classList.contains('fr-more')?b:null; };
   const setOpen=(s,open)=>{ s.classList.toggle('fr-clamp',!open); if(open) s.removeAttribute('title'); else s.title='Tap to read more'; const b=btn(s); if(b){ b.textContent=open?'Less ▴':'More ▾'; b.setAttribute('aria-expanded',String(open)); } };
-  const clamp=()=>{ q=0; V.querySelectorAll('.page-head .sub').forEach(s=>{ if(s.dataset.fr) return; s.dataset.fr='1'; if((s.textContent||'').length<120) return; s.classList.add('fr-clamp'); s.title='Tap to read more';
+  /* 2026-12-22: on phones the explainer folds behind a small (i) at the end of the title, so the page starts with its content.
+     Rows with their own buttons or menus stay as they are. */
+  const PH=matchMedia('(max-width:760px)'); let nI=0;
+  const info=s=>{ const h=s.parentNode&&s.parentNode.querySelector(':scope>h1'); if(!PH.matches||!h||h.querySelector('.fr-i')||s.querySelector('button,select,input')) return false;
+    s.id=s.id||'fr-s'+(++nI); s.classList.add('fr-off'); h.insertAdjacentHTML('beforeend','<button type="button" class="fr-i" aria-label="About this page" aria-expanded="false" aria-controls="'+s.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11.2v5M12 7.8v.1"/></svg></button>'); return true; };
+  const clamp=()=>{ q=0; V.querySelectorAll('.page-head .sub').forEach(s=>{ if(s.dataset.fr) return; s.dataset.fr='1'; if((s.textContent||'').length<120||info(s)) return; s.classList.add('fr-clamp'); s.title='Tap to read more';
     /* 11-28 (smoothness): measured and added in the same pass, before the page paints - it used to arrive a frame or two later and push the page down */
     if(!s.isConnected||btn(s)||s.scrollHeight<=s.clientHeight+2) return; const b=document.createElement('button'); b.type='button'; b.className='fr-more'; b.textContent='More ▾'; b.setAttribute('aria-expanded','false'); s.after(b); }); };
-  V.addEventListener('click', e=>{ const t=e.target.closest?e.target:null; if(!t) return; const b=t.closest('.fr-more'); if(b){ const s=b.previousElementSibling; if(s) setOpen(s,s.classList.contains('fr-clamp')); return; }
+  V.addEventListener('click', e=>{ const t=e.target.closest?e.target:null; if(!t) return; const i=t.closest('.fr-i'); if(i){ const s=document.getElementById(i.getAttribute('aria-controls')); if(s) i.setAttribute('aria-expanded',String(!s.classList.toggle('fr-off'))); return; } const b=t.closest('.fr-more'); if(b){ const s=b.previousElementSibling; if(s) setOpen(s,s.classList.contains('fr-clamp')); return; }
     const s=t.closest('.page-head .sub.fr-clamp'); if(!s||t.closest('a')) return; setOpen(s,true); });
   new MutationObserver(clamp).observe(V,{childList:true,subtree:true}); clamp(); })();   /* straight from the observer (it runs before the paint), not on a timer */
 /* 2026-11-05 polish (Jamo: "Enhance the design and UX. Polish the app and improve overall"):

@@ -4,7 +4,7 @@
 @media (max-width:720px){.brandmark{width:24px;height:24px;margin-right:7px;vertical-align:-5px}}
 /* seeds: 1-6 straight in, 7-10 play-in */
 .seedpill.pin{background:var(--gold-soft);color:var(--gold-text);box-shadow:inset 0 0 0 1px var(--gold)}
-.tbl tr.inpi td{box-shadow:inset 3px 0 0 var(--gold)}
+.tbl tr.inpi td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
 .tbl tr.cut6 td{border-bottom:2px solid var(--line)}
 .tbl tr.cut10 td{border-bottom:2px dashed var(--line)}
 .tbl td .gb{color:var(--ink-3)}
@@ -1656,7 +1656,6 @@ body.boardmode::before,body.boardmode::after{display:none!important}
    sports-hub/sb/apply.sh copies it into nfl-hub/p1.html and nba-hub/p1.html between the sb:start and sb:end markers. ===== */
 #view .sbh{--sb-a:rgba(255,59,92,.40);--sb-b:rgba(59,123,255,.36);position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px 26px;align-items:stretch;margin:6px 0 16px;padding:24px 24px 14px;border-radius:22px;color:#fff;background:#070a14;background-image:radial-gradient(720px 360px at 0% 0%,var(--sb-a),transparent 62%),radial-gradient(620px 360px at 100% 0%,var(--sb-b),transparent 64%),radial-gradient(520px 280px at 55% 135%,rgba(251,191,36,.14),transparent 62%);border:1px solid rgba(255,255,255,.08);box-shadow:0 26px 60px -38px rgba(0,0,0,.85);overflow:hidden;isolation:isolate}
 #view .sbh.nba{--sb-a:rgba(164,91,255,.44);--sb-b:rgba(255,128,48,.30)}
-#view .sbh::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(120% 90% at 30% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(120% 90% at 30% 0%,#000 30%,transparent 75%);pointer-events:none}
 #view .sbh.solo{grid-template-columns:minmax(0,1fr)}
 .sbh-l{display:flex;flex-direction:column;justify-content:center;min-width:0}
 .sbh-eb{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#a9bde2}
@@ -2496,3 +2495,13 @@ body:not(.jsh-gd-tv) #view .gn-now,body:not(.jsh-gd-tv) #view .dcj .dc-rib{displ
 .gf.won{box-shadow:0 10px 30px -12px var(--tc)}.gf.won b::after{content:" \2605";color:#ffd166}
 @media (max-width:640px){.gt-r{grid-template-columns:58px 1fr 58px;gap:8px}.gt-r b{font-size:14px}.gt-r b.up{font-size:15px}.g5-no{width:38px;height:38px;font-size:15px}.g5-row{gap:4px}.gw-big b{font-size:26px}}
 @media (prefers-reduced-motion:reduce){.gt-bar i{animation:none}}
+/* 12-22: one row of filters under the search box on phones; it scrolls sideways */
+.pl-row{display:contents}
+@media (max-width:720px){
+  .pl-row{display:flex;flex:1 1 100%;min-width:0;align-items:center;gap:8px;margin:0 -16px;padding:2px 16px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+  .pl-row::-webkit-scrollbar{display:none}
+  .pl-row>*{flex:none}
+  .pl-tools .pl-row select{flex:none;width:150px}
+  .pl-row .pl-chk{white-space:nowrap;min-height:44px}
+}
+.crumb.bb{display:flex;align-items:center;gap:10px}.crumb.bb .backbtn{flex:none;margin-right:0}.crumb.bb .bb-t{min-width:0;flex:1;line-height:1.45}

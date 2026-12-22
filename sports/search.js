@@ -96,7 +96,7 @@
   var ICON_P = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>';
   var ICON_C = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
   var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'jsh-sb'; btn.title = 'Search teams, players and pages'; btn.setAttribute('aria-label', 'Search every sport');
-  btn.innerHTML = ICON_Q; bar.appendChild(btn);
+  btn.innerHTML = ICON_Q; bar.insertBefore(btn, bar.querySelector('.jsh-mb'));
   var ov = null, q = null, res = null, lastFocus = null;
   function row(x, i){ var m = SP[x.sp] || SP.sports;
     return '<a class="jss-r' + (i === SEL ? ' sel' : '') + '" href="' + esc(x.href) + '" data-i="' + i + '" role="option" aria-selected="' + (i === SEL) + '">'

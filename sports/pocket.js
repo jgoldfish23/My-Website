@@ -27,7 +27,7 @@
     + ':root .jsh-rel{transition:scale .2s ease-out,filter .2s ease-out}'
     + (reduce ? ':root .jsh-prs{scale:none}' : '')
     /* rails */
-    + TOUCH + '{:root .jsh-rail{scroll-snap-type:x proximity;overscroll-behavior-x:contain;scroll-padding-inline:12px}'
+    + TOUCH + '{:root .jsh-rail{scroll-snap-type:x proximity;overscroll-behavior-x:contain;scroll-padding-inline:16px}:root .jsh-rail.jsh-rail0{scroll-snap-type:none}'
     + ':root .jsh-rail:not(.jsh-rail1)>*,:root .jsh-rail1>*>*{scroll-snap-align:start}'
     /* bigger reach */
     + ':root .jsh-gl,:root .jsh-th,:root .jsh-xm,:root .jsh-sb,:root .asof-i{position:relative}'
@@ -49,7 +49,7 @@
     + ':root .gm .st .wo-tag{white-space:normal;display:inline-block;max-width:100%;text-align:center;overflow-wrap:anywhere}'
     + '}'
     /* home jump bar */
-    + '.jsh-jb{position:fixed;left:0;right:0;top:50px;z-index:60;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none!important;padding:6px 12px;'
+    + '.jsh-jb{position:fixed;left:0;right:0;top:var(--jsh-h,50px);z-index:60;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none!important;padding:6px 12px;'
     + 'background:rgba(9,13,21,.86);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid rgba(255,255,255,.08);'
     + 'transform:translateY(-110%);opacity:0;pointer-events:none;transition:transform .2s ease,opacity .2s ease}'
     + '.jsh-jb::-webkit-scrollbar{display:none}'
@@ -95,11 +95,14 @@
       n++;
       if (s.scrollSnapType && s.scrollSnapType !== 'none') continue;
       if (e.tagName === 'TABLE' || e.querySelector(':scope > table, :scope > thead, :scope > tbody')) continue;   /* wide tables scroll freely */
-      if (e.children.length === 1 && e.children[0].children.length > 1) { e.classList.add('jsh-rail', 'jsh-rail1'); continue; }   /* items inside one inner box */
+      if (e.children.length === 1 && e.children[0].children.length > 1) { if (pills(e.children[0].children[0])) e.classList.add('jsh-rail0'); e.classList.add('jsh-rail', 'jsh-rail1'); continue; }   /* items inside one inner box */
       if (e.children.length < 2) continue;
-      e.classList.add('jsh-rail');
+      if (pills(e.children[0])) e.classList.add('jsh-rail0'); e.classList.add('jsh-rail');
     }
   }
+  /* 12-22: rows of small buttons (tabs, filters, weeks) scroll freely; only card rows settle on a card. Snapping a tab row
+     that is barely too wide made the browser jump it to its far end, so the Eagles page opened with Overview cut off. jsh-rail0 goes on first: measuring in between is enough to snap. */
+  function pills(k){ var w = k ? k.offsetWidth || (k.firstElementChild ? k.firstElementChild.offsetWidth : 0) : 0; return w > 0 && w < 170; }
   var railLast = 0;
   function soon(){ if (!railT) railT = setTimeout(rails, Math.max(400, 2000 - (Date.now() - railLast))); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', soon); else soon();

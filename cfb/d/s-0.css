@@ -3257,6 +3257,22 @@ details.sch-done>.bd{padding-top:0}
 #view .card.pn.pn-won{background:linear-gradient(120deg,#001d3d,#0062b8 55%,#c9a227 140%)!important}
 #view .card.pn.pn-out{background:linear-gradient(120deg,#0f172a,#334155)!important}
 .bw-race{margin-top:18px}
+/* your team's bowl or Playoff game on the scoreboard (2026-12-22) */
+.bwm{position:relative;margin:0 0 14px;border-radius:18px;overflow:hidden;color:#fff;background:linear-gradient(100deg,color-mix(in srgb,var(--c1) 58%,#0a101c),color-mix(in srgb,var(--c1) 30%,#0a101c) 42%,color-mix(in srgb,var(--c2) 30%,#0a101c) 62%,color-mix(in srgb,var(--c2) 52%,#0a101c));box-shadow:var(--shadow)}
+#view .bwm-a{display:grid;gap:9px;padding:14px 16px 10px;color:#fff;text-decoration:none}
+.bwm-h{font-size:13.5px;font-weight:600;line-height:1.35;color:rgba(255,255,255,.86)}
+.bwm-t{display:flex;align-items:center;gap:12px;min-width:0}
+.bwm-lg{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#fff}.bwm-lg img{width:32px;height:32px;object-fit:contain}
+.bwm-n{flex:1;min-width:0;display:grid}.bwm-n b{font-family:var(--disp);font-size:19px;font-weight:700;letter-spacing:-.015em;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bwm-n small{font-size:13px;color:rgba(255,255,255,.8)}
+#view .bwm .apr{margin-right:7px;vertical-align:2px;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.34);color:#fff}
+.bwm-v{flex:none;font-family:var(--num);font-size:26px;font-weight:700;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.bwm-t.l{opacity:.62}
+.bwm-b{display:block;height:6px;border-radius:6px;overflow:hidden;background:rgba(255,255,255,.28)}.bwm-b i{display:block;height:100%;border-radius:6px 0 0 6px;background:#fff}
+.bwm-k,.bwm-w,.bwm-f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}
+.bwm-k{margin-top:-3px;font-size:12.5px;color:rgba(255,255,255,.84)}
+.bwm-w{margin-top:3px;font-size:14.5px}.bwm-w b{font-weight:700}.bwm-w>span{color:rgba(255,255,255,.88)}
+.bwm-f{padding:0 16px 13px;font-size:13px;color:rgba(255,255,255,.8)}#view .bwm-f a{color:#fff;font-weight:600}
+@media (min-width:761px){.bwm{max-width:640px}}
 .bb-links{display:flex;gap:6px 16px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-4px 0 12px;padding:2px 0;font-size:13.5px;font-weight:600;white-space:nowrap}
 .bb-links::-webkit-scrollbar{display:none}
 .tvflip-w .nw,.tvq-sub b{white-space:nowrap}
@@ -3822,3 +3838,14 @@ a.lab-k:hover{color:var(--ink)}
 @media (max-width:900px){.lab-swipe{display:block}}
 @media (max-width:720px){.lab-pgs .pl-pr-row{grid-template-columns:minmax(0,1fr)}.lab-pgs .pl-solo .pl-pr-row{grid-template-columns:108px minmax(0,1fr);gap:4px 8px}.lab-pgs .pl-solo .pl-pr-b{grid-template-columns:minmax(0,1fr) 58px;gap:6px}.lab-pgs .pl-solo .pl-pr-k{font-size:13px}.lab-tb .lab-f{flex:1 1 140px}}
 @media (max-width:560px){.lab-egs{grid-template-columns:1fr}.lab-g{grid-template-columns:minmax(0,118px) minmax(0,1fr) auto}.lab-pick .lab-acts{width:100%;margin-left:0}.lab-eh{font-size:18px}}
+/* 12-22: one row of filters under the search box on phones; it scrolls sideways */
+.pl-row{display:contents}
+@media (max-width:720px){
+  .pl-row{display:flex;flex:1 1 100%;min-width:0;align-items:center;gap:8px;margin:0 -16px;padding:2px 16px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+  .pl-row::-webkit-scrollbar{display:none}
+  .pl-row>*{flex:none}
+  .pl-tools .pl-row select{flex:none;width:150px}
+  .pl-row .pl-chk{white-space:nowrap;min-height:44px}
+}
+/* 12-22: on a computer the numbers sit beside the name instead of on their own row under a gap */
+@media (min-width:721px){.thead.th-team .ttl{flex:1 1 360px;min-width:0}}

@@ -168,6 +168,7 @@
     /* ---------- 11-27 round 2 (Jamo: "enhance the Christmas theme some more"): snow caps on the cards, a snowy treeline at
        the foot of home, light snowfall on the league pages, Christmas-colored win confetti (moments.js) ---------- */
     + '.jsh-cap{position:absolute;left:0;right:0;top:0;height:11px;z-index:4;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2756%27 height=%2711%27 viewBox=%270 0 56 11%27%3E%3Cpath fill=%27%23fff%27 d=%27M0 0H56V4.6C52 4.6 51 7 47.5 7S43 5.2 40 5.2 37 9.6 34.2 9.6 32 6 28 6 22.6 8 18.4 8 13 5.4 9.4 5.4 4 6.6 0 4.6Z%27/%3E%3Cpath fill=%27%23dbeaf5%27 d=%27M0 3.2C4 5 8.6 4 12 4.2s7 2.4 12 2.2 7-1.6 11-1.4 6 .8 9 .6 6-1.6 12-1.4V4.6C52 4.6 51 7 47.5 7S43 5.2 40 5.2 37 9.6 34.2 9.6 32 6 28 6 22.6 8 18.4 8 13 5.4 9.4 5.4 4 6.6 0 4.6Z%27 opacity=%27.7%27/%3E%3C/svg%3E") 0 0/56px 11px repeat-x;filter:drop-shadow(0 1.5px 1.2px rgba(0,24,48,.28))}'
+    + '.thead>.jsh-cap{position:absolute!important}'   /* 12-22: the NFL and CBB team headers make every child position:relative, which dropped the snow under the stats */
     + '#teams.mini .jsh-cap{height:8px;background-size:41px 8px}'
     + '.jsh-xmas-trees{position:relative;height:96px;margin:34px -16px -6px;pointer-events:none;overflow:hidden}'
     /* 12-17: phones pad the page 12px, so -16px pushed the strip 4px past the screen and the page scrolled sideways */

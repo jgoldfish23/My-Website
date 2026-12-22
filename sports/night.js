@@ -37,6 +37,7 @@
     +     'linear-gradient(var(--jsh-fr),var(--jsh-fr)) bottom right/2px 22px no-repeat;'
     +   'opacity:.85}'
     + '.spot.must{--jsh-fr:rgba(255,150,170,.95)}'
+    + '@media (max-width:760px){.spot.jsh-framed::after{display:none}}' /* 12-22: on a phone the marks sat on top of the LIVE tag and the channel */
     /* must-watch cards: soft live edge pulse (heat ≥ 70) */
     + '@media (prefers-reduced-motion:no-preference){'
     +   '.mc.must{animation:jshMust 2.6s ease-in-out infinite}'

@@ -352,7 +352,7 @@ function watchItems(g){ const a=team(g.away), h=team(g.home); const items=[]; co
 const TAGCLS={'Line move':'acc',Weather:'line',Injuries:'loss',Story:'gold',Rivalry:'gold',Coach:'acc',Rematch:'acc',Revenge:'acc',Stakes:'acc',Player:'line',Rest:'line',Streak:'line',Line:'line'};
 function interest(g){ const a=team(g.away), h=team(g.home); let s=0; if(WATCH.stories[g.id]) s+=4; if(WATCH.rivalries[pairKey(a.name,h.name)]) s+=2; if(a.ap&&h.ap) s+=5; else if(a.ap||h.ap) s+=1.5; if(g.spread!=null&&Math.abs(g.spread)<=7) s+=2; if(g.spread!=null&&Math.abs(g.spread)<=3) s+=1; if(P4.has(a.conf)&&P4.has(h.conf)) s+=1; s+=Math.max(0,(sideRating(g,'away')+sideRating(g,'home'))/20); if(!g.fbs) s-=3; if(a.featured||h.featured) s+=2; if(g.live) s+=6; else if(g.played) s-=6; /* still to come beats already decided */ return s; }
 function hook(g){ if(g.played){ const a=team(g.away), h=team(g.home); const w=g.hs>g.as?h:a; const c=covered(g,'home'); return esc(w.disp)+' won by '+Math.abs(g.hs-g.as)+(c?', and '+(c==='P'?'the line pushed':(c==='W'?tshort(g.home):tshort(g.away))+' covered'):'')+'.'; } const st=WATCH.stories[g.id]; if(st) return st.split(/(?<=\.)\s/)[0]; const it=watchItems(g).filter(x=>x.tag!=='Player'&&x.tag!=='Stakes')[0]; if(it) return it.text.replace(/<[^>]+>/g,'').replace(/&#39;/g,"'").replace(/&amp;/g,'&'); const pj=proj(g); return pj.edge!=null ? 'Model: '+modelStr(g,{short:true})+' vs market '+spreadStr(g,{short:true}) : ''; }
-function watchStrip(gs){ const top=gs.filter(g=>g.fbs||team(g.away).featured||team(g.home).featured).map(g=>({g,s:interest(g)})).sort((x,y)=>y.s-x.s).slice(0,5); if(!top.length) return ''; return '<div class="sec" style="margin-top:4px"><h2>Games to watch</h2><span class="muted">the week\'s best angles'+(gs[0]&&gs.some(g=>!g.played)?' &middot; <a href="#/previews/'+gs[0].week+'">all Week '+gs[0].week+' previews &rsaquo;</a>':'')+'</span></div><div class="grid g5 watchgrid">'+top.map(({g})=>{ const a=team(g.away),h=team(g.home); return '<a class="card wcard" href="#/game/'+g.id+'" style="border-top:3px solid '+uiColor(h)+'"><div class="wm wm2"><span class="wtm">'+tlogo(a)+(a.ap?'<span class="dim">#'+a.ap+' </span>':'')+esc(tshort(a.name))+'</span><span class="wtm"><span class="wat">'+(g.neutral?'vs':'at')+'</span>'+tlogo(h)+(h.ap?'<span class="dim">#'+h.ap+' </span>':'')+esc(tshort(h.name))+'</span></div><div class="wt">'+(g.played?'Final '+g.as+'-'+g.hs:g.live?'Live '+g.as+'-'+g.hs:esc(fmtDate(g.date,true).slice(0,3))+' '+esc(kick(g))+(g.tv?' · '+esc(g.tv):''))+(g.spread!=null&&!g.played?' · '+esc(spreadStr(g,{short:true})):'')+'</div><div class="wh">'+esc(hook(g))+'</div></a>'; }).join('')+'</div>'; }
+function watchStrip(gs){ const next=gs.filter(g=>!g.played&&!g.live); if(next.length) gs=next; else if(gs.some(g=>g.live)) return ''; const top=gs.filter(g=>g.fbs||team(g.away).featured||team(g.home).featured).map(g=>({g,s:interest(g)})).sort((x,y)=>y.s-x.s).slice(0,5); if(!top.length) return ''; return '<div class="sec" style="margin-top:4px"><h2>Games to watch</h2><span class="muted">the week\'s best angles'+(gs[0]&&gs.some(g=>!g.played)?' &middot; <a href="#/previews/'+gs[0].week+'">all Week '+gs[0].week+' previews &rsaquo;</a>':'')+'</span></div><div class="grid g5 watchgrid">'+top.map(({g})=>{ const a=team(g.away),h=team(g.home); return '<a class="card wcard" href="#/game/'+g.id+'" style="border-top:3px solid '+uiColor(h)+'"><div class="wm wm2"><span class="wtm">'+tlogo(a)+(a.ap?'<span class="dim">#'+a.ap+' </span>':'')+esc(tshort(a.name))+'</span><span class="wtm"><span class="wat">'+(g.neutral?'vs':'at')+'</span>'+tlogo(h)+(h.ap?'<span class="dim">#'+h.ap+' </span>':'')+esc(tshort(h.name))+'</span></div><div class="wt">'+(g.played?'Final '+g.as+'-'+g.hs:g.live?'Live '+g.as+'-'+g.hs:esc(fmtDate(g.date,true).slice(0,3))+' '+esc(kick(g))+(g.tv?' · '+esc(g.tv):''))+(g.spread!=null&&!g.played?' · '+esc(spreadStr(g,{short:true})):'')+'</div><div class="wh">'+esc(hook(g))+'</div></a>'; }).join('')+'</div>'; }
 
 /* ---------- NFL draft stock (2027 class) ---------- */
 const DRAFT=[]; const DMAP={}; const DRAFT_BY_TEAM={};
@@ -566,7 +566,7 @@ function bowlScoreHTML(){ const R=bowlScore(); const rec=a=>a[0]+'-'+a[1];
     +tile('Line favorites', rec(R.line), pc(R.line)+' straight up')
     +(R.up?tile('Biggest upset', tshort(R.up.win)+' +'+(Number.isInteger(R.up.by)?R.up.by:R.up.by.toFixed(1)), 'beat '+tshort(R.up.lose)+' in the '+bowlShort(R.up.b.name)):tile('Biggest upset','None yet','no underdog by the line has won'))+'</div>';
   const cs=Object.entries(R.conf).filter(x=>x[1].w+x[1].l).sort((a,b)=>(b[1].w/(b[1].w+b[1].l))-(a[1].w/(a[1].w+a[1].l))||b[1].w-a[1].w||a[0].localeCompare(b[0]));
-  html+='<div class="tblwrap"><table class="tbl bw-conf"><thead><tr><th>Conference</th><th class="num">Bowl record</th><th class="num">Win %</th><th class="num">Games left</th></tr></thead><tbody>'
+  html+='<div class="tblwrap"><table class="tbl bw-conf"><thead><tr><th>Conference</th><th class="num">Record</th><th class="num">Win %</th><th class="num">Left</th></tr></thead><tbody>'
     +cs.map(x=>'<tr><td>'+esc(CONF_LONG[x[0]]||x[0])+'</td><td class="num"><b>'+x[1].w+'-'+x[1].l+'</b></td><td class="num">'+Math.round(x[1].w/(x[1].w+x[1].l)*100)+'%</td><td class="num">'+(x[1].left||'—')+'</td></tr>').join('')+'</tbody></table></div>';
   return html; }
 /* ---------- bowl season on the scoreboard (2026-12-17): the CFB front page sat on Army-Navy (Week 15) all bowl season.
@@ -575,11 +575,15 @@ function bowlScoreHTML(){ const R=bowlScore(); const rec=a=>a[0]+'-'+a[1];
    updated by the postseason scoreboard poll), shown with the regular game rows; a row's link goes to the game-day screen. */
 function bowlRowG(g){ return Object.assign({}, g, {neutral: g.neutral ? 'Neutral site' : ''}); }   /* the venue is in the label above the row */
 function bowlFavCardHTML(){ const t=(SETTINGS.fav&&T[SETTINGS.fav])||T['BYU']; if(!t) return ''; const g=gd2PostFor(t.name); if(!g) return '';
-  const home=g.home===t.name, o=team(home?g.away:g.home), s=stats(t.name); const p=g.tbd?null:proj(g), pw=p?(home?p.pHome:p.pAway):null;
-  const when=g.played?'Final '+(home?g.hs:g.as)+'-'+(home?g.as:g.hs):g.live?(g.clk||'In progress')+' · '+(home?g.hs:g.as)+'-'+(home?g.as:g.hs):esc(fmtDate(g.date,true))+' · '+esc(kick(g))+' '+tzInfo().lbl+(g.tv?' · '+esc(tvShort(g.tv)):'');
-  return '<div class="favcard" style="border-left:6px solid '+uiColor(t)+'"><div class="favhd">'+(logoOf(t)?'<img class="sw sw-logo fav-logo" src="'+logoOf(t).icon+'" alt="">':'')+'<a href="#/team/'+enc(t.name)+'"><b>'+esc(t.disp)+'</b></a> <span class="dim">'+s.w+'-'+s.l+' · '+esc(bowlShort(g.postName))+'</span><a class="mini" href="#/settings" style="margin-left:auto">change</a></div>'
-    +'<div class="favline"><a href="#/gameday/'+enc(g.id)+'"><b>'+(g.tbd?'Opponent to be set':(home&&!g.neutral?'vs ':g.neutral?'vs ':'at ')+(o.ap?'#'+o.ap+' ':'')+esc(o.disp))+'</b></a> <span class="dim">'+(g.live?'<span class="livedot"></span>':'')+when+'</span></div>'
-    +'<div class="mini">'+(g.spread!=null&&!g.played?esc(spreadStr(g,{short:true}))+(g.total!=null?' · o/u '+g.total:'')+' · ':'')+(pw!=null&&!g.played?pct(pw)+' to win (hub) · ':'')+esc(g.postSite||'')+' · <a href="#/gameday/'+enc(g.id)+'">Game day ›</a></div></div>'; }
+  /* 2026-12-22: a matchup card in both teams' colors: your team first, win chances before kickoff, the score once it starts */
+  const home=g.home===t.name, o=team(home?g.away:g.home), on=(g.played||g.live)&&g.as!=null&&g.hs!=null, my=home?g.hs:g.as, th=home?g.as:g.hs; const p=g.tbd||on?null:proj(g), pw=p?(home?p.pHome:p.pAway):null, c1=uiColor(t), c2=g.tbd?'#3b4660':uiColor(o);
+  const row=(x,v,lose)=>{ const lg=x.tbd?null:logoOf(x); return '<span class="bwm-t'+(lose?' l':'')+'"><span class="bwm-lg">'+(lg?'<img src="'+lg.icon+'" alt="">':'')+'</span><span class="bwm-n"><b>'+rkTag(x)+esc(x.tbd?'Opponent to be set':tshort(x.name))+'</b><small>'+recOrFcs(x)+'</small></span><b class="bwm-v">'+v+'</b></span>'; };
+  const d=Math.round((Date.parse(g.date+'T12:00:00Z')-Date.parse(todayStr+'T12:00:00Z'))/864e5), away=on||!(d>=0)?'':d===0?'Today':d===1?'Tomorrow':'in '+d+' days';
+  const when=g.played?'Final':g.live?'<span class="livedot"></span>'+esc(g.clk||'In progress'):esc(fmtDate(g.date,true))+' · '+esc(kick(g))+' '+tzInfo().lbl+(g.tv?' · '+esc(tvShort(g.tv)):'');
+  return '<div class="bwm" style="--c1:'+c1+';--c2:'+c2+'"><a class="bwm-a" href="#/gameday/'+enc(g.id)+'"><span class="bwm-h">'+esc(bowlShort(g.postName))+'</span>'
+    +row(t, on?my:pw!=null?pct(pw):'', g.played&&my<th)+row(g.tbd?{tbd:1}:o, on?th:pw!=null?pct(1-pw):'', g.played&&th<my)
+    +(pw!=null?'<span class="bwm-b" aria-hidden="true"><i style="width:'+Math.max(2,Math.min(98,pw*100)).toFixed(1)+'%"></i></span><span class="bwm-k"><span>Hub win chance</span>'+(g.spread!=null?'<span>'+esc(spreadStr(g,{short:true}))+(g.total!=null?' · o/u '+g.total:'')+'</span>':'')+'</span>':'')
+    +'<span class="bwm-w"><b>'+when+'</b>'+(away?'<span>'+away+'</span>':'')+'</span></a><div class="bwm-f"><span>'+esc(g.postSite||'')+'</span><a href="#/settings">change team</a></div></div>'; }
 /* ---------- title odds board (2026-12-18, Jamo: "Since it's gameday for BYU, do a fun BYU football and college football upgrade and
    change") ----------
    On the bowl scoreboard (the CFB front page in bowl season): every Playoff team's chance to win the national title, worked
@@ -600,7 +604,7 @@ function toBoardHTML(){ const O=cfpOfficial(); if(!O||!O.F||O.F.length!==12) ret
       +'<span class="to-sd">'+r.f.seed+'</span>'+(lg?'<img src="'+lg.icon+'" alt="" loading="lazy">':'<span class="to-sw" style="background:'+uiColor(t)+'"></span>')
       +'<span class="to-n">'+esc(tshort(t.name))+(on?'<span class="livedot" title="playing now"></span>':'')+'</span><b class="to-p">'+pc(r.p)+'</b>'+mv(r)+'</a>'; }).join('');
   return '<div class="card to-b"><div class="hd"><h3>Title odds</h3><span class="mini">'+(L._n?'<span class="livedot"></span>live · ':'')+'the hub’s chance to win it all · change since the bracket was set</span></div><div class="bd"><div class="to-g">'+cells+'</div>'
-    +'<div class="mini to-f">From the hub’s power ratings through the whole bracket'+(L._n?', with the live win chance for the game'+(L._n>1?'s':'')+' on now':'')+'. <a href="#/playoff">Bracket ›</a></div></div></div>'; }
+    +'<div class="mini to-f">From the hub’s ratings, plus the betting line once a matchup is set, through the whole bracket'+(L._n?', with the live win chance for the game'+(L._n>1?'s':'')+' on now':'')+'. <a href="#/playoff">Bracket&nbsp;›</a></div></div></div>'; }
 function renderBowlBoard(filter){ setNav('week'); filter=['cfp','bowls','ranked','mine'].indexOf(filter)>=0?filter:'all';
   const all=tvPostGames().slice().sort((a,b)=>(kickMs(a)||0)-(kickMs(b)||0)); if(!all.length){ renderWeek(CUR_WEEK); return; }
   const isC=g=>/Playoff/.test(g.postName||''); const fl={all:()=>true, cfp:isC, bowls:g=>!isC(g), ranked:g=>!!(team(g.away).ap||team(g.home).ap), mine:g=>tvMine(g)};
@@ -1124,7 +1128,11 @@ function pbLastHTML(n){ if(!(RCLASS&&RCLASS.team===n&&RCLASS.portal&&RCLASS.port
    when the field changes. Below it, each team's chances round by round, worked out exactly from the hub's power ratings
    (higher seed hosts the first round, the rest neutral) - not from your picks. */
 const CFPK_KEY='cfb-cfp-picks';
-function cfpkP(x, y, adv){ return cdf((x.t.rating-y.t.rating+(adv?HFA:0))/SD); }
+function cfpkP0(x, y, adv){ return cdf((x.t.rating-y.t.rating+(adv?HFA:0))/SD); }
+/* 12-22: once a pairing is set and has a betting line, its chance is the one the game page and the scores show (proj, line included), so the bracket and
+   the card can’t disagree about the same game. Pairings that are not set yet, and games already played, stay on the power ratings. */
+function cfpkP(x, y, adv){ gd2PostInit(); const a=x.t.name, b=y.t.name; const g=Object.values(POSTG).find(g=>!g.played&&g.spread!=null&&((g.home===a&&g.away===b)||(g.home===b&&g.away===a)));
+  if(!g) return cfpkP0(x, y, adv); const p=proj(g).pHome; return g.home===a?p:1-p; }
 function cfpkLoad(sig){ try{ const o=JSON.parse(localStorage.getItem(CFPK_KEY)||'null'); return o&&o.sig===sig&&o.p?o.p:{}; }catch(e){ return {}; } }
 function cfpkSave(sig, p){ try{ localStorage.setItem(CFPK_KEY, JSON.stringify({sig, p})); }catch(e){} }
 /* the eleven games: id, the two slots (a seed number or the winner of another game), whether the first-named team hosts */
@@ -1168,7 +1176,7 @@ function cfpkOddsHTML(F){ const R=cfpkOdds(F).sort((a,b)=>b.champ-a.champ||a.x.s
   const c=v=>v==null?'<span class="dim">bye</span>':cfpPct(v);
   return '<div class="tblwrap" style="margin-top:12px"><table class="tbl cfpk-odds"><thead><tr><th class="rk">Seed</th><th>Team</th><th class="r">Win 1st round</th><th class="r">Reach semis</th><th class="r">Reach title game</th><th class="r">Champion</th></tr></thead><tbody>'
     +R.map(r=>'<tr class="click'+(r.x.t.name===fav?' hl':'')+'" data-href="#/team/'+enc(r.x.t.name)+'"><td class="rk num">'+r.x.seed+'</td><td>'+chip(r.x.t.name,{norank:true})+'</td><td class="r">'+c(r.r1)+'</td><td class="r">'+cfpPct(r.semi)+'</td><td class="r">'+cfpPct(r.fin)+'</td><td class="r"><b>'+cfpPct(r.champ)+'</b></td></tr>').join('')
-    +'</tbody></table></div><div class="mini" style="margin-top:6px">Worked out from the hub’s power ratings for every possible path through the bracket: the higher seed gets '+HFA+' points at home in the first round, every later game is neutral. Games already played count as played. These do not change with your picks.</div>'; }
+    +'</tbody></table></div><div class="mini" style="margin-top:6px">Worked out from the hub’s power ratings for every possible path through the bracket (a matchup that is set also counts the betting line): the higher seed gets '+HFA+' points at home in the first round, every later game is neutral. Games already played count as played. These do not change with your picks.</div>'; }
 function cfpkHTML(){ const D=cfpTodayField(); if(D.F.length<12) return ''; const sig=D.F.map(x=>x.t.name).join('|'); const picks=cfpkLoad(sig);
   return '<section id="cfpk" data-sig="'+esc(sig)+'"><div class="sec"><h2>Pick your bracket</h2><span class="muted">tap a team to send it on · faint = the hub’s pick until you choose</span>'+(Object.keys(picks).length?'<button type="button" class="cfpk-reset">Reset to the favorites</button>':'')+'</div>'
     +cfpkBracketHTML(D.F, picks)
@@ -1253,7 +1261,7 @@ function cfpoSite(b, id){ if(!b) return id[0]==='s'?'Orange or Sugar Bowl':''; c
   return (bowl?bowl.replace(/^(Goodyear|Vrbo|Capital One|Allstate|Chick-fil-A) /,'')+' · ':'')+[b.venue,b.city].filter(Boolean).join(', '); }
 /* 12-18: ov(x, y) = the live chance x beats y for a game in progress (else null), noReal = as if nothing had been played (the
    title-odds board's starting point); both optional, so every older caller gets exactly what it got before */
-function cfpoDists(F, ov, noReal){ const d={}; const dist=k=>typeof k==='number'?new Map([[F[k-1],1]]):d[k].W; const pp=(x,y,adv)=>{ const o=ov?ov(x,y):null; return o!=null?o:cfpkP(x,y,adv); };
+function cfpoDists(F, ov, noReal){ const d={}; const dist=k=>typeof k==='number'?new Map([[F[k-1],1]]):d[k].W; const pp=(x,y,adv)=>{ const o=ov?ov(x,y):null; return o!=null?o:(noReal?cfpkP0:cfpkP)(x,y,adv); };   /* 12-22: the bracket-set baseline stays ratings-only, there were no lines on these games then */
   const one=M=>{ let k=null, n=0; M.forEach((p,x)=>{ if(p>1e-9){ n++; k=x; } }); return n===1?k:null; };   /* 12-18: a decided feeder keeps its loser at 0%, so "one team left" means one with a chance */
   CFPK_GAMES.forEach(([id,a,b,adv])=>{ const A=dist(a), B=dist(b), m=new Map(); const xa=one(A), xb=one(B); const real=(!noReal&&xa&&xb)?cfpxReal(xa, xb):null;
     A.forEach((pa,x)=>{ let s=0; B.forEach((pb,y)=>{ s+=pb*(real?(real.xs>real.ys?1:0):pp(x,y,adv)); }); m.set(x,(m.get(x)||0)+pa*s); });
@@ -1295,7 +1303,7 @@ function cfpoGamesHTML(O){ const W=cfpkWalk(O.F, {}); const ids=CFPK_GAMES.map(g
     let teams, lines='';
     if(g&&set){ const xs=real?g.real.xs:on&&b.as!=null?(norm(b.away)===g.x.t.name?b.as:b.hs):null, ys=real?g.real.ys:on&&b.as!=null?(norm(b.away)===g.x.t.name?b.hs:b.as):null;
       teams=side(g.x, xs, real&&xs>ys)+'<span class="dim">vs</span>'+side(g.y, ys, real&&ys>xs);
-      if(!real){ const p=g.p, f=p>=0.5?g.x:g.y; lines='<span>Hub: <b>'+esc(tshort(f.t.name))+'</b> '+Math.round(Math.max(p,1-p)*100)+'% · '+cfpoLine(g.x,g.y,g.adv)+'</span>'+(cfpoPosted(b)?'<span>Line: '+cfpoPosted(b)+'</span>':'')+(b.total!=null?'<span>Total '+b.total+'</span>':''); } }
+      if(!real){ const p=g.p, f=p>=0.5?g.x:g.y; lines='<span>Hub: <b>'+esc(tshort(f.t.name))+'</b> '+Math.round(Math.max(p,1-p)*100)+'%</span><span>Ratings: '+cfpoLine(g.x,g.y,g.adv)+'</span>'+(cfpoPosted(b)?'<span>Line: '+cfpoPosted(b)+'</span>':'')+(b.total!=null?'<span>Total '+b.total+'</span>':''); } }
     else if(g){ const who=(k)=>{ const s=CFPK_GAMES.find(x=>x[0]===id); const src=s[k]; if(typeof src==='number') return side(O.F[src-1]); const w=W[src]; return w.how==='real'?side(w.w):'<span class="cfpo-tm dim">'+(src[0]==='r'?'Winner '+w.x.seed+'/'+w.y.seed:'Winner of the '+(src[0]==='q'?'quarterfinal':'semifinal'))+'</span>'; };
       teams=who(1)+'<span class="dim">vs</span>'+who(2); }
     else teams='<span class="cfpo-tm dim">Two quarterfinal winners</span>';
@@ -1327,7 +1335,7 @@ function cfpoPathHTML(O, name){ const t=T[name]; if(!t) return ''; const me=O.F.
 /* ---------- your bracket: locked at the first kickoff, then scored ---------- */
 function cfpoLocked(){ const O=cfpOfficial(); return !!(O&&isFinite(O.firstKick)&&Date.now()>=O.firstKick); }
 function cfpoScoreHTML(F, picks){ const W=cfpkWalk(F, {}); let me=0, hub=0, mx=0, right=0, played=0;
-  const hubW={}; CFPK_GAMES.forEach(([id,a,b,adv])=>{ const x=typeof a==='number'?F[a-1]:hubW[a], y=typeof b==='number'?F[b-1]:hubW[b]; hubW[id]=cfpkP(x,y,adv)>=0.5?x:y; });
+  const hubW={}; CFPK_GAMES.forEach(([id,a,b,adv])=>{ const x=typeof a==='number'?F[a-1]:hubW[a], y=typeof b==='number'?F[b-1]:hubW[b]; hubW[id]=cfpkP0(x,y,adv)>=0.5?x:y; });
   CFPK_GAMES.forEach(([id])=>{ const g=W[id]; if(g.how!=='real') return; const pts=CFPO_PTS[id[0]]; played++; mx+=pts; if(picks[id]===g.w.t.name){ me+=pts; right++; } if(hubW[id]===g.w) hub+=pts; });
   const n=Object.keys(picks).length;
   if(!n) return '<div class="note cfpo-score">You did not pick any games before the first kickoff. The bracket below shows the real results.</div>';
@@ -1353,16 +1361,16 @@ function cfpoRender(O){ setNav('playoff'); const fav=SETTINGS.fav&&T[SETTINGS.fa
   const D=cfpoDists(O.F), W=cfpkWalk(O.F, {}); const odds=O.F.map(x=>({x, c:D.f.W.get(x)||0})).sort((a,b)=>b.c-a.c);
   const next=CFPK_GAMES.map(([id])=>({id, b:O.slot[id]})).filter(o=>o.b&&o.b.st!=='FINAL').sort((a,b)=>a.b.iso<b.b.iso?-1:1)[0];
   const live=CFPK_GAMES.filter(([id])=>O.slot[id]&&cfpoLive(O.slot[id].st)).length;
-  const champ=W.f.how==='real'?W.f.w:null;
+  const champ=W.f.how==='real'?W.f.w:null; const cfpoTxt=x=>x<0.005?'under 1%':x>0.995&&x<1?'over 99%':Math.round(x*100)+'%', alive=odds.filter(o=>o.c>0), long=!champ&&alive.length>1?alive[alive.length-1]:null;   /* 12-22: plain text (a tile escapes its text, so cfpPct's dash showed as code), and only teams still in it */
   let html='<div class="page-head"><div><div class="eyebrow">College Football Playoff</div><h1>Playoff bracket</h1><div class="sub">The 12-team field is set. First-round games are on the higher seed’s campus; seeds 1-4 wait in the quarterfinals, which are bowl games like the semifinals; the title game is in Las Vegas. Times are '+esc(tzInfo().name)+'.</div></div></div>';
-  html+='<div class="grid g3">'+(champ?tile('National champion', esc(tshort(champ.t.name)), 'No. '+champ.seed+' seed'):tile('Hub favorite', esc(tshort(odds[0].x.t.name)), cfpPct(odds[0].c)+' to win it all · No. '+odds[0].x.seed+' seed'))
+  html+='<div class="grid g3">'+(champ?tile('National champion', tshort(champ.t.name), 'No. '+champ.seed+' seed'):tile('Hub favorite', tshort(odds[0].x.t.name), cfpoTxt(odds[0].c)+' to win it all · No. '+odds[0].x.seed+' seed'))
     +(live?tile('On now', live+' Playoff game'+(live>1?'s':''), 'scores update every 30 seconds'):next?tile('Next game', esc(CFPO_ROUND[next.id[0]]), esc(cfpoWhen(next.b))+(next.b.tv?' · '+esc(next.b.tv.split('/')[0]):'')):tile('Next game','—',''))
-    +tile('Longest shot in it', esc(tshort(odds[odds.length-1].x.t.name)), cfpPct(odds[odds.length-1].c)+' to win it all')+'</div>';
+    +(long?tile('Longest shot left', tshort(long.x.t.name), cfpoTxt(long.c)+' to win it all'):'')+'</div>';
   html+='<div class="sec"><h2>The bracket</h2><span class="muted">'+(live?'live':'official field')+' · tap a team for its page</span></div><section id="cfpo-b">'+cfpoBracketHTML(O)+'</section>';
   html+='<div class="grid g2" style="margin-top:14px">'+cfpoPathHTML(O, fav)+'<div class="card"><div class="hd"><h3>First four out</h3><span class="mini">next in the committee’s final ranking</span></div><div class="bd">'+(cfpTodayField().out.map(y=>'<div class="cfp-out">'+chip(y.t.name,{norank:true})+' <span class="dim">'+(y.r<99?'No. '+y.r+' · ':'')+recStr(y.t.name)+'</span></div>').join('')||'<div class="mini">—</div>')+'</div></div></div>';
   html+='<div class="sec"><h2>Every Playoff game</h2><span class="muted">dates, TV and sites from ESPN · hub chance and hub line on each matchup</span></div><section id="cfpo-g">'+cfpoGamesHTML(O)+'</section>'+cfpoCalHTML();
   html+=cfpkHTML();
-  html+='<div class="note" style="margin-top:14px"><b>How the odds work.</b> Every game uses the hub’s power ratings: the higher seed gets '+HFA+' points at home in the first round, every later game is neutral. The chances add up every possible path through the bracket, and games already played count as played. The hub line is the same rating gap in points; the posted line is the betting line from ESPN when there is one.</div>';
+  html+='<div class="note" style="margin-top:14px"><b>How the odds work.</b> Every game uses the hub’s power ratings: the higher seed gets '+HFA+' points at home in the first round, every later game is neutral. Once a matchup is set and has a betting line, its win chance leans mostly on that line, the same number you see on the game’s own page. The chances add up every possible path through the bracket, and games already played count as played. “Ratings” is the rating gap in points before any betting line; “Line” is the betting line from ESPN when there is one.</div>';
   view.innerHTML=html; cfpLines(); cfpoPoll(); }
 { const _r=renderCFP; renderCFP=function(){ const O=cfpOfficial(); if(O&&/^#\/playoff(\/fbs)?\/?$/.test(location.hash||'#/playoff')) return cfpoRender(O); _r.apply(this, arguments);
     /* before the field is set: the calendar links and your team's path in the "season ended today" field */
@@ -2751,7 +2759,8 @@ function gd2RpCur(g){ if(!GD2_RP.full||GD2_RP.id!==g.id) return null; const m=GD
 function gd2Cur(){ const g=gd2SheetG(); if(!g) return null; if(gd2RpRoute()){ const st=gd2RpCur(g); return st||null; } return {g, S:LIVE.sum[g.id]}; }
 function gd2RpBarHTML(){ const n=(GD2_RP.full.plays||[]).length; const sp=[1,4,16].map(v=>'<button type="button" data-rp="'+v+'" class="'+(GD2_RP.speed===v&&!GD2_RP.paused?'on':'')+'">'+v+'x</button>').join('');
   return '<div class="gd2-rp"><button type="button" data-rp="prev" aria-label="Back one play">⏮</button><button type="button" data-rp="play" aria-label="'+(GD2_RP.paused?'Play':'Pause')+'">'+(GD2_RP.paused?'▶':'⏸')+'</button><button type="button" data-rp="next" aria-label="Forward one play">⏭</button><span class="gd2-rps">'+sp+'</span><input type="range" min="0" max="'+(n-1)+'" value="'+GD2_RP.i+'" aria-label="Play '+(GD2_RP.i+1)+' of '+n+'"></div>'; }
-function gd2RpRender(id){ if(!gd2RpRoute()) return false; const g=GI[id]; const back=backBar('#/gameday/'+enc(id),'<a href="#/gameday/'+enc(id)+'">Game Day</a> · Replay');
+/* 12-22: gd2Game finds bowl and Playoff games too; the menu offered BYU’s win over Indiana but the page only knew the regular season */
+function gd2RpRender(id){ if(!gd2RpRoute()) return false; const g=gd2Game(id); const back=backBar('#/gameday/'+enc(id),'<a href="#/gameday/'+enc(id)+'">Game Day</a> · Replay');
   if(!g){ view.innerHTML=back+'<div class="note">That game isn’t on the schedule.</div>'; return true; }
   if(!g.played){ view.innerHTML=back+'<div class="note">Replay works once a game is final.</div>'; return true; }
   if(GD2_RP.id!==id){ clearTimeout(GD2_RP.timer); Object.assign(GD2_RP,{id, full:null, i:0, speed:1, timer:0, paused:false, err:'', busy:false, memo:null}); }
@@ -2761,7 +2770,7 @@ function gd2RpRender(id){ if(!gd2RpRoute()) return false; const g=GI[id]; const 
     view.innerHTML=back+'<div class="eyebrow" style="margin:6px 0 0">Replay</div><div class="card"><div class="bd mini">'+esc(GD2_RP.err||'Loading every play…')+'</div></div>'; return true; }
   const st=gd2RpCur(g); view.innerHTML=back+'<div class="eyebrow" style="margin:6px 0 0">Replay · '+esc(fmtDate(g.date,true))+' · not live</div>'+gd2TopHTML(st.g, st.S, us)+gd2RpBarHTML();
   if(!GD2_RP.timer&&!GD2_RP.paused) gd2RpSched(); return true; }
-function gd2RpDraw(bar){ if(!gd2RpActive()) return; const g=GI[GD2_RP.id]; const st=g&&gd2RpCur(g); if(!st) return; const el=view.querySelector('.gd2'); if(el) el.outerHTML=gd2TopHTML(st.g, st.S, gd2Us(g));
+function gd2RpDraw(bar){ if(!gd2RpActive()) return; const g=gd2Game(GD2_RP.id); const st=g&&gd2RpCur(g); if(!st) return; const el=view.querySelector('.gd2'); if(el) el.outerHTML=gd2TopHTML(st.g, st.S, gd2Us(g));
   if(bar==='tick'){ const r=view.querySelector('.gd2-rp input[type=range]'); if(r) r.value=GD2_RP.i; } else if(bar!==false){ const b=view.querySelector('.gd2-rp'); if(b) b.outerHTML=gd2RpBarHTML(); }
   gd2RzTick(st.g, gd2Us(g), st.S, GD2_RP.paused); gd2SheetRefresh(); }
 function gd2RpSched(){ clearTimeout(GD2_RP.timer); GD2_RP.timer=0; if(GD2_RP.paused||!GD2_RP.full||!gd2RpActive()) return;
@@ -3496,7 +3505,7 @@ function cfpTile(t){ if(!t||t.level!=='FBS') return ''; { const O=cfpOfficial();
    router and lands on the home page, so the links carry the full team hash and are handled here: scroll to the
    section, clear of the sticky header, and light up the chip you are reading. */
 let SUBNAV=null, SUBRAF=0, QUIET=false;
-function stickyOffset(){ let o=10; document.querySelectorAll('.top, .subnav').forEach(el=>{ const cs=getComputedStyle(el); if(cs.position==='sticky'||cs.position==='fixed') o+=el.getBoundingClientRect().height; }); return o; }
+function stickyOffset(){ let o=10; document.querySelectorAll('.top, .subnav').forEach(el=>{ const cs=getComputedStyle(el); if(cs.position==='sticky'||cs.position==='fixed') o+=el.getBoundingClientRect().height+(el.classList.contains('top')?Math.max(0,parseFloat(cs.top)||0):0); }); return o; }
 /* jump, never animate: a smooth scroll is silently ignored by some browsers when the tab is not painting */
 function gotoSection(el){ if(!el) return; const top=Math.max(0, el.getBoundingClientRect().top+window.scrollY-stickyOffset()); window.scrollTo(0, top); }
 function initSubnav(){ SUBNAV=null; const nav=document.querySelector('.subnav'); if(!nav) return; const links=[].slice.call(nav.querySelectorAll('a[data-sec]')); const secs=links.map(a=>document.getElementById(a.dataset.sec)).filter(Boolean); if(!secs.length) return; SUBNAV={links,secs}; markSubnav(); }
@@ -3948,10 +3957,10 @@ function renderPlayers(a, b){ setNav('players'); if(String(a||'').toLowerCase()=
   let html='<div class="page-head"><div><div class="eyebrow">Player stats &middot; '+esc(PLS.lvl)+' &middot; through Week '+D.last+'</div><h1>'+esc(gi[2])+'</h1><div class="sub">Season numbers for every '+esc(PLS.lvl)+' '+esc(gi[4])+', the box-score kind and the shares and rates behind them. Tap a column to sort it; tick up to four players to compare them side by side.</div></div></div>';
   html+='<div class="seg pl-seg">'+PL_GROUPS.map(x=>'<a href="#/players/'+x[0].toLowerCase()+'" class="'+(x[0]===g?'on':'')+'">'+esc(x[1])+'</a>').join('')+'</div>';
   const teams=Object.values(T).filter(t=>t.level===PLS.lvl).sort((x,y)=>x.disp.localeCompare(y.disp));
-  html+='<div class="pl-tools"><input type="search" id="pl-q" placeholder="Find '+plA(gi[4])+'" value="'+esc(PLS.q)+'" autocomplete="off">'+plLvlSeg()+'<select id="pl-team" aria-label="Team"><option value="">All teams</option>'+teams.map(t=>'<option value="'+esc(t.name)+'"'+(PLS.team===t.name?' selected':'')+'>'+esc(t.disp)+'</option>').join('')+'</select>'
+  html+='<div class="pl-tools"><input type="search" id="pl-q" placeholder="Find '+plA(gi[4])+'" value="'+esc(PLS.q)+'" autocomplete="off"><div class="pl-row">'+plLvlSeg()+'<select id="pl-team" aria-label="Team"><option value="">All teams</option>'+teams.map(t=>'<option value="'+esc(t.name)+'"'+(PLS.team===t.name?' selected':'')+'>'+esc(t.disp)+'</option>').join('')+'</select>'
     +(c.adv?'<div class="seg"><button type="button" data-plv="adv:0" class="'+(PLS.adv?'':'on')+'">Standard</button><button type="button" data-plv="adv:1" class="'+(PLS.adv?'on':'')+'">Advanced</button></div>':'')
     +'<div class="seg"><button type="button" data-plv="per:0" class="'+(PLS.per?'':'on')+'">Totals</button><button type="button" data-plv="per:1" class="'+(PLS.per?'on':'')+'">Per game</button></div>'
-    +'<label class="pl-chk"><input type="checkbox" id="pl-all"'+(PLS.all?' checked':'')+'> Include small samples</label><a class="btn sm" href="#/players/compare">Compare players</a></div>';
+    +'<label class="pl-chk"><input type="checkbox" id="pl-all"'+(PLS.all?' checked':'')+'> Include small samples</label><a class="btn sm" href="#/players/compare">Compare players</a></div></div>';
   html+='<div id="pl-tbl">'+plTableHTML(g)+'</div>';
   html+='<div class="pl-note">Qualified: at least '+esc(c.qtxt)+' ('+(D.n[g+'|'+PLS.lvl]||0)+' '+esc(PLS.lvl)+' '+esc(gi[3])+'). Percentiles are against the qualified players at the same position and level. <span class="pl-legend">Percentile shading: low <i></i> high</span> &middot; flipped where lower is better, so orange always means good. '+plSrc+'</div>';
   html+='<div id="pl-cbar">'+plBarHTML()+'</div><div class="pl-pad"></div>';
@@ -4181,7 +4190,7 @@ function tvRow(x){
 
 /* The page scrolls the grid vertically and the grid scrolls itself sideways, so the time header sits outside it:
    sticky under the site's top bar, with its sideways position copied from the grid. */
-function tvStick(){ const f=document.getElementById('tvframe'); if(!f) return; const t=document.querySelector('.top'); const cs=t&&getComputedStyle(t); f.style.setProperty('--tvtop', ((t&&(cs.position==='sticky'||cs.position==='fixed'))?Math.round(t.getBoundingClientRect().height):0)+'px'); }
+function tvStick(){ const f=document.getElementById('tvframe'); if(!f) return; const t=document.querySelector('.top'); const cs=t&&getComputedStyle(t); f.style.setProperty('--tvtop', ((t&&(cs.position==='sticky'||cs.position==='fixed'))?Math.max(0, Math.round(t.getBoundingClientRect().height+(parseFloat(cs.top)||0))):0)+'px'); }
 if(window.ResizeObserver){ const t=document.querySelector('.top'); if(t) new ResizeObserver(tvStick).observe(t); }
 window.addEventListener('resize', ()=>{ tvStick(); tvAxisClear(); tvNamesSoon(); });
 /* scroll the grid so minute m (Eastern) sits near the left edge, landing on a whole hour so the first time label is never half under the corner */

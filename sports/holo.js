@@ -99,12 +99,10 @@
   + 'html.holo-on.holo-fine .holo-lit{background-image:radial-gradient(260px circle at var(--hx,50%) var(--hy,50%),color-mix(in srgb,' + AT + ' 15%,transparent),transparent 72%),var(--hbg,none)!important;background-size:100% 100%,var(--hbs,auto)!important;background-position:0 0,var(--hbp,0 0)!important;background-repeat:no-repeat,var(--hbr,repeat)!important}'
   + 'html.holo-on.holo-fine.holo-lt .holo-lit{background-image:radial-gradient(260px circle at var(--hx,50%) var(--hy,50%),color-mix(in srgb,' + A + ' 9%,transparent),transparent 72%),var(--hbg,none)!important}'
   + 'html.holo-on.holo-fine .teams a.tc.holo-lit{background-image:radial-gradient(260px circle at var(--hx,50%) var(--hy,50%),rgba(255,255,255,.16),transparent 72%),var(--hbg,none)!important}'
-  /* 9 the hero: holographic edge, HUD corner brackets, one faint scan line on arrival */
+  /* 9 the hero: holographic edge, one faint scan line on arrival (the HUD corner brackets came off 2026-12-22: cleaner) */
   + '.holo-frame,.holo-scan{position:absolute!important;inset:0!important;margin:0!important;padding:0!important;width:auto!important;height:auto!important;min-width:0!important;border:0!important;border-radius:inherit;pointer-events:none!important;z-index:3;display:block!important;transform:none!important;animation:none!important;opacity:1!important;background:none!important}'
   + '.holo-frame::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--holo-a,0deg),transparent 0 30%,color-mix(in srgb,var(--hf) 90%,transparent) 42%,rgba(196,166,255,.9) 50%,transparent 62%,transparent 80%,color-mix(in srgb,var(--hf) 55%,transparent) 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.7}'
-  + '.holo-frame::after{content:"";position:absolute;inset:9px;opacity:.6;background:linear-gradient(var(--hc),var(--hc)) 0 0/13px 1.5px,linear-gradient(var(--hc),var(--hc)) 0 0/1.5px 13px,linear-gradient(var(--hc),var(--hc)) 100% 0/13px 1.5px,linear-gradient(var(--hc),var(--hc)) 100% 0/1.5px 13px,linear-gradient(var(--hc),var(--hc)) 0 100%/13px 1.5px,linear-gradient(var(--hc),var(--hc)) 0 100%/1.5px 13px,linear-gradient(var(--hc),var(--hc)) 100% 100%/13px 1.5px,linear-gradient(var(--hc),var(--hc)) 100% 100%/1.5px 13px;background-repeat:no-repeat}'
-  + '.holo-frame{--hc:' + AT + ';--hf:' + AT + '}html.holo-lt .holo-frame:not(.holo-dk){--hc:' + ATL + ';--hf:' + ATL + '}html.holo-lt .holo-frame:not(.holo-dk)::before{opacity:.5}html.holo-lt .holo-frame:not(.holo-dk)::after{opacity:.45}'
-  + '@media (max-width:600px){.holo-frame::after{inset:7px;background-size:9px 1.5px,1.5px 9px,9px 1.5px,1.5px 9px,9px 1.5px,1.5px 9px,9px 1.5px,1.5px 9px}}'
+  + '.holo-frame{--hc:' + AT + ';--hf:' + AT + '}html.holo-lt .holo-frame:not(.holo-dk){--hc:' + ATL + ';--hf:' + ATL + '}html.holo-lt .holo-frame:not(.holo-dk)::before{opacity:.5}'
   + '.holo-scan{overflow:hidden!important;z-index:4}html:not(.holo-on) :is(.holo-frame,.holo-scan){display:none!important}'
   + '.holo-scan::before{content:"";position:absolute;left:0;right:0;top:-44px;height:44px;background:linear-gradient(180deg,transparent,color-mix(in srgb,' + A + ' 8%,transparent) 75%,color-mix(in srgb,' + A + ' 50%,transparent) 97%,transparent)}'
   + '@keyframes holoSpin{to{--holo-a:360deg}}'
@@ -247,8 +245,9 @@
   function hudHide(){ if (!hud || !shown) return; shown = false; hud.classList.remove('on', 'dim'); hudOpen(false); }
   /* the bottom of the hub's pinned header: where it rests when pinned, 0 while it is tucked away on a phone */
   function pinRest(h){ const cs = getComputedStyle(h); return cs.position === 'sticky' || cs.position === 'fixed' ? Math.max(0, Math.round((parseFloat(cs.top) || 0) + h.offsetHeight)) : 0; }
-  function pinBottom(){ const h = D.querySelector('header.top'); if (!h || h.classList.contains('jsh-tuck')) return 0; const rest = pinRest(h); if (!rest) return 0;
-    const r = h.getBoundingClientRect(); return r.top <= rest - h.offsetHeight + 1 ? rest : Math.max(0, Math.round(r.bottom)); }
+  const barH = () => { const b = D.querySelector('.jsh'); return b && getComputedStyle(b).position === 'sticky' ? b.offsetHeight : 0; }; /* 12-22: the top bar stays pinned on phones, so nothing pins higher than its bottom edge */
+  function pinBottom(){ const h = D.querySelector('header.top'), low = barH(); if (!h || h.classList.contains('jsh-tuck')) return low; const rest = pinRest(h); if (!rest) return low;
+    const r = h.getBoundingClientRect(); return r.top <= rest - h.offsetHeight + 1 ? rest : Math.max(low, Math.round(r.bottom)); }
   function hudScan(){ scanT = 0; secs = []; const v = V(); if (v && on) v.querySelectorAll('.sec').forEach(s => { const h = s.querySelector(':scope > h2'); if (h && s.offsetParent !== null && title(h)) secs.push(s); }); hudTick(); }
   function keepSub(sn){ if (sn.scrollWidth <= sn.clientWidth + 2) return; const a = sn.querySelector('a.on'); if (!a || a === keepSub.a) return; keepSub.a = a;
     const ar = a.getBoundingClientRect(), sr = sn.getBoundingClientRect(); if (ar.left < sr.left + 8 || ar.right > sr.right - 8) sn.scrollTo({ left: sn.scrollLeft + (ar.left - sr.left) - (sr.width - ar.width) / 2, behavior: RM.matches ? 'auto' : 'smooth' }); }
@@ -288,7 +287,7 @@
     const s = secs[i]; if (!s || !s.isConnected) { hudScan(); return; }
     if (s.classList.contains('fold-closed')) { const b = s.querySelector(':scope > .fold-btn'); if (b) b.click(); } /* fold.js opens it and remembers */
     const abs = s.getBoundingClientRect().top + scrollY, hdr = D.querySelector('header.top'); let y = abs - (hdr ? pinRest(hdr) : 0) - 46; /* the heading lands just below the chip, never under it */
-    if (hdr && y > scrollY + 6 && y >= 260 && mm('(max-width:760px)').matches) y = abs - 46; /* scrolling down on a phone tucks the hub header away */
+    if (hdr && y > scrollY + 6 && y >= 260 && mm('(max-width:760px)').matches) y = abs - 46 - barH(); /* scrolling down on a phone tucks the hub header away */
     scrollTo({ top: Math.max(0, y), behavior: smooth }); }
   addEventListener('scroll', () => { if (lit) unlight(); if (pr) unpress(); if (!scT && secs.length >= 4) scT = setTimeout(() => { scT = 0; hudTick(); }, 60); }, { passive: true });
   addEventListener('resize', () => { if (!scanT) scanT = setTimeout(hudScan, 150); }, { passive: true });

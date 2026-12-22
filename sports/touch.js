@@ -45,9 +45,9 @@
     /* nothing under 11 px */
     + R('.jbl-i .rk,.jbl-i.news .src,.tc-next .tc-k span,#asof .asof-i b,.tvg-at,.ij-h .ij-st,.ss-rk,.tvg-rk', 'font-size:11px')
     /* players tables: room for the name, and a long name may use two lines */
-    + R('.pl-tbl .pl-nm', 'min-width:184px;max-width:192px;padding-left:8px')
+    + R('.pl-tbl .pl-nm', 'min-width:184px;max-width:192px;padding-left:8px;padding-right:3px')
     + R('.pl-nmw', 'gap:5px')
-    + R('.pl-who b.pl-ns', 'white-space:normal;overflow-wrap:anywhere;line-height:1.15;font-size:12.5px')
+    + R('.pl-who b.pl-ns', 'white-space:normal;overflow-wrap:anywhere;line-height:1.15;font-size:12.5px;letter-spacing:-.03em')
     /* players page filters: 4 rows, not 7 */
     + R('.pl-tools', 'gap:6px 8px')
     + R('.pl-tools select', 'flex:1 1 150px;min-width:0')

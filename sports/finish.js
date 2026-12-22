@@ -89,7 +89,7 @@
   /* sideways rows (11-26): tab bars, week and day pickers, filter chips and card rows scroll sideways on a phone with nothing
      to say so ("Previe..." just stopped at the edge). The edge that has more fades out; at either end the fade goes away.
      Every page (home's Live now row too). Only classes change, so the observers on the page are not re-fired. */
-  var XS = '.ng-sub,.subnav,.seg,.wk,.days,.lvf,.jsh-xs,.jtab,.lrow,.tvq-l';
+  var XS = '.ng-sub,.subnav,.seg,.wk,.days,.lvf,.jsh-xs,.jtab,.lrow,.tvq-l,.pl-row,.ql';
   var xsCss = D.createElement('style'); xsCss.id = 'jsh-xs-fade'; xsCss.textContent = ''
     + '.xs-r:not(.xs-l){-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}'
     + '.xs-l:not(.xs-r){-webkit-mask-image:linear-gradient(90deg,transparent,#000 30px);mask-image:linear-gradient(90deg,transparent,#000 30px)}'

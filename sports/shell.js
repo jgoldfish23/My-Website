@@ -156,7 +156,7 @@
     dock();
     D.addEventListener('click', function (e) {
       if (!(W.matchMedia && W.matchMedia('(max-width:760px)').matches)) return;
-      var btn = e.target.closest && e.target.closest('.jsh-gl');
+      var btn = e.target.closest && e.target.closest('.jsh-gl,.jsh-ti:not(.pg)');   /* 12-22: on phones the league name in the bar opens the leagues */
       if (btn) {
         e.preventDefault();
         e.stopPropagation();
@@ -164,7 +164,7 @@
         var open = !H.classList.contains('jsh-nav-open');
         H.classList.toggle('jsh-nav-open', open);
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        btn.setAttribute('aria-label', open ? 'Close the leagues' : 'Open the leagues');
+        if (btn.classList.contains('jsh-gl')) btn.setAttribute('aria-label', open ? 'Close the leagues' : 'Open the leagues');
         return;
       }
       if (!H.classList.contains('jsh-nav-open')) return;
@@ -173,8 +173,7 @@
         return;
       }
       H.classList.remove('jsh-nav-open');
-      var g = D.querySelector('.jsh-gl');
-      if (g) { g.setAttribute('aria-expanded', 'false'); g.setAttribute('aria-label', 'Open the leagues'); }
+      var g = D.querySelector('.jsh-ti:not(.pg)'); if (g) g.setAttribute('aria-expanded', 'false');
     }, true);
     gameNow();
     splash();

@@ -201,7 +201,7 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
     bar.addEventListener('click', function(){ try { W.scrollTo({top: 0, behavior: 'smooth'}); } catch (x) { W.scrollTo(0, 0); } });
     var sig = '', raf = 0;
     var info = function(){ var m = /^#\/game\/([^\/?#]+)/.exec(location.hash); if (!m || typeof W.JSH_GAME !== 'function') return null; try { return W.JSH_GAME(decodeURIComponent(m[1])); } catch (x) { return null; } };
-    var upd = function(){ raf = 0; var g = v.querySelector('.ghead'), f = g && info(), hdr = D.querySelector('header.top'), top = hdr ? Math.max(0, Math.round(hdr.getBoundingClientRect().bottom)) : 0;
+    var upd = function(){ raf = 0; var g = v.querySelector('.ghead'), f = g && info(), hdr = D.querySelector('header.top'), jb = D.querySelector('.jsh'), low = jb && getComputedStyle(jb).position === 'sticky' ? jb.offsetHeight : 0, top = hdr ? Math.max(low, Math.round(hdr.getBoundingClientRect().bottom)) : low;   /* 12-22: never under the pinned top bar; on phones this strip is hidden and its score shows in the bar itself (bar.js) */
       var show = !!(f && f.as != null && f.hs != null && (f.done || f.det || +f.as + +f.hs > 0) && g.getBoundingClientRect().bottom < top + 6);
       if (show) { var p = !f.done && f.det ? now({lg: f.lg, mu: f.mu, sd: f.sd, as: f.as, hs: f.hs, per: f.per, det: f.det}) : null;
         var s = [f.eid, f.as, f.hs, f.det, f.done].join('|'); if (s !== sig) { sig = s; var lg = function(u){ return u ? '<img src="' + esc(u) + '" alt="">' : ''; };

@@ -4,7 +4,7 @@
 @media (max-width:720px){.brandmark{width:24px;height:24px;margin-right:7px;vertical-align:-5px}}
 /* seeds: 1-6 straight in, 7-10 play-in */
 .seedpill.pin{background:var(--gold-soft);color:var(--gold-text);box-shadow:inset 0 0 0 1px var(--gold)}
-.tbl tr.inpi td{box-shadow:inset 3px 0 0 var(--gold)}
+.tbl tr.inpi td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
 .tbl tr.cut6 td{border-bottom:2px solid var(--line)}
 .tbl tr.cut10 td{border-bottom:2px dashed var(--line)}
 .tbl td .gb{color:var(--ink-3)}
@@ -1629,7 +1629,6 @@ body.boardmode::before,body.boardmode::after{display:none!important}
    sports-hub/sb/apply.sh copies it into nfl-hub/p1.html and nba-hub/p1.html between the sb:start and sb:end markers. ===== */
 #view .sbh{--sb-a:rgba(255,59,92,.40);--sb-b:rgba(59,123,255,.36);position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px 26px;align-items:stretch;margin:6px 0 16px;padding:24px 24px 14px;border-radius:22px;color:#fff;background:#070a14;background-image:radial-gradient(720px 360px at 0% 0%,var(--sb-a),transparent 62%),radial-gradient(620px 360px at 100% 0%,var(--sb-b),transparent 64%),radial-gradient(520px 280px at 55% 135%,rgba(251,191,36,.14),transparent 62%);border:1px solid rgba(255,255,255,.08);box-shadow:0 26px 60px -38px rgba(0,0,0,.85);overflow:hidden;isolation:isolate}
 #view .sbh.nba{--sb-a:rgba(164,91,255,.44);--sb-b:rgba(255,128,48,.30)}
-#view .sbh::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(120% 90% at 30% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(120% 90% at 30% 0%,#000 30%,transparent 75%);pointer-events:none}
 #view .sbh.solo{grid-template-columns:minmax(0,1fr)}
 .sbh-l{display:flex;flex-direction:column;justify-content:center;min-width:0}
 .sbh-eb{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#a9bde2}
@@ -2247,6 +2246,9 @@ a.nl-t:hover{border-color:var(--accent)}
 .bs-panel{background:#14161b}
 :root[data-theme="light"] .bs-panel{background:#fff}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .bs-panel{background:#fff}}
+/* phones: a score card says each thing once (2026-12-22): "by 22" beside the marked winner, the line and the model on one row */
+.cb-ab{display:none}
+@media (max-width:720px){.gm .cb-wt{display:none}.gm .cb-ab{display:inline}.gm .cb-br br{display:none}.gm .cb-br::before{content:" · "}.games .gm{row-gap:6px}.games .gmlive{margin-top:0;padding-top:4px}}
 /* ===== basketball play-by-play (2026-11-23, sports-hub/polish/bbpbp.js) ===== */
 .gm .gmlive{grid-column:1/-1;display:grid;gap:6px;margin-top:4px;padding-top:9px;border-top:1px solid var(--line-2);cursor:pointer}
 .gm.dense .gmlive{grid-area:auto;grid-column:1/-1;margin-top:5px;padding-top:8px}
@@ -2295,3 +2297,16 @@ a.ts-ld:hover{text-decoration:none;background:var(--surface-3)}
 .ts-note{margin:0 0 8px;line-height:1.5}
 .ts-card .tbl td{padding-top:7px;padding-bottom:7px}
 @media (max-width:420px){.ts-polls{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ts-poll{padding:8px}.ts-v{font-size:19px}}
+/* 12-22: the team header lines up like the college football and Jazz ones on phones (logo beside the name). Team pages only (.th-team): player pages share .thead */
+@media (max-width:720px){
+  .thead.th-team .thead-wm{display:none!important}
+  .thead.hero.th-team{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:0;align-items:center}
+  .thead.th-team .ttl{display:contents}
+  .thead.th-team .mono{grid-column:1;grid-row:1/span 2;margin-left:4px}
+  .thead.th-team .ttl .eyebrow{grid-column:2;grid-row:1;align-self:end;margin-bottom:4px;padding-right:50px}
+  .thead.th-team .ttl h1{grid-column:2;grid-row:2;align-self:start;padding-right:50px;line-height:1.05}
+  .thead.th-team .ttl .meta{grid-column:1/-1;margin-top:12px;gap:4px 12px}
+  .thead.th-team .ranks{grid-column:1/-1;margin-top:12px}
+  .thead.th-team > .holo-frame{display:none!important}
+}
+.crumb.bb{display:flex;align-items:center;gap:10px}.crumb.bb .backbtn{flex:none;margin-right:0}.crumb.bb .bb-t{min-width:0;flex:1;line-height:1.45}

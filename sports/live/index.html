@@ -342,6 +342,7 @@ body.livetv .sec{margin-top:20px}
 @keyframes lcSpotFlash{0%{box-shadow:0 0 0 2px rgba(255,255,255,.75),0 0 80px 10px color-mix(in srgb,var(--ch,#4f8cff) 65%,transparent)}100%{}}
 /* TV dashboard */
 .tvd{display:none}
+html.lv-wait :is(#mine-wrap,#cols,.foot){visibility:hidden}
 body.livetv #spot,body.livetv #mine-wrap,body.livetv #cols,body.livetv .lvf,body.livetv .toasts{display:none!important}
 body.livetv .tvd:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);gap:16px;position:relative}
 .tvd-amb{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.95;transition:opacity .8s ease,background .9s ease;background:
@@ -694,7 +695,8 @@ html.jsh-t2 :is(#view,#fd,#lv){zoom:1.25}
 header.top .nav:not(.navg){min-height:96px}
 #asof.asof:empty{box-sizing:border-box;min-height:22px}
 @media (min-width:761px){header.top:has(.nav:not(.navg)) #ticker[hidden]{display:block!important;visibility:hidden;height:35px}}
-@media (max-width:760px){header.top .nav:not(.navg){min-height:47px}#asof.asof:empty{display:none}#view{min-height:calc(100vh - 110px)}}   /* 12-22: phones keep the updated-at line in the menu, so nothing to hold for it */
+@media (max-width:760px){header.top .nav:not(.navg){min-height:47px}#asof.asof:empty{display:none}}
+body:not(.tvfull) #view{min-height:calc(100vh - 110px)}   /* the footer starts below the screen, not in the middle of a page that is still loading */   /* 12-22: phones keep the updated-at line in the menu, so nothing to hold for it */
 /* 12-22: the Christmas strip arrives with holiday.js; its height is held from the first paint, so the page no longer drops when it lands */
 .jsh-hol-hold{display:none}html.jsh-xmas .jsh-hol-hold{display:block;height:36px}html.jsh-xmas.jsh-front .jsh-hol-hold{height:58px}html.jsh-xmas .jsh-hol+.jsh-hol-hold{display:none}
 .jsh-gl{flex:none;display:grid;place-items:center;width:34px;height:30px;margin-left:6px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.08);color:#dfe6f3;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -2760,6 +2762,8 @@ function render(){
   const later = pre.filter(G => G.kick > now && localDay(G.kick) === today).length;
   const nx = pre.find(G => G.st === 'pre' && G.kick > now);
   const loading = !DEMO && !LAST && !live.length;   /* the first draw, before the first check of the scores */
+  /* 12-22: the lists under the spotlight wait for that first check (5 seconds at most); they used to show early and then get shoved off the screen */
+  document.documentElement.classList.toggle('lv-wait', loading && performance.now() < 5000);
   /* games that should be under way while their league's scores are not coming through */
   const blind = DEMO ? [] : pre.filter(G => G.st === 'pre' && !G.has && G.kick <= now && ERR[G.lg]);
   $('#lv-lead').innerHTML = loading ? 'Checking live scores for college football, the NFL and the NBA…' : live.length ? '<b>' + live.length + ' game' + (live.length === 1 ? '' : 's') + ' live</b> right now' + (later ? ', ' + later + ' more later today' : '') + '. Tap any game for its full game page.'
@@ -2803,6 +2807,7 @@ function status(){ const b = $('#upd'), t = $('#upd-t'); if (!b || !t) return; c
 
 /* ---------- polling: every 25 seconds while a game is live or about to start, slower otherwise, paused while hidden ---------- */
 let TIMER = null, BUSY = false, FIRST = true;
+setTimeout(() => document.documentElement.classList.remove('lv-wait'), 5000);
 async function fetchAll(first){
   const now = Date.now(), want = {cfb: new Set(), cfbx: new Set(), nfl: new Set(), nba: new Set(), cbb: new Set()};
   const need = (L, g, hrs) => { if (L) { const s = relaySt(L.st, L.per); if (s === 'in') return true; if (s === 'post' || s === 'off') return false; } if (!first && played(g)) return false; if (first && played(g)) return false;

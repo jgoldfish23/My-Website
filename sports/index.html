@@ -700,7 +700,8 @@ a.tc.phi-kelly:hover{box-shadow:inset 6px 0 0 #d5dde3,0 26px 50px -24px rgba(0,0
 .big-also > span{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
 .big-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:12.5px;font-weight:600;text-decoration:none}
 .big-chip b{font-weight:800}.big-chip.live b{color:#ffd0d8}
-@media (min-width:760px){.big{padding:18px 26px 22px}.big-pl{width:92px;height:92px;border-radius:24px}.big-n{font-size:26px}.big-s{font-size:72px}.big-time{font-size:38px}.big-board{gap:20px}.big-wp{max-width:640px;margin-left:auto;margin-right:auto}}
+.big-w{display:grid;place-items:center;height:364px;color:rgba(255,255,255,.7);font-size:14px}
+@media (min-width:760px){.big-w{height:407px}.big{padding:18px 26px 22px}.big-pl{width:92px;height:92px;border-radius:24px}.big-n{font-size:26px}.big-s{font-size:72px}.big-time{font-size:38px}.big-board{gap:20px}.big-wp{max-width:640px;margin-left:auto;margin-right:auto}}
 @media (max-width:420px){.big{padding:12px 12px 14px;border-radius:20px}.big-pl{width:60px;height:60px;border-radius:17px}.big-n{font-size:17px}.big-s{font-size:44px}.big-time{font-size:22px}.big-btn{padding:0 16px}}
 @media (prefers-reduced-motion:reduce){.big-wb i,.big-btn{transition:none}}
 </style>
@@ -834,7 +835,8 @@ html.jsh-t2 :is(#view,#fd,#lv){zoom:1.25}
 header.top .nav:not(.navg){min-height:96px}
 #asof.asof:empty{box-sizing:border-box;min-height:22px}
 @media (min-width:761px){header.top:has(.nav:not(.navg)) #ticker[hidden]{display:block!important;visibility:hidden;height:35px}}
-@media (max-width:760px){header.top .nav:not(.navg){min-height:47px}#asof.asof:empty{display:none}#view{min-height:calc(100vh - 110px)}}   /* 12-22: phones keep the updated-at line in the menu, so nothing to hold for it */
+@media (max-width:760px){header.top .nav:not(.navg){min-height:47px}#asof.asof:empty{display:none}}
+body:not(.tvfull) #view{min-height:calc(100vh - 110px)}   /* the footer starts below the screen, not in the middle of a page that is still loading */   /* 12-22: phones keep the updated-at line in the menu, so nothing to hold for it */
 /* 12-22: the Christmas strip arrives with holiday.js; its height is held from the first paint, so the page no longer drops when it lands */
 .jsh-hol-hold{display:none}html.jsh-xmas .jsh-hol-hold{display:block;height:36px}html.jsh-xmas.jsh-front .jsh-hol-hold{height:58px}html.jsh-xmas .jsh-hol+.jsh-hol-hold{display:none}
 .jsh-gl{flex:none;display:grid;place-items:center;width:34px;height:30px;margin-left:6px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.08);color:#dfe6f3;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -6013,7 +6015,8 @@ function bigPick(){ const now = Date.now(), seen = new Set(), all = [];
   if (FAVS.length) return null;
   const lv = liveAll().map(g => ({g, f: null, k: kickMs(g.date, g.time), tier: 4, w: (g.sport === 'cfb' && g.fcs) ? null : tuneWhy(g)})).sort((a, b) => ((b.w || {s: -1}).s - (a.w || {s: -1}).s));
   return lv.length ? {top: lv[0], also: []} : null; }
-function bigHTML(){ const el = $('#big'); if (!el) return; const P = bigPick(); if (!P) { el.hidden = true; el.innerHTML = ''; return; }
+function bigHTML(){ const el = $('#big'); if (!el) return; const P = bigPick(); if (!P) { const wait = !FAVS.length && !LAST && liveSoon();   /* 12-22: no favorites picked and a game should be on: hold the card’s place until the first scores say which */
+    el.hidden = !wait; el.innerHTML = wait ? '<div class="big-w" role="status">Getting the live scores…</div>' : ''; return; }
   const {g, f, k, tier} = P.top, o = O[g.sport], L = LIVE[g.sport][g.id] || {};
   const ca = cardColor(o.color(g.away), o.alt(g.away)), ch = cardColor(o.color(g.home), o.alt(g.home));
   const hr = +fmt({hour: 'numeric', hourCycle: 'h23'}, new Date(k)) % 24;

@@ -165,7 +165,8 @@ html.jsh-t2 :is(#view,#fd,#lv){zoom:1.25}
 header.top .nav:not(.navg){min-height:96px}
 #asof.asof:empty{box-sizing:border-box;min-height:22px}
 @media (min-width:761px){header.top:has(.nav:not(.navg)) #ticker[hidden]{display:block!important;visibility:hidden;height:35px}}
-@media (max-width:760px){header.top .nav:not(.navg){min-height:47px}#asof.asof:empty{display:none}#view{min-height:calc(100vh - 110px)}}   /* 12-22: phones keep the updated-at line in the menu, so nothing to hold for it */
+@media (max-width:760px){header.top .nav:not(.navg){min-height:47px}#asof.asof:empty{display:none}}
+body:not(.tvfull) #view{min-height:calc(100vh - 110px)}   /* the footer starts below the screen, not in the middle of a page that is still loading */   /* 12-22: phones keep the updated-at line in the menu, so nothing to hold for it */
 /* 12-22: the Christmas strip arrives with holiday.js; its height is held from the first paint, so the page no longer drops when it lands */
 .jsh-hol-hold{display:none}html.jsh-xmas .jsh-hol-hold{display:block;height:36px}html.jsh-xmas.jsh-front .jsh-hol-hold{height:58px}html.jsh-xmas .jsh-hol+.jsh-hol-hold{display:none}
 .jsh-gl{flex:none;display:grid;place-items:center;width:34px;height:30px;margin-left:6px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.08);color:#dfe6f3;cursor:pointer;-webkit-tap-highlight-color:transparent}

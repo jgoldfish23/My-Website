@@ -11,8 +11,8 @@
      p2br.js Jamo's Bracketology: the projected field of 68 and the bracket predictor
      p2c.js  live scores, the header ticker, search, the phone tab bar, the router and start-up
    ===================================================================================================================== */
-const AS_OF = 'Mon Dec 21, 2026 · 7:03 PM ET';
-const AS_OF_DATE = '2026-12-21';
+const AS_OF = 'Tue Dec 22, 2026 · 12:54 AM ET';
+const AS_OF_DATE = '2026-12-22';
 const $ = s => document.querySelector(s);
 const view = document.getElementById('view');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

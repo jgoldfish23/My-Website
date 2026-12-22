@@ -55,45 +55,88 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
     ev.sort(function(x, y){ return x.t - y.t; });
     var last = ev.length ? ev[ev.length - 1] : null;
     var endT = end ? played(o.lg, end.per, end.sec) : Math.max(T, last ? last.t : T);
-    var step = s.len / 30, pts = [], i = 0, lead = 0, a = 0, h = 0, swing = null;
+    var step = s.len / 30, pts = [], i = 0, lead = 0, a = 0, h = 0, swing = null, marks = [];
     var at = function(t){ if (t <= T) return Math.max(0, (T - t) / T); if (!s.ot) return 0.03; var k = Math.floor((t - T) / s.ot); return Math.max(0, (s.ot - (t - T - k * s.ot)) / T); };
     for (var t = 0; ; t += step) {
       var tt = Math.min(t, endT);
       while (i < ev.length && ev[i].t <= tt) {
         var e = ev[i], f = e.f, p0 = prob(o.lg, lead, f, o.mu, o.sd);
+        var da = e.a - a, dh = e.h - h;
         pts.push({t: e.t, p: p0}); lead = e.h - e.a; a = e.a; h = e.h;
         var p1 = prob(o.lg, lead, f, o.mu, o.sd); pts.push({t: e.t, p: p1});
+        if (da > 0 || dh > 0) marks.push({t: e.t, p: p1, home: dh >= da, pts: Math.max(da, dh), a: e.a, h: e.h});   /* 12-22: each score, for the chart's dots and the finger read-out */
         if (!swing || Math.abs(p1 - p0) > Math.abs(swing.d)) swing = {d: p1 - p0, p0: p0, p1: p1, e: e, home: e.h > (i ? ev[i - 1].h : 0)};
         i++;
       }
       pts.push({t: tt, p: end || tt < endT ? prob(o.lg, lead, at(tt), o.mu, o.sd) : (lead > 0 ? 1 : lead < 0 ? 0 : 0.5)});
       if (tt >= endT) break;
     }
-    return {pts: pts, endT: Math.max(endT, 1), T: T, swing: swing, a: a, h: h};
+    return {pts: pts, endT: Math.max(endT, 1), T: T, swing: swing, a: a, h: h, ev: marks};
   }
   var esc = function(x){ return String(x == null ? '' : x).replace(/[&<>"]/g, function(c){ return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
   var pc = function(p){ var v = Math.round(p * 100); return (p > 0 && v === 0 ? '<1' : p < 1 && v === 100 ? '>99' : v) + '%'; };
   /* the chart: home chance on top (home color), away chance underneath (away color) */
-  function chart(o, S){
-    var Wd = 600, H = 132, pl = 4, pr = 4, pt = 8, pb = 4, X = function(t){ return pl + (Wd - pl - pr) * t / S.endT; }, Y = function(p){ return pt + (H - pt - pb) * (1 - p); };
+  /* 12-22 ("improve the feel and graphics"): the chart is a graphic now, not a thin line. Each team's color fills its
+     side and deepens toward its edge; football games get a dot on every score (bigger for a touchdown), every game a ring
+     on the biggest swing and a dot where it stands now; the teams are named at their edge; and a finger or the mouse
+     dragged across it reads out the clock, the score and the chance at that moment (scrubOn, below). The dots and the
+     read-out are plain HTML over the stretched SVG, so they stay round and sharp. `live` pulses the last dot; `go`
+     skips the draw-in (a card that has already played it). */
+  function chart(o, S, live, go){
+    var Wd = 600, H = 150, pt = 12, pb = 12, X = function(t){ return Wd * t / S.endT; }, Y = function(p){ return pt + (H - pt - pb) * (1 - p); };
     var line = S.pts.map(function(q, k){ return (k ? 'L' : 'M') + X(q.t).toFixed(1) + ' ' + Y(q.p).toFixed(1); }).join('');
-    var area = line + 'L' + X(S.pts[S.pts.length - 1].t).toFixed(1) + ' ' + Y(0.5) + 'L' + X(0) + ' ' + Y(0.5) + 'Z';
-    var id = 'wo' + Math.random().toString(36).slice(2, 8), s = spec(o.lg), grid = '';
+    var area = line + 'L' + X(S.pts[S.pts.length - 1].t).toFixed(1) + ' ' + Y(0.5) + 'L0 ' + Y(0.5) + 'Z';
+    var id = 'wo' + Math.random().toString(36).slice(2, 8), s = spec(o.lg), grid = '', mid = Y(0.5), hc = esc(o.hc || '#5b8cff'), ac = esc(o.ac || '#ff7a59');
     for (var k = 1; k < s.n && k * s.len < S.endT; k++) grid += '<line x1="' + X(k * s.len) + '" x2="' + X(k * s.len) + '" y1="' + pt + '" y2="' + (H - pb) + '" class="wo-g"/>';
     if (S.endT > S.T) grid += '<line x1="' + X(S.T) + '" x2="' + X(S.T) + '" y1="' + pt + '" y2="' + (H - pb) + '" class="wo-g ot"/>';
+    [0.25, 0.75].forEach(function(q){ grid += '<line x1="0" x2="' + Wd + '" y1="' + Y(q) + '" y2="' + Y(q) + '" class="wo-q"/>'; });
     var lab = s.n === 2 ? ['1st half', '2nd half'] : ['Q1', 'Q2', 'Q3', 'Q4'], labs = '';
-    var at = function(t){ return (X(t) / Wd * 100).toFixed(2) + '%'; };
+    var at = function(t){ return (X(t) / Wd * 100).toFixed(2) + '%'; }, up = function(p){ return (Y(p) / H * 100).toFixed(2) + '%'; };
     /* a live game's chart ends at "now": quarters not started yet get no label (they used to sit past the card's edge and
        made the page scroll sideways on phones, 2026-12-12), and the quarter being played is labelled over its played part */
     lab.forEach(function(L, k){ if (k * s.len >= S.endT) return; labs += '<span style="left:' + at((k * s.len + Math.min((k + 1) * s.len, S.endT)) / 2) + '">' + L + '</span>'; });
     if (S.endT > S.T) labs += '<span style="left:' + at((S.T + S.endT) / 2) + '">OT</span>';
-    return '<div class="wo-wrap"><svg class="wo-svg" viewBox="0 0 ' + Wd + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="' + esc(o.hn) + ' win chance through the game">'
-      + '<defs><clipPath id="' + id + 't"><rect x="0" y="0" width="' + Wd + '" height="' + Y(0.5) + '"/></clipPath><clipPath id="' + id + 'b"><rect x="0" y="' + Y(0.5) + '" width="' + Wd + '" height="' + H + '"/></clipPath></defs>'
-      + grid + '<line x1="' + pl + '" x2="' + (Wd - pr) + '" y1="' + Y(0.5) + '" y2="' + Y(0.5) + '" class="wo-mid"/>'
-      + '<path d="' + area + '" fill="' + esc(o.hc || '#5b8cff') + '" opacity=".34" clip-path="url(#' + id + 't)"/>'
-      + '<path d="' + area + '" fill="' + esc(o.ac || '#ff7a59') + '" opacity=".34" clip-path="url(#' + id + 'b)"/>'
-      + '<path d="' + line + '" class="wo-ln" vector-effect="non-scaling-stroke"/></svg><div class="wo-ax">' + labs + '</div></div>';
+    /* the dots: every score in football; in basketball (a score every few seconds) only the biggest swing */
+    var hoops = o.lg === 'nba' || o.lg === 'cbb', w = S.swing && Math.abs(S.swing.d) >= 0.08 ? S.swing : null, dots = '';
+    (hoops ? [] : S.ev || []).forEach(function(m){ dots += '<i class="wo-dot' + (m.pts >= 6 ? ' td' : '') + (w && w.e.t === m.t ? ' sw' : '') + '" style="left:' + at(m.t) + ';top:' + up(m.p) + ';--c:' + (m.home ? hc : ac) + '"></i>'; });
+    if (hoops && w) dots += '<i class="wo-dot td sw" style="left:' + at(w.e.t) + ';top:' + up(w.p1) + ';--c:' + (w.home ? hc : ac) + '"></i>';
+    var end = S.pts[S.pts.length - 1];
+    dots += '<i class="wo-end' + (live ? ' live' : '') + '" style="left:' + at(end.t) + ';top:' + up(end.p) + ';--c:' + (end.p >= 0.5 ? hc : ac) + '"></i>';
+    return '<div class="wo-wrap"><div class="wo-plot' + (go ? ' wo-go' : '') + '"><div class="wo-sv"><svg class="wo-svg" viewBox="0 0 ' + Wd + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="' + esc(o.hn) + ' win chance through the game">'
+      + '<defs><clipPath id="' + id + 't"><rect x="0" y="0" width="' + Wd + '" height="' + mid + '"/></clipPath><clipPath id="' + id + 'b"><rect x="0" y="' + mid + '" width="' + Wd + '" height="' + H + '"/></clipPath>'
+      + '<linearGradient id="' + id + 'h" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + pt + '" y2="' + mid + '"><stop offset="0" stop-color="' + hc + '" stop-opacity=".7"/><stop offset="1" stop-color="' + hc + '" stop-opacity=".14"/></linearGradient>'
+      + '<linearGradient id="' + id + 'a" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + mid + '" y2="' + (H - pb) + '"><stop offset="0" stop-color="' + ac + '" stop-opacity=".14"/><stop offset="1" stop-color="' + ac + '" stop-opacity=".7"/></linearGradient></defs>'
+      + grid + '<line x1="0" x2="' + Wd + '" y1="' + mid + '" y2="' + mid + '" class="wo-mid"/>'
+      + '<path d="' + area + '" fill="url(#' + id + 'h)" clip-path="url(#' + id + 't)"/>'
+      + '<path d="' + area + '" fill="url(#' + id + 'a)" clip-path="url(#' + id + 'b)"/>'
+      + '<path d="' + line + '" class="wo-lg" vector-effect="non-scaling-stroke"/><path d="' + line + '" class="wo-ln" vector-effect="non-scaling-stroke"/></svg></div>'
+      + '<span class="wo-tm t"><i style="background:' + hc + '"></i>' + esc(o.h) + '</span><span class="wo-tm b"><i style="background:' + ac + '"></i>' + esc(o.a) + '</span>'
+      + dots + '<i class="wo-x" hidden></i><i class="wo-cur" hidden></i><span class="wo-tip" hidden></span></div><div class="wo-ax">' + labs + '</div></div>';
   }
+  /* the finger (or mouse) read-out: where on the clock that spot is, the score then, and the chance then */
+  function whenAt(lg, t){ var s = spec(lg), T = s.n * s.len;
+    if (t <= T) { var per = Math.min(s.n, Math.floor(t / s.len) + 1); return {per: per, sec: s.len - (t - (per - 1) * s.len)}; }
+    if (!s.ot) return {per: s.n + Math.max(1, Math.ceil((t - T) / 60)), sec: null};
+    var k = Math.floor((t - T - 0.001) / s.ot); return {per: s.n + k + 1, sec: s.ot - (t - T - k * s.ot)}; }
+  function scrubOn(el){ if (el._sc) return; el._sc = 1; var hideT = 0;
+    var hide = function(){ ['.wo-x', '.wo-cur', '.wo-tip'].forEach(function(s){ var n = el.querySelector(s); if (n) n.hidden = true; }); };
+    var mv = function(e){ var pl = e.target && e.target.closest ? e.target.closest('.wo-plot') : null, d = el._d; if (!pl || !d) { if (e.pointerType === 'mouse') hide(); return; }
+      clearTimeout(hideT); var r = pl.getBoundingClientRect(); if (!r.width) return; var f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), S = d.S, o = d.o, t = f * S.endT;
+      var pts = S.pts, p = pts[0].p; for (var k = 1; k < pts.length; k++) { var a = pts[k - 1], b = pts[k]; if (b.t <= t) { p = b.p; continue; } p = b.t > a.t ? a.p + (b.p - a.p) * (t - a.t) / (b.t - a.t) : a.p; break; }
+      var sa = 0, sh = 0; (S.ev || []).forEach(function(m){ if (m.t <= t) { sa = m.a; sh = m.h; } });
+      var w = whenAt(o.lg, t), x = pl.querySelector('.wo-x'), c = pl.querySelector('.wo-cur'), tip = pl.querySelector('.wo-tip'); if (!x || !c || !tip) return;
+      tip.innerHTML = '<b>' + esc(perShort(o.lg, w.per) + (w.sec == null ? '' : ' ' + clock(w.sec))) + '</b><span>' + esc(o.a) + ' ' + sa + ' · ' + esc(o.h) + ' ' + sh + '</span><em>' + esc(p >= 0.5 ? o.h : o.a) + ' ' + pc(Math.max(p, 1 - p)) + '</em>';
+      x.hidden = c.hidden = tip.hidden = false; x.style.left = c.style.left = (f * 100).toFixed(2) + '%'; c.style.top = ((12 + 126 * (1 - p)) / 150 * 100).toFixed(2) + '%';
+      var tw = tip.offsetWidth / 2 + 2; tip.style.left = Math.max(tw, Math.min(r.width - tw, f * r.width)).toFixed(0) + 'px';
+      tip.classList.toggle('lo', p > 0.72); };   /* the chip drops to the bottom when the line is up where it would sit */
+    var out = function(e){ if (e.pointerType === 'mouse') hide(); else { clearTimeout(hideT); hideT = setTimeout(hide, 1600); } };
+    el.addEventListener('pointermove', mv, {passive: true}); el.addEventListener('pointerdown', mv, {passive: true});
+    el.addEventListener('pointerleave', out, {passive: true}); el.addEventListener('pointerup', out, {passive: true}); el.addEventListener('pointercancel', out, {passive: true}); }
+  /* draw the line in once, the first time the chart is on screen */
+  var DRAWN = {};   /* games whose chart has played its draw-in: a page that rebuilds the card does not replay it */
+  function goWhenSeen(el){ if (el._go || el._io) return; var key = el.dataset.lg + '|' + el.dataset.id; var fire = function(){ el._go = 1; DRAWN[key] = 1; var pl = el.querySelector('.wo-plot'); if (pl) pl.classList.add('wo-go'); };
+    if (!W.IntersectionObserver) { fire(); return; }
+    el._io = new IntersectionObserver(function(en){ if (en.some(function(x){ return x.isIntersecting; })) { el._io.disconnect(); el._io = null; W.requestAnimationFrame(fire); } }, {threshold: 0.3}); el._io.observe(el); }
   /* the words under the chart */
   function story(o, S, live){
     var out = [], p = S.pts[S.pts.length - 1].p, homeUp = p >= 0.5;
@@ -122,7 +165,25 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
     + '.wo-mb i{display:block;height:100%;min-width:3px;border-radius:2px;transition:width 1s cubic-bezier(.2,.8,.2,1)}.wo-mb i.h{flex:1 1 0}'
     + '.wo-wrap{margin:10px 0 6px}.wo-ax{position:relative;height:16px;overflow:hidden}.wo-ax span{position:absolute;top:2px;transform:translateX(-50%);font-size:11px;font-weight:600;color:var(--ink-3,#8f9aac);white-space:nowrap}'
     + '.wo-svg line{vector-effect:non-scaling-stroke}'
-    + '.wo-svg{display:block;width:100%;height:132px;margin:0;overflow:visible}.wo-svg text{font-size:11px;fill:var(--ink-3,#8f9aac);font-weight:600}'
+    + '.wo-svg{display:block;width:100%;height:150px;margin:0;overflow:visible}.wo-svg text{font-size:11px;fill:var(--ink-3,#8f9aac);font-weight:600}'
+    + '@media (min-width:900px){.wo-svg{height:190px}}'
+    + '.wo-plot{position:relative;margin:0 6px;touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}'
+    + '.wo-q{stroke:var(--line,#2a3448);stroke-width:1;opacity:.5}.wo-lg{fill:none;stroke:var(--ink,#e8eef8);stroke-width:6;stroke-linejoin:round;opacity:.07}'
+    + '.wo-tm{position:absolute;left:0;display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.06em;line-height:1;color:var(--ink-2,#aab4c5);pointer-events:none}'
+    + '.wo-tm i{width:8px;height:8px;border-radius:2px}.wo-tm.t{top:-2px}.wo-tm.b{bottom:-2px}'
+    + '.wo-dot,.wo-end,.wo-cur{position:absolute;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}'
+    + '.wo-dot{width:7px;height:7px;background:var(--c);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ink,#e8eef8) 85%,transparent)}.wo-dot.td{width:10px;height:10px}'
+    + '.wo-dot.sw{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ink,#e8eef8) 85%,transparent),0 0 0 5px color-mix(in srgb,var(--ink,#e8eef8) 22%,transparent)}'
+    + '.wo-end{width:9px;height:9px;background:var(--ink,#e8eef8);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 55%,transparent)}'
+    + '.wo-end.live{animation:woEnd 1.8s ease-out infinite}@keyframes woEnd{0%{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 70%,transparent)}100%{box-shadow:0 0 0 12px color-mix(in srgb,var(--c) 0%,transparent)}}'
+    + '.wo-x{position:absolute;top:0;bottom:0;width:1px;margin-left:-.5px;background:color-mix(in srgb,var(--ink,#e8eef8) 55%,transparent);pointer-events:none}.wo-x[hidden],.wo-cur[hidden],.wo-tip[hidden]{display:none}'
+    + '.wo-cur{width:11px;height:11px;background:var(--ink,#e8eef8);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink,#e8eef8) 25%,transparent)}'
+    + '.wo-tip{position:absolute;top:-6px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:5px 9px;border-radius:9px;white-space:nowrap;pointer-events:none;z-index:2;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;'
+    + 'color:var(--ink-2,#aab4c5);background:var(--surface,#0e1422);border:1px solid var(--line,#2a3448);box-shadow:0 6px 18px rgba(0,0,0,.35)}.wo-tip.lo{top:auto;bottom:-6px}'
+    + '.wo-tip b,.wo-tip em{font-style:normal;font-weight:800;color:var(--ink,#e8eef8)}'
+    + '@media (prefers-reduced-motion:no-preference){.wo-sv{clip-path:inset(-12px 100% -12px 0);transition:clip-path 1.2s cubic-bezier(.3,.6,.2,1)}.wo-go .wo-sv{clip-path:inset(-12px -12px -12px 0)}'
+    + '.wo-dot,.wo-end{transition:transform .4s cubic-bezier(.3,1.5,.5,1) .95s}.wo-plot:not(.wo-go) .wo-dot,.wo-plot:not(.wo-go) .wo-end{transform:translate(-50%,-50%) scale(0)}'
+    + '.wo-tm{transition:opacity .4s .3s}.wo-plot:not(.wo-go) .wo-tm{opacity:0}}'
     + '.wo-g{stroke:var(--line,#2a3448);stroke-width:1;stroke-dasharray:3 4}.wo-g.ot{stroke-dasharray:none}.wo-mid{stroke:var(--ink-3,#8f9aac);stroke-width:1;opacity:.55}'
     + '.wo-ln{fill:none;stroke:var(--ink,#e8eef8);stroke-width:2.2;stroke-linejoin:round}'
     + '.wo-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:1.5;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink,#e8eef8);background:color-mix(in srgb,var(--accent,#5b8cff) 18%,transparent);border:1px solid color-mix(in srgb,var(--accent,#5b8cff) 35%,transparent)}'
@@ -184,7 +245,8 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
     q('.wo-live').hidden = !live; q('.pa').textContent = pc(1 - p); q('.ph').textContent = pc(p);
     var set = function(){ var a = q('.wo-mb .a'); if (a) a.style.width = Math.max(2, Math.min(98, (1 - p) * 100)).toFixed(1) + '%'; };
     if (first) setTimeout(set, 60); else set();                                  /* the first time, slide from even to the real odds */
-    q('.wo-c').innerHTML = chart(o, S); q('.wo-s').innerHTML = story(o, S, live);
+    if (DRAWN[o.lg + '|' + o.id]) el._go = 1;
+    el._d = {o: o, S: S}; q('.wo-c').innerHTML = chart(o, S, live, el._go); q('.wo-s').innerHTML = story(o, S, live); scrubOn(el); goWhenSeen(el);
     var ev = scores(o, j.tl);
     q('.wo-mo').innerHTML = live ? momentum(o, ev) : ''; q('.wo-fd').innerHTML = live ? feed(el, o, ev) : '';
     q('.wo-n').innerHTML = 'The hub’s own live model: the score, the time left and the hub’s pregame pick (' + (Math.abs(o.mu) < 0.05 ? 'a toss-up' : esc(fav) + ' by ' + Math.abs(o.mu).toFixed(1)) + ').' + (live ? ' Updates every 30 seconds.' : '');

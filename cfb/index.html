@@ -32,7 +32,7 @@
 </head>
 <body>
 <script>/* jsh-speed loader (sports-hub/speed/split.pl) */(function(){
-var URLS=["d/d-headlines.txt?v=beb14d1da7","d/d-wk1lead.txt?v=fc1a049fbb","d/d-byuflagsh.txt?v=5dc07f8349","d/d-portalwire.txt?v=fcc8770d32","d/d-adv.txt?v=732016974a","d/d-box.0.txt?v=76ca2ea333","d/d-box.1.txt?v=a74544b9dd","d/d-box.2.txt?v=f5bb18768e","d/d-box.3.txt?v=6740714c19","d/d-box.4.txt?v=c6d44f7bf1","d/d-box.5.txt?v=5cf568770c","d/d-box.6.txt?v=ba4138a192","d/d-box.7.txt?v=1d4480de7f","d/d-box.8.txt?v=a3bd3983ca","d/d-box.9.txt?v=cf9f23b9ae","d/d-box.10.txt?v=d60ec1c40a","d/d-box.11.txt?v=5bcfb0e9b4","d/d-box.12.txt?v=d00d25b63e","d/d-box.13.txt?v=db56310a49","d/d-box.14.txt?v=097f168f01","d/d-box.15.txt?v=83e4eab763","d/d-box.16.txt?v=04763dde0e","d/d-box.17.txt?v=a82ff1b5b8","d/d-box.18.txt?v=d67132d199","d/d-box.19.txt?v=51639bbf79","d/d-box.20.txt?v=26553d4c84","d/d-box.21.txt?v=be99363ce9","d/d-box.22.txt?v=d5ee9d9923","d/d-box.23.txt?v=16ebbd755f","d/d-box.24.txt?v=444a3bdac2","d/d-logos.txt?v=9877424133","d/d-history.txt?v=d75945be3e","d/d-depth.0.txt?v=25d6d11bec","d/a-0.js?v=2974a5540b","d/a-1.js?v=94b97d5290"], P={};
+var URLS=["d/d-headlines.txt?v=beb14d1da7","d/d-wk1lead.txt?v=fc1a049fbb","d/d-byuflagsh.txt?v=5dc07f8349","d/d-portalwire.txt?v=fcc8770d32","d/d-adv.txt?v=732016974a","d/d-box.0.txt?v=76ca2ea333","d/d-box.1.txt?v=a74544b9dd","d/d-box.2.txt?v=f5bb18768e","d/d-box.3.txt?v=6740714c19","d/d-box.4.txt?v=c6d44f7bf1","d/d-box.5.txt?v=5cf568770c","d/d-box.6.txt?v=ba4138a192","d/d-box.7.txt?v=1d4480de7f","d/d-box.8.txt?v=a3bd3983ca","d/d-box.9.txt?v=cf9f23b9ae","d/d-box.10.txt?v=d60ec1c40a","d/d-box.11.txt?v=5bcfb0e9b4","d/d-box.12.txt?v=d00d25b63e","d/d-box.13.txt?v=db56310a49","d/d-box.14.txt?v=097f168f01","d/d-box.15.txt?v=83e4eab763","d/d-box.16.txt?v=04763dde0e","d/d-box.17.txt?v=a82ff1b5b8","d/d-box.18.txt?v=d67132d199","d/d-box.19.txt?v=51639bbf79","d/d-box.20.txt?v=26553d4c84","d/d-box.21.txt?v=be99363ce9","d/d-box.22.txt?v=d5ee9d9923","d/d-box.23.txt?v=16ebbd755f","d/d-box.24.txt?v=444a3bdac2","d/d-logos.txt?v=9877424133","d/d-history.txt?v=d75945be3e","d/d-depth.0.txt?v=25d6d11bec","d/a-0.js?v=3d21582b06","d/a-1.js?v=2263cc2d57"], P={};
 function one(u,tries){ return fetch(u).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); }).catch(function(err){ if(tries>0) return one(u,tries-1); throw err; }); }
 /* a block may come in pieces (space-separated, in order): fetched together, joined back exactly */
 /* every file starts downloading right away (2026-12-03: the loader sits at the top of the page), each fetched once */
@@ -166,7 +166,39 @@ header.top .nav:not(.navg){min-height:96px}
 #asof.asof:empty{box-sizing:border-box;min-height:22px}
 @media (min-width:761px){header.top:has(.nav:not(.navg)) #ticker[hidden]{display:block!important;visibility:hidden;height:35px}}
 @media (max-width:760px){header.top .nav:not(.navg){min-height:47px}#asof.asof:empty{display:none}}
-body:not(.tvfull) #view{min-height:calc(100vh - 110px)}   /* the footer starts below the screen, not in the middle of a page that is still loading */   /* 12-22: phones keep the updated-at line in the menu, so nothing to hold for it */
+body:not(.tvfull) #view{min-height:calc(100vh - 110px)}   /* the footer starts below the screen, not in the middle of a page that is still loading */
+/* 12-22 (feel and graphics): on phones a game's header is a scoreboard - one row per team with its score at the right
+   edge, the winner bright and marked - instead of two team blocks with the score between them. Only when there are
+   score numbers (.sc-num), so a game that has not started keeps its "at 7:00 PM" layout. The hubs' markup is untouched:
+   .mid and .sc become display:contents and their parts are placed on the header's own grid (the dash between the
+   scores is a bare text node, so .sc's font-size is 0 and the row it lands on has no height). */
+@media (max-width:720px){
+#view>.ghead:has(.sc>.sc-num){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0;align-items:center;padding:8px 16px 16px}
+#view>.ghead:has(.sc>.sc-num)::before,#view>.ghead:has(.sc>.sc-num)>.mid::before{content:none}
+#view>.ghead:has(.sc>.sc-num)>.mid,#view>.ghead:has(.sc>.sc-num)>.mid>.sc{display:contents}
+#view>.ghead:has(.sc>.sc-num)>.mid>.sc{font-size:0!important;line-height:0}
+#view>.ghead:has(.sc>.sc-num)>.mid>.sc>:not(.sc-num){display:none}
+#view>.ghead:has(.sc>.sc-num)>.side{grid-column:1;flex-direction:row;text-align:left;gap:12px;padding:12px 0;min-width:0;align-self:stretch}
+#view>.ghead:has(.sc>.sc-num)>.side:not(.home){grid-row:1}
+#view>.ghead:has(.sc>.sc-num)>.side.home{grid-row:2}
+#view>.ghead:has(.sc>.sc-num)>.side .mono{width:48px;height:48px}
+#view>.ghead:has(.sc>.sc-num)>.side .nm{font-size:20px;line-height:1.12}
+#view>.ghead:has(.sc>.sc-num)>.side .rec{font-size:12.5px;margin-top:3px}
+#view>.ghead:has(.sc>.sc-num)>.side .mini{display:none}
+#view>.ghead:has(.sc>.sc-num) .sc>.sc-num{grid-column:2;align-self:stretch;display:flex;align-items:center;justify-content:flex-end;padding-left:14px;font-size:clamp(40px,11.5vw,52px);line-height:1;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#view>.ghead:has(.sc>.sc-num) .sc>.sc-num:first-child{grid-row:1}
+#view>.ghead:has(.sc>.sc-num) .sc>.sc-num:last-child{grid-row:2}
+#view>.ghead:has(.sc>.sc-num)>.side.home,#view>.ghead:has(.sc>.sc-num) .sc>.sc-num:last-child{border-top:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+#view>.ghead:has(.sc>.sc-num) .sc:has(.w)>.sc-num:not(.w){opacity:.5;font-weight:700}
+#view>.ghead:has(.sc>.sc-num) .sc>.sc-num.w::before{content:'';flex:none;margin-right:9px;border:6px solid transparent;border-left:8px solid var(--good,#34d399);border-right:0}
+#view>.ghead:has(.sc>.sc-num):has(.sc>.sc-num.w:first-child)>.side.home .nm,#view>.ghead:has(.sc>.sc-num):has(.sc>.sc-num.w:last-child)>.side:not(.home) .nm{opacity:.7}
+#view>.ghead:has(.sc>.sc-num)>.mid>:not(.sc){grid-column:1/-1;text-align:center;justify-self:center}
+#view>.ghead:has(.sc>.sc-num)>.mid>.sc+*{margin-top:12px}
+#view>.ghead:has(.sc>.sc-num)>.jsh-ups{top:auto;right:auto;left:16px;bottom:22px}   /* the Upset tag arrives after the first paint: it stays out of the flow (beside Share) so nothing below moves */
+html.jsh-game #view>.ghead:has(.sc>.sc-num).jsh-framed::after{content:none}   /* the corner marks sat on the top score */
+#view>.ghead:has(.sc>.sc-num)>.mid>.when{margin-top:3px}
+#view>.ghead:has(.sc>.sc-num):not(:has(.sh-btn)){padding-bottom:62px}   /* holds the Share button's row (36 + 10) until share.js adds it */
+}   /* 12-22: phones keep the updated-at line in the menu, so nothing to hold for it */
 /* 12-22: the Christmas strip arrives with holiday.js; its height is held from the first paint, so the page no longer drops when it lands */
 .jsh-hol-hold{display:none}html.jsh-xmas .jsh-hol-hold{display:block;height:36px}html.jsh-xmas.jsh-front .jsh-hol-hold{height:58px}html.jsh-xmas .jsh-hol+.jsh-hol-hold{display:none}
 .jsh-gl{flex:none;display:grid;place-items:center;width:34px;height:30px;margin-left:6px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.08);color:#dfe6f3;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -620,7 +652,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Explain: tap a dotted stat name for what it means; press and hold a column name that sorts (polish/explain.js, published by build.sh as /sports/explain.js) -->
 <script src="/sports/explain.js?v=20261110b" defer></script>
 <!-- Follow: up to two followed games in a slim scoreboard on every page, with the hub's own win chance (polish/winodds.js + polish/follow.js, published by build.sh as /sports/follow.js) -->
-<script src="/sports/follow.js?v=20261218a" defer></script>
+<script src="/sports/follow.js?v=20261222v" defer></script>
 <!-- Fluid: page changes inside view transitions (rows grow into headers, highlights slide, days and weeks slide sideways), swiping between days and weeks, rolling scores (polish/fluid.js, published by build.sh as /sports/fluid.js) -->
 <script src="/sports/fluid.js?v=20261119a" defer></script>
 <!-- Finish: the refined look - floating bottom menu, press feedback, card depth, steadier type, blocks that ease in as you scroll (polish/finish.js, published by build.sh as /sports/finish.js) -->
@@ -11886,7 +11918,73 @@ Youngstown State|2754
 2026-01-19|Miami|Indiana|21|27||College Football Playoff National Championship Presented by AT&T
 </script>
 <script type="application/json" id="d-depth" data-src="d/d-depth.0.txt?v=25d6d11bec"></script>
-<script type="text/x-jsh-app" data-src="d/a-0.js?v=2974a5540b"></script>
+<script type="text/x-jsh-app" data-src="d/a-0.js?v=3d21582b06"></script>
+<script type="text/x-jsh-app">
+/* viz:start - small data graphics (2026-12-22, Jamo: "improve the overall feel and graphics"). Inlined by each hub's
+   build.sh in front of the app (like winodds.js), so the hubs' tables and tiles can draw with it on their first paint.
+   The numbers stay; these sit beside them so a table can be read at a glance:
+   - JSHViz.form(results, n, extra): the last n results as dots, oldest on the left. results = ['W','L','T',...] oldest
+     first; extra is added to the tooltip ("streak W3").
+     Green is a win, red a loss, grey a tie; games not played yet are hollow, so every row lines up.
+   - JSHViz.bar(value, max, text): a number over a thin bar that grows right (good) or left (bad) from a center mark.
+     For anything measured around zero: point differential, a power rating.
+   - JSHViz.meter(rank, of): where a rank sits in the league - a track with the best at the right, colored by third.
+   - JSHViz.tileAdd(tileHTML, graphic): the same tile with the graphic as its last line (a Record tile's form dots).
+   Nothing here invents a number: each takes what the hub already shows. One owner: no other layer draws these.
+   Screen readers get the same facts in words (aria-label); the dots and bars themselves are decoration. */
+var JSHViz = window.JSHViz || (window.JSHViz = (function(){
+  var D = document;
+  var esc = function(x){ return String(x == null ? '' : x).replace(/[&<>"]/g, function(c){ return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
+  var CSS = '.vz-f.vz-f{display:inline-flex!important;align-items:center;gap:3px;vertical-align:middle;width:auto}'   /* some cards style every span and i inside them */
+    + '.vz-f.vz-f>i{display:block!important;width:8px;height:8px;border-radius:50%;flex:none;margin:0;background:var(--ink-3,#8f9aac)}'
+    + '.vz-f.vz-f>i.w{background:var(--good,#3ccb7f)}.vz-f.vz-f>i.l{background:var(--bad,#ff6b64)}'
+    + '.vz-f.vz-f>i.e{background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink-3,#8f9aac) 45%,transparent)}'
+    + '.vz-f.vz-f>i.n{width:10px;height:10px;box-shadow:0 0 0 2px color-mix(in srgb,currentColor 12%,transparent)}'   /* the latest game */
+    + 'th.vz-h,td.vz-c{text-align:center;white-space:nowrap}table.tbl th.vz-h,table.tbl td.vz-c{padding-left:6px;padding-right:6px}'
+    + '.vz-b{display:inline-grid;justify-items:end;gap:4px;vertical-align:middle;line-height:1}'
+    + '.vz-b>b{font-variant-numeric:tabular-nums}'
+    + '.vz-b>i{position:relative;display:block;width:44px;height:4px;border-radius:2px;background:color-mix(in srgb,var(--ink-3,#8f9aac) 22%,transparent)}'
+    + '.vz-b>i::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:color-mix(in srgb,var(--ink-3,#8f9aac) 80%,transparent)}'
+    + '.vz-b>i>u{position:absolute;top:0;bottom:0;border-radius:2px;text-decoration:none;transform-origin:var(--o) 50%}'
+    + '.vz-b>i>u.p{left:50%;--o:0;background:var(--good,#3ccb7f)}.vz-b>i>u.n{right:50%;--o:100%;background:var(--bad,#ff6b64)}'
+    + '.vz-m.vz-m{position:relative;display:block!important;height:4px;margin-top:9px;border-radius:3px;background:color-mix(in srgb,currentColor 14%,transparent)}'
+    + '.vz-m.vz-m>u{display:block;position:absolute;left:0;top:0;bottom:0;border-radius:3px;text-decoration:none;transform-origin:0 50%;background:var(--mc)}'
+    + ''
+    + '.vz-m.hi{--mc:var(--good,#3ccb7f)}.vz-m.mid{--mc:var(--gold,#e7b447)}.vz-m.lo{--mc:var(--bad,#ff6b64)}'
+    + '.vz-t{margin-top:8px;line-height:1}.rb>.vz-m.vz-m{margin:7px 8px 1px;height:3px}'
+    /* on a card in a team’s own color (the NFL and BYU decks) a green or red dot can match the card: a light edge keeps it readable */
+    + ':is(.nd-p,.byu-p) .vz-f.vz-f>i{box-shadow:0 0 0 1.5px rgba(255,255,255,.82)}:is(.nd-p,.byu-p) .vz-f.vz-f>i.e{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}'
+    + '.vz-mk{display:block;margin-top:5px;font-size:11.5px;font-weight:700;letter-spacing:.01em;opacity:.78}'
+    /* the bars grow in once, the first time they are on screen (watch(), below, marks what has been seen with .vz-in) */
+    + '@media (prefers-reduced-motion:no-preference){.vz-b>i>u,.vz-m>u{transition:transform .7s cubic-bezier(.2,.8,.2,1)}'
+    + 'html.vz-anim :is(.vz-b>i>u,.vz-m>u):not(.vz-in){transform:scaleX(0)}}';
+  (function(){ if (D.getElementById('vz-css')) return; var s = D.createElement('style'); s.id = 'vz-css'; s.textContent = CSS; (D.head || D.documentElement).appendChild(s); })();
+  var WORD = {W: 'won', L: 'lost', T: 'tied'};
+  function form(res, n, extra){ n = n || 5; res = (res || []).filter(function(r){ return WORD[r]; }).slice(-n); if (!res.length) return '<span class="dim">—</span>';
+    var out = ''; for (var k = res.length; k < n; k++) out += '<i class="e"></i>';
+    res.forEach(function(r, k){ out += '<i class="' + r.toLowerCase() + (k === res.length - 1 ? ' n' : '') + '"></i>'; });
+    return '<span class="vz-f" role="img" aria-label="Last ' + res.length + ', oldest first: ' + res.map(function(r){ return WORD[r]; }).join(', ') + (extra ? ', ' + esc(extra) : '') + '" title="Last ' + res.length + ': ' + res.join(' ') + ' (latest on the right)' + (extra ? ' · ' + esc(extra) : '') + '">' + out + '</span>'; }
+  function bar(v, max, text){ if (v == null || !isFinite(v)) return '—'; var w = Math.max(v ? 4 : 0, Math.min(50, Math.abs(v) / (max || 1) * 50));
+    return '<span class="vz-b"><b>' + esc(text == null ? v : text) + '</b><i aria-hidden="true">' + (v ? '<u class="' + (v > 0 ? 'p' : 'n') + '" style="width:' + w.toFixed(1) + '%"></u>' : '') + '</i></span>'; }
+  function meter(rank, of, label){ rank = +rank; of = +of; if (!rank || !of || rank > of) return '';
+    var f = of > 1 ? 1 - (rank - 1) / (of - 1) : 1, tier = rank <= of / 3 ? 'hi' : rank <= of * 2 / 3 ? 'mid' : 'lo';
+    return '<span class="vz-m ' + tier + '" role="img" aria-label="' + esc((label ? label + ': ' : '') + 'ranked ' + rank + ' of ' + of) + '"><u style="width:' + Math.max(4, f * 100).toFixed(1) + '%"></u></span>'; }
+  /* grow-in: a bar grows the first time it is on screen, but only on a page that has just opened. Rows are redrawn
+     often (sorting, a live score), so a bar that arrives more than 1.5 s after the page changed is simply there. */
+  function watch(){ var v = D.getElementById('view'); if (!v || !window.IntersectionObserver || !window.MutationObserver) return;
+    D.documentElement.classList.add('vz-anim');
+    var io = new IntersectionObserver(function(en){ en.forEach(function(x){ if (x.isIntersecting) { x.target.classList.add('vz-in'); io.unobserve(x.target); } }); }, {rootMargin: '0px 0px -4% 0px'});
+    var hash = null, navT = 0;
+    var scan = function(){ if (location.hash !== hash) { hash = location.hash; navT = Date.now(); } var fresh = Date.now() - navT < 1500;
+      v.querySelectorAll('.vz-b>i>u:not(.vz-in):not([data-vz]),.vz-m>u:not(.vz-in):not([data-vz])').forEach(function(u){ u.setAttribute('data-vz', '1'); if (fresh) io.observe(u); else u.classList.add('vz-in'); }); };
+    scan(); new MutationObserver(scan).observe(v, {childList: true, subtree: true}); }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', watch); else setTimeout(watch, 0);
+  /* put a graphic at the bottom of a finished tile (the hubs' tile() helpers escape their text, so it goes in after) */
+  function tileAdd(html, extra){ var k = String(html).lastIndexOf('</div>'); return !extra || k < 0 ? html : html.slice(0, k) + '<div class="vz-t">' + extra + '</div>' + html.slice(k); }
+  return {form: form, bar: bar, meter: meter, tileAdd: tileAdd};
+})());
+/* viz:end */
+</script>
 <script type="text/x-jsh-app">
 /* drives:start - the drive chart (2026-12-03, Jamo picked "Drive chart"). Inlined by the CFB and NFL builds next to
    winodds.js. Every football game page that has the win-chance card (.wo[data-lg=cfb|nfl]) gets a "Drive chart" card
@@ -12046,7 +12144,7 @@ var JSHTrend = window.JSHTrend || (window.JSHTrend = (function(){
 })());
 /* trend:end */
 </script>
-<script type="text/x-jsh-app" data-src="d/a-1.js?v=94b97d5290"></script>
+<script type="text/x-jsh-app" data-src="d/a-1.js?v=2263cc2d57"></script>
 <script type="text/x-jsh-app">
 /* Jamo Sports Hub grouped navigation (2026-10-07): the long row of tabs on the college, NFL and NBA pages becomes four or
    five sections (Scores, Standings, Players, Teams, More), with the section's pages as small tabs underneath. Nothing is
@@ -12120,7 +12218,7 @@ var JSHTrend = window.JSHTrend || (window.JSHTrend = (function(){
    conference tables where nobody is ranked (AP), an odds board before any results. It comes back once there's data,
    because every render builds fresh table cells. Runs after each render via a MutationObserver on #view. */
 (function(){ const V=document.getElementById('view'); if(!V||!window.MutationObserver) return; let q=0;
-  const blank=x=>{ const s=x?x.textContent.trim():''; return !s||s==='—'||s==='-'||s==='–'; };
+  const blank=x=>{ if(x&&x.querySelector('.vz-f,.vz-b')) return false;   /* 12-22: a cell that holds a graphic (form dots, a bar: polish/viz.js) is not empty */ const s=x?x.textContent.trim():''; return !s||s==='—'||s==='-'||s==='–'; };
   const tidy=()=>{ q=0; V.querySelectorAll('table.tbl').forEach(tb=>{ const rows=[]; for(const b of tb.tBodies) for(const r of b.rows) rows.push(r); if(rows.length<3) return;
     if(rows.some(r=>{ for(const c of r.cells) if(c.colSpan>1) return true; return false; })) return;
     const head=tb.tHead&&tb.tHead.rows.length===1?tb.tHead.rows[0]:null; const n=Math.max(...rows.map(r=>r.cells.length)); if(head&&head.cells.length!==n) return;

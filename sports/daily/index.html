@@ -249,7 +249,39 @@ header.top .nav:not(.navg){min-height:96px}
 #asof.asof:empty{box-sizing:border-box;min-height:22px}
 @media (min-width:761px){header.top:has(.nav:not(.navg)) #ticker[hidden]{display:block!important;visibility:hidden;height:35px}}
 @media (max-width:760px){header.top .nav:not(.navg){min-height:47px}#asof.asof:empty{display:none}}
-body:not(.tvfull) #view{min-height:calc(100vh - 110px)}   /* the footer starts below the screen, not in the middle of a page that is still loading */   /* 12-22: phones keep the updated-at line in the menu, so nothing to hold for it */
+body:not(.tvfull) #view{min-height:calc(100vh - 110px)}   /* the footer starts below the screen, not in the middle of a page that is still loading */
+/* 12-22 (feel and graphics): on phones a game's header is a scoreboard - one row per team with its score at the right
+   edge, the winner bright and marked - instead of two team blocks with the score between them. Only when there are
+   score numbers (.sc-num), so a game that has not started keeps its "at 7:00 PM" layout. The hubs' markup is untouched:
+   .mid and .sc become display:contents and their parts are placed on the header's own grid (the dash between the
+   scores is a bare text node, so .sc's font-size is 0 and the row it lands on has no height). */
+@media (max-width:720px){
+#view>.ghead:has(.sc>.sc-num){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0;align-items:center;padding:8px 16px 16px}
+#view>.ghead:has(.sc>.sc-num)::before,#view>.ghead:has(.sc>.sc-num)>.mid::before{content:none}
+#view>.ghead:has(.sc>.sc-num)>.mid,#view>.ghead:has(.sc>.sc-num)>.mid>.sc{display:contents}
+#view>.ghead:has(.sc>.sc-num)>.mid>.sc{font-size:0!important;line-height:0}
+#view>.ghead:has(.sc>.sc-num)>.mid>.sc>:not(.sc-num){display:none}
+#view>.ghead:has(.sc>.sc-num)>.side{grid-column:1;flex-direction:row;text-align:left;gap:12px;padding:12px 0;min-width:0;align-self:stretch}
+#view>.ghead:has(.sc>.sc-num)>.side:not(.home){grid-row:1}
+#view>.ghead:has(.sc>.sc-num)>.side.home{grid-row:2}
+#view>.ghead:has(.sc>.sc-num)>.side .mono{width:48px;height:48px}
+#view>.ghead:has(.sc>.sc-num)>.side .nm{font-size:20px;line-height:1.12}
+#view>.ghead:has(.sc>.sc-num)>.side .rec{font-size:12.5px;margin-top:3px}
+#view>.ghead:has(.sc>.sc-num)>.side .mini{display:none}
+#view>.ghead:has(.sc>.sc-num) .sc>.sc-num{grid-column:2;align-self:stretch;display:flex;align-items:center;justify-content:flex-end;padding-left:14px;font-size:clamp(40px,11.5vw,52px);line-height:1;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#view>.ghead:has(.sc>.sc-num) .sc>.sc-num:first-child{grid-row:1}
+#view>.ghead:has(.sc>.sc-num) .sc>.sc-num:last-child{grid-row:2}
+#view>.ghead:has(.sc>.sc-num)>.side.home,#view>.ghead:has(.sc>.sc-num) .sc>.sc-num:last-child{border-top:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+#view>.ghead:has(.sc>.sc-num) .sc:has(.w)>.sc-num:not(.w){opacity:.5;font-weight:700}
+#view>.ghead:has(.sc>.sc-num) .sc>.sc-num.w::before{content:'';flex:none;margin-right:9px;border:6px solid transparent;border-left:8px solid var(--good,#34d399);border-right:0}
+#view>.ghead:has(.sc>.sc-num):has(.sc>.sc-num.w:first-child)>.side.home .nm,#view>.ghead:has(.sc>.sc-num):has(.sc>.sc-num.w:last-child)>.side:not(.home) .nm{opacity:.7}
+#view>.ghead:has(.sc>.sc-num)>.mid>:not(.sc){grid-column:1/-1;text-align:center;justify-self:center}
+#view>.ghead:has(.sc>.sc-num)>.mid>.sc+*{margin-top:12px}
+#view>.ghead:has(.sc>.sc-num)>.jsh-ups{top:auto;right:auto;left:16px;bottom:22px}   /* the Upset tag arrives after the first paint: it stays out of the flow (beside Share) so nothing below moves */
+html.jsh-game #view>.ghead:has(.sc>.sc-num).jsh-framed::after{content:none}   /* the corner marks sat on the top score */
+#view>.ghead:has(.sc>.sc-num)>.mid>.when{margin-top:3px}
+#view>.ghead:has(.sc>.sc-num):not(:has(.sh-btn)){padding-bottom:62px}   /* holds the Share button's row (36 + 10) until share.js adds it */
+}   /* 12-22: phones keep the updated-at line in the menu, so nothing to hold for it */
 /* 12-22: the Christmas strip arrives with holiday.js; its height is held from the first paint, so the page no longer drops when it lands */
 .jsh-hol-hold{display:none}html.jsh-xmas .jsh-hol-hold{display:block;height:36px}html.jsh-xmas.jsh-front .jsh-hol-hold{height:58px}html.jsh-xmas .jsh-hol+.jsh-hol-hold{display:none}
 .jsh-gl{flex:none;display:grid;place-items:center;width:34px;height:30px;margin-left:6px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.08);color:#dfe6f3;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -703,7 +735,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Explain: tap a dotted stat name for what it means; press and hold a column name that sorts (polish/explain.js, published by build.sh as /sports/explain.js) -->
 <script src="/sports/explain.js?v=20261110b" defer></script>
 <!-- Follow: up to two followed games in a slim scoreboard on every page, with the hub's own win chance (polish/winodds.js + polish/follow.js, published by build.sh as /sports/follow.js) -->
-<script src="/sports/follow.js?v=20261218a" defer></script>
+<script src="/sports/follow.js?v=20261222v" defer></script>
 <!-- Fluid: page changes inside view transitions (rows grow into headers, highlights slide, days and weeks slide sideways), swiping between days and weeks, rolling scores (polish/fluid.js, published by build.sh as /sports/fluid.js) -->
 <script src="/sports/fluid.js?v=20261119a" defer></script>
 <!-- Finish: the refined look - floating bottom menu, press feedback, card depth, steadier type, blocks that ease in as you scroll (polish/finish.js, published by build.sh as /sports/finish.js) -->

@@ -4451,3 +4451,82 @@ P|1668|H|puntReturns|Dameon Crowe||1;21;21.0;21;0
 P|1668|H|kicking|Jacob Bonilla||0/0;0.0;0;8/8;8
 P|1668|H|kicking|Michael James||0/0;0.0;0;1/1;1
 P|1668|H|punting|Tom Flintoff||4;186;46.5;0;3;59
+G|1669|2026-12-22|Delaware|Miami (OH)
+T|1669|A|firstDowns=23;thirdDownEff=4-18;fourthDownEff=6-8;totalYards=415;netPassingYards=387;completionAttempts=27/48;yardsPerPass=8.1;rushingYards=28;rushingAttempts=35;yardsPerRushAttempt=0.8;totalPenaltiesYards=5-47;turnovers=3;fumblesLost=1;interceptions=2;possessionTime=38:09;defSacks=0;defTfl=4
+T|1669|H|firstDowns=13;thirdDownEff=3-11;fourthDownEff=1-2;totalYards=406;netPassingYards=89;completionAttempts=4/17;yardsPerPass=5.2;rushingYards=317;rushingAttempts=33;yardsPerRushAttempt=9.6;totalPenaltiesYards=9-60;turnovers=1;fumblesLost=1;interceptions=0;possessionTime=21:51;defSacks=6;defTfl=11
+P|1669|A|passing|Nick Minicucci||23/40;329;8.2;1;2
+P|1669|A|passing|Tyler Bell||4/8;58;7.3;0;0
+P|1669|A|rushing|Viron Ellison Jr.||6;16;2.7;0;5
+P|1669|A|rushing|Kaderris Roberts||4;8;2.0;0;7
+P|1669|A|rushing|Jo Silver||8;7;0.9;0;7
+P|1669|A|rushing|Tyler Bell||5;-1;-0.2;0;9
+P|1669|A|rushing|Nick Minicucci||12;-2;-0.2;0;9
+P|1669|A|receiving|Bryson Graves||7;145;20.7;0;31
+P|1669|A|receiving|Da'Wain Lofton||5;97;19.4;1;38
+P|1669|A|receiving|Sean Wilson||5;61;12.2;0;35
+P|1669|A|receiving|Kaderris Roberts||3;32;10.7;0;19
+P|1669|A|receiving|Donovan Lewis||2;27;13.5;0;17
+P|1669|A|receiving|Viron Ellison Jr.||2;16;8.0;0;11
+P|1669|A|receiving|Scott Moore||2;7;3.5;0;6
+P|1669|A|receiving|Jo Silver||1;2;2.0;0;2
+P|1669|A|fumbles|Tyler Bell||1;1;0
+P|1669|A|fumbles|Q'yaeir Price||0;0;1
+P|1669|A|defensive|Dominick Brogna||6;2;0;0;0;0;0
+P|1669|A|defensive|Jawarren Corbin||5;3;0;0.5;0;0;0
+P|1669|A|defensive|Gavin Moul||4;3;0;1;0;1;0
+P|1669|A|defensive|Jalen Bell||4;2;0;1;0;0;0
+P|1669|A|defensive|Noah Matthews||4;1;0;0.5;0;0;0
+P|1669|A|defensive|Kevin Moore||3;2;0;0;0;0;0
+P|1669|A|defensive|George Mullins||2;2;0;0;0;0;0
+P|1669|A|defensive|Q'yaeir Price||2;1;0;1;0;0;0
+P|1669|A|defensive|Kshawn Cox Jr.||2;1;0;0;1;0;0
+P|1669|A|defensive|Noah Jefferson||2;1;0;0;0;0;0
+P|1669|A|defensive|Christian Corbin||1;1;0;0;0;0;0
+P|1669|A|defensive|Blake Matthews||1;0;0;0;0;0;0
+P|1669|A|defensive|Jamarion Kolagbodi||1;0;0;0;0;0;0
+P|1669|A|defensive|Azir Lee||1;0;0;0;0;0;0
+P|1669|A|defensive|AJ Graham||1;0;0;0;0;0;0
+P|1669|A|defensive|Jaquise Alexander||0;0;0;0;1;0;0
+P|1669|A|kicking|Tucker Smack||1/2;50.0;24;0/0;3
+P|1669|A|punting|Josh Cupitt||4;166;41.5;0;1;51
+P|1669|H|passing|Drew Bellisari||4/17;89;5.2;0;0
+P|1669|H|rushing|Rodney Nelson||13;124;9.5;1;37
+P|1669|H|rushing|Drew Bellisari||7;104;14.9;1;50
+P|1669|H|rushing|D'Shawntae Jones||7;67;9.6;2;34
+P|1669|H|rushing|Scoop Smith||1;25;25.0;0;25
+P|1669|H|rushing|Lazaro Rogers||1;1;1.0;0;1
+P|1669|H|receiving|Damarion Witten||2;61;30.5;0;37
+P|1669|H|receiving|Rodney Nelson||1;15;15.0;0;15
+P|1669|H|receiving|Brendan Loftus||1;13;13.0;0;13
+P|1669|H|fumbles|D'Shawntae Jones||1;1;0
+P|1669|H|fumbles|Ben Minich||0;0;1
+P|1669|H|defensive|CJ Young||8;5;0;2;0;0;0
+P|1669|H|defensive|Dillon Tatum||8;3;0;0.5;0;0;0
+P|1669|H|defensive|Zhaiylen Scott||7;7;4;4;0;0;0
+P|1669|H|defensive|Luke Myers||7;4;0;1.5;0;0;0
+P|1669|H|defensive|Toney Coleman Jr.||5;3;0;0;0;0;0
+P|1669|H|defensive|Isaiah Rollins||4;3;0;0;0;0;0
+P|1669|H|defensive|Marcus Moore||4;0;0;0;0;0;0
+P|1669|H|defensive|Grant Lyons||3;3;0;0;0;1;0
+P|1669|H|defensive|Desmon Yharbrough||3;3;0;1;0;0;0
+P|1669|H|defensive|Ben Minich||3;1;0;0;1;0;0
+P|1669|H|defensive|Brock Uihlein||3;1;0;0;0;0;0
+P|1669|H|defensive|Jerome Smith||2;2;0;0;1;0;0
+P|1669|H|defensive|Devin Bell||2;1;0;0;0;1;0
+P|1669|H|defensive|Carmine Orozco||2;1;0;0;0;0;0
+P|1669|H|defensive|Jermaine Agee||2;0;0;0;0;0;0
+P|1669|H|defensive|Brach Rice||1;1;1;1;0;0;0
+P|1669|H|defensive|Eli Coppess||1;1;0;0;0;0;0
+P|1669|H|defensive|Lazaro Rogers||1;1;0;0;0;0;0
+P|1669|H|defensive|Amir Morelan||1;1;0;0;0;0;0
+P|1669|H|defensive|Lynel Billups-Williams||1;0;0;0;0;0;0
+P|1669|H|defensive|William Goodvine III||1;0;0;0;0;0;0
+P|1669|H|defensive|Tyler Dikos||1;0;0.5;0.5;0;0;0
+P|1669|H|defensive|London Shackleford-Vickroy||1;0;0.5;0.5;0;0;0
+P|1669|H|interceptions|Toney Coleman Jr.||1;2;0
+P|1669|H|interceptions|Leo Colombi||1;0;0
+P|1669|H|kickReturns|CJ Young||1;0;0.0;0;0
+P|1669|H|puntReturns|Lynel Billups-Williams||1;6;6.0;6;0
+P|1669|H|kicking|Brady Stidham||0/0;0.0;0;3/3;3
+P|1669|H|kicking|Kellan McLaughlin||0/0;0.0;0;1/1;1
+P|1669|H|punting|Pierse Stainton||5;208;41.6;1;1;46

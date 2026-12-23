@@ -385,6 +385,24 @@ body:not(.tvfull) #view{min-height:calc(100vh - 110px)}   /* the footer starts b
 html.jsh-game #view>.ghead:has(.sc>.sc-num).jsh-framed::after{content:none}   /* the corner marks sat on the top score */
 #view>.ghead:has(.sc>.sc-num)>.mid>.when{margin-top:3px}
 #view>.ghead:has(.sc>.sc-num):not(:has(.sh-btn)){padding-bottom:62px}   /* holds the Share button's row (36 + 10) until share.js adds it */
+/* 12-23: the same rows for a game that has not started. There are no scores yet, so each row ends with that team's win
+   chance instead: the hub's own number, handed over by the hub as CSS counters (JSHViz.pre in polish/viz.js; .gh-fa / .gh-fh
+   say who is favored). Kickoff time, TV, the venue and the buttons sit under the two rows. */
+#view>.ghead.gh-pre{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:8px 16px 16px}
+#view>.ghead.gh-pre::before,#view>.ghead.gh-pre>.mid::before{content:none}
+html.jsh-game #view>.ghead.gh-pre.jsh-framed::after{content:none}
+#view>.ghead.gh-pre>.side{position:relative;grid-column:1;grid-row:1;flex-direction:row;text-align:left;gap:12px;padding:26px 0 12px;min-width:0}
+#view>.ghead.gh-pre>.side.home{grid-column:1;grid-row:2;flex-direction:row;text-align:left;padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+#view>.ghead.gh-pre>.side .mono{width:48px;height:48px}
+#view>.ghead.gh-pre>.side .nm{font-size:20px;line-height:1.12}
+#view>.ghead.gh-pre>.side .rec{font-size:12.5px;margin-top:3px}
+#view>.ghead.gh-pre>.side .mini{display:none}
+#view>.ghead.gh-pre>.side::after{content:counter(wpa) "%";margin-left:auto;padding-left:12px;flex:none;font-family:var(--num,inherit);font-size:30px;font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#view>.ghead.gh-pre>.side.home::after{content:counter(wph) "%"}
+#view>.ghead.gh-pre.gh-fh>.side:not(.home)::after,#view>.ghead.gh-pre.gh-fa>.side.home::after{opacity:.5;font-weight:700}
+#view>.ghead.gh-pre>.side:not(.home)::before{content:"Hub win chance";position:absolute;right:0;top:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.62}
+#view>.ghead.gh-pre>.mid{grid-column:1;grid-row:3;min-width:0;padding:14px 0 0;border:0;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+#view>.ghead.gh-pre>.mid>.sc{font-size:clamp(42px,9vw,72px)!important;line-height:1}   /* shell.js's size for the kickoff time, set here too so nothing resizes when it loads */
 }   /* 12-22: phones keep the updated-at line in the menu, so nothing to hold for it */
 /* 12-22: the Christmas strip arrives with holiday.js; its height is held from the first paint, so the page no longer drops when it lands */
 .jsh-hol-hold{display:none}html.jsh-xmas .jsh-hol-hold{display:block;height:36px}html.jsh-xmas.jsh-front .jsh-hol-hold{height:58px}html.jsh-xmas .jsh-hol+.jsh-hol-hold{display:none}

@@ -248,3 +248,8 @@ table.tps td.srt{font-weight:700}
 /* 12-23 (alignment sweep): in a tight score row the record broke in two ("12-" over "1"); it stays whole and the team name gives way instead */
 .gm .row .rec{white-space:nowrap;flex:none}
 .gm .row .nm{min-width:0}
+/* 12-24 alignment sweep: the TV guide's two scores in a block no longer touch on phones */
+@media (max-width:720px){.tvg-sc,.tvg-sc .sc-num{font-size:13.5px;line-height:15px}}
+/* 12-24: the TV guide page uses the dark broadcast colors for its text in both themes, but in the light theme the list card under the
+   grid (streaming and conference channels) had no fill, so its team names were white on the pale page. It takes the grid's dark surface. */
+body.tvmode #view .card.tvcard{background:#0b101e;border-color:rgba(120,170,255,.2)}

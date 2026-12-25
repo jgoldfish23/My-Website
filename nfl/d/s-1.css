@@ -1738,3 +1738,14 @@ body:has(.tvframe) header.top.top{top:0}
   .pl-row .pl-chk{white-space:nowrap;min-height:44px}
 }
 .crumb.bb{display:flex;align-items:center;gap:10px}.crumb.bb .backbtn{flex:none;margin-right:0}.crumb.bb .bb-t{min-width:0;flex:1;line-height:1.45}
+
+/* 12-24 alignment sweep (the NBA hub's 12-23 pass, run on this hub): on phones the status column of an injury row is 54px and
+   "Questionable" is one word, so the tag ran over the player's name. The column is as wide as its widest tag; the TV guide's two
+   scores in a block no longer touch. */
+@media (max-width:720px){.dpl:has(.injpill){grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:start}.dpl:has(.injpill) .rk{display:flex;justify-content:flex-start}.dpl .injpill{white-space:normal;text-align:center;line-height:1.15}}
+@media (max-width:720px){.tvg-sc,.tvg-sc .sc-num{font-size:13.5px;line-height:15px}}
+/* the TV guide's list card keeps the grid's dark surface in the light theme (its text is the page's light broadcast ink) */
+body.tvmode #view .card.tvcard{background:#0b101e;border-color:rgba(120,170,255,.2)}
+/* a live game's last play shared one row with the mini win-chance line and the Play-by-play link, which left it about 110px on a phone
+   ("(Shotgun) T.McKee..."). On phones it gets the whole row, two lines, with the line and the link under it. */
+@media (max-width:520px){.gml-bot{flex-wrap:wrap;row-gap:6px}.gml-bot .gml-last{flex:1 1 100%}.gml-bot .gml-last:empty{display:none}.gml-bot .gml-pbp{margin-left:auto}}

@@ -245,3 +245,6 @@ table.tps td.srt{font-weight:700}
 /* shot charts on game pages (p2shot.js, 2026-12-03): shots are tappable; the line under each court says who took the tapped one */
 #gshot svg.courtsvg [data-say]{cursor:pointer}
 #gshot .cs-read{min-height:1.5em;margin:0 0 8px;color:var(--ink-2)}
+/* 12-23 (alignment sweep): in a tight score row the record broke in two ("12-" over "1"); it stays whole and the team name gives way instead */
+.gm .row .rec{white-space:nowrap;flex:none}
+.gm .row .nm{min-width:0}

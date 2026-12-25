@@ -2523,3 +2523,6 @@ table.tbl.pk-res{width:100%}
 /* score rows: when a row is tight the record broke in two ("12-" over "1"); the record stays whole and the team name gives way instead */
 .gm .row .rec{white-space:nowrap;flex:none}
 .gm .row .nm{min-width:0}
+/* 12-24: the TV guide's list card (games on channels that are not in the grid) keeps the grid's dark surface in the light theme; its text is the
+   page's light broadcast ink, which was white on a pale card */
+body.tvmode #view .card.tvcard{background:#0b101e;border-color:rgba(120,170,255,.2)}

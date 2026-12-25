@@ -2336,7 +2336,7 @@ body.jsh-gd-tv .dc-bt .dc-sc.w3{font-size:min(110px,29cqw)!important}
 .gp-card::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 5px);pointer-events:none}
 .gp-l{position:relative;display:grid;place-items:center}
 .gp-lg{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--tc) 70%,#fff),0 0 18px -2px var(--tc);display:grid;place-items:center;overflow:hidden}
-.gp-lg img{width:34px;height:34px;object-fit:contain}.gp-lg.none{background:rgba(255,255,255,.12);box-shadow:none}
+.gp-lg img{width:34px;height:34px;object-fit:contain}.gp-lg.none{background:rgba(255,255,255,.12);box-shadow:none}.gp-lg.none{color:rgba(255,255,255,.78)}.gp-lg.none svg{display:block}
 .gp-pts{position:absolute;right:-10px;bottom:-8px;min-width:30px;padding:2px 6px;border-radius:999px;background:#ffd166;color:#111;font:800 13px/1.2 var(--num,inherit);text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.45)}
 .gp-k{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:11px;font-weight:800;letter-spacing:.12em}
 .gp-tag{padding:2px 8px;border-radius:5px;background:rgba(255,255,255,.14);color:#fff}
@@ -2505,3 +2505,21 @@ body:not(.jsh-gd-tv) #view .gn-now,body:not(.jsh-gd-tv) #view .dcj .dc-rib{displ
   .pl-row .pl-chk{white-space:nowrap;min-height:44px}
 }
 .crumb.bb{display:flex;align-items:center;gap:10px}.crumb.bb .backbtn{flex:none;margin-right:0}.crumb.bb .bb-t{min-width:0;flex:1;line-height:1.45}
+/* 12-23 alignment sweep (Jamo: "I've seen a few other alignment issues in nba hub. Go through and fix what you can find").
+   Found by walking every page at 375 and 440 px with an overlap checker (session scratchpad, sw/sweep.cjs). */
+/* injury lists: a "Day-To-Day" tag was wider than its 54px column on phones and ran into the note beside it */
+@media (max-width:720px){.dpl:has(.injpill){grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:start}.dpl:has(.injpill) .rk{display:flex;justify-content:flex-start}.dpl .injpill{white-space:normal;text-align:center;line-height:1.15}}
+/* Your prediction, graded: the table was 546px wide in a 406px card with nothing to scroll, so Actual and Points were cut off */
+table.tbl.pk-res{width:100%}
+@media (max-width:720px){table.tbl.pk-res th,table.tbl.pk-res td{white-space:normal;padding-left:6px;padding-right:6px}table.tbl.pk-res td:first-child,table.tbl.pk-res th:first-child{padding-left:10px}}
+/* uniform schedule: on narrow tiles the result sat on top of the date; it takes its own line there */
+@media (max-width:480px){.uni-tile .r{position:static;order:1;margin-top:-1px}}
+/* player page: the big outlined jersey number ran into the end of the name on phones */
+@media (max-width:720px){.phero-no{font-size:84px;top:-4px;right:6px;opacity:.6}.thead.hero .ttl{position:relative;z-index:1}}
+/* TV guide blocks: two 16px scores in two 15px rows touched; the day label ran into the first hour on small phones */
+@media (max-width:720px){.tvg-sc,.tvg-sc .sc-num{font-size:13.5px;line-height:15px}}
+@media (max-width:400px){.tvcorner{padding:0 5px;font-size:11px;letter-spacing:.02em;gap:3px}}
+/* (the Upset tag over a score or a team name in TV-guide and one-line rows is fixed in sports-hub/polish/moments.js: it goes in the row's text) */
+/* score rows: when a row is tight the record broke in two ("12-" over "1"); the record stays whole and the team name gives way instead */
+.gm .row .rec{white-space:nowrap;flex:none}
+.gm .row .nm{min-width:0}

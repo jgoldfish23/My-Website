@@ -35,7 +35,7 @@
     /* hub live cards */
     + '#view a.card.wcard{border-color:transparent!important;background:' + WASH(26, 'var(--surface)') + '!important}'
     + '#view a.card.wcard.livecard{border-left-color:var(--live,var(--good,#ff4d6a))!important}'
-    + '#view a.card.wcard .lrow{font-size:17px;font-weight:700}'
+    + '#view a.card.wcard .lrow{font-size:17px;font-weight:700}#view a.card.wcard .lrow+.lrow{margin-top:5px}'   /* 12-23: the two 28px scores touched */
     + '#view a.card.wcard .lrow .sc-num{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1}'
     /* home page live cards */
     + '.lc{border:0!important;background:' + WASH(30, 'var(--surface)') + '!important}'

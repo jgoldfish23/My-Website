@@ -46,7 +46,10 @@
     /* CFB LaVell Edwards board: crown on top, royal-blue ribbon at bottom */
     + '.jt.les.jsh-framed::after{inset:56px 16px 44px 16px}'
     /* NBA Delta Center board: marquee ribbon under the fascia */
-    + '.jt.dcj.jsh-framed::after{inset:14px 14px 42px 14px}'
+    /* 12-23 (Jamo's phone screenshot: "That little corner is over text"): the NBA game-night section now also holds the last
+       play, the momentum strip and the play list, so the corner marks drawn around it landed on a play's text. The marks
+       are kept for TV mode only, where the section is just the board. */
+    + '.jt.dcj.jsh-framed::after{display:none}body.jsh-gd-tv .jt.dcj.jsh-framed::after{display:block;inset:14px 14px 42px 14px}'
     + '.jt.is-live.jsh-framed{--jsh-fr:rgba(255,150,170,.95)}'
     /* now strip — sticky only in TV mode so hub tabs stay clear */
     + '.gd-now,.gn-now{position:relative;z-index:5;margin:10px 0 14px;padding:12px 14px;border-radius:16px;'

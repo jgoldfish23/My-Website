@@ -37,6 +37,7 @@
     + '.ghead .jsh-ups,.gd-hero .jsh-ups{top:10px;right:10px;font-size:11.5px;padding:5px 9px 4px}'
     + '.rc .jsh-ups{top:auto;bottom:8px;right:10px}'
     + '.jsh-ups.inl{position:static;display:inline-block;vertical-align:1px;margin-right:6px;font-size:11px;padding:3px 5px 2px}'
+    + '.jsh-ups.inl.blk{display:block;width:max-content;margin:0 0 3px auto;font-size:10px}'
     /* 3. league-best glow */
     + '#view .jsh-best{color:#fbbf24!important;text-shadow:0 0 10px rgba(251,191,36,.55);font-weight:800}'
     + ':root[data-theme="light"] #view .jsh-best{color:#b45309!important;text-shadow:none}'
@@ -84,6 +85,10 @@
     /* a card with a "Final" label: the ribbon sits right before it, in line */
     var tw = D.createTreeWalker(host, NodeFilter.SHOW_TEXT, null), fin = null, tn; while ((tn = tw.nextNode())) { if (/^\s*Final\b/.test(tn.nodeValue)) { fin = tn; break; } }
     if (fin && !host.matches('.ghead,.gd-hero')) { var t = D.createElement('span'); t.className = 'jsh-ups inl' + (fresh ? ' in' : ''); t.textContent = 'Upset'; t.title = 'The underdog won'; fin.parentNode.insertBefore(t, fin); return; }
+    /* 12-23 (NBA alignment sweep): in a one-line score row and a TV-guide list row there is no free corner, and the tag slid over
+       the team name or off the row's edge. There it goes in the text: at the start of the row's result line, or above the score. */
+    var slot = host.matches('.gm.dense') ? host.querySelector('.dst') : host.matches('.tvs') ? host.querySelector('.tvs-sc') : null;
+    if (slot) { var u = D.createElement('span'); u.className = 'jsh-ups inl' + (host.matches('.tvs') ? ' blk' : '') + (fresh ? ' in' : ''); u.textContent = 'Upset'; u.title = 'The underdog won'; slot.insertBefore(u, slot.firstChild); return; }
     if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
     var s = D.createElement('span'); s.className = 'jsh-ups' + (fresh ? ' in' : ''); s.textContent = 'Upset'; s.title = 'The underdog won'; host.appendChild(s);
     /* slide left of anything it would cover (a "Final" label, a score) */

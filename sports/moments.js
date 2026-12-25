@@ -100,6 +100,7 @@
     if (v && HUB) {
       v.querySelectorAll('a[href^="#/game/"]:not([data-jsh-up]), [data-href^="#/game/"]:not(tr):not([data-jsh-up])').forEach(function(a){
         var r = a.getBoundingClientRect(); if (r.width < 150 || r.height < 46) return; a.setAttribute('data-jsh-up', '1');
+        if (a.matches('.sl-t')) return;   /* 12-24: a stat-leader tile is about a player, not the game it links to; the tag hung off its left edge */
         var id = decodeURIComponent((a.getAttribute('href') || a.getAttribute('data-href')).replace(/^#\/game\//, '').split(/[?#\/]/)[0]); if (upsetOf(id)) ribbon(a, false); });
       var m = /^#\/(game|gameday)\/([^\/?#]+)/.exec(location.hash); if (m) { var hd = v.querySelector(':scope > .ghead, .gd-hero'); if (hd && !hd.querySelector(':scope > .jsh-ups') && upsetOf(decodeURIComponent(m[2]))) ribbon(hd, true); }
     }

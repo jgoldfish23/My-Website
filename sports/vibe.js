@@ -31,7 +31,11 @@
   var css =
     dk('#view :is(.card,.tile,.wcard,.gm)', 'background-color:rgba(8,11,20,.5);border-color:color-mix(in srgb,' + A + ' 16%,rgba(255,255,255,.1));border-top-color:rgba(255,255,255,.15)')
   + V + '.vibe-led{text-shadow:0 0 7px color-mix(in srgb,currentColor 50%,transparent),0 0 18px color-mix(in srgb,currentColor 26%,transparent)}'
+  /* 12-24: a score of exactly 0. This font's heavy zero is a slashed box with two tiny openings, and the glow filled them in, so a
+     0-0 game read as two blocked-out squares. A lone zero is drawn a step lighter with a wider, fainter glow. */
+  + V + '.vibe-led.vibe-z{font-weight:600 !important;text-shadow:0 0 14px color-mix(in srgb,currentColor 30%,transparent)}'
   + ':root[data-theme="light"] .vibe-led{text-shadow:none}@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .vibe-led{text-shadow:none}}'
+  + ':root[data-theme="light"] .vibe-led.vibe-z{text-shadow:none}@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .vibe-led.vibe-z{text-shadow:none}}'
   + V + ':is(#view .livecard,#view .gm.islive,#view .wcard.holo-live,.fd a.tc:has(.pill-live)){position:relative}'
   + V + ':is(#view .livecard,#view .gm.islive,#view .wcard.holo-live,.fd a.tc:has(.pill-live))::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;'
   +   'box-shadow:0 0 0 1px color-mix(in srgb,' + LV + ' 55%,transparent),0 0 24px -3px color-mix(in srgb,' + LV + ' 60%,transparent),inset 0 0 18px -8px color-mix(in srgb,' + LV + ' 45%,transparent);opacity:.3;animation:vbLive 2.8s ease-in-out infinite}'
@@ -55,12 +59,13 @@
   /* ---------- LED numbers + the declutter tags ---------- */
   var seen = new WeakSet(), NUM = /^[\s\d:.,\-–+%#()]+$/, DIG = /\d/;
   function scan(root){ if (!root || !root.querySelectorAll) return;
+    if (root.classList && root.classList.contains('vibe-z') && root.textContent.trim() !== '0') root.classList.remove('vibe-z');   /* the score moved off zero in place */
     var list = root.querySelectorAll('*'), n = 0;
     for (var i = 0; i < list.length && n < 4000; i++) { var el = list[i]; if (el.childElementCount || seen.has(el)) continue; seen.add(el);
       var t = el.textContent; if (!t || t.length > 12 || !DIG.test(t)) continue;
       if (el.closest('table,input,textarea,select,svg')) continue; n++;
       var cs = getComputedStyle(el), fs = parseFloat(cs.fontSize) || 0;
-      if ((/Orbitron/i.test(cs.fontFamily) && fs >= 12) || (fs >= 19 && NUM.test(t))) el.classList.add('vibe-led'); }
+      if ((/Orbitron/i.test(cs.fontFamily) && fs >= 12) || (fs >= 19 && NUM.test(t))) { el.classList.add('vibe-led'); if (/Orbitron/i.test(cs.fontFamily) && t.trim() === '0') el.classList.add('vibe-z'); } }
     if (NARROW && NARROW.matches) root.querySelectorAll('.cal-btn').forEach(function(b){ if (b.dataset.vibe) return; var w = b.textContent;
       if (/Add to calendar/.test(w)) { b.dataset.vibe = 1; b.setAttribute('aria-label', 'Add to calendar'); for (var c = b.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && /Add to calendar/.test(c.nodeValue)) c.nodeValue = c.nodeValue.replace('Add to calendar', 'Calendar'); } });
     var v = D.getElementById('view');

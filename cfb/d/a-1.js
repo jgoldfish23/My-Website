@@ -4,7 +4,7 @@
 /* =========================================================
    Jamo Sports Hub · College Football — 2026 college football hub (formerly Kramerica Industries)
    ========================================================= */
-const AS_OF = 'Fri Dec 25, 2026 · 4:06 PM ET';
+const AS_OF = 'Fri Dec 25, 2026 · 8:33 PM ET';
 const AS_OF_DATE = '2026-12-25';
 const HFA = 2.5;          // home-field points
 const SD = 16;            // std dev of margin vs projection

@@ -5230,3 +5230,79 @@ P|1677|H|kickReturns|Logan Christensen||2;12;6.0;12;0
 P|1677|H|puntReturns|Peyton Zachary||2;8;4.0;8;0
 P|1677|H|kicking|Ramon Villela||0/0;0.0;0;5/5;5
 P|1677|H|punting|Matt Choules||5;223;44.6;0;1;61
+G|1678|2026-12-26|Virginia|Northwestern
+T|1678|A|firstDowns=26;thirdDownEff=6-13;fourthDownEff=1-4;totalYards=365;netPassingYards=163;completionAttempts=20/32;yardsPerPass=5.1;rushingYards=202;rushingAttempts=45;yardsPerRushAttempt=4.5;totalPenaltiesYards=3-20;turnovers=2;fumblesLost=1;interceptions=1;possessionTime=33:14;defSacks=3;defTfl=7
+T|1678|H|firstDowns=13;thirdDownEff=5-13;fourthDownEff=0-1;totalYards=271;netPassingYards=127;completionAttempts=16/23;yardsPerPass=5.5;rushingYards=144;rushingAttempts=30;yardsPerRushAttempt=4.8;totalPenaltiesYards=4-30;turnovers=0;fumblesLost=0;interceptions=0;possessionTime=26:46;defSacks=4;defTfl=5
+P|1678|A|passing|Beau Pribula||20/32;163;5.1;1;1
+P|1678|A|rushing|Jekail Middlebrook||15;88;5.9;0;16
+P|1678|A|rushing|Xavier Brown||9;61;6.8;1;18
+P|1678|A|rushing|Beau Pribula||18;46;2.6;0;11
+P|1678|A|rushing|Kameron Courtney||1;4;4.0;0;4
+P|1678|A|rushing|Solomon Beebe||2;3;1.5;0;2
+P|1678|A|receiving|Jekail Middlebrook||6;42;7.0;1;15
+P|1678|A|receiving|Da'Shawn Martin||3;37;12.3;0;16
+P|1678|A|receiving|Dakota Twitty||2;34;17.0;0;20
+P|1678|A|receiving|Jacquon Gibson||4;23;5.8;0;8
+P|1678|A|receiving|Kameron Courtney||2;9;4.5;0;7
+P|1678|A|receiving|Connor Cox||1;8;8.0;0;8
+P|1678|A|receiving|Isaiah Robinson||1;7;7.0;0;7
+P|1678|A|receiving|Dylan Cope||1;3;3.0;0;3
+P|1678|A|fumbles|Beau Pribula||1;1;0
+P|1678|A|fumbles|Xavier Brown||1;0;0
+P|1678|A|defensive|Kam Robinson||10;4;0.5;0.5;0;0;0
+P|1678|A|defensive|Fisher Camac||8;3;1.5;1.5;1;2;0
+P|1678|A|defensive|Justin Ross||7;5;0;0;1;0;0
+P|1678|A|defensive|Ethan Minter||6;3;0;0;0;0;0
+P|1678|A|defensive|Justin Rowe||5;1;0;0.5;0;0;0
+P|1678|A|defensive|Anthony Britton||5;0;0;0.5;0;0;0
+P|1678|A|defensive|Sichan John||4;1;0;0.5;0;0;0
+P|1678|A|defensive|Corey Costner||3;2;1;1;0;0;0
+P|1678|A|defensive|Montino Williams||3;2;0;0;0;0;0
+P|1678|A|defensive|Matthew Fobbs-White||3;0;0;0;0;0;0
+P|1678|A|defensive|Josiah Persinger||2;2;0;1;0;0;0
+P|1678|A|defensive|Dallas Brannon||2;1;0;0.5;0;0;0
+P|1678|A|defensive|Brandyn Hillman||2;0;0;0;0;0;0
+P|1678|A|defensive|McKale Boley||1;1;0;0;0;0;0
+P|1678|A|defensive|Darrion Henry-Young||1;0;0;0;0;0;0
+P|1678|A|defensive|Jacobie Henderson||1;0;0;0.5;0;0;0
+P|1678|A|defensive|Nnanna Anyanwu||1;0;0;0;0;0;0
+P|1678|A|defensive|Lukas Sanker||1;0;0;0;0;0;0
+P|1678|A|defensive|Cayden Cook-Cash||1;0;0;0;0;0;0
+P|1678|A|defensive|Derek Uran||1;0;0;0.5;0;0;0
+P|1678|A|defensive|Christian Ellis||0;0;0;0;1;0;0
+P|1678|A|defensive|Cazeem Moore||0;0;0;0;0;2;0
+P|1678|A|kickReturns|Solomon Beebe||1;22;22.0;22;0
+P|1678|A|kickReturns|Xavier Brown||1;-4;-4.0;0;0
+P|1678|A|kicking|Will Bettridge||0/0;0.0;0;2/2;2
+P|1678|A|punting|Daniel Sparks||2;100;50.0;0;2;54
+P|1678|H|passing|Nicco Marchiol||16/23;127;5.5;1;0
+P|1678|H|rushing|Caleb Komolafe||15;105;7.0;0;50
+P|1678|H|rushing|Nicco Marchiol||9;45;5.0;0;47
+P|1678|H|rushing|Joseph Himon II||6;-6;-1.0;0;5
+P|1678|H|receiving|Griffin Wilde||8;84;10.5;0;18
+P|1678|H|receiving|Luke Dehnicke||3;27;9.0;0;21
+P|1678|H|receiving|Caleb Komolafe||3;6;2.0;0;4
+P|1678|H|receiving|Drew Wagner||1;5;5.0;1;5
+P|1678|H|receiving|Joseph Himon II||1;5;5.0;0;5
+P|1678|H|fumbles|Michael Kilbane||0;0;1
+P|1678|H|defensive|Braydon Brus||14;4;0.5;1.5;0;1;0
+P|1678|H|defensive|Braden Turner||10;7;0;0;0;0;0
+P|1678|H|defensive|Damon Walters||10;5;1;1;2;0;0
+P|1678|H|defensive|Alijah Jones||9;4;0;0;2;0;0
+P|1678|H|defensive|Mason Mayne||6;3;0;0;0;0;0
+P|1678|H|defensive|Brendan Flakes||6;2;0.5;0.5;1;1;0
+P|1678|H|defensive|Jack Sadowsky V||6;2;0;0;0;0;0
+P|1678|H|defensive|Marquet Dorsey Jr.||6;2;0;0;0;0;0
+P|1678|H|defensive|Jamaal Johnson||5;1;0;0;0;1;0
+P|1678|H|defensive|Ore Adeyi||4;4;0;0;2;0;0
+P|1678|H|defensive|Michael Kilbane||4;1;0.5;0.5;0;1;1
+P|1678|H|defensive|Callen Campbell||3;2;1;1;0;0;0
+P|1678|H|defensive|Dylan Roberts||2;0;0.5;0.5;0;0;0
+P|1678|H|defensive|Tanner Jumpp||1;1;0;0;0;0;0
+P|1678|H|defensive|Camp Magee||1;0;0;0;0;0;0
+P|1678|H|defensive|Miles Crutchley||1;0;0;0;0;0;0
+P|1678|H|defensive|Dominic Kirks||0;0;0;0;0;1;0
+P|1678|H|interceptions|Marquet Dorsey Jr.||1;20;0
+P|1678|H|kickReturns|Joseph Himon II||1;17;17.0;17;0
+P|1678|H|kicking|Jackson Kleather||2/2;100.0;37;2/2;8
+P|1678|H|punting|Nikola Dugandzic||5;217;43.4;0;2;52

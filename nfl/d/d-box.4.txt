@@ -3275,4 +3275,90 @@ P|229|H|kickReturns|Seth McGowan||4686468|1;27;27.0;27;0
 P|229|H|puntReturns|Anthony Gould||4429684|2;28;14.0;16;0
 P|229|H|kicking|Spencer Shrader||4571557|1/1;100.0;31;2/3;5
 P|229|H|punting|Rigoberto Sanchez||3914922|1;55;55.0;0;0;55
+G|230|401873147|2026-12-26|WSH|MIN
+T|230|A|firstDowns=19;firstDownsPassing=9;firstDownsRushing=8;firstDownsPenalty=2;thirdDownEff=4-12;fourthDownEff=0-0;totalOffensivePlays=56;totalYards=336;yardsPerPlay=6.0;totalDrives=11;netPassingYards=192;completionAttempts=13/19;yardsPerPass=8.3;interceptions=0;sacksYardsLost=4-26;rushingYards=144;rushingAttempts=33;yardsPerRushAttempt=4.4;redZoneAttempts=1-2;totalPenaltiesYards=6-42;turnovers=0;fumblesLost=0;interceptions=0;defensiveTouchdowns=0;possessionTime=27:56;defSacks=2;defTfl=4
+T|230|H|firstDowns=21;firstDownsPassing=12;firstDownsRushing=8;firstDownsPenalty=1;thirdDownEff=3-11;fourthDownEff=1-1;totalOffensivePlays=64;totalYards=335;yardsPerPlay=5.2;totalDrives=10;netPassingYards=211;completionAttempts=27/36;yardsPerPass=5.6;interceptions=1;sacksYardsLost=2-20;rushingYards=124;rushingAttempts=26;yardsPerRushAttempt=4.8;redZoneAttempts=1-3;totalPenaltiesYards=6-47;turnovers=2;fumblesLost=1;interceptions=1;defensiveTouchdowns=0;possessionTime=32:04;defSacks=4;defTfl=8
+S|230|1|7:33|MIN|Kirk Cousins 1 Yd Rush (Will Reichard Kick)|0|7
+S|230|2|8:10|MIN|Will Reichard 55 Yd Field Goal|0|10
+S|230|2|1:43|WSH|Riley Patterson 33 Yd Field Goal|3|10
+S|230|3|10:46|WSH|Jacory Croskey-Merritt 1 Yd Rush (Riley Patterson Kick)|10|10
+S|230|4|6:25|WSH|Antonio Williams 22 Yd pass from Jayden Daniels (Riley Patterson Kick)|17|10
+W|230|71;75;78;80;80;83;84;83;82;77;84;86;86;87;87;88;86;81;79;84;85;83;79;74;67;71;76;67;67;62;67;63;55;64;49;43;17;16;12;16;12;22;32;0;0
+P|230|A|passing|Jayden Daniels||4426348|13/19;218;11.5;1;0;4-26;64.1;124.5
+P|230|A|rushing|Jacory Croskey-Merritt||4575131|23;128;5.6;1;23
+P|230|A|rushing|Austin Ekeler||3068267|6;9;1.5;0;8
+P|230|A|rushing|Jayden Daniels||4426348|4;7;1.8;0;6
+P|230|A|receiving|Antonio Williams||5081432|5;103;20.6;1;47;6
+P|230|A|receiving|Ben Sinnott||4690923|2;30;15.0;0;19;3
+P|230|A|receiving|Chig Okonkwo||4360635|2;26;13.0;0;13;2
+P|230|A|receiving|Rachaad White||4697815|1;22;22.0;0;22;2
+P|230|A|receiving|Austin Ekeler||3068267|1;16;16.0;0;16;3
+P|230|A|receiving|Jacory Croskey-Merritt||4575131|1;14;14.0;0;14;1
+P|230|A|receiving|Stefon Diggs||2976212|1;7;7.0;0;7;1
+P|230|A|fumbles|Daniel Ekuale||3052059|0;0;1
+P|230|A|defensive|Nick Cross||4426403|10;8;0;0;1;0;0
+P|230|A|defensive|Sonny Styles||5081807|9;4;0;0;0;0;0
+P|230|A|defensive|Jeremy Reaves||3125248|8;6;0;0;1;0;0
+P|230|A|defensive|Amik Robertson||4239694|7;7;0;1;1;0;0
+P|230|A|defensive|Frankie Luvu||3127273|7;3;1;1;0;2;0
+P|230|A|defensive|Rasul Douglas||3943270|6;4;0;1;0;0;0
+P|230|A|defensive|Shy Tuttle||3886601|4;3;0;0;0;0;0
+P|230|A|defensive|Odafe Oweh||4361422|3;2;1;1;0;4;0
+P|230|A|defensive|Jordan Magee||4568617|3;1;0;0;0;0;0
+P|230|A|defensive|Joshua Josephs||5081392|2;2;0;0;0;0;0
+P|230|A|defensive|Tim Settle||3929956|2;1;0;0;0;0;0
+P|230|A|defensive|K'Lavon Chaisson||4242205|2;1;0;0;1;1;0
+P|230|A|defensive|Deatrich Wise Jr.||2980080|2;0;0;0;0;0;0
+P|230|A|defensive|Colson Yankoff||4361088|2;0;0;0;0;0;0
+P|230|A|defensive|Daniel Ekuale||3052059|1;1;0;0;1;0;0
+P|230|A|defensive|Dorance Armstrong||3928979|1;1;0;0;0;2;0
+P|230|A|defensive|Mike Sainristil||4428414|1;1;0;0;0;0;0
+P|230|A|defensive|Trey Amos||4574689|1;0;0;0;1;0;0
+P|230|A|defensive|Jer'Zhan Newton||4430560|0;0;0;0;0;1;0
+P|230|A|interceptions|K'Lavon Chaisson||4242205|1;2;0
+P|230|A|kickReturns|Rachaad White||4697815|3;85;28.3;39;0
+P|230|A|puntReturns|Nick DeGennaro||4692796|2;13;6.5;7;0
+P|230|A|kicking|Riley Patterson||4243371|1/2;50.0;33;2/2;5
+P|230|A|punting|Tress Way||16166|5;267;53.4;0;4;70
+P|230|H|passing|Kirk Cousins||14880|27/36;231;6.4;0;1;2-20;47.6;79.7
+P|230|H|rushing|Aaron Jones Sr.||3042519|13;71;5.5;0;16
+P|230|H|rushing|Jordan Mason||4360569|10;52;5.2;0;16
+P|230|H|rushing|Myles Price||4430656|1;2;2.0;0;2
+P|230|H|rushing|Kirk Cousins||14880|1;1;1.0;1;1
+P|230|H|rushing|Jordan Addison||4429205|1;-2;-2.0;0;-2
+P|230|H|receiving|Justin Jefferson||4262921|6;59;9.8;0;15;10
+P|230|H|receiving|T.J. Hockenson||4036133|6;54;9.0;0;23;9
+P|230|H|receiving|Aaron Jones Sr.||3042519|3;24;8.0;0;11;3
+P|230|H|receiving|Jordan Addison||4429205|5;24;4.8;0;12;7
+P|230|H|receiving|Myles Price||4430656|1;23;23.0;0;23;1
+P|230|H|receiving|Cody White||4241983|2;23;11.5;0;15;2
+P|230|H|receiving|Jordan Mason||4360569|2;13;6.5;0;8;2
+P|230|H|receiving|DeeJay Dallas||4240631|1;9;9.0;0;9;1
+P|230|H|receiving|Tai Felton||4565185|1;2;2.0;0;2;1
+P|230|H|fumbles|T.J. Hockenson||4036133|1;1;0
+P|230|H|fumbles|Tai Felton||4565185|1;0;0
+P|230|H|defensive|Blake Cashman||3728281|13;9;0;2;0;0;0
+P|230|H|defensive|Eric Wilson||3056916|6;5;0;0;0;0;0
+P|230|H|defensive|Harrison Smith||14945|6;3;0;0;0;0;0
+P|230|H|defensive|Isaiah Rodgers||4044540|5;4;0;0;1;0;0
+P|230|H|defensive|Ivan Pace Jr.||4430280|5;3;1;1;0;1;0
+P|230|H|defensive|Byron Murphy Jr.||4038999|5;3;0;0;0;0;0
+P|230|H|defensive|Joshua Metellus||4046537|5;3;0;1;0;0;0
+P|230|H|defensive|Jalen Redmond||4360277|2;2;1;1;0;1;0
+P|230|H|defensive|Jihad Ward||3115914|2;2;0;1;0;0;0
+P|230|H|defensive|Dallas Turner||4565190|2;1;1;1;0;1;0
+P|230|H|defensive|Tyrion Ingram-Dawkins||4629149|2;1;1;1;0;1;0
+P|230|H|defensive|Elijah Williams||4696782|2;1;0;0;0;0;0
+P|230|H|defensive|Jake Golday||4877652|2;1;0;0;0;0;0
+P|230|H|defensive|Levi Drake Rodriguez||5093973|2;0;0;0;0;0;0
+P|230|H|defensive|DeeJay Dallas||4240631|1;1;0;0;0;0;0
+P|230|H|defensive|Jordan Addison||4429205|1;1;0;0;0;0;0
+P|230|H|defensive|Charles Demmings||5091793|1;1;0;0;0;0;0
+P|230|H|defensive|Chaz Chambliss||4431520|1;0;0;0;0;0;0
+P|230|H|defensive|Ben Yurosek||4433959|1;0;0;0;0;0;0
+P|230|H|defensive|Zemaiah Vaughn||4695609|1;0;0;0;0;0;0
+P|230|H|kickReturns|Myles Price||4430656|3;67;22.3;24;0
+P|230|H|puntReturns|Myles Price||4430656|2;0;0.0;0;0
+P|230|H|kicking|Will Reichard||4567104|1/1;100.0;55;1/1;4
+P|230|H|punting|Brett Thorson||4799994|6;310;51.7;0;2;63
 

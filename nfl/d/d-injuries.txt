@@ -98,9 +98,9 @@ BUF||Joshua Palmer|WR|Injured Reserve|Hamstring||2027-01-03|2026-12-15|Bills hea
 BUF||Dee Alford|CB|Injured Reserve|Forearm|Surgery|2027-02-15|2026-12-15|The Bills placed Alford (forearm) on injured reserve Tuesday.
 BUF||Tyrell Shavers|WR|Active||||2026-12-15|Shavers brought in a 10-yard catch for a touchdown on his lone target during Sunday's 40-37 victory against Green Bay.
 BUF||Connor McGovern|C|Active||||2026-12-14|McGovern (ribs) returned to Sunday's game against the Packers, Sal Capaccio of WGR Sports Radio 550 Buffalo reports.
+CAR||Ikem Ekwonu|OT|Questionable|Knee|Surgery|2026-12-27|2026-12-27|The Panthers activated Ekwonu (knee) from the reserve/PUP list Saturday, Darin Gantt of the team's official site reports.
 CAR||Jaycee Horn|CB|Injured Reserve|Quadriceps|Strain|2027-01-03|2026-12-26|Horn (quadriceps) has been ruled out for Sunday's matchup versus Pittsburgh, Darin Gantt of the team's official site reports.
 CAR||David Moore|WR|Active||||2026-12-26|The Panthers elevated Moore from their practice squad to their active roster Saturday, Darin Gantt of the team's official site reports.
-CAR||Ikem Ekwonu|OT|Questionable|Knee|Surgery|2026-12-27|2026-12-26|questionable
 CAR||Darren Waller|TE|Doubtful|Knee|Soreness|2026-12-27|2026-12-25|Waller (knee) is listed as doubtful for Sunday's game at Pittsburgh.
 CAR||Patrick Jones II|LB|Out|Ankle||2027-01-03|2026-12-25|Jones (ankle) has been ruled out for Sunday's game against the Steelers.
 CAR||Devin Lloyd|LB|Active||||2026-12-25|Lloyd (groin) does not carry an injury designation for Sunday's game against the Steelers.
@@ -148,17 +148,17 @@ CHI||Cam Lewis|CB|Active||||2026-12-23|Lewis (ankle) was listed as a full partic
 CHI||Austin Booker|DE|Active||||2026-12-23|Booker (oblique) was listed as a full participant in Wednesday's practice.
 CHI||Zavion Thomas|WR|Active||||2026-12-23|Thomas finished with one catch (one target) for six yards in Saturday's 34-28 loss to Buffalo.
 CHI||Jahdae Walker|WR|Active||||2026-12-23|Walker finished with one reception (one target) for 39 yards in Saturday's 34-28 loss to the Bills.
-CIN||Dax Hill|CB|Questionable|Concussion||2026-12-31|2026-12-27|Hill (concussion/shoulder) has been ruled out for the rest of Saturday's game against the Colts.
+CIN||Dax Hill|CB|Questionable|Concussion|Concussion|2026-12-31|2026-12-27|Hill (concussion/shoulder) has been ruled out for the rest of Saturday's game against the Colts.
 CIN||Shemar Stewart|DE|Questionable|Knee||2026-12-31|2026-12-26|Stewart (knee) has been ruled out for the remainder of Saturday's contest against Indianapolis.
 CIN||Oren Burks|LB|Active||||2026-12-26|Burks (groin) is active for Saturday's game against Indianapolis.
-CIN||Colbie Young|WR|Out|Ribs||2026-12-26|2026-12-26|Young (ribs) is inactive for Saturday's game against the Colts.
+CIN||Colbie Young|WR|Out|Ribs||2026-12-31|2026-12-26|Young (ribs) is inactive for Saturday's game against the Colts.
 CIN||Samaje Perine|RB|Active||||2026-12-26|Perine is on track to be the Bengals' top running back against the Colts on Saturday due to the absence of Chase Brown (ankle), Charlie Goldsmith of Fox 19 Now Cincinnati reports.
 CIN||Chase Brown|RB|Out|Ankle|Sprain|2026-12-31|2026-12-26|Brown (ankle) is inactive for Saturday's game against the Colts, Mike Petraglia of CLNSCincy.com reports.
-CIN||Landon Robinson|DT|Out|Coach's Decision|||2026-12-26|inactive
-CIN||Brian Parker II|OT|Out|Coach's Decision|||2026-12-26|inactive
+CIN||Landon Robinson|DT|Out|Coach's Decision||2026-12-31|2026-12-26|inactive
+CIN||Brian Parker II|OT|Out|Coach's Decision||2026-12-31|2026-12-26|inactive
 CIN||Cedric Johnson|DE|Out|Shoulder||2026-12-31|2026-12-26|inactive
 CIN||Jonathan Allen|DT|Active||||2026-12-26|
-CIN||Jacob Bayer|C|Out|Coach's Decision|||2026-12-26|inactive
+CIN||Jacob Bayer|C|Out|Coach's Decision||2026-12-31|2026-12-26|inactive
 CIN||Swayze Bozeman|LB|Out|Neck||2026-12-31|2026-12-26|inactive
 CIN||Kyle Dugger|S|Injured Reserve|Ankle||2027-01-23|2026-12-26|The Bengals placed Dugger (ankle) on injured reserve Friday.
 CIN||Kendall Milton|RB|Active||||2026-12-25|The Bengals elevated Milton from the practice squad to the active roster Friday.
@@ -248,6 +248,8 @@ DEN||Eyioma Uwazurike|DE|Active||||2026-12-23|
 DEN||Wil Lutz|PK|Active||||2026-12-22|Lutz made his sole field-goal attempt and all four PATs in the Broncos' 31-30 win over the Raiders on Sunday.
 DEN||Troy Franklin|WR|Active||||2026-12-21|Franklin corralled four of five targets for 46 yards and one touchdown during Sunday's 31-30 road win versus the Raiders.
 DEN||Devon Key|S|Active||||2026-12-17|
+DET||Giovanni Manu|OT|Out|Knee|Surgery|2027-01-03|2026-12-27|Manu (knee) has been ruled out for Monday's game against the Giants.
+DET||Thomas Harper|S|Injured Reserve|Ankle||2027-01-03|2026-12-27|Harper (ankle) has been ruled out for Monday's game against the Giants.
 DET||Trevor Nowaske|LB|Questionable|Illness||2026-12-28|2026-12-26|questionable
 DET||Isiah Pacheco|RB|Questionable|Ankle|Sprain|2026-12-28|2026-12-26|Pacheco (ankle) is listed as questionable for Monday's game against the Giants.
 DET||Amon-Ra St. Brown|WR|Questionable|Ribs|Fracture|2026-12-28|2026-12-26|St. Brown (ribs) is listed as questionable for Monday's game against the Giants.
@@ -267,8 +269,6 @@ DET||Jameson Williams|WR|Active||||2026-12-21|Williams caught six of eight targe
 DET||Jahmyr Gibbs|RB|Active||||2026-12-21|Gibbs (ankle) rushed 26 times for 133 yards and two touchdowns in Sunday's 27-24 win over the Vikings. He added three catches for 19 yards on four targets.
 DET||Christian Izien|S|Questionable|Quadriceps||2026-12-28|2026-12-21|Izien (quadriceps) is questionable to return to Sunday night's contest against the Vikings.
 DET||Seth McLaughlin|C|Active||||2026-12-19|McLaughlin (back) does not carry an official injury designation ahead of Sunday's game at Minnesota, Eric Woodyard of ESPN.com reports.
-DET||Giovanni Manu|OT|Out|Knee|Surgery|2027-01-03|2026-12-19|Manu (knee) is officially listed as out for Sunday's game at Minnesota, Eric Woodyard of ESPN.com reports.
-DET||Thomas Harper|S|Injured Reserve|Ankle||2027-01-03|2026-12-19|Harper (ankle) has been ruled out for Sunday's game against the Vikings, Eric Woodyard of ESPN.com reports.
 DET||Keith Abney II|CB|Active||||2026-12-14|
 DET||Derrick Moore|DE|Active||||2026-12-13|Moore (ankle) is active for Sunday's game against the Titans.
 DET||Joe Bachie|LB|Injured Reserve|Knee||2027-01-10|2026-12-13|The Lions placed Bachie (knee) on injured reserve Saturday.
@@ -323,14 +323,14 @@ HOU||Jadeveon Clowney|DE|Active||||2026-12-23|
 HOU||Dylan Horton|DE|Injured Reserve|Achilles|Surgery|2027-02-15|2026-12-22|Horton (Achilles) signed a one-year $1.62 million extension with the Texans last Friday, Dec. 18, Aaron Wilson of KPRC 2 Houston reports.
 HOU||Dominique Robinson|DE|Injured Reserve|Knee||2027-02-15|2026-12-22|Robinson (knee) was placed on injured reserve by the Texans on Monday.
 HOU||Trent Brown|OT|Active||||2026-12-20|Brown (finger) is active for Sunday's game against the Jaguars.
-IND||Bernhard Raimann|OT|Questionable|Hip||2026-12-26|2026-12-27|Raimann (hip) is questionable to return to Saturday's game against the Bengals.
-IND||Anthony Richardson Sr.|QB|Active||||2026-12-27|Richardson (left elbow) returned to Saturday's game against the Colts, James Boyd of The Athletic reports.
+IND||Bernhard Raimann|OT|Questionable|Hip||2027-01-03|2026-12-27|Raimann (hip) is questionable to return to Saturday's game against the Bengals.
+IND||Anthony Richardson Sr.|QB|Active||||2026-12-27|Richardson (left elbow) returned to Saturday's game against the Bengals, James Boyd of The Athletic reports.
 IND||Tanor Bortolini|C|Active||||2026-12-26|Bortolini (ankle) has returned to Saturday's Week 16 battle against the Bengals, Kevin Bowen of 107.5 The Fan Indianapolis reports.
 IND||Shane Buechele|QB|Out|Coach's Decision||2027-01-03|2026-12-26|Buechele (coach's decision) is inactive but will be the Colts' emergency third quarterback Saturday against the Bengals.
 IND||Justin Walley|CB|Out|Concussion|Concussion|2027-01-03|2026-12-26|inactive
-IND||C.J. Ravenell|DE|Out|Coach's Decision|||2026-12-26|inactive
-IND||Easton Kilty|G|Out|Coach's Decision|||2026-12-26|inactive
-IND||Wanya Morris|OT|Out|Coach's Decision|||2026-12-26|inactive
+IND||C.J. Ravenell|DE|Out|Coach's Decision||2027-01-03|2026-12-26|inactive
+IND||Easton Kilty|G|Out|Coach's Decision||2027-01-03|2026-12-26|inactive
+IND||Wanya Morris|OT|Out|Coach's Decision||2027-01-03|2026-12-26|inactive
 IND||Akeem Davis-Gaither|LB|Active||||2026-12-25|Davis-Gaither (knee) was activated from injured reserve Friday, and he no longer carries an injury designation for Saturday's game against the Bengals.
 IND||Anthony Gould|WR|Active||||2026-12-24|Gould (knee) does not have an injury designation for Saturday's game against the Bengals.
 IND||Drew Ogletree|TE|Active||||2026-12-23|Ogletree (knee) was listed as a full participant in practice Wednesday.
@@ -473,8 +473,8 @@ LAR||Brandon McManus|PK|Active||||2026-12-22|McManus made his sole field-goal at
 LAR||Trent McDuffie|CB|Active||||2026-12-18|McDuffie (ankle) does not carry an injury designation into Sunday's game against the Cowboys, Sarah Barshop of ESPN.com reports.
 LAR||Warren McClendon Jr.|OT|Injured Reserve|Triceps|Ruptured|2027-02-15|2026-12-17|The Rams placed McClendon (triceps) on injured reserve Wednesday.
 LAR||Puka Nacua|WR|Injured Reserve|Knee - MCL|Surgery|2027-02-15|2026-12-14|Nacua (knee/toe) had his three-game suspension lifted Monday and remains on injured reserve, Aaron Wilson of KPRC 2 Houston reports.
+MIA||Trey Moore|LB|Questionable|Ankle|Surgery|2026-12-27|2026-12-27|The Dolphins activated Moore (ankle) from injured reserve Saturday.
 MIA||AJ Henning|WR|Active||||2026-12-27|The Dolphins elevated Henning from the practice squad to the active roster Saturday.
-MIA||Trey Moore|LB|Questionable|Ankle|Surgery|2026-12-27|2026-12-26|questionable
 MIA||Jonah Savaiinaea|G|Out|Ankle||2027-01-03|2026-12-26|Savaiinaea (ankle) has been ruled out for Sunday's contest against the Chargers, Marcel Louis-Jacques of ESPN.com reports.
 MIA||Zayne Anderson|S|Out|Neck||2027-01-03|2026-12-26|Anderson (neck) has been ruled out for Sunday's tilt against the Chargers, Marcel Louis-Jacques of ESPN.com reports.
 MIA||Jalen Reagor|WR|Out|Groin||2027-01-03|2026-12-25|Reagor (groin) has been ruled out for Sunday's game against the Chargers, Marcel Louis-Jacques of ESPN.com reports.
@@ -498,17 +498,22 @@ MIA||Kaytron Allen|RB|Active||||2026-12-21|Allen rushed five times for seven yar
 MIA||Kyle Louis|LB|Active||||2026-12-20|
 MIA||Kyle McCord|QB|Active||||2026-12-19|McCord will be the Dolphins' QB2 against the Packers on Sunday after Malik Willis (groin) was activated from injured reserve Saturday, Jeremy Fowler of ESPN.com reports.
 MIA||Will Kacmarek|TE|Active||||2026-12-19|Kacmarek (ankle) does not have an injury designation for Sunday's game against the Packers, David Furones of the South Florida Sun Sentinel reports.
+MIN||Jordan Addison|WR|Active||||2026-12-27|Addison brought in five of seven targets for 24 yards and rushed once for minus-2 yards in the Vikings' 17-10 loss to the Commanders on Saturday.
+MIN||T.J. Hockenson|TE|Active||||2026-12-27|Hockenson brought in six of nine targets for 54 yards and lost a fumble in the Vikings' 17-10 loss to the Commanders on Saturday.
+MIN||Jordan Mason|RB|Active||||2026-12-27|Mason rushed 10 times for 52 yards and brought in both targets for 13 yards in the Vikings' 17-10 loss to the Commanders on Saturday.
+MIN||Aaron Jones Sr.|RB|Active||||2026-12-27|Jones rushed 13 times for 71 yards and brought in all three targets for 24 yards in the Vikings' 17-10 loss to the Commanders on Saturday.
+MIN||Kirk Cousins|QB|Active||||2026-12-27|Cousins completed 27 of 36 passes for 231 yards with no touchdowns and one interception while adding a one-yard touchdown on his one rush attempt in the Vikings' 17-10 loss to the Commanders on Saturday.
+MIN||Justin Jefferson|WR|Active||||2026-12-27|Jefferson brought in six of 10 targets for 59 yards in the Vikings' 17-10 loss to the Commanders on Saturday.
+MIN||Ryan Van Demark|OT|Active||||2026-12-27|Van Demark (knee) is questionable to return to Saturday's game against Washington.
 MIN||Carson Wentz|QB|Out|Coach's Decision||2027-01-03|2026-12-26|Wentz (coach's decision) is inactive and will be Minnesota's emergency third quarterback Saturday against the Commanders.
-MIN||James Pierre|CB|Out|Concussion|Concussion|2026-12-26|2026-12-26|Pierre (concussion) is inactive for Saturday's matchup against Washington.
+MIN||James Pierre|CB|Out|Concussion|Concussion|2027-01-03|2026-12-26|Pierre (concussion) is inactive for Saturday's matchup against Washington.
 MIN||Kyle Van Noy|LB|Out|Hamstring||2027-01-03|2026-12-26|inactive
-MIN||Josh Ross|LB|Out|Coach's Decision|||2026-12-26|inactive
-MIN||Jeshaun Jones|WR|Out|Coach's Decision|||2026-12-26|inactive
-MIN||Max Brosmer|QB|Out|Coach's Decision|||2026-12-26|inactive
-MIN||Kenny Dyson Jr.|LB|Out|Coach's Decision|||2026-12-26|inactive
+MIN||Josh Ross|LB|Out|Coach's Decision||2027-01-03|2026-12-26|inactive
+MIN||Jeshaun Jones|WR|Out|Coach's Decision||2027-01-03|2026-12-26|inactive
+MIN||Max Brosmer|QB|Out|Coach's Decision||2027-01-03|2026-12-26|inactive
+MIN||Kenny Dyson Jr.|LB|Out|Coach's Decision||2027-01-03|2026-12-26|inactive
 MIN||Josh Oliver|TE|Injured Reserve|Biceps|Surgery|2027-01-03|2026-12-24|Oliver (biceps) has been ruled out for Saturday's game against the Commanders, Craig Peters of the Vikings' official site reports.
 MIN||Chaz Chambliss|LB|Active||||2026-12-24|
-MIN||Aaron Jones Sr.|RB|Active||||2026-12-24|Jones (knee) doesn't have a designation for Saturday's game against the Commanders.
-MIN||T.J. Hockenson|TE|Active||||2026-12-23|Hockenson (chest) practiced fully Wednesday.
 MIN||Ben Yurosek|TE|Active||||2026-12-23|Yurosek hauled in his only target for 20 yards during Minnesota's loss to the Lions on Sunday.
 MIN||Cody White|WR|Active||||2026-12-23|White caught both of two targets for 16 yards during Sunday's 27-24 loss versus Detroit.
 MIN||Tai Felton|WR|Active||||2026-12-23|Felton caught his only target for six yards during Sunday's 27-24 loss versus Detroit.
@@ -516,13 +521,8 @@ MIN||Myles Price|WR|Active||||2026-12-22|Price reeled in all five targets for 20
 MIN||Will Reichard|PK|Active||||2026-12-22|Reichard made his sole field-goal attempt and all three PATs in the Vikings' 27-24 loss to the Lions on Sunday night.
 MIN||Jakobe Thomas|S|Active||||2026-12-21|
 MIN||Keshawn Banks|DE|Active||||2026-12-21|
-MIN||Jordan Mason|RB|Active||||2026-12-21|Mason rushed eight times for 26 yards while catching his lone target for two yards in Sunday's 27-24 loss to the Lions.
-MIN||Jordan Addison|WR|Active||||2026-12-21|Addison caught seven of nine targets for 91 yards and a touchdown in Sunday's 27-24 loss to the Lions. He also rushed once for 15 yards.
-MIN||Kirk Cousins|QB|Active||||2026-12-21|Cousins completed 35 of 44 passes for 262 yards, three touchdowns and two interceptions in Sunday's 27-24 loss to the Lions. He also rushed once for three yards.
-MIN||Justin Jefferson|WR|Active||||2026-12-21|Jefferson caught eight of 10 targets for 54 yards and a touchdown in Sunday's 27-24 loss to the Lions.
 MIN||Isaiah Rodgers|CB|Active||||2026-12-17|Rodgers (thigh) was a full participant at the Vikings' practice Wednesday.
 MIN||Devin Culp|TE|Active||||2026-12-17|The Vikings signed Culp off their practice squad Wednesday.
-MIN||Kyler Murray|QB|Active||||2026-12-16|Murray was active as Minnesota's backup quarterback but didn't play any snaps during the Vikings' 10-9 win over the Patriots on Thursday night.
 NE||Reggie Gilliam|FB|Injured Reserve|Wrist||2027-01-23|2026-12-27|The Patriots placed Gilliam (wrist) on injured reserve Saturday.
 NE||Christian Gonzalez|CB|Questionable|Illness||2026-12-27|2026-12-26|Gonzalez (illness) has been added to the injury report and is questionable for Sunday's game against the Jets.
 NE||TreVeyon Henderson|RB|Injured Reserve|Illness||2027-01-03|2026-12-25|Henderson (illness) has been ruled out for Sunday's game against the Jets.
@@ -573,12 +573,12 @@ NO||Travis Etienne Jr.|RB|Active||||2026-12-21|Etienne rushed 13 times for 46 ya
 NO||Chris Olave|WR|Active||||2026-12-21|Olave brought in three of six targets for 104 yards and a touchdown in the Saints' 32-20 win over the Buccaneers on Sunday.
 NO||Isaiah Stalbird|LB|Active||||2026-12-20|
 NO||Kelvin Banks Jr.|OT|Active||||2026-12-19|Banks (toe) does not carry an official injury designation ahead of Sunday's game at Tampa Bay.
+NYG||Jon Runyan|G|Out|Knee||2027-01-03|2026-12-27|Runyan (knee) has been ruled out for Monday's game against the Lions, Dan Salomone of the Giants' official site reports.
 NYG||Deonte Banks|CB|Out|Concussion|Concussion|2027-01-03|2026-12-27|Banks (concussion) has been ruled out for Monday's game against the Lions, Dan Salomone of the Giants' official site reports.
 NYG||Paulson Adebo|CB|Out|Shoulder||2027-01-03|2026-12-27|Adebo (shoulder) has been ruled out for Monday's game against the Lions, Dan Salomone of the Giants' official site reports.
 NYG||Darnell Mooney|WR|Out|Knee||2027-01-03|2026-12-26|Mooney (knee) has been ruled out for Monday night's game against the Lions, Dan Salomone of the Giants' official site reports.
 NYG||Kayvon Thibodeaux|LB|Active||||2026-12-26|
 NYG||Chris Manhertz|TE|Active||||2026-12-26|
-NYG||Jon Runyan|G|Out|Ankle||2027-01-03|2026-12-26|out
 NYG||Francis Mauigoa|OT|Active||||2026-12-24|Mauigoa (shoulder) was a full participant in Thursday's practice.
 NYG||Korie Black|CB|Active||||2026-12-24|The Giants activated Black (groin) from injured reserve Wednesday, Dan Salomone and Matt Citak of the Giants' official site report.
 NYG||Jaxson Dart|QB|Injured Reserve|Knee - Meniscus|Surgery|2027-02-15|2026-12-23|Giants head coach John Harbaugh confirmed that while Dart (knee) did some throwing Saturday and took part in rehab work during Wednesday's practice, nothing has changed regarding his long-term outlook, Jordan Raanan of E
@@ -598,7 +598,7 @@ NYG||Jevon Holland|S|Active||||2026-12-20|Holland (shoulder) has returned to Sun
 NYG||Theo Johnson|TE|Active||||2026-12-20|Johnson is active for Sunday's game against the Browns, Dan Salomone of the Giants' official site reports.
 NYG||Xavier Gipson|WR|Active||||2026-12-19|Gipson (knee) does not have an injury designation for Sunday's game against the Browns.
 NYG||Jermaine Eluemunor|OT|Active||||2026-12-18|
-NYJ||Dylan Parham|G|Doubtful|Knee||2026-12-27|2026-12-26|doubtful
+NYJ||Dylan Parham|G|Doubtful|Knee||2026-12-27|2026-12-27|Parham (knee) has been downgraded from questionable to doubtful for Sunday's game against the Patriots.
 NYJ||Anez Cooper|G|Injured Reserve|Shoulder||2027-01-03|2026-12-26|Cooper (shoulder) has been ruled out for Sunday's matchup against the Patriots.
 NYJ||Tyler Baron|DE|Out|Knee||2027-01-03|2026-12-26|Baron (knee) has been ruled out for Sunday's battle against New England.
 NYJ||David Bailey|LB|Questionable|Hamstring||2026-12-27|2026-12-25|Bailey (hamstring) is listed as questionable but is expected to play against the Patriots on Sunday, Rich Cimini of ESPN.com reports.
@@ -648,12 +648,12 @@ PHI||Grant Calcaterra|TE|Out|Coach's Decision||2027-01-03|2026-12-24|inactive
 PHI||Darius Cooper|WR|Out|Knee||2027-01-03|2026-12-24|inactive
 PHI||Ajani Cornelius|OT|Out|Coach's Decision||2027-01-03|2026-12-24|inactive
 PHI||Nolan Smith Jr.|LB|Active||||2026-12-23|Smith (elbow) was a limited participant in practice Wednesday, though he does not carry an injury designation for Thursday's game against Houston.
+PIT||Sean Murphy-Bunting|CB|Injured Reserve|Quadriceps||2027-01-23|2026-12-27|The Steelers placed Murphy-Bunting (quadriceps) on injured reserve Saturday, Teresa Varley of the team's official site reports.
+PIT||Nick Herbig|LB|Active||||2026-12-27|Herbig (ribs) no longer has an injury designation for Sunday's game against the Panthers, Burt Lauten of the Steelers' official site reports.
 PIT||Cooper Rush|QB|Active||||2026-12-27|The Steelers signed Rush from the practice squad to the active roster Saturday, Teresa Varley of the team's official site reports.
-PIT||Nick Herbig|LB|Active||||2026-12-26|
 PIT||Darnell Washington|TE|Active||||2026-12-26|Washington will be the Steelers' top tight end against the Panthers on Sunday due to the absence of Pat Freiermuth (knee/hamstring), Chris Halicke of DKPittsburghSports.com reports.
 PIT||Chris Boswell|PK|Active||||2026-12-26|Boswell (back) no longer has an injury designation for Sunday's game against the Panthers, Burt Lauten of the Steelers' official site reports.
 PIT||Pat Freiermuth|TE|Out|Knee||2027-01-03|2026-12-26|Freiermuth (knee/hamstring) has been downgraded from questionable to out for Sunday's game against the Panthers, Burt Lauten of the Steelers' official site reports.
-PIT||Sean Murphy-Bunting|CB|Injured Reserve|Quadriceps||2027-01-23|2026-12-26|Murphy-Bunting (quadriceps) has been ruled out for Sunday's game against the Panthers.
 PIT||Donte Kent|CB|Out|Knee - ACL|Surgery|2027-01-03|2026-12-26|Kent (knee) has been ruled out from facing the Panthers on Sunday.
 PIT||Mason McCormick|G|Injured Reserve|Ankle|Dislocated|2027-01-03|2026-12-26|McCormick (ankle) has been ruled out for Sunday's clash against Carolina.
 PIT||Jack Sawyer|LB|Active||||2026-12-24|Sawyer (knee) was a full participant in Thursday's practice, Mike DeFabo of The Athletic reports.
@@ -748,6 +748,8 @@ TB||Baker Mayfield|QB|Active||||2026-12-21|Mayfield completed 17 of 34 passes fo
 TB||Tykee Smith|S|Active||||2026-12-19|Smith (ankle) does not have an injury designation for Sunday's game against the Saints.
 TB||Anthony Nelson|LB|Active||||2026-12-17|
 TB||Cody Mauch|G|Active||||2026-12-13|Mauch (knee/hamstring) is active for Sunday's game versus Baltimore, Scott Smith of the Buccaneers' official site reports.
+TEN||James Williams Sr.|LB|Injured Reserve|Hamstring||2027-01-03|2026-12-27|Williams (hamstring) has been downgraded from questionable to out for Sunday's game against the Raiders, Jim Wyatt of the Titans' official site reports.
+TEN||Tommy Townsend|P|Injured Reserve|Achilles||2027-01-03|2026-12-27|Townsend (knee/Achilles) has been ruled out for Sunday's game against the Raiders, Jim Wyatt of the Titans' official site reports.
 TEN||Kalel Mullings|RB|Active||||2026-12-26|The Titans elevated Mullings from their practice squad to their active roster Saturday, Jim Wyatt of the Titans' official site reports.
 TEN||Tyren Montgomery|WR|Active||||2026-12-26|The Titans elevated Montgomery from their practice squad to their active roster Saturday, Jim Wyatt of the Titans' official site reports.
 TEN||Truman Jones|DE|Out|Hamstring||2027-01-03|2026-12-26|Jones (hamstring) has been ruled out for Sunday's Week 16 battle against Las Vegas, Jim Wyatt of the Titans' official site reports.
@@ -770,32 +772,30 @@ TEN||Cam Ward|QB|Active||||2026-12-21|Ward completed 25 of 37 passes for 249 yar
 TEN||Tony Pollard|RB|Active||||2026-12-21|Pollard carried the ball 25 times for 143 yards and caught two of four targets for 15 yards in Sunday's 20-14 win over the Colts.
 TEN||JC Latham|OT|Active||||2026-12-20|Latham (shoulder) is active for Sunday's game against the Colts.
 TEN||Peter Skoronski|G|Active||||2026-12-20|Skoronski (hamstring) is active for Sunday's game against the Colts.
-TEN||Tommy Townsend|P|Injured Reserve|Achilles||2027-01-03|2026-12-20|Townsend (knee/Achilles) has been ruled out for Sunday's game against the Colts, Jim Wyatt of the Titans' official site reports.
-TEN||James Williams Sr.|LB|Injured Reserve|Hamstring||2027-01-03|2026-12-20|Williams (groin) has been ruled out for Sunday's game against the Colts, Jim Wyatt of the Titans' official site reports.
 TEN||K.J. Osborn|WR|Active||||2026-12-20|The Titans signed Osborn off the practice squad to the active roster Saturday, Jim Wyatt of the team's official site reports.
+WSH||Stefon Diggs|WR|Active||||2026-12-27|Diggs brought in his only target for seven yards in the Commanders' 17-10 win over the Vikings on Saturday.
+WSH||Antonio Williams|WR|Active||||2026-12-27|Williams brought in five of six targets for 103 yards and a touchdown in the Commanders' 17-10 win over the Vikings on Saturday.
+WSH||Jayden Daniels|QB|Active||||2026-12-27|Daniels completed 13 of 19 passes for 218 yards with one touchdown and no interceptions and rushed four times for seven yards in the Commanders' 17-10 win over the Vikings on Saturday.
+WSH||Jacory Croskey-Merritt|RB|Active||||2026-12-27|Croskey-Merritt rushed 23 times for 128 yards and a touchdown and brought in his only target for a 14-yard gain in the Commanders' 17-10 win over the Vikings on Saturday.
+WSH||Percy Butler|S|Questionable|Hamstring||2027-01-02|2026-12-27|Butler (hamstring) is questionable to return to Saturday's game against Minnesota.
+WSH||Deatrich Wise Jr.|DE|Questionable|Shoulder||2027-01-02|2026-12-27|Wise (shoulder) has been ruled out for the rest of Saturday's game against the Vikings.
 WSH||Athan Kaliakmanis|QB|Out|Coach's Decision||2027-01-02|2026-12-27|Kaliakmanis (coach's decision) is inactive but will operate as the Commanders' emergency third quarterback against the Vikings on Saturday.
 WSH||Frankie Luvu|LB|Active||||2026-12-27|Luvu (ankle) is active for Saturday's game versus the Vikings.
-WSH||Esa Pole|OT|Out|Coach's Decision|||2026-12-26|inactive
-WSH||Tanoa Togiai|G|Out|Coach's Decision|||2026-12-26|inactive
+WSH||Esa Pole|OT|Out|Coach's Decision||2027-01-02|2026-12-26|inactive
+WSH||Tanoa Togiai|G|Out|Coach's Decision||2027-01-02|2026-12-26|inactive
 WSH||Quan Martin|S|Out|Groin||2027-01-02|2026-12-26|inactive
 WSH||Charles Omenihu|DE|Out|Calf||2027-01-02|2026-12-26|inactive
-WSH||Robert Henry Jr.|RB|Out|Coach's Decision|||2026-12-26|inactive
+WSH||Robert Henry Jr.|RB|Out|Coach's Decision||2027-01-02|2026-12-26|inactive
 WSH||Treylon Burks|WR|Out|Quadriceps||2027-01-02|2026-12-26|inactive
 WSH||Nick DeGennaro|WR|Active||||2026-12-26|The Commanders elevated DeGennaro from the practice squad to the active roster ahead of Saturday's game against the Vikings.
 WSH||Amik Robertson|CB|Active||||2026-12-24|
-WSH||Deatrich Wise Jr.|DE|Active||||2026-12-24|
 WSH||Jordan Magee|LB|Active||||2026-12-24|
 WSH||Sam Cosmi|G|Active||||2026-12-24|
 WSH||K'Lavon Chaisson|LB|Active||||2026-12-24|
-WSH||Antonio Williams|WR|Active||||2026-12-24|Williams (knee) doesn't have a designation for Saturday's game at Minnesota.
-WSH||Stefon Diggs|WR|Active||||2026-12-24|Diggs (knee) doesn't have a designation for Sunday's contest in Minnesota.
 WSH||Jaden Bradley|WR|Active||||2026-12-23|Bradley caught one of three passes for eight yards during the Commanders' 22-21 loss to the Falcons on Sunday.
 WSH||Van Jefferson|WR|Active||||2026-12-23|Jefferson failed to bring in his lone target during the Commanders' 22-21 loss to the Falcons on Sunday.
 WSH||Rachaad White|RB|Active||||2026-12-22|White caught two passes on as many targets for 34 yards and returned four kickoffs for 82 yards during the Commanders' 22-21 loss to the Falcons on Sunday.
 WSH||Austin Ekeler|RB|Active||||2026-12-22|Ekeler turned five carries into 25 yards during the Commanders' 22-21 loss to the Falcons on Sunday.
 WSH||Chig Okonkwo|TE|Active||||2026-12-22|Okonkwo caught one of two passes for nine yards during the Commanders' 22-21 loss to the Falcons on Sunday.
 WSH||Drew Stevens|PK|Injured Reserve|Hamstring|Strain|2027-02-15|2026-12-21|The Commanders placed Stevens (hamstring) on injured reserve Monday.
-WSH||Riley Patterson|PK|Active||||2026-12-21|The Commanders claimed Patterson off waivers Monday.
-WSH||Fabian Moreau|CB|Active||||2026-12-21|
-WSH||Sonny Styles|LB|Active||||2026-12-21|Styles registered a career-high 20 tackles (eight solo) -- including two for loss -- and recovered a fumble that he returned 58 yards for a touchdown during Sunday's 22-21 loss to the Falcons.
 

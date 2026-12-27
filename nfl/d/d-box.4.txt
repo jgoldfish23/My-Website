@@ -3167,4 +3167,112 @@ P|228|H|kickReturns|Rashid Shaheed||4032473|1;16;16.0;16;0
 P|228|H|puntReturns|Rashid Shaheed||4032473|1;0;0.0;0;0
 P|228|H|kicking|Jason Myers||2473037|2/2;100.0;57;2/2;8
 P|228|H|punting|Michael Dickson||3929851|3;139;46.3;0;2;55
+G|229|401873145|2026-12-26|CIN|IND
+T|229|A|firstDowns=22;firstDownsPassing=10;firstDownsRushing=10;firstDownsPenalty=2;thirdDownEff=5-10;fourthDownEff=0-0;totalOffensivePlays=58;totalYards=299;yardsPerPlay=5.2;totalDrives=11;netPassingYards=110;completionAttempts=18/24;yardsPerPass=4.4;interceptions=0;sacksYardsLost=1-14;rushingYards=189;rushingAttempts=33;yardsPerRushAttempt=5.7;redZoneAttempts=5-6;totalPenaltiesYards=6-59;turnovers=0;fumblesLost=0;interceptions=0;defensiveTouchdowns=0;possessionTime=32:40;defSacks=1;defTfl=5
+T|229|H|firstDowns=26;firstDownsPassing=12;firstDownsRushing=10;firstDownsPenalty=4;thirdDownEff=2-6;fourthDownEff=1-2;totalOffensivePlays=65;totalYards=383;yardsPerPlay=5.9;totalDrives=11;netPassingYards=210;completionAttempts=19/35;yardsPerPass=5.8;interceptions=4;sacksYardsLost=1-5;rushingYards=173;rushingAttempts=29;yardsPerRushAttempt=6.0;redZoneAttempts=3-5;totalPenaltiesYards=7-79;turnovers=5;fumblesLost=1;interceptions=4;defensiveTouchdowns=0;possessionTime=27:20;defSacks=1;defTfl=2
+S|229|1|11:40|CIN|Mike Gesicki 11 Yd pass from Joe Burrow (Evan McPherson Kick)|7|0
+S|229|1|4:09|IND|Jonathan Taylor 8 Yd Run (Spencer Shrader PAT failed)|7|6
+S|229|2|10:51|CIN|Evan McPherson 35 Yd Field Goal|10|6
+S|229|2|5:44|IND|Anthony Richardson Sr. 1 Yd Rush (Spencer Shrader Kick)|10|13
+S|229|2|2:34|CIN|Samaje Perine 1 Yd Rush (Evan McPherson Kick)|17|13
+S|229|2|0:52|CIN|Evan McPherson 56 Yd Field Goal|20|13
+S|229|2|0:00|IND|Spencer Shrader 31 Yd Field Goal|20|16
+S|229|3|10:58|CIN|Ja'Marr Chase 6 Yd pass from Joe Burrow (Evan McPherson Kick)|27|16
+S|229|3|1:35|CIN|Tee Higgins 3 Yd pass from Joe Burrow (Evan McPherson Kick)|34|16
+S|229|4|7:51|CIN|Samaje Perine 3 Yd pass from Joe Burrow (Evan McPherson Kick)|41|16
+S|229|4|3:37|IND|Tyler Warren 12 Yd pass from Anthony Richardson Sr. (Spencer Shrader Kick)|41|23
+W|229|33;23;20;19;23;26;30;28;21;24;28;28;31;41;38;30;28;19;20;22;24;26;29;18;11;10;9;8;9;12;8;3;2;2;5;1;2;2;0;0;0;0;0;0;0
+P|229|A|passing|Joe Burrow||3915511|17/23;117;5.1;4;0;1-14;66.9;124.5
+P|229|A|passing|Joe Flacco||11252|1/1;7;7.0;0;0;0-0;89.4;95.8
+P|229|A|rushing|Samaje Perine||3116389|20;137;6.9;1;58
+P|229|A|rushing|Tahj Brooks||4429299|4;19;4.8;0;7
+P|229|A|rushing|Kendall Milton||4429012|4;17;4.3;0;6
+P|229|A|rushing|Joe Burrow||3915511|1;8;8.0;0;8
+P|229|A|rushing|Joe Flacco||11252|2;4;2.0;0;5
+P|229|A|rushing|Dohnte Meyers||4384852|1;3;3.0;0;3
+P|229|A|rushing|Cam Grandy||4700712|1;1;1.0;0;1
+P|229|A|receiving|Ja'Marr Chase||4362628|5;30;6.0;1;11;5
+P|229|A|receiving|Samaje Perine||3116389|3;29;9.7;1;25;4
+P|229|A|receiving|Drew Sample||3127310|2;20;10.0;0;12;2
+P|229|A|receiving|Jack Endries||5085189|2;12;6.0;0;9;2
+P|229|A|receiving|Mike Gesicki||3116164|1;11;11.0;1;11;3
+P|229|A|receiving|Kendall Milton||4429012|1;7;7.0;0;7;1
+P|229|A|receiving|Tahj Brooks||4429299|1;6;6.0;0;6;1
+P|229|A|receiving|Mitchell Tinsley||4690070|1;4;4.0;0;4;1
+P|229|A|receiving|Tee Higgins||4239993|1;3;3.0;1;3;2
+P|229|A|receiving|Dohnte Meyers||4384852|1;2;2.0;0;2;1
+P|229|A|fumbles|Dax Hill||4426422|0;0;1
+P|229|A|defensive|Bryan Cook||4247726|10;9;0;0;1;0;0
+P|229|A|defensive|Barrett Carter||4431519|7;3;0;0;0;0;0
+P|229|A|defensive|Josh Newton||4365319|5;5;1;2;1;1;0
+P|229|A|defensive|PJ Jules||4429946|5;3;0;0;0;0;0
+P|229|A|defensive|Dexter Lawrence II||4035483|4;4;0;2;0;1;0
+P|229|A|defensive|Joe Giles-Harris||3917797|4;2;0;0;0;0;0
+P|229|A|defensive|Demetrius Knight Jr.||4427729|4;2;0;0;0;0;0
+P|229|A|defensive|Russ Yeast||4240071|3;3;0;0;0;0;0
+P|229|A|defensive|Isaiah Foskey||4426457|3;2;0;1;0;0;0
+P|229|A|defensive|Dax Hill||4426422|3;1;0;0;1;0;0
+P|229|A|defensive|Myles Murphy||4428985|3;1;0;0;1;1;0
+P|229|A|defensive|Jack Kiser||4427716|3;0;0;0;0;0;0
+P|229|A|defensive|Jordan Battle||4567098|2;2;0;0;4;0;0
+P|229|A|defensive|DJ Turner II||4572036|2;2;0;0;1;0;0
+P|229|A|defensive|B.J. Hill||3116748|2;1;0;0;0;0;0
+P|229|A|defensive|Boye Mafe||4240754|2;1;0;0;1;0;0
+P|229|A|defensive|DJ Ivey||4362502|2;1;0;0;0;0;0
+P|229|A|defensive|Shemar Stewart||4685562|2;0;0;0;0;0;0
+P|229|A|defensive|Oren Burks||3051746|1;1;0;0;0;0;0
+P|229|A|defensive|Jonathan Allen||3054840|1;0;0;0;0;1;0
+P|229|A|defensive|T.J. Slaton Jr.||4240612|1;0;0;0;0;1;0
+P|229|A|defensive|Kris Jenkins Jr.||4432301|0;0;0;0;0;1;0
+P|229|A|interceptions|Jordan Battle||4567098|2;4;0
+P|229|A|interceptions|Bryan Cook||4247726|1;18;0
+P|229|A|interceptions|DJ Turner II||4572036|1;15;0
+P|229|A|kickReturns|Dohnte Meyers||4384852|2;76;38.0;49;0
+P|229|A|puntReturns|Dohnte Meyers||4384852|1;17;17.0;17;0
+P|229|A|kicking|Evan McPherson||4360234|2/2;100.0;56;5/5;11
+P|229|A|punting|Ryan Rehkow||4608820|3;152;50.7;0;1;62
+P|229|H|passing|Anthony Richardson Sr.||4429084|18/33;203;6.2;1;4;1-5;13.1;43.7
+P|229|H|passing|Riley Leonard||4683423|1/2;12;6.0;0;0;0-0;85.8;68.8
+P|229|H|rushing|Anthony Richardson Sr.||4429084|10;83;8.3;1;20
+P|229|H|rushing|Jonathan Taylor||4242335|13;62;4.8;1;13
+P|229|H|rushing|Seth McGowan||4686468|5;21;4.2;0;10
+P|229|H|rushing|Ashton Dulin||4061956|1;7;7.0;0;7
+P|229|H|receiving|Tyler Warren||4431459|7;83;11.9;1;24;10
+P|229|H|receiving|Anthony Gould||4429684|5;53;10.6;0;25;7
+P|229|H|receiving|Laquon Treadwell||3051889|2;33;16.5;0;18;3
+P|229|H|receiving|Ashton Dulin||4061956|2;23;11.5;0;16;5
+P|229|H|receiving|Deion Burks||4683151|1;10;10.0;0;10;1
+P|229|H|receiving|Seth McGowan||4686468|1;10;10.0;0;10;1
+P|229|H|receiving|Jonathan Taylor||4242335|1;3;3.0;0;3;2
+P|229|H|receiving|Quez Watkins||4050373|0;0;0.0;0;0;2
+P|229|H|receiving|Drew Ogletree||4722908|0;0;0.0;0;0;1
+P|229|H|fumbles|Anthony Richardson Sr.||4429084|1;1;0
+P|229|H|fumbles|Jonathan Taylor||4242335|1;0;1
+P|229|H|defensive|West Weeks||4587724|11;4;0;0;0;0;0
+P|229|H|defensive|Bryce Boettcher||5088571|10;5;0;0;0;0;0
+P|229|H|defensive|A.J. Haulcy||4905664|9;5;0;0;0;0;0
+P|229|H|defensive|Cam Taylor-Britt||4361196|5;2;0;0;0;0;0
+P|229|H|defensive|Tim Smith||4692033|5;0;0;0;0;0;0
+P|229|H|defensive|Jaylahn Tuimoloau||4566154|4;1;0;0;0;0;0
+P|229|H|defensive|Anthony Gould||4429684|3;3;0;0;0;0;0
+P|229|H|defensive|Adetomiwa Adebawore||4427635|3;2;1;1;0;2;0
+P|229|H|defensive|Jonathan Owens||4331768|3;2;0;0;0;0;0
+P|229|H|defensive|Kevin Givens||3929641|3;1;0;1;0;0;0
+P|229|H|defensive|Cam Bynum||4035861|3;1;0;0;0;0;0
+P|229|H|defensive|Hunter Wohler||4432789|3;1;0;0;0;0;0
+P|229|H|defensive|Charvarius Ward||4037361|3;0;0;0;0;0;0
+P|229|H|defensive|Akeem Davis-Gaither||3917142|2;1;0;0;0;0;0
+P|229|H|defensive|Kenneth Harris||4685970|2;0;0;0;0;0;0
+P|229|H|defensive|Laiatu Latu||4426473|1;1;0;0;0;1;0
+P|229|H|defensive|Tyler Warren||4431459|1;1;0;0;0;0;0
+P|229|H|defensive|Johnathan Edwards||4695991|1;1;0;0;0;0;0
+P|229|H|defensive|Drew Ogletree||4722908|1;1;0;0;0;0;0
+P|229|H|defensive|Jalen Travis||4892240|1;1;0;0;0;0;0
+P|229|H|defensive|Tahj Chambers||4692638|1;0;0;0;0;0;0
+P|229|H|kickReturns|Ashton Dulin||4061956|4;103;25.8;33;0
+P|229|H|kickReturns|Anthony Gould||4429684|2;43;21.5;25;0
+P|229|H|kickReturns|Seth McGowan||4686468|1;27;27.0;27;0
+P|229|H|puntReturns|Anthony Gould||4429684|2;28;14.0;16;0
+P|229|H|kicking|Spencer Shrader||4571557|1/1;100.0;31;2/3;5
+P|229|H|punting|Rigoberto Sanchez||3914922|1;55;55.0;0;0;55
 

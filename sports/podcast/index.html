@@ -350,10 +350,13 @@ html.jsh-t2 :is(#view,#fd,#lv){zoom:1.25}
    hop when the menus arrive. .nav:not(.navg) = the menu before the app has built its tabs; #asof:empty = the updated-at line
    before it is filled. Sizes are the finished ones (phone: one pill row; wider: tab row + pill row + the scores strip). */
 header.top .nav:not(.navg){min-height:96px}
-#asof.asof:empty{box-sizing:border-box;min-height:22px}
+/* 12-29: and until polish/fold.js has put its Info button in: the full text filled in two rows tall, then folded to one, so every page hopped 20px down and back */
+#asof.asof:not(.asof-bar):not(:has(>.asof-i)){box-sizing:border-box;height:22px;min-height:0;overflow:hidden;visibility:hidden}
 @media (min-width:761px){header.top:has(.nav:not(.navg)) #ticker[hidden]{display:block!important;visibility:hidden;height:35px}}
-@media (max-width:760px){header.top .nav:not(.navg){min-height:47px}#asof.asof:empty{display:none}}
-body:not(.tvfull) #view{min-height:calc(100vh - 110px)}   /* the footer starts below the screen, not in the middle of a page that is still loading */
+@media (max-width:760px){header.top .nav:not(.navg){min-height:47px}#asof.asof:not(.asof-bar):not(:has(>.asof-i)){display:none}}
+/* 12-29: a game page's Catch me up strip and Win chance card, before winodds.js reaches them: the room both will take (it sets data-wo-on and carries on from there) */
+.wo[data-lg]:not([data-wo-on]){margin-top:14px;min-height:471px}@media (min-width:900px){.wo[data-lg]:not([data-wo-on]){min-height:459px}}
+body:not(.tvfull) #view{min-height:calc(100vh - 96px)}   /* the footer starts below the screen, not in the middle of a page that is still loading */
 /* 12-22 (feel and graphics): on phones a game's header is a scoreboard - one row per team with its score at the right
    edge, the winner bright and marked - instead of two team blocks with the score between them. Only when there are
    score numbers (.sc-num), so a game that has not started keeps its "at 7:00 PM" layout. The hubs' markup is untouched:
@@ -710,6 +713,8 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 @media (max-width:400px){#view .daygrp>h3{font-size:16.5px!important;letter-spacing:.04em}#view .gm.dense .dr:has(.apr)>.drec{display:none}}
 #view .hb-main>.livegrid+.sec{margin-top:20px}@media (min-width:981px){#view .homeband .hb-side>.sec:first-child{margin-top:4px}#view .homeband .hb-side>.sec:first-child+.sbt{margin-top:0}}
 .foot .jts{margin-left:16px}.tv-st .vibe-led{margin-right:6px}
+/* the line under a team's name in a game header never takes a second row (it did for a moment while the page was being dressed, and everything below jumped) */
+@media (max-width:640px){#view .ghead .side .rec{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 /* a conference name stays on one line and its note goes under it when there is no room */
 #view .confhead{flex-wrap:wrap}#view .confhead h3{white-space:nowrap}
 #view .wo+.card:not(.gside .card),#view .wo+.grid{margin-top:14px}
@@ -916,7 +921,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Cheer (polish/cheer.js, 2026-12-12): the board celebrates BYU scores and Jazz runs, leads and wins -->
 <script src="/sports/cheer.js?v=20261218c" defer></script>
 <!-- Catch me up (polish/catchup.js, 2026-12-12): the game so far in 15 seconds, on game pages and the Live Center -->
-<script src="/sports/catchup.js?v=20261212c" defer></script>
+<script src="/sports/catchup.js?v=20261229a" defer></script>
 <!-- Player cards (polish/playercard.js, 2026-12-12): a collectible-style card for any NBA or NFL player, shareable as a picture -->
 <script src="/sports/playercard.js?v=20261212b" defer></script>
 <!-- One pop-up look + loading placeholders (polish/sheets.js, 2026-12-12): every pop-up gets the Catch me up sheet look; "Loading" lines get soft placeholder bars -->

@@ -32,7 +32,7 @@
 </head>
 <body>
 <script>/* jsh-speed loader (sports-hub/speed/split.pl) */(function(){
-var URLS=["d/d-headlines.beb14d1da7.txt","d/d-wk1lead.5ece05b75e.txt","d/d-byuflagsh.5dc07f8349.txt","d/d-portalwire.b3d70cd10e.txt","d/d-adv.aa7f7d55c8.txt","d/d-box.0.76ca2ea333.txt","d/d-box.1.a74544b9dd.txt","d/d-box.2.f5bb18768e.txt","d/d-box.3.6740714c19.txt","d/d-box.4.c6d44f7bf1.txt","d/d-box.5.5cf568770c.txt","d/d-box.6.ba4138a192.txt","d/d-box.7.1d4480de7f.txt","d/d-box.8.a3bd3983ca.txt","d/d-box.9.cf9f23b9ae.txt","d/d-box.10.d60ec1c40a.txt","d/d-box.11.5bcfb0e9b4.txt","d/d-box.12.d00d25b63e.txt","d/d-box.13.db56310a49.txt","d/d-box.14.097f168f01.txt","d/d-box.15.83e4eab763.txt","d/d-box.16.04763dde0e.txt","d/d-box.17.a82ff1b5b8.txt","d/d-box.18.d67132d199.txt","d/d-box.19.51639bbf79.txt","d/d-box.20.26553d4c84.txt","d/d-box.21.be99363ce9.txt","d/d-box.22.d5ee9d9923.txt","d/d-box.23.16ebbd755f.txt","d/d-box.24.06cacffe63.txt","d/d-logos.9877424133.txt","d/d-history.d75945be3e.txt","d/d-depth.0.25d6d11bec.txt","d/a-0.3d21582b06.js","d/a-1.67d9a26a74.js"], P={};
+var URLS=["d/d-headlines.beb14d1da7.txt","d/d-wk1lead.5ece05b75e.txt","d/d-byuflagsh.5dc07f8349.txt","d/d-portalwire.b3d70cd10e.txt","d/d-adv.aa7f7d55c8.txt","d/d-box.0.76ca2ea333.txt","d/d-box.1.a74544b9dd.txt","d/d-box.2.f5bb18768e.txt","d/d-box.3.6740714c19.txt","d/d-box.4.c6d44f7bf1.txt","d/d-box.5.5cf568770c.txt","d/d-box.6.ba4138a192.txt","d/d-box.7.1d4480de7f.txt","d/d-box.8.a3bd3983ca.txt","d/d-box.9.cf9f23b9ae.txt","d/d-box.10.d60ec1c40a.txt","d/d-box.11.5bcfb0e9b4.txt","d/d-box.12.d00d25b63e.txt","d/d-box.13.db56310a49.txt","d/d-box.14.097f168f01.txt","d/d-box.15.83e4eab763.txt","d/d-box.16.04763dde0e.txt","d/d-box.17.a82ff1b5b8.txt","d/d-box.18.d67132d199.txt","d/d-box.19.51639bbf79.txt","d/d-box.20.26553d4c84.txt","d/d-box.21.be99363ce9.txt","d/d-box.22.d5ee9d9923.txt","d/d-box.23.16ebbd755f.txt","d/d-box.24.06cacffe63.txt","d/d-logos.9877424133.txt","d/d-history.d75945be3e.txt","d/d-depth.0.25d6d11bec.txt","d/a-0.9683a93640.js","d/a-1.67d9a26a74.js"], P={};
 /* 2026-12-29: a 404 means a publish is still rolling out: ask again for up to about a minute, past the cache; no answer at all is tried once more, as before */
 function one(u,tries,n){ n=n||0; return fetch(u,n?{cache:'reload'}:undefined).then(function(r){ if(!r.ok){ var e=new Error('HTTP '+r.status); e.wait=r.status===404; throw e; } return r.text(); }).catch(function(err){
   if(err.wait&&n<16) return new Promise(function(ok){ setTimeout(ok, Math.min(4000, 400*(n+1))); }).then(function(){ return one(u,tries,n+1); }); if(!err.wait&&tries>0) return one(u,tries-1,n); throw err; }); }
@@ -165,10 +165,13 @@ html.jsh-t2 :is(#view,#fd,#lv){zoom:1.25}
    hop when the menus arrive. .nav:not(.navg) = the menu before the app has built its tabs; #asof:empty = the updated-at line
    before it is filled. Sizes are the finished ones (phone: one pill row; wider: tab row + pill row + the scores strip). */
 header.top .nav:not(.navg){min-height:96px}
-#asof.asof:empty{box-sizing:border-box;min-height:22px}
+/* 12-29: and until polish/fold.js has put its Info button in: the full text filled in two rows tall, then folded to one, so every page hopped 20px down and back */
+#asof.asof:not(.asof-bar):not(:has(>.asof-i)){box-sizing:border-box;height:22px;min-height:0;overflow:hidden;visibility:hidden}
 @media (min-width:761px){header.top:has(.nav:not(.navg)) #ticker[hidden]{display:block!important;visibility:hidden;height:35px}}
-@media (max-width:760px){header.top .nav:not(.navg){min-height:47px}#asof.asof:empty{display:none}}
-body:not(.tvfull) #view{min-height:calc(100vh - 110px)}   /* the footer starts below the screen, not in the middle of a page that is still loading */
+@media (max-width:760px){header.top .nav:not(.navg){min-height:47px}#asof.asof:not(.asof-bar):not(:has(>.asof-i)){display:none}}
+/* 12-29: a game page's Catch me up strip and Win chance card, before winodds.js reaches them: the room both will take (it sets data-wo-on and carries on from there) */
+.wo[data-lg]:not([data-wo-on]){margin-top:14px;min-height:471px}@media (min-width:900px){.wo[data-lg]:not([data-wo-on]){min-height:459px}}
+body:not(.tvfull) #view{min-height:calc(100vh - 96px)}   /* the footer starts below the screen, not in the middle of a page that is still loading */
 /* 12-22 (feel and graphics): on phones a game's header is a scoreboard - one row per team with its score at the right
    edge, the winner bright and marked - instead of two team blocks with the score between them. Only when there are
    score numbers (.sc-num), so a game that has not started keeps its "at 7:00 PM" layout. The hubs' markup is untouched:
@@ -525,6 +528,8 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 @media (max-width:400px){#view .daygrp>h3{font-size:16.5px!important;letter-spacing:.04em}#view .gm.dense .dr:has(.apr)>.drec{display:none}}
 #view .hb-main>.livegrid+.sec{margin-top:20px}@media (min-width:981px){#view .homeband .hb-side>.sec:first-child{margin-top:4px}#view .homeband .hb-side>.sec:first-child+.sbt{margin-top:0}}
 .foot .jts{margin-left:16px}.tv-st .vibe-led{margin-right:6px}
+/* the line under a team's name in a game header never takes a second row (it did for a moment while the page was being dressed, and everything below jumped) */
+@media (max-width:640px){#view .ghead .side .rec{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 /* a conference name stays on one line and its note goes under it when there is no room */
 #view .confhead{flex-wrap:wrap}#view .confhead h3{white-space:nowrap}
 #view .wo+.card:not(.gside .card),#view .wo+.grid{margin-top:14px}
@@ -731,7 +736,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Cheer (polish/cheer.js, 2026-12-12): the board celebrates BYU scores and Jazz runs, leads and wins -->
 <script src="/sports/cheer.js?v=20261218c" defer></script>
 <!-- Catch me up (polish/catchup.js, 2026-12-12): the game so far in 15 seconds, on game pages and the Live Center -->
-<script src="/sports/catchup.js?v=20261212c" defer></script>
+<script src="/sports/catchup.js?v=20261229a" defer></script>
 <!-- Player cards (polish/playercard.js, 2026-12-12): a collectible-style card for any NBA or NFL player, shareable as a picture -->
 <script src="/sports/playercard.js?v=20261212b" defer></script>
 <!-- One pop-up look + loading placeholders (polish/sheets.js, 2026-12-12): every pop-up gets the Catch me up sheet look; "Loading" lines get soft placeholder bars -->
@@ -12109,7 +12114,7 @@ Youngstown State|2754
 2026-01-19|Miami|Indiana|21|27||College Football Playoff National Championship Presented by AT&T
 </script>
 <script type="application/json" id="d-depth" data-src="d/d-depth.0.25d6d11bec.txt"></script>
-<script type="text/x-jsh-app" data-src="d/a-0.3d21582b06.js"></script>
+<script type="text/x-jsh-app" data-src="d/a-0.9683a93640.js"></script>
 <script type="text/x-jsh-app">
 /* viz:start - small data graphics (2026-12-22, Jamo: "improve the overall feel and graphics"). Inlined by each hub's
    build.sh in front of the app (like winodds.js), so the hubs' tables and tiles can draw with it on their first paint.

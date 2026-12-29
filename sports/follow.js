@@ -153,7 +153,8 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
      colors, with the run in words), and a scoring feed whose new lines slide in. Everything comes from the scoring
      timeline (tl) the card already loads. A slim scoreboard also drops in under the hub header once the big score
      header has scrolled away (miniBar, below). */
-  var CSS = '.wo{margin-top:14px}.wo .wo-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}'
+  var CSS = '.wo-wait{min-height:390px}@media (min-width:900px){.wo-wait{min-height:378px}}.wo-w1,.wo-w2{display:block;border-radius:7px;background:var(--surface-3,rgba(255,255,255,.08));opacity:.55}.wo-w1{height:12px;margin:34px 0 14px}.wo-w2{height:190px;border-radius:12px}'
+    + '.wo{margin-top:14px}.wo .wo-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}'
     + '.wo-live{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ff6b81}'
     + '.wo-live[hidden]{display:none}'
     + '.wo-live i{width:8px;height:8px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 0 0 rgba(255,77,109,.6);animation:woPulse 1.6s ease-out infinite}'
@@ -235,7 +236,7 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
     var end = live ? {per: (j.pc && j.pc[0]) || 1, sec: (j.pc && j.pc[1]) || 0} : null;
     var S = series(o, j.tl || [], end); if (S.pts.length < 2) { el.hidden = true; return; }
     var p = S.pts[S.pts.length - 1].p, fav = o.mu >= 0 ? o.hn : o.an, q = function(s){ return el.querySelector(s); }, first = !el._built;
-    el.hidden = false;
+    el.hidden = false; el.classList.remove('wo-wait');
     if (first) { el._built = true;
       el.innerHTML = '<div class="hd wo-hd"><h3>Win chance</h3><span class="wo-live" hidden><i></i>Live</span></div><div class="bd">'
         + '<div class="wo-ml"><span><b class="pa">50%</b> <em>' + esc(o.an) + '</em></span><span><em>' + esc(o.hn) + '</em> <b class="ph">50%</b></span></div>'
@@ -252,9 +253,11 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
     if (live && !el._wt) el._wt = setInterval(function(){ if (!el.isConnected) { clearInterval(el._wt); return; } if (!D.hidden) load(el); }, 30000);
     if (!live && el._wt) { clearInterval(el._wt); el._wt = 0; }
   }
-  function load(el){ var o = opts(el); if (!o.lg || !o.id) return;
-    fetch('/api/' + o.lg + '/game?event=' + encodeURIComponent(o.id), {cache: 'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if (j && el.isConnected) draw(el, j); }).catch(function(){}); }
-  function scan(root){ (root || D).querySelectorAll('.wo[data-lg]:not([data-wo-on])').forEach(function(el){ el.setAttribute('data-wo-on', '1'); el.classList.add('card'); el.hidden = true; css(); load(el); }); sparks(root); }
+  /* 12-29: the card holds its place while the play-by-play is on its way (it used to appear a second in and push the page down 450px); no data, no card */
+  function gone(el){ if (el.classList.contains('wo-wait')) el.hidden = true; }
+  function load(el){ var o = opts(el); if (!o.lg || !o.id) { gone(el); return; }
+    fetch('/api/' + o.lg + '/game?event=' + encodeURIComponent(o.id), {cache: 'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if (!el.isConnected) return; if (j) draw(el, j); else gone(el); }).catch(function(){ gone(el); }); }
+  function scan(root){ (root || D).querySelectorAll('.wo[data-lg]:not([data-wo-on])').forEach(function(el){ el.setAttribute('data-wo-on', '1'); el.classList.add('card', 'wo-wait'); el.innerHTML = '<div class="hd wo-hd"><h3>Win chance</h3></div><div class="bd" aria-hidden="true"><i class="wo-w1"></i><i class="wo-w2"></i></div>'; css(); load(el); }); sparks(root); }
   /* the slim scoreboard: on a game page, once the big score header has scrolled under the hub header, the teams, score,
      clock and live win chance stay pinned there; tap it to go back to the top. Reads window.JSH_GAME(id). */
   function miniBar(v){

@@ -250,7 +250,8 @@
       prev.setAttribute('data-cmu-lg', d.lg); prev.setAttribute('data-cmu-id', d.id); prev.setAttribute('data-cmu-a', d.a || ''); prev.setAttribute('data-cmu-h', d.h || ''); prev.setAttribute('data-cmu-an', d.an || d.a || ''); prev.setAttribute('data-cmu-hn', d.hn || d.h || '');
       prev.setAttribute('data-cmu-ac', d.ac || ''); prev.setAttribute('data-cmu-hc', d.hc || ''); prev.setAttribute('data-cmu-mu', d.mu || '0');
       prev.innerHTML = '<span class="ic">' + ICON + '</span><span><b>' + (live ? 'Catch me up' : 'How it happened') + '</b><small>' + (live ? 'The game so far, in about 15 seconds' : 'The story of this game, in about 15 seconds') + '</small></span><span class="go" aria-hidden="true">›</span>'; } }
-  var due = 0; function soon(){ if (due) return; due = setTimeout(function(){ due = 0; try { strips(); } catch (x) {} }, 350); }
+  var due = 0; function soon(){ if (D.querySelector('.wo-wait:not([data-cmu-on])')) { D.querySelectorAll('.wo-wait').forEach(function(w){ w.setAttribute('data-cmu-on', '1'); }); try { strips(); } catch (x) {} }   /* 12-29: the strip comes with the card, in the same frame */
+    if (due) return; due = setTimeout(function(){ due = 0; try { strips(); } catch (x) {} }, 350); }
   function start(){ strips(); try { new MutationObserver(soon).observe(D.body, {childList: true, subtree: true, attributes: true, attributeFilter: ['hidden']}); } catch (x) {} }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start); else start();
 

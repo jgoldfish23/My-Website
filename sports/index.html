@@ -805,6 +805,8 @@ html.jsh-xmas :is(.jsh-dock,.btab,.jbl){background:#081b12!important;border-colo
   document.head.appendChild(s);
 })();
 </script>
+<script>/* 12-29: college basketball pages whose section has no second menu row (Teams, Draft, Settings); the style block below then keeps no room for one */
+if (/^\/cbb\//.test(location.pathname) && /^#\/(teams?|player|draft|settings)(\/|$)/.test(location.hash)) document.documentElement.classList.add('jsh-1row');</script>
 <script>(function(){ try { var v = localStorage.getItem('jsh-text'); if (v === '1' || v === '2') document.documentElement.classList.add('jsh-t' + v); } catch (e) {} })();</script>
 <style>
 html.jsh-t1 :is(#view,#fd,#lv){zoom:1.12}
@@ -837,9 +839,16 @@ header.top .nav:not(.navg){min-height:96px}
 #asof.asof:not(.asof-bar):not(:has(>.asof-i)){box-sizing:border-box;height:22px;min-height:0;overflow:hidden;visibility:hidden}
 @media (min-width:761px){header.top:has(.nav:not(.navg)) #ticker[hidden]{display:block!important;visibility:hidden;height:35px}}
 @media (max-width:760px){header.top .nav:not(.navg){min-height:47px}#asof.asof:not(.asof-bar):not(:has(>.asof-i)){display:none}}
+html.jsh-1row header.top .nav:not(.navg){min-height:0;height:44px;overflow:hidden}@media (max-width:760px){html.jsh-1row header.top:has(.nav:not(.navg)){box-sizing:border-box;height:1px;overflow:hidden}}
+/* 12-29 player pages: the Player card button comes with the page (each hub's renderPlayer), so its look lives here and not in playercard.js; the icon is a mask */
+.pc-open{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin-top:10px;padding:0 15px;border-radius:999px;border:1px solid rgba(251,191,36,.5);background:linear-gradient(100deg,rgba(251,191,36,.2),rgba(251,191,36,.06));color:inherit;font:800 13.5px/1 Inter,system-ui,sans-serif;cursor:pointer;position:relative;z-index:2}
+.pc-open::before{content:"";width:16px;height:16px;flex:none;background:currentColor;--pi:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect x=%275%27 y=%273%27 width=%2714%27 height=%2718%27 rx=%272.5%27/%3E%3Ccircle cx=%2712%27 cy=%279.5%27 r=%272.6%27/%3E%3Cpath d=%27M8.5 16.5h7%27/%3E%3C/svg%3E");-webkit-mask:var(--pi) center/contain no-repeat;mask:var(--pi) center/contain no-repeat}
+.pc-open:hover{border-color:rgba(251,191,36,.9)}.pc-open:focus-visible{outline:2px solid #8fb4ff;outline-offset:2px}
+/* a header's decorations (snow cap, light sweep, frame) never take a row of their own: the NFL and CBB headers grew 12px when the sweep arrived */
+.thead>:is(.jsh-cap,.jg-sweep,.holo-frame,.sh-tb){position:absolute!important}
 /* 12-29: a game page's Catch me up strip and Win chance card, before winodds.js reaches them: the room both will take (it sets data-wo-on and carries on from there) */
 .wo[data-lg]:not([data-wo-on]){margin-top:14px;min-height:471px}@media (min-width:900px){.wo[data-lg]:not([data-wo-on]){min-height:459px}}
-body:not(.tvfull) #view{min-height:calc(100vh - 96px)}   /* the footer starts below the screen, not in the middle of a page that is still loading */
+body:not(.tvfull) #view{min-height:calc(100vh - 96px)}html.jsh-1row body:not(.tvfull) #view{min-height:calc(100vh - 46px)}   /* the footer starts below the screen, not in the middle of a page that is still loading */
 /* 12-22 (feel and graphics): on phones a game's header is a scoreboard - one row per team with its score at the right
    edge, the winner bright and marked - instead of two team blocks with the score between them. Only when there are
    score numbers (.sc-num), so a game that has not started keeps its "at 7:00 PM" layout. The hubs' markup is untouched:
@@ -1406,7 +1415,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Catch me up (polish/catchup.js, 2026-12-12): the game so far in 15 seconds, on game pages and the Live Center -->
 <script src="/sports/catchup.js?v=20261229a" defer></script>
 <!-- Player cards (polish/playercard.js, 2026-12-12): a collectible-style card for any NBA or NFL player, shareable as a picture -->
-<script src="/sports/playercard.js?v=20261212b" defer></script>
+<script src="/sports/playercard.js?v=20261229a" defer></script>
 <!-- One pop-up look + loading placeholders (polish/sheets.js, 2026-12-12): every pop-up gets the Catch me up sheet look; "Loading" lines get soft placeholder bars -->
 <script src="/sports/sheets.js?v=20261212a" defer></script>
 <!-- The bolder scoreboard (polish/bold.js, 2026-12-12): bigger scores, team-color washes and bars in place of outlines -->

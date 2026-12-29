@@ -5,14 +5,14 @@
    Data: /sports/cards.json, written by sports-hub/cards/build_cards.pl from the hubs' own roster and stat files and
    fetched the first time a card is asked for. Nothing on a card is typed by hand or invented.
    Where it opens from:
-     - NBA and NFL player pages: a "Player card" button under the player's name;
+     - NBA and NFL player pages: a "Player card" button under the player's name (drawn by the hub itself, styled in hubbar.html);
      - anything with data-pc-href="/nba/#/player/TEAM/Name" (Mystery Player's result, Catch me up's player rows);
      - window.JSHCard.open('nba', 'Lauri Markkanen', 'UTAH').
    A photo the browser will not let a picture use is left off the shared picture (the team logo stands in). */
 (function(){
   var D = document, W = window; if (W.JSHCard) return;
   var esc = function(x){ return String(x == null ? '' : x).replace(/[&<>"]/g, function(c){ return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
-  var key = function(s){ var t = String(s || ''); try { t = t.normalize('NFD').replace(/[̀-ͯ]/g, ''); } catch (x) {} return t.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  var key = function(s){ var t = String(s || ''); try { t = t.normalize('NFD').replace(/[̀-ͯ]/g, ''); } catch (x) {} return t.toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, '').replace(/[^a-z0-9]/g, ''); };   /* as the hubs' dkey: the NFL roster says "Kyle Pitts Sr.", the stats file "Kyle Pitts" */
   var LG = {nba: 'NBA', nfl: 'NFL'};
   var DATA = null, WAIT = null;
   function load(){ if (DATA) return Promise.resolve(DATA); if (WAIT) return WAIT;
@@ -60,14 +60,11 @@
     + '.pc-back.on .pc-foil.sweep{animation:pcSweep 1.25s .15s ease-out both}@keyframes pcSweep{from{background-position:120% 50%}to{background-position:-20% 50%}}'
     + '.pc-act{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;flex:none}'
     + '.pc-b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:800 14px/1 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}'
-    + '.pc-b.pri{background:#fff;border-color:#fff;color:#0b101d}.pc-b:hover{background:rgba(255,255,255,.2)}.pc-b.pri:hover{background:#e8edf5}.pc-b:focus-visible,.pc-open:focus-visible{outline:2px solid #8fb4ff;outline-offset:2px}.pc-b[disabled]{opacity:.6;cursor:default}'
+    + '.pc-b.pri{background:#fff;border-color:#fff;color:#0b101d}.pc-b:hover{background:rgba(255,255,255,.2)}.pc-b.pri:hover{background:#e8edf5}.pc-b:focus-visible{outline:2px solid #8fb4ff;outline-offset:2px}.pc-b[disabled]{opacity:.6;cursor:default}'
     + '.pc-msg{min-height:18px;font:600 13px/1.3 Inter,system-ui,sans-serif;color:rgba(255,255,255,.8);text-align:center;flex:none}'
-    + '.pc-open{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin-top:10px;padding:0 15px;border-radius:999px;border:1px solid rgba(251,191,36,.5);background:linear-gradient(100deg,rgba(251,191,36,.2),rgba(251,191,36,.06));color:inherit;font:800 13.5px/1 Inter,system-ui,sans-serif;cursor:pointer;position:relative;z-index:2}'
-    + '.pc-open svg{width:16px;height:16px}.pc-open:hover{border-color:rgba(251,191,36,.9)}'
     + '[data-pc-href]{cursor:pointer}.pc-tap{text-decoration:underline;text-decoration-style:dotted;text-decoration-color:rgba(251,191,36,.8);text-underline-offset:4px;border-radius:4px}.pc-tap:focus-visible{outline:2px solid #8fb4ff;outline-offset:2px}'
     + '@media (max-height:640px){.pc-stage{width:min(300px,80vw,calc((100vh - 130px) * .714))}}'
     + '@media (prefers-reduced-motion:reduce){.pc-back,.pc{transition:none}.pc{transform:none;opacity:1}.pc-back.on .pc-foil.sweep{animation:none}}';
-  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><circle cx="12" cy="9.5" r="2.6"/><path d="M8.5 16.5h7"/></svg>';
   function css(){ if (D.getElementById('pc-css')) return; var s = D.createElement('style'); s.id = 'pc-css'; s.textContent = CSS; (D.head || D.documentElement).appendChild(s); }
 
   function cardHTML(p, j){ var c = tones(p, j), nm = names(p), b = bio(p), tm = c.team[0] || p.t;
@@ -163,13 +160,11 @@
     Array.prototype.forEach.call(els, function(el){ var v = String(el.getAttribute('data-pc-try') || '').split('|'); if (v.length < 3 || !LG[v[0]]) return; var p = find(j, v[0], v.slice(2).join('|'), v[1]); if (!p) return;
       el.setAttribute('data-pc-href', '/' + p.l + '/#/player/' + encodeURIComponent(p.t) + '/' + encodeURIComponent(p.n)); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', p.n + ', open the player card'); el.classList.add('pc-tap'); }); }); }
 
-  /* NBA and NFL player pages: a "Player card" button under the name, once the card is known to exist */
-  function place(){ var q = parse(location.pathname + location.hash); if (!q) return; var ttl = D.querySelector('#view > .thead .ttl'); if (!ttl || ttl.querySelector('.pc-open')) return;
-    var sig = q.lg + '|' + q.team + '|' + q.name; if (ttl.getAttribute('data-pc-try') === sig) return; ttl.setAttribute('data-pc-try', sig);
-    load().then(function(j){ if (!j || !find(j, q.lg, q.name, q.team) || !ttl.isConnected || ttl.querySelector('.pc-open')) return; css();
-      var b = D.createElement('button'); b.type = 'button'; b.className = 'pc-open'; b.setAttribute('data-pc-href', '/' + q.lg + '/#/player/' + encodeURIComponent(q.team) + '/' + encodeURIComponent(q.name)); b.innerHTML = ICON + 'Player card'; ttl.appendChild(b); }); }
-  var due = 0; function soon(){ if (due) return; due = setTimeout(function(){ due = 0; try { place(); } catch (x) {} }, 400); }
-  function start(){ if (!/^\/(nba|nfl)\//.test(location.pathname)) return; place(); try { new MutationObserver(soon).observe(D.getElementById('view') || D.body, {childList: true, subtree: true}); } catch (x) {} W.addEventListener('hashchange', soon); }
+  /* NBA and NFL player pages carry their own "Player card" button (12-29: each hub's renderPlayer draws it with the page; added
+     here once cards.json had landed, it pushed the page down 50px a second or two in). This only fetches the cards ahead of the tap. */
+  function warm(){ if (!DATA && !WAIT && D.querySelector('#view > .thead .pc-open')) load(); }
+  var due = 0; function soon(){ if (due) return; due = setTimeout(function(){ due = 0; warm(); }, 400); }
+  function start(){ if (!/^\/(nba|nfl)\//.test(location.pathname)) return; soon(); try { new MutationObserver(soon).observe(D.getElementById('view') || D.body, {childList: true, subtree: true}); } catch (x) {} W.addEventListener('hashchange', soon); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start); else start();
 
   W.JSHCard = {open: open, close: close, load: load, css: css, mark: mark};

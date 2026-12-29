@@ -3849,3 +3849,39 @@ a.lab-k:hover{color:var(--ink)}
 }
 /* 12-22: on a computer the numbers sit beside the name instead of on their own row under a gap */
 @media (min-width:721px){.thead.th-team .ttl{flex:1 1 360px;min-width:0}}
+/* 12-29 The upset math (Game Day, before kickoff): one dot a game, then the levers. Gold means the underdog won; the bar is our team's color. */
+.upm{margin-top:6px;scroll-margin-top:112px}
+.bwm-f a+a{margin-left:14px}
+.upm-lead{margin:0 0 12px;font-size:15px;line-height:1.45}
+.upm-r{display:grid;gap:12px}
+.upm-rl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px;color:var(--ink-2)}
+.upm-rl b{font:800 17px/1.1 "Inter Tight",Inter,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.upm-dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.upm-dots i,.upm-key i{display:block;width:11px;height:11px;border-radius:50%;background:color-mix(in srgb,var(--ink-3) 38%,transparent)}
+.upm-dots i.w,.upm-key i.w{background:#f2b632;box-shadow:0 0 0 1px rgba(120,80,0,.35)}
+.upm-key{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:12px;color:var(--ink-3)}
+.upm-key i:nth-of-type(2){margin-left:10px}
+.upm-h{font:800 17px/1.2 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.01em;margin-bottom:4px}
+.upm-l,.upm-m{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.upm-l p{margin:0;font-size:14px;line-height:1.45;color:var(--ink-2)}.upm-l p b{color:var(--ink)}
+.upm-bs{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.upm-b{padding:5px 10px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.upm-b.on{background:rgba(242,182,50,.18);border-color:rgba(242,182,50,.55);color:var(--ink)}
+.upm-big{display:flex;align-items:center;gap:14px;margin-top:6px}
+.upm-pc{font:800 46px/1 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;min-width:2.15em}
+.upm-mood{font-size:14px;line-height:1.35;color:var(--ink-2)}
+.upm-bar{position:relative;height:12px;border-radius:999px;background:var(--surface-3);margin-top:8px}
+.upm-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--c);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.upm-bar u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:2px;background:var(--ink)}
+.upm-ev{margin:10px 0 0;font-size:13.5px;color:var(--ink-2)}.upm-ev b{color:var(--ink)}
+.upm-lv{margin-top:14px}
+.upm-ll{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:14px}.upm-ll span{font-size:12px;color:var(--ink-3)}
+.upm-ch{display:flex;gap:6px;margin-top:7px}
+.upm-ch button{appearance:none;flex:1 1 0;min-width:0;min-height:42px;padding:0 2px;border-radius:11px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:700 14px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.upm-ch button[aria-pressed=true]{background:#f2b632;border-color:#f2b632;color:#1d1503}
+.upm-f{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.upm-f button{min-height:40px}
+.upm [hidden]{display:none!important}
+.upm .mini{margin:12px 0 0}
+.upm .card>.bd{padding-top:16px}.upm-a:empty{display:none}.upm-a:empty+.upm-m,.upm-a>.upm-l:first-child{margin-top:0;padding-top:0;border-top:0}
+@media (min-width:960px){.upm.two .card>.bd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px}.upm.two .upm-m{margin-top:0;padding:0 0 0 32px;border-top:0;border-left:1px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){.upm-bar i{transition:none}}

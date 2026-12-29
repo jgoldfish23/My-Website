@@ -585,7 +585,7 @@ function bowlFavCardHTML(){ const t=(SETTINGS.fav&&T[SETTINGS.fav])||T['BYU']; i
   return '<div class="bwm" style="--c1:'+c1+';--c2:'+c2+'"><a class="bwm-a" href="#/gameday/'+enc(g.id)+'"><span class="bwm-h">'+esc(bowlShort(g.postName))+'</span>'
     +row(t, on?my:pw!=null?pct(pw):'', g.played&&my<th)+row(g.tbd?{tbd:1}:o, on?th:pw!=null?pct(1-pw):'', g.played&&th<my)
     +(pw!=null?'<span class="bwm-b" aria-hidden="true"><i style="width:'+Math.max(2,Math.min(98,pw*100)).toFixed(1)+'%"></i></span><span class="bwm-k"><span>Hub win chance</span>'+(g.spread!=null?'<span>'+esc(spreadStr(g,{short:true}))+(g.total!=null?' · o/u '+g.total:'')+'</span>':'')+'</span>':'')
-    +'<span class="bwm-w"><b>'+when+'</b>'+(away?'<span>'+away+'</span>':'')+'</span></a><div class="bwm-f"><span>'+esc(g.postSite||'')+'</span><a href="#/settings">change team</a></div></div>'; }
+    +'<span class="bwm-w"><b>'+when+'</b>'+(away?'<span>'+away+'</span>':'')+'</span></a><div class="bwm-f"><span>'+esc(g.postSite||'')+'</span>'+(!on&&!g.tbd&&umPeers({line:g.spread!=null&&isFinite(g.spread)?+g.spread:null})?'<a href="#/gameday/'+enc(g.id)+'" data-um-go="'+esc(g.id)+'">The upset math ›</a>':'')+'<a href="#/settings">change team</a></div></div>'; }
 /* ---------- title odds board (2026-12-18, Jamo: "Since it's gameday for BYU, do a fun BYU football and college football upgrade and
    change") ----------
    On the bowl scoreboard (the CFB front page in bowl season): every Playoff team's chance to win the national title, worked
@@ -976,7 +976,10 @@ function injCls(s){ s=s||''; return /out|suspend|season/i.test(s)?'out':/doubt/i
 function injRank(s,c){ return ({out:0,doubt:1,quest:2,info:3,likely:4})[c||injCls(s)]; }
 function injPill(st,cls){ return '<span class="ij-st ij-'+(cls||injCls(st))+'">'+esc(st||'—')+'</span>'; }
 function injSrc(list){ return (list||[]).map(s=>(s.u?'<a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.t)+'</a>':esc(s.t))+(s.d?' <span class="dim">'+esc(s.d)+'</span>':'')).join(' · '); }
-function injFeatRows(F,full){ return (F.players||[]).slice().sort((a,b)=>injRank(a.status,a.cls)-injRank(b.status,b.cls)).map(p=>{ const sp=String(p.status||'').split(/\s+[-\u2013]\s+/); const head=sp[0], more=sp.slice(1).join(' - '); /* 12-05: "Unclear - out on the last report" made a tall, cramped pill: the pill keeps the first word, the rest goes under the name */ return '<div class="ij-p"><div class="ij-h">'+injPill(head,p.cls||injCls(p.status))+'<span class="ij-who"><b>'+esc(p.name)+'</b><span class="dim">'+(p.num?'#'+esc(p.num)+' ':'')+esc(p.pos||'')+'</span>'+(more?'<span class="ij-more">'+esc(more.charAt(0).toUpperCase()+more.slice(1))+'</span>':'')+'</span></div>'
+/* 12-29: a status such as "Not on the Indiana reports (Dec. 15-17) - ..." or "Probable on the last report found (Dec. 17)" made a five-line pill,
+   and the same words sat under the player in the starting lineups. The pill keeps one or two words; the rest goes under the name. */
+function injHead(st){ const s=String(st||'').trim(), sp=s.split(/\s+[-\u2013]\s+/), head=sp[0], more=sp.slice(1).join(' - '); if(/^not on (the|any|either) .*reports?\b/i.test(head)) return {head:'Not listed', more:head+(more?'. '+more.charAt(0).toUpperCase()+more.slice(1):'')}; const m=/^(out|doubtful|questionable|probable|available|unclear)\s+((?:on|per|in|as of)\s.+)$/i.exec(head); return m?{head:m[1], more:m[2]+(more?'. '+more.charAt(0).toUpperCase()+more.slice(1):'')}:{head, more}; }
+function injFeatRows(F,full){ return (F.players||[]).slice().sort((a,b)=>injRank(a.status,a.cls)-injRank(b.status,b.cls)).map(p=>{ const {head, more}=injHead(p.status); /* 12-05: "Unclear - out on the last report" made a tall, cramped pill: the pill keeps the first word, the rest goes under the name */ return '<div class="ij-p"><div class="ij-h">'+injPill(head,p.cls||injCls(p.status))+'<span class="ij-who"><b>'+esc(p.name)+'</b><span class="dim">'+(p.num?'#'+esc(p.num)+' ':'')+esc(p.pos||'')+'</span>'+(more?'<span class="ij-more">'+esc(more.charAt(0).toUpperCase()+more.slice(1))+'</span>':'')+'</span></div>'
   +(full?(p.note?'<div class="ij-n">'+esc(p.note)+'</div>':'')+(p.history?'<div class="ij-hist">Official report: '+esc(p.history)+'</div>':'')+(p.src&&p.src.length?'<div class="ij-src">Source: '+injSrc(p.src)+'</div>':''):'')+'</div>'; }).join(''); }
 function injCoversRows(name,max){ const L=(INJC[name]||[]).slice().sort((a,b)=>injRank(a.st)-injRank(b.st)); return L.slice(0,max||999).map(x=>'<div class="ij-p ij-c"><div class="ij-h">'+injPill(x.st+(x.det&&!/^undisclosed$/i.test(x.det)?' · '+x.det:''),injCls(x.st))+'<span class="ij-who"><b>'+esc(x.n)+'</b><span class="dim">'+esc(x.pos)+(x.d?' · listed '+esc(x.d):'')+'</span></span></div></div>').join(''); }
 function injuryCardHTML(g){ const sides=[team(g.away),team(g.home)].filter(t=>t&&!t.other&&!t.tbd).sort((x,y)=>(y.name==='BYU')-(x.name==='BYU')); const feat=t=>INJF.teams&&INJF.teams[t.name];
@@ -2823,7 +2826,7 @@ if(GD2_TEST) window.__gd2={gd2ParseDD,gd2YtE,gd2LTG,gd2WinUs,gd2Swing,gd2StakesL
 function renderGameday(id){ setNav('gameday'); if(gd2RpRender(id)) return; let g=id&&gd2Game(id);
   if(!g){ g=gdPick('BYU'); if(!g){ view.innerHTML='<div class="note">No BYU game on the schedule.</div>'; return; } try{ history.replaceState(history.state,'','#/gameday/'+enc(g.id)); }catch(e){} }
   const a=team(g.away), h=team(g.home); const us=[g.home,g.away].indexOf('BYU')>=0?'BYU':(SETTINGS.fav&&[g.home,g.away].indexOf(SETTINGS.fav)>=0?SETTINGS.fav:g.home); const them=us===g.home?a:h; const on=g.live||g.played; const A=ARTICLES[g.id];
-  let html=(g.post?backBar('#/bowls','<a href="#/bowls">Bowls</a> · '+esc(g.postName)):backBar('#/game/'+enc(g.id),'<a href="#/game/'+enc(g.id)+'">Game page</a> · Week '+g.week))+'<div class="eyebrow" style="margin:6px 0 0">Game day'+(g.live?' · updates every 30 seconds':'')+'</div>'+gd2TopHTML(g,LIVE.sum[g.id],us);
+  let html=(g.post?backBar('#/bowls','<a href="#/bowls">Bowls</a> · '+esc(gd2Crumb(g.postName))):backBar('#/game/'+enc(g.id),'<a href="#/game/'+enc(g.id)+'">Game page</a> · Week '+g.week))+'<div class="eyebrow" style="margin:6px 0 0">Game day'+(g.live?' · updates every 30 seconds':'')+'</div>'+gd2TopHTML(g,LIVE.sum[g.id],us);
   html+='<div class="gd-links"><a class="btn" href="'+(g.post?'#/bowls':'#/game/'+enc(g.id))+'">'+(g.post?'Bowl schedule':A?(g.played&&A.recap?'Read the recap':'Read the preview'):'Full game page')+'</a>'+(typeof hlLink==='function'&&hlLink(g)?'<a class="btn primary" href="'+esc(hlLink(g))+'" target="_blank" rel="noopener">&#9654; Highlights</a>':'')+(g.post?(/Playoff/i.test(g.postName||'')?'<a class="btn" href="#/playoff">Playoff bracket ›</a>':''):team(us).level==='FBS'?'<a class="btn" href="#/scenarios/'+enc(us)+'">What has to happen</a>':'')+gd2RpMenuHTML(us)+'</div>';
   html+=woHTML(g);
   if(on){ html+='<div class="grid gside" style="margin-top:14px"><div class="gmain">'+gdDrives(g)+'</div><div class="gd-col">'+gdTeamStats(g)+gdLeaders(g)+gdStakes(g,us)+'</div></div>'; }
@@ -4560,6 +4563,10 @@ function pwBand(w){ const nm=cfpFocus(), t=T[nm]; if(!t||t.level!=='FBS'||w<CUR_
 document.addEventListener('click', e=>{ const b=e.target.closest&&e.target.closest('[data-pwrun]'); if(!b) return; const w=+b.dataset.pwrun, nm=cfpFocus(); b.disabled=true; b.textContent='Playing out the season '+RG_SIMS127.toLocaleString()+' times…';
   setTimeout(()=>{ let s=null; try{ s=pwCompute(w,nm); }catch(x){} pwKeep(w,nm,(s&&(s.big.length||s.me))?s:{none:1}); rerenderQuiet(); }, 40); });
 /* publish time: last week's, this week's and next week's lists for the default team, shipped with the page (scripts/precalc.cjs) */
+/* 12-29: the hub's own pregame start (margin, spread of results, the line it was built on) for every game in the next two weeks, for the home page.
+   scripts/precalc.cjs saves it as /sports/hubmu-<hub>.json at publish and sports-hub/build.sh puts it in the home page, so a home card and the
+   hub show the same win chance (BYU-Georgia read 12% at home and 13% here). */
+window.__jshMu=function(){ const o={}, now=Date.now(); try{ gd2PostInit(); }catch(e){} G.concat(Object.values(POSTG)).forEach(g=>{ if(g.played||g.live||g.tbd||g.spread==null||!isFinite(g.spread)) return; const d=Date.parse(g.date+'T12:00:00Z'); if(!(d>now-2*864e5&&d<now+14*864e5)) return; const s=woStart(g); if(isFinite(s.mu)) o[g.id]=[+s.mu.toFixed(2),s.sd,+g.spread]; }); return o; };
 window.__jshPrecalc=function(){ const out={}, nm=cfpFocus(); [CUR_WEEK-2, CUR_WEEK-1, CUR_WEEK, CUR_WEEK+1].forEach(w=>{ if(!WEEKS.includes(w)||w>14) return;   /* a week either side of what the phone may call "this week": the publish machine runs on UTC and can roll over first */ let s=null; try{ s=pwCompute(w,nm); }catch(e){} out['pw'+w]={k:pwKey(w,nm), s:(s&&(s.big.length||s.me))?s:{none:1}}; }); return out; };   /* next week too, so looking ahead needs no button; a week with nothing to show says so rather than offering one */
 function renderRooting(name, sort){ setNav('rooting'); const t=(name&&T[name]&&T[name].level==='FBS')?T[name]:(T[cfpFocus()]||T['BYU']); sort=sort==='impact'?'impact':'time';
   if(!t||t.level!=='FBS'){ view.innerHTML=backBar('#/scenarios')+'<div class="note">The rooting guide covers FBS teams in the College Football Playoff race.</div>'; return; }
@@ -5168,7 +5175,7 @@ function gdxTapeHTML(g, us){ const a=team(g.away), h=team(g.home); if(a.other||h
     +rows.map(r=>{ const b=better(r[3],r[4],r[5]); const v=(x,k)=>r[0]==='Last 5'?'<span class="gx-fr">'+form(x)+'</span>':esc(String(x)); return '<div class="gt-r"><b class="'+(b==='a'?'up':'')+'">'+v(r[1])+'</b><div class="gt-m"><em>'+esc(r[0])+'</em>'+bar(r[3],r[4],r[5])+'</div><b class="'+(b==='h'?'up':'')+'">'+v(r[2])+'</b></div>'; }).join('')+'</section>'; }
 function gdxNo(name, pn){ const d=DEPTH[name]; if(!d||!d.depth) return ''; const k=dkey(pn); for(const p of d.depth) for(const x of (p.players||[])) if(x.n&&dkey(x.n)===k) return x.no||''; return ''; }
 function gdxHurt(name, pn){ const k=dkey(pn); const F=INJF.teams&&INJF.teams[name];
-  if(F){ const p=(F.players||[]).find(x=>dkey(x.name)===k); if(!p) return null; const c=p.cls||injCls(p.status); return {st:String(p.status||'').split(/\s+[-–]\s+/)[0], out:/^out/i.test(p.status||'')||c==='out', ver:1}; }
+  if(F){ const p=(F.players||[]).find(x=>dkey(x.name)===k); if(!p) return null; const c=p.cls||injCls(p.status); const st=injHead(p.status).head; if(/^(not listed|expected to play|available|full.?go)/i.test(st)) return null;   /* 12-29: nothing to flag on a player who is set to play */ return {st, out:/^out/i.test(p.status||'')||c==='out', ver:1}; }
   if(name==='BYU') return null;   /* BYU: verified list only */
   const L=INJC_STALE?null:INJC[name]; const x=L&&L.find(y=>dkey(y.n)===k); return x?{st:x.st, out:/^out/i.test(x.st||''), ver:0}:null; }
 function gdxWatchHTML(g, us){ const a=team(g.away), h=team(g.home); const [ca,ch]=gdxPair(a,h,us);
@@ -5196,7 +5203,7 @@ function gdxFinalHTML(g, us){ if(!g.played) return ''; const a=team(g.away), h=t
 function gdxSeries(g, us){ const a=team(g.away), h=team(g.home); if(us!=='BYU') return; const opp=us===g.home?a:h; const box=view.querySelector('.gx-ser'); if(!box||typeof bhLoad!=='function') return;
   bhLoad().then(H=>{ if(!box.isConnected) return; const G=[]; H.S.forEach(s=>s.games.forEach(x=>{ if(x.o===opp.name&&x.res&&x.res!=='C'&&x.d!==g.date) G.push(x); })); if(!G.length){ box.remove(); return; }
     let w=0,l=0,t=0; G.forEach(x=>{ if(x.res==='W') w++; else if(x.res==='L') l++; else t++; }); const last=G.slice(-3).reverse();
-    box.innerHTML='<span class="gs-k">All-time vs '+esc(tshort(opp.name))+'</span><a class="gs-g" href="#/history/BYU/vs/'+enc(opp.name)+'"><b>BYU '+w+'-'+l+(t?'-'+t:'')+'</b> in '+G.length+' meetings &rsaquo;</a>'+last.map(x=>'<span class="gs-g"><b class="'+(x.res==='W'?'gx-w':'gx-l')+'">'+x.res+'</b> '+x.us+'-'+x.them+' <span class="dim">'+esc(String(x.d||'').slice(0,4))+'</span></span>').join(''); }).catch(()=>box.remove()); }
+    box.innerHTML='<span class="gs-k">All-time vs '+esc(tshort(opp.name))+'</span><a class="gs-g" href="#/history/BYU/vs/'+enc(opp.name)+'"><b>BYU '+w+'-'+l+(t?'-'+t:'')+'</b> in '+G.length+(G.length===1?' meeting':' meetings')+' &rsaquo;</a>'+last.map(x=>'<span class="gs-g"><b class="'+(x.res==='W'?'gx-w':'gx-l')+'">'+x.res+'</b> '+x.us+'-'+x.them+' <span class="dim">'+esc(String(x.d||'').slice(0,4))+'</span></span>').join(''); }).catch(()=>box.remove()); }
 { const _gdx=renderGameday; renderGameday=function(id){ _gdx(id); if(typeof gd2RpRoute==='function'&&gd2RpRoute()) return; const m=(location.hash||'').match(/^#\/gameday\/([^\/#?]+)/); const g=(id&&gd2Game(id))||(m&&gd2Game(dec(m[1]))); if(!g||view.querySelector('.gt, .gx-wrap, .gf')) return;
   const us=[g.home,g.away].indexOf('BYU')>=0?'BYU':(SETTINGS.fav&&[g.home,g.away].indexOf(SETTINGS.fav)>=0?SETTINGS.fav:g.home);
   try{
@@ -5373,6 +5380,8 @@ function pnRib(g){ try{ if(!g||!g.post||!/Playoff/i.test(g.postName||'')) return
 const PN_NEXT={r0:'q0',r1:'q1',r2:'q2',r3:'q3',q0:'s0',q1:'s0',q2:'s1',q3:'s1',s0:'f',s1:'f'};
 let PN_H=null, PN_HA=false;
 function pnHist(){ if(PN_H||PN_HA||typeof bhLoad!=='function') return PN_H; PN_HA=true; bhLoad().then(H=>{ PN_H=H; if(/^#\/gameday\//.test(location.hash||'')&&!view.querySelector('.pn-h')) rerenderQuiet(); }).catch(()=>{}); return null; }
+/* 12-29: "College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl" took three lines of the trail on a phone */
+function gd2Crumb(n){ const m=/^College Football Playoff (.+?) at the (.+)$/.exec(String(n||'')); return m?m[1]+' · '+pnBowl({name:n}):bowlShort(n); }
 function pnBowl(b){ const m=(String((b&&b.name)||'').match(/at the (.+?)(?: Presented by .*)?$/)||[])[1]; return m?m.replace(/^(Goodyear|Vrbo|Capital One|Allstate|Chick-fil-A) /,''):''; }
 function pnFoe(O, S, cur, nx){ const def=CFPK_GAMES.find(x=>x[0]===nx); if(!def) return null; const other=def[1]===cur?def[2]:def[1];
   if(typeof other==='number'){ const f=O.F[other-1]; return f?'No. '+f.seed+' seed '+esc(tshort(f.t.name)):null; }
@@ -5607,6 +5616,75 @@ function labTable(g, sk, conf){ const R=statRanks(false); const gi=LAB_GROUPS.fi
   const tw=view.querySelector('.lab-tw'); if(tw){ if(LAB.tg===gi[0]&&LAB.sl) tw.scrollLeft=LAB.sl; else LAB.sl=0; tw.addEventListener('scroll', ()=>{ LAB.sl=tw.scrollLeft; }, {passive:true}); } LAB.tg=gi[0]; }
 { const _labR=routeInner; routeInner=function(){ const h=location.hash||'#/'; const p=h.replace(/^#\/?/,'').split('#')[0].split('/').map(dec);
   if(p[0]==='lab'){ const keep=p[1]==='table'&&LAB.tg&&LAB.sl; if(!QUIET&&!keep) window.scrollTo(0,0); renderLab(p[1],p[2],p[3],p[4]); return; } _labR(); }; }
+/* ---------- The upset math (2026-12-29, Jamo: "Make some enhancements to the hub!!", BYU a 17.5-point underdog to No. 1 Georgia) ----------
+   On a bowl or Playoff Game Day before kickoff: (1) every FBS game this season with an underdog of about this size, split by who won
+   the turnover battle, one dot a game; (2) how the favorite lost this season (or its closest call); (3) levers: pick a turnover, big-play
+   or third-down margin and the hub's own win chance moves.
+   The model: the hub's number for the game is the start (woStart: 13% with nothing picked). Over every FBS-vs-FBS final with a closing
+   line and a box score, the margin beyond the line is fitted on how far each picked stat ran ahead of what a team with that line usually
+   gets (k x line). Picking a stat moves the expected margin by that fit and shrinks the spread of results, because less is left
+   unknown; a stat that is not picked stays unknown. It is refitted from the data on every load, one fit per set of picked stats.
+   Checked 12-29 on 801 games, fitted on odd weeks and scored on even ones and the other way round: log loss 0.520 with the line alone,
+   0.419 with turnovers, 0.342 with all three; games it called 81% were won 80%, 38% were won 34%. */
+const UM_L=[['to','Turnovers',[-2,-1,0,1,2,3]],['bg','20+ yard plays',[-4,-2,0,2,4]],['t3','Third downs',[-20,-10,0,10,20]]];
+let UM_D=null; const UM_FIT={}, UM_SEL={};
+function umThird(s){ const q=String(s||'').split('-').map(Number); return q[1]>0?100*q[0]/q[1]:null; }
+/* one line per game, from the underdog's side: m = its margin, line = minus the points it was getting */
+function umGames(){ if(UM_D) return UM_D; const seen={}; UM_D=[];
+  Object.keys(T).forEach(n=>(teamGames[n]||[]).forEach(g=>{ if(!g.played||seen[g.id]) return; seen[g.id]=1; if(!g.fbs||g.level!=='FBS'||!T[g.home]||!T[g.away]||g.spread==null||!isFinite(g.spread)||!+g.spread) return;
+    const b=boxFor(g), A=b&&b.team&&b.team.A, H=b&&b.team&&b.team.H; if(!A||!H||!A.adv||!H.adv||A.turnovers==null||H.turnovers==null) return; const ta=umThird(A.thirdDownEff), th=umThird(H.thirdDownEff); if(ta==null||th==null) return;
+    const hd=g.spread>0, d=hd?1:-1; UM_D.push({g, dog:hd?g.home:g.away, fav:hd?g.away:g.home, line:-Math.abs(g.spread), m:(g.hs-g.as)*d, to:(A.turnovers-H.turnovers)*d, bg:(H.adv.bg-A.adv.bg)*d, t3:(th-ta)*d}); }));
+  return UM_D; }
+function umFit(keys){ const id=keys.join(); if(UM_FIT[id]) return UM_FIT[id]; const D=umGames(), LL=D.reduce((s,x)=>s+x.line*x.line,0)||1, k={}; keys.forEach(q=>{ k[q]=D.reduce((s,x)=>s+x[q]*x.line,0)/LL; });
+  const X=D.map(x=>keys.map(q=>x[q]-k[q]*x.line)), e=D.map(x=>x.m-x.line), n=keys.length, M=keys.map((_,i)=>keys.map((_,j)=>X.reduce((s,r)=>s+r[i]*r[j],0)).concat(X.reduce((s,r,t)=>s+r[i]*e[t],0)));
+  for(let i=0;i<n;i++){ const p=M[i][i]||1e-9; for(let j=i;j<=n;j++) M[i][j]/=p; for(let r=0;r<n;r++) if(r!==i){ const f=M[r][i]; for(let j=i;j<=n;j++) M[r][j]-=f*M[i][j]; } }
+  const b=M.map(r=>r[n]); const sd=Math.sqrt(X.reduce((s,r,t)=>{ const z=e[t]-r.reduce((a,v,i)=>a+v*b[i],0); return s+z*z; },0)/(D.length||1)); return UM_FIT[id]={k,b,sd,keys}; }
+/* our chance, given the picks; mu and sd are the hub's own for this game, mu from our side */
+function umProb(mu,sd,sel){ const keys=UM_L.map(l=>l[0]).filter(q=>sel[q]!=null); if(!keys.length) return cdf(mu/sd); const f=umFit(keys), f0=umFit([]); let m=mu; keys.forEach((q,i)=>{ m+=f.b[i]*(sel[q]-f.k[q]*mu); }); return cdf(m/(sd*f.sd/f0.sd)); }
+const umRec=L=>{ const w=L.filter(x=>x.m>0).length; return w+'–'+(L.length-w); };
+const umSg=v=>v>0?'+'+v:v<0?'−'+Math.abs(v):'Even';
+function umSay(q,v,us,opp){ const a=esc(tshort(v<0?opp:us)), n=Math.abs(v); if(q==='to') return v?a+' wins turnovers by '+n:'turnovers are even'; if(q==='bg') return v?a+' has '+n+' more 20+ yard plays':'20+ yard plays are even'; return v?a+' is '+n+' points better on third down':'third downs are even'; }
+function umCtx(g){ if(!g||!g.post||g.live||g.played||g.tbd||!T[g.home]||!T[g.away]||(typeof JSHOdds==='undefined')) return null; if(umGames().length<150) return null;
+  const s=woStart(g); if(!isFinite(s.mu)) return null; const hasBYU=[g.home,g.away].indexOf('BYU')>=0; const us=hasBYU?'BYU':(SETTINGS.fav===g.home||SETTINGS.fav===g.away)?SETTINGS.fav:(s.mu>0?g.away:g.home), opp=us===g.home?g.away:g.home;
+  return {g, us, opp, mu:us===g.home?s.mu:-s.mu, sd:s.sd, line:g.spread!=null&&isFinite(g.spread)?(us===g.home?-g.spread:+g.spread):null}; }
+function umPeers(c){ if(c.line==null||Math.abs(c.line)<3.5) return null; const p=Math.abs(c.line); let L=[], w=1; for(;w<=5;w++){ L=umGames().filter(x=>Math.abs(-x.line-p)<=w); if(L.length>=100) break; } w=Math.min(w,5);   /* the closest lines that give about 100 games */ return L.length>=20?{L, lo:Math.max(0.5,p-w), hi:p+w, p}:null; }
+function umOut(c){ const sel=UM_SEL[c.g.id]||{}, base=umProb(c.mu,c.sd,{}), p=umProb(c.mu,c.sd,sel), ks=UM_L.map(l=>l[0]).filter(q=>sel[q]!=null), pc=Math.max(1,Math.min(99,Math.round(p*100))), b0=Math.max(1,Math.min(99,Math.round(base*100))), nm=tshort(c.us);
+  const say=ks.map(q=>umSay(q,sel[q],c.us,c.opp)), list=say.length>1?say.slice(0,-1).join(', ')+' and '+say[say.length-1]:say[0]||'';
+  const mood=!ks.length?'The hub’s number before you touch anything.':pc>=60?'That is a '+esc(nm)+' win more often than not.':pc>=45?'That is a coin flip.':pc>=28?'Now it is a real game.':pc>b0?'Better, but still a long shot.':pc<b0?'That is the wrong direction.':'Barely moves it.';
+  let ev=''; const P=umPeers(c); if(P&&ks.length&&c.line<0){ const hit=(x,q)=>{ const v=sel[q]; return v>0?x[q]>=v:v<0?x[q]<=v:Math.abs(x[q])<=(q==='t3'?5:q==='bg'?1:0); }; const H=P.L.filter(x=>ks.every(q=>hit(x,q))); if(H.length>=4) ev='Underdogs this size that did '+(ks.length>1?'all of that':'that')+' this season: <b>'+umRec(H)+'</b>.'; }
+  return {pc, b0, mood, ev, share:ks.length?'My path to a '+nm+' win over '+tshort(c.opp)+': '+list.replace(/&amp;/g,'&')+'. The hub goes from '+b0+'% to '+pc+'%. '+(c.us==='BYU'?'djgolding.com/1984':'djgolding.com/cfb/#/gameday/'+c.g.id):''}; }
+function umLoss(c){ /* how the favorite went down this season, or its closest call */ const fav=c.line!=null&&c.line<0?c.opp:c.line>0?c.us:null; if(!fav) return ''; const mine=umGames().filter(x=>x.dog===fav||x.fav===fav).map(x=>{ const s=x.dog===fav?1:-1; return {x, m:x.m*s, to:x.to*s, bg:x.bg*s, t3:x.t3*s, foe:x.dog===fav?x.fav:x.dog, pts:x.fav===fav?-x.line:null}; }).sort((a,b)=>a.m-b.m); if(!mine.length) return '';
+  const all=(teamGames[fav]||[]).filter(z=>z.played), lost=all.filter(z=>(z.home===fav?z.hs-z.as:z.as-z.hs)<0).length, L=mine[0]; if(L.m>=0&&(lost||L.m>8)) return '';
+  const lossy=L.m<0, F=esc(tshort(fav)); return umCase(lossy?(lost===1?F+' has lost once':F+'’s worst loss'):F+'’s closest call', L.x, L.foe); }
+/* our own best upset this season: the biggest line we have already beaten */
+function umOwn(c){ if(!(c.line<=-3)) return ''; const W=umGames().filter(x=>x.dog===c.us&&x.m>0&&x.line<=-3).sort((a,b)=>a.line-b.line)[0]; return W?umCase(esc(tshort(c.us))+' has done it already', W, c.us):''; }
+/* one game told in the three numbers, from who's side */
+function umCase(title, x, who){ const g=x.g, s=x.dog===who?1:-1, foe=x.dog===who?x.fav:x.dog, ws=g.home===who?g.hs:g.as, fs=g.home===who?g.as:g.hs, A=esc(tshort(who)), B=esc(tshort(foe)), to=x.to*s, bg=x.bg*s, t3=Math.round(x.t3*s), pts=x.dog===who?-x.line:0;
+  const bit=(on,txt)=>'<span class="upm-b'+(on?' on':'')+'">'+txt+'</span>';
+  return '<div class="upm-l"><div class="upm-h">'+title+'</div><p><b>'+(ws>fs?A+' '+ws+', '+B+' '+fs:B+' '+fs+', '+A+' '+ws)+'</b> on '+fmtDate(g.date,false)+(pts?(ws>fs?', as a '+pts+'-point underdog':', getting '+pts+' points'):'')+'. '+A+'’s side of it:</p><div class="upm-bs">'+bit(to>0,'Turnovers '+(to?umSg(to):'even'))+bit(bg>0,'20+ yard plays '+(bg?umSg(bg):'even'))+bit(t3>0,'Third downs '+(t3?umSg(t3)+' pts':'even'))+'</div></div>'; }
+function umHTML(g){ const c=umCtx(g); if(!c) return ''; const P=umPeers(c), us=esc(tshort(c.us)), sel=UM_SEL[g.id]||{}, o=umOut(c), dogs=c.line!=null&&c.line<0, D=umGames();
+  let h='<section class="upm'+(P?' two':'')+'" data-upm="'+esc(g.id)+'"><div class="sec"><h2>'+(dogs&&P?'The upset math':'What swings it')+'</h2><span class="muted">'+(P&&dogs?'how a '+Math.abs(c.line)+'-point underdog wins':'the three numbers that move this game')+'</span></div><div class="card"><div class="bd"><div class="upm-a">';
+  if(P){ const R=[['Won turnovers by 2 or more',P.L.filter(x=>x.to>=2)],['Won turnovers by 1',P.L.filter(x=>x.to===1)],['Even, or lost them',P.L.filter(x=>x.to<=0)]];
+    h+='<p class="upm-lead">FBS teams getting '+P.lo+' to '+P.hi+' points this season are <b>'+umRec(P.L)+'</b>. The turnover battle is where the upsets are.</p><div class="upm-r">'
+      +R.map(r=>{ const w=r[1].filter(x=>x.m>0).length; return '<div class="upm-row"><div class="upm-rl"><span>'+r[0]+'</span><b>'+umRec(r[1])+'</b></div><div class="upm-dots" role="img" aria-label="'+r[0]+': '+w+' wins in '+r[1].length+' games">'+r[1].slice().sort((a,b)=>b.m-a.m).map(x=>'<i'+(x.m>0?' class="w"':'')+' title="'+esc(tshort(x.dog))+(x.m>0?' beat ':' lost to ')+esc(tshort(x.fav))+' by '+Math.abs(x.m)+' (+'+(-x.line)+')"></i>').join('')+'</div></div>'; }).join('')
+      +'</div><div class="upm-key"><i class="w"></i> underdog won <i></i> underdog lost</div>'; }
+  h+=umLoss(c)+umOwn(c)+'</div>';
+  h+='<div class="upm-m"><div class="upm-h">Build the '+us+' win</div><div class="upm-big"><b class="upm-pc" aria-live="polite">'+o.pc+'%</b><span class="upm-mood">'+o.mood+'</span></div><div class="upm-bar" style="--c:'+uiColor(T[c.us])+'"><i style="width:'+o.pc+'%"></i><u style="left:'+o.b0+'%"></u></div><p class="upm-ev"'+(o.ev?'':' hidden')+'>'+o.ev+'</p>';
+  UM_L.forEach(l=>{ const k=umFit([l[0]]).k[l[0]]*c.mu, usual=l[0]==='t3'?Math.round(k)+' pts':k.toFixed(1); h+='<div class="upm-lv" role="group" aria-label="'+l[1]+', '+us+' margin"><div class="upm-ll"><b>'+l[1]+'</b><span>'+us+' margin'+(l[0]==='t3'?', in points':'')+' · usual here '+usual.replace('-','−').replace(/^(\d)/,'+$1')+'</span></div><div class="upm-ch">'
+    +l[2].map(v=>'<button type="button" data-um="'+l[0]+'" data-v="'+v+'" aria-pressed="'+(sel[l[0]]===v)+'">'+umSg(v)+'</button>').join('')+'</div></div>'; });
+  h+='<div class="upm-f"><button type="button" class="btn sm" data-um-clear'+(Object.keys(sel).length?'':' hidden')+'>Start over</button><button type="button" class="btn sm" data-pn-share="'+esc(o.share)+'"'+(o.share?'':' hidden')+'>Send my path to the group chat</button></div>'
+    +'<p class="mini">Fitted on '+D.length+' FBS games this season. Tap a choice again to clear it. These numbers go with winning; they do not all cause it, since a team that is ahead gets more chances at each of them.</p></div></div></div></section>';
+  return h; }
+let UM_GO='';   /* the favorite's card on the bowl scoreboard links straight to this section */
+document.addEventListener('click', e=>{ const b=e.target.closest&&e.target.closest('[data-um-go]'); if(b) UM_GO=b.getAttribute('data-um-go'); });
+document.addEventListener('click', e=>{ const b=e.target.closest&&e.target.closest('[data-um],[data-um-clear]'); if(!b) return; const box=b.closest('[data-upm]'); if(!box) return; const id=box.getAttribute('data-upm'), g=gd2Game(id), c=umCtx(g); if(!c) return; const s=UM_SEL[id]=UM_SEL[id]||{};
+  if(b.hasAttribute('data-um')){ const q=b.getAttribute('data-um'), v=+b.getAttribute('data-v'); if(s[q]===v) delete s[q]; else s[q]=v; } else UM_SEL[id]={};
+  const S=UM_SEL[id], o=umOut(c), q1=x=>box.querySelector(x); box.querySelectorAll('[data-um]').forEach(x=>x.setAttribute('aria-pressed', String(S[x.getAttribute('data-um')]===+x.getAttribute('data-v'))));
+  q1('.upm-pc').textContent=o.pc+'%'; q1('.upm-mood').textContent=o.mood; q1('.upm-bar i').style.width=o.pc+'%'; const ev=q1('.upm-ev'); ev.innerHTML=o.ev; ev.hidden=!o.ev;
+  const any=!!Object.keys(S).length; if(!any&&document.activeElement===q1('[data-um-clear]')) q1('[data-um]').focus({preventScroll:true}); q1('[data-um-clear]').hidden=!any; const sh=q1('[data-pn-share]'); sh.hidden=!any; sh.setAttribute('data-pn-share', o.share); });
+{ const _um=renderGameday; renderGameday=function(id){ _um(id); try{ if(typeof gd2RpRoute==='function'&&gd2RpRoute()) return; const m=(location.hash||'').match(/^#\/gameday\/([^\/#?]+)/); const g=(id&&gd2Game(id))||(m&&gd2Game(dec(m[1])))||(gd2Cur()||{}).g;
+    if(!g||view.querySelector('.upm')) return; const html=umHTML(g); if(!html) return; const at=view.querySelector('.gd-links')||view.querySelector('.card.pn'); if(at) at.insertAdjacentHTML('afterend', html);
+    if(UM_GO===g.id){ UM_GO=''; setTimeout(()=>{ const u=view.querySelector('.upm'); if(u) u.scrollIntoView({block:'start'}); }, 60); } }catch(e){} }; }
 route();
 if(LIVE.on){ setTimeout(()=>{ livePoll(true).then(liveSchedule); }, 30); }
 connectDb();

@@ -33,7 +33,7 @@
 </head>
 <body>
 <script>/* jsh-speed loader (sports-hub/speed/split.pl) */(function(){
-var URLS=["d/d-injuries.831fd3b629.txt","d/d-rosters.65669b0b93.txt","d/d-teamstats.4aaaf113f2.txt","d/d-box.0.4d774dbb41.txt","d/d-box.1.d343bd62c5.txt","d/d-box.2.9b0980efb1.txt","d/d-box.3.dbf1f97903.txt","d/d-box.4.c397d1f4c7.txt","d/a-0.3d21582b06.js","d/a-1.7629386e9c.js"], P={};
+var URLS=["d/d-injuries.831fd3b629.txt","d/d-rosters.65669b0b93.txt","d/d-teamstats.4aaaf113f2.txt","d/d-box.0.4d774dbb41.txt","d/d-box.1.d343bd62c5.txt","d/d-box.2.9b0980efb1.txt","d/d-box.3.dbf1f97903.txt","d/d-box.4.c397d1f4c7.txt","d/a-0.3d21582b06.js","d/a-1.d6461cb938.js"], P={};
 /* 2026-12-29: a 404 means a publish is still rolling out: ask again for up to about a minute, past the cache; no answer at all is tried once more, as before */
 function one(u,tries,n){ n=n||0; return fetch(u,n?{cache:'reload'}:undefined).then(function(r){ if(!r.ok){ var e=new Error('HTTP '+r.status); e.wait=r.status===404; throw e; } return r.text(); }).catch(function(err){
   if(err.wait&&n<16) return new Promise(function(ok){ setTimeout(ok, Math.min(4000, 400*(n+1))); }).then(function(){ return one(u,tries,n+1); }); if(!err.wait&&tries>0) return one(u,tries-1,n); throw err; }); }
@@ -494,6 +494,45 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
   body .cal-btn,body nav.ql a{min-height:36px;display:inline-flex;align-items:center}
 }
 </style>
+<style>
+/* ---------- Layout (2026-12-29, Jamo: "design and UI enhancements") - shared by the four hubs. Details: polish/README.md, "Layout rules". ----------
+   1. A card that starts with its body, no heading above it, had its first line on the card's top edge (.card .bd assumes a .hd). */
+.card:not(.ba-list,.ja-list,.roy-lad,.royh,.mk27,.trd-ghost)>.bd:first-child{padding-top:14px}
+/* 2. Score lists: every game is its own card with air around it; the list itself has no box (it drew a second frame around cards that already have one). */
+#view :is(.daygrp>.gmlist,.games){display:grid;gap:8px;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+#view :is(.daygrp>.gmlist,.games) .gm{margin:0;border:1px solid var(--line);border-radius:14px}
+/* 3. Computers: two games across. One game a row was 1,200 px wide with a few words at each end. */
+@media (min-width:1240px){
+  #view>.games,#view>.daygrp>.gmlist,#view .sch-done .daygrp>.gmlist{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #view :is(.daygrp>.gmlist,.games)>:not(.gm,.bb-w){grid-column:1/-1}
+  #view>.games>.gm:only-child,#view>.daygrp>.gmlist>:is(.gm,.bb-w):only-child{grid-column:1/-1}
+  #view>.games .gm:not(.dense),#view>.daygrp>.gmlist .gm:not(.dense),#view .sch-done .gm:not(.dense){grid-template-columns:minmax(0,1fr) 102px minmax(0,154px);gap:6px 12px;align-content:start;padding:12px 14px}
+  #view>.games .gm:not(.dense){grid-template-columns:minmax(0,1fr) 84px minmax(0,190px);gap:6px 12px}#view>.games .gm:not(.dense) .ln{font-size:12px}
+  #view>.games .gm:not(.dense) .arrow,#view>.daygrp>.gmlist .gm:not(.dense) .arrow,#view .sch-done .gm:not(.dense) .arrow{display:none}
+  #view .bb-w{display:flex;flex-direction:column}#view .bb-w>.gm{flex:1}
+}
+/* 4. Game pages on a computer: the tabs hide the side column's cards on most tabs, and an empty column a third of the page wide stayed behind. With one
+      side empty the other runs in two columns; an opened article takes the full width so nothing moves while you read. */
+@media (min-width:981px){
+  #view .gside:has(>.gmain):not(:has(>.gaside>:not(.jt-off))),#view .gside:has(>.gaside):not(:has(>.gmain>:not(.jt-off))){display:block}
+  #view .gside:has(>.gmain):not(:has(>.gaside>:not(.jt-off)))>.gaside,#view .gside:has(>.gaside):not(:has(>.gmain>:not(.jt-off)))>.gmain{display:none}
+  #view .gside:has(>.gmain):not(:has(>.gaside>:not(.jt-off)))>.gmain:has(>:not(.jt-off)~:not(.jt-off)),#view .gside:has(>.gaside):not(:has(>.gmain>:not(.jt-off)))>.gaside:has(>:not(.jt-off)~:not(.jt-off)){columns:2;column-gap:16px}
+  #view .gside>:is(.gmain,.gaside)>.card{break-inside:avoid}
+  #view .gside:not(:has(>.gaside>:not(.jt-off)))>.gmain>.card,#view .gside:not(:has(>.gmain>:not(.jt-off)))>.gaside>.card{margin-top:0!important;margin-bottom:16px}
+  #view .gside>.gmain>.card:has(details.ar-more[open]){column-span:all;margin-top:16px!important}
+  #view .gside>.gmain>.card:has(details.ar-more[open])>.bd{max-width:800px}
+}
+/* small phones: "by 21" stays together under the winner's name, a day heading fits on its line, and a ranked team's name comes before its record */
+@media (max-width:400px){#view .daygrp>h3{font-size:16.5px!important;letter-spacing:.04em}#view .gm.dense .dr:has(.apr)>.drec{display:none}}
+#view .hb-main>.livegrid+.sec{margin-top:20px}@media (min-width:981px){#view .homeband .hb-side>.sec:first-child{margin-top:4px}#view .homeband .hb-side>.sec:first-child+.sbt{margin-top:0}}
+.foot .jts{margin-left:16px}.tv-st .vibe-led{margin-right:6px}
+/* a conference name stays on one line and its note goes under it when there is no room */
+#view .confhead{flex-wrap:wrap}#view .confhead h3{white-space:nowrap}
+#view .wo+.card:not(.gside .card),#view .wo+.grid{margin-top:14px}
+/* 5. A dotted name link in a table: on touch screens the link is padded for the finger, which dropped its underline onto the badge below it. */
+@media (pointer:coarse){table td a.plink{border-bottom:0;text-decoration:underline dotted color-mix(in srgb,var(--ink-3) 70%,transparent);text-underline-offset:3px;text-decoration-thickness:1px}}
+.gm .st .wo-tag{margin-left:0;max-width:100%;white-space:normal;text-align:center}
+</style>
 <!-- 11-27 (accessibility): the first Tab stop skips the top bar and lands on the page's own content -->
 <a class="jsh-skip" href="#content">Skip to content</a>
 <style>/* a11y 12-05: on touch screens, links in tables get a taller tap area; the negative margin keeps every row the same height */@media (pointer:coarse){table td a{display:inline-block;padding-top:5px;padding-bottom:5px;margin-top:-5px;margin-bottom:-5px}}/* 12-23 (NBA alignment sweep): with that taller link, a team name in a table sat 3-4px higher than the small words beside it ("vs", "DIV", "relegated"). On touch screens the name and those words line up by their middles. */@media (pointer:coarse){table td .chip{vertical-align:middle}table td:has(>.chip)>:is(.dim,.tag,.pill,.muted){vertical-align:middle}}.jsh-vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}.jsh-skip{position:absolute;left:12px;top:-60px;z-index:2147483600;padding:10px 16px;border-radius:12px;background:#fff;color:#0f172a;font:700 15px/1.2 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}.jsh-skip:focus{top:10px;outline:3px solid #5b8cff;outline-offset:2px}</style>
@@ -720,7 +759,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Inter+Tight:wght@500..800&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 <script>function jshS(l){ var n=0; (window.__jshSt=window.__jshSt||[]).push(new Promise(function(ok){ (function go(){ setTimeout(function(){ fetch(l.href,{cache:"reload"}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){ var s=document.createElement("style"); s.textContent=t; l.replaceWith(s); ok(); }).catch(function(){ if(++n<16) go(); else ok(); }); }, Math.min(4000, 400*(n+1))); })(); })); }</script><link rel="stylesheet" href="d/s-0.5f217d8802.css" onerror="jshS(this)">
 
-<link rel="stylesheet" href="d/s-1.81ac17521d.css" onerror="jshS(this)">
+<link rel="stylesheet" href="d/s-1.244832949a.css" onerror="jshS(this)">
 
 <header class="top">
   <div class="top-in">
@@ -4516,7 +4555,7 @@ var JSHTrend = window.JSHTrend || (window.JSHTrend = (function(){
 })());
 /* trend:end */
 </script>
-<script type="text/x-jsh-app" data-src="d/a-1.7629386e9c.js"></script>
+<script type="text/x-jsh-app" data-src="d/a-1.d6461cb938.js"></script>
 <script type="text/x-jsh-app">
 /* Jamo Sports Hub grouped navigation (2026-10-07): the long row of tabs on the college, NFL and NBA pages becomes four or
    five sections (Scores, Standings, Players, Teams, More), with the section's pages as small tabs underneath. Nothing is

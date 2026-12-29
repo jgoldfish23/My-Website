@@ -4214,4 +4214,95 @@ P|239|H|interceptions|Caleb Downs||4870706|1;0;0
 P|239|H|kickReturns|KaVontae Turpin||3676833|6;168;28.0;42;0
 P|239|H|kicking|Brandon Aubrey||3953687|1/1;100.0;53;3/3;6
 P|239|H|punting|Bryan Anger||14950|2;104;52.0;0;0;54
+G|240|401873155|2026-12-28|NYG|DET
+T|240|A|firstDowns=12;firstDownsPassing=8;firstDownsRushing=3;firstDownsPenalty=1;thirdDownEff=1-12;fourthDownEff=2-3;totalOffensivePlays=54;totalYards=256;yardsPerPlay=4.7;totalDrives=12;netPassingYards=189;completionAttempts=18/32;yardsPerPass=5.6;interceptions=0;sacksYardsLost=2-19;rushingYards=67;rushingAttempts=20;yardsPerRushAttempt=3.4;redZoneAttempts=0-1;totalPenaltiesYards=5-29;turnovers=0;fumblesLost=0;interceptions=0;defensiveTouchdowns=0;possessionTime=24:24;defSacks=3;defTfl=10
+T|240|H|firstDowns=19;firstDownsPassing=13;firstDownsRushing=5;firstDownsPenalty=1;thirdDownEff=6-14;fourthDownEff=0-0;totalOffensivePlays=65;totalYards=353;yardsPerPlay=5.4;totalDrives=11;netPassingYards=240;completionAttempts=24/32;yardsPerPass=6.9;interceptions=0;sacksYardsLost=3-35;rushingYards=113;rushingAttempts=30;yardsPerRushAttempt=3.8;redZoneAttempts=1-2;totalPenaltiesYards=3-45;turnovers=2;fumblesLost=2;interceptions=0;defensiveTouchdowns=0;possessionTime=35:36;defSacks=2;defTfl=1
+S|240|2|11:19|DET|Jahmyr Gibbs 4 Yd pass from Jared Goff (Jake Bates Kick)|0|7
+S|240|2|1:10|DET|Jahmyr Gibbs 20 Yd Rush (Jake Bates Kick)|0|14
+S|240|4|14:53|NYG|Isaiah Likely 40 Yd pass from J.J. McCarthy (Ben Sauls Kick)|7|14
+S|240|4|9:58|NYG|Ben Sauls 44 Yd Field Goal|10|14
+S|240|4|3:10|DET|Jake Bates 37 Yd Field Goal|10|17
+W|240|75;74;77;79;77;70;73;70;75;71;72;81;84;86;84;83;79;86;89;94;94;91;94;93;94;95;97;96;96;97;95;95;90;93;79;82;83;89;88;97;95;94;100;99;100;100
+P|240|A|passing|J.J. McCarthy||4433970|16/29;182;6.3;1;0;2-19;61.8;85.7
+P|240|A|passing|Jameis Winston||2969939|2/3;26;8.7;0;0;0-0;0.7;93.8
+P|240|A|rushing|Tyrone Tracy Jr.||4360516|10;34;3.4;0;8
+P|240|A|rushing|Cam Skattebo||4696981|5;16;3.2;0;7
+P|240|A|rushing|Devin Singletary||4040761|2;10;5.0;0;8
+P|240|A|rushing|J.J. McCarthy||4433970|2;5;2.5;0;4
+P|240|A|rushing|Malik Nabers||4595348|1;2;2.0;0;2
+P|240|A|receiving|Isaiah Likely||4361050|7;96;13.7;1;40;11
+P|240|A|receiving|Jalin Hyatt||4692590|2;45;22.5;0;39;2
+P|240|A|receiving|Malik Nabers||4595348|3;34;11.3;0;23;8
+P|240|A|receiving|Tyrone Tracy Jr.||4360516|2;14;7.0;0;11;3
+P|240|A|receiving|Malachi Fields||4682648|1;9;9.0;0;9;4
+P|240|A|receiving|Cam Skattebo||4696981|2;7;3.5;0;5;2
+P|240|A|receiving|Xavier Gipson||4427278|1;3;3.0;0;3;1
+P|240|A|fumbles|Devin Singletary||4040761|1;0;1
+P|240|A|fumbles|Tyrone Tracy Jr.||4360516|1;0;0
+P|240|A|fumbles|Dawuane Smoot||3042476|0;0;1
+P|240|A|fumbles|Andrew Thomas||4259566|0;0;1
+P|240|A|fumbles|Kayvon Thibodeaux||4426326|0;0;1
+P|240|A|defensive|Arvell Reese||4950400|11;7;1;2;0;1;0
+P|240|A|defensive|Jevon Holland||4373809|10;8;1;1;1;1;0
+P|240|A|defensive|Ar'Darius Washington||4362492|8;6;0;3;0;1;0
+P|240|A|defensive|Colton Hood||4921249|7;5;0;0;1;0;0
+P|240|A|defensive|Abdul Carter||4725996|5;3;1;1;0;2;0
+P|240|A|defensive|DJ Reader||2977670|4;2;0;0;0;3;0
+P|240|A|defensive|Dru Phillips||4431321|3;3;0;1;0;0;0
+P|240|A|defensive|Micah McFadden||4371961|3;2;0;0;1;0;0
+P|240|A|defensive|Elijah Campbell||3932901|3;1;0;0;0;0;0
+P|240|A|defensive|Malik Harrison||4040615|3;1;0;0;0;0;0
+P|240|A|defensive|Zaire Barnes||4362234|3;1;0;0;0;0;0
+P|240|A|defensive|Bobby Jamison-Travis||5159928|3;1;0;0;1;0;0
+P|240|A|defensive|Tyler Nubin||4430261|2;2;0;0;0;0;0
+P|240|A|defensive|Shelby Harris||16837|2;1;0;1;0;0;0
+P|240|A|defensive|Kayvon Thibodeaux||4426326|2;1;0;0;0;0;0
+P|240|A|defensive|Nic Jones||4427636|2;1;0;0;0;0;0
+P|240|A|defensive|CJ Okoye||5144942|2;0;0;0;0;0;0
+P|240|A|defensive|Darius Alexander||4426542|1;1;0;1;0;0;0
+P|240|A|defensive|Korie Black||4429281|1;1;0;0;0;0;0
+P|240|A|defensive|Jack Kelly||4876380|1;1;0;0;0;0;0
+P|240|A|defensive|Von Miller||13976|0;0;0;0;0;1;0
+P|240|A|kickReturns|Devin Singletary||4040761|3;75;25.0;30;0
+P|240|A|kicking|Ben Sauls||4566158|1/2;50.0;44;1/1;4
+P|240|A|punting|Jordan Stout||4260224|6;344;57.3;1;2;62
+P|240|H|passing|Jared Goff||3046779|24/32;275;8.6;1;0;3-35;61.8;110.8
+P|240|H|rushing|Jahmyr Gibbs||4429795|25;94;3.8;1;20
+P|240|H|rushing|Sione Vaki||4912274|3;10;3.3;0;5
+P|240|H|rushing|Jameson Williams||4426388|1;6;6.0;0;6
+P|240|H|rushing|Jacob Saylors||4383429|1;3;3.0;0;3
+P|240|H|receiving|Amon-Ra St. Brown||4374302|5;104;20.8;0;30;9
+P|240|H|receiving|Jameson Williams||4426388|6;94;15.7;0;42;6
+P|240|H|receiving|Sam LaPorta||4430027|3;25;8.3;0;10;4
+P|240|H|receiving|Cedrick Wilson Jr.||4036335|2;22;11.0;0;19;2
+P|240|H|receiving|Sione Vaki||4912274|3;17;5.7;0;9;4
+P|240|H|receiving|Jahmyr Gibbs||4429795|4;10;2.5;1;8;6
+P|240|H|receiving|Brock Wright||4242392|1;3;3.0;0;3;1
+P|240|H|fumbles|Jared Goff||3046779|2;1;0
+P|240|H|fumbles|Jahmyr Gibbs||4429795|1;1;0
+P|240|H|fumbles|Larry Borom||4241217|0;0;1
+P|240|H|defensive|Devin White||4035434|8;4;0.5;0;0;1;0
+P|240|H|defensive|Derrick Barnes||4260409|6;2;0;0;1;2;0
+P|240|H|defensive|Brian Branch||4692025|6;1;0;0;1;0;0
+P|240|H|defensive|Trevor Nowaske||5144894|5;3;0;0;1;0;0
+P|240|H|defensive|Rock Ya-Sin||3910229|4;3;0;0;0;0;0
+P|240|H|defensive|Roger McCreary||4371973|4;3;0;0;3;0;0
+P|240|H|defensive|Sione Vaki||4912274|3;3;0;0;0;0;0
+P|240|H|defensive|Bobby Wagner||14979|3;1;0;0;0;0;0
+P|240|H|defensive|Alim McNeill||4361662|2;2;1;1;0;1;0
+P|240|H|defensive|DJ Wonnum||4038849|2;2;0;0;0;1;0
+P|240|H|defensive|Kerby Joseph||4360383|2;0;0;0;0;0;0
+P|240|H|defensive|D.J. Reed||3139387|1;1;0;0;2;0;0
+P|240|H|defensive|Khalil Dorsey||4027919|1;1;0;0;0;0;0
+P|240|H|defensive|Derrick Moore||4685461|1;1;0;0;0;0;0
+P|240|H|defensive|Ahmed Hassanein||4710422|1;1;0;0;0;0;0
+P|240|H|defensive|Chuck Clark||3045463|1;0;0;0;1;0;0
+P|240|H|defensive|K.J. Britt||4242521|1;0;0;0;0;0;0
+P|240|H|defensive|Tyler Lacy||4361861|1;0;0;0;0;0;0
+P|240|H|defensive|Andre Cisco||4361939|1;0;0.5;0;0;1;0
+P|240|H|defensive|Christian Izien||4372459|1;0;0;0;1;0;0
+P|240|H|kickReturns|Sione Vaki||4912274|3;71;23.7;28;0
+P|240|H|puntReturns|Cedrick Wilson Jr.||4036335|3;19;6.3;15;0
+P|240|H|kicking|Jake Bates||4689936|1/2;50.0;37;2/2;5
+P|240|H|punting|Jack Fox||3916370|5;247;49.4;1;2;60
 

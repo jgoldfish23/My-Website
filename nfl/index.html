@@ -33,7 +33,7 @@
 </head>
 <body>
 <script>/* jsh-speed loader (sports-hub/speed/split.pl) */(function(){
-var URLS=["d/d-injuries.831fd3b629.txt","d/d-rosters.65669b0b93.txt","d/d-teamstats.4aaaf113f2.txt","d/d-box.0.4d774dbb41.txt","d/d-box.1.d343bd62c5.txt","d/d-box.2.9b0980efb1.txt","d/d-box.3.dbf1f97903.txt","d/d-box.4.c397d1f4c7.txt","d/a-0.9683a93640.js","d/a-1.d6461cb938.js"], P={};
+var URLS=["d/d-injuries.831fd3b629.txt","d/d-rosters.65669b0b93.txt","d/d-teamstats.4aaaf113f2.txt","d/d-box.0.4d774dbb41.txt","d/d-box.1.d343bd62c5.txt","d/d-box.2.9b0980efb1.txt","d/d-box.3.dbf1f97903.txt","d/d-box.4.c397d1f4c7.txt","d/a-0.9683a93640.js","d/a-1.08cb50a2b3.js"], P={};
 /* 2026-12-29: a 404 means a publish is still rolling out: ask again for up to about a minute, past the cache; no answer at all is tried once more, as before */
 function one(u,tries,n){ n=n||0; return fetch(u,n?{cache:'reload'}:undefined).then(function(r){ if(!r.ok){ var e=new Error('HTTP '+r.status); e.wait=r.status===404; throw e; } return r.text(); }).catch(function(err){
   if(err.wait&&n<16) return new Promise(function(ok){ setTimeout(ok, Math.min(4000, 400*(n+1))); }).then(function(){ return one(u,tries,n+1); }); if(!err.wait&&tries>0) return one(u,tries-1,n); throw err; }); }
@@ -138,6 +138,8 @@ html.jsh-xmas :is(.jsh-dock,.btab,.jbl){background:#081b12!important;border-colo
   document.head.appendChild(s);
 })();
 </script>
+<script>/* 12-29: college basketball pages whose section has no second menu row (Teams, Draft, Settings); the style block below then keeps no room for one */
+if (/^\/cbb\//.test(location.pathname) && /^#\/(teams?|player|draft|settings)(\/|$)/.test(location.hash)) document.documentElement.classList.add('jsh-1row');</script>
 <script>(function(){ try { var v = localStorage.getItem('jsh-text'); if (v === '1' || v === '2') document.documentElement.classList.add('jsh-t' + v); } catch (e) {} })();</script>
 <style>
 html.jsh-t1 :is(#view,#fd,#lv){zoom:1.12}
@@ -170,9 +172,16 @@ header.top .nav:not(.navg){min-height:96px}
 #asof.asof:not(.asof-bar):not(:has(>.asof-i)){box-sizing:border-box;height:22px;min-height:0;overflow:hidden;visibility:hidden}
 @media (min-width:761px){header.top:has(.nav:not(.navg)) #ticker[hidden]{display:block!important;visibility:hidden;height:35px}}
 @media (max-width:760px){header.top .nav:not(.navg){min-height:47px}#asof.asof:not(.asof-bar):not(:has(>.asof-i)){display:none}}
+html.jsh-1row header.top .nav:not(.navg){min-height:0;height:44px;overflow:hidden}@media (max-width:760px){html.jsh-1row header.top:has(.nav:not(.navg)){box-sizing:border-box;height:1px;overflow:hidden}}
+/* 12-29 player pages: the Player card button comes with the page (each hub's renderPlayer), so its look lives here and not in playercard.js; the icon is a mask */
+.pc-open{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin-top:10px;padding:0 15px;border-radius:999px;border:1px solid rgba(251,191,36,.5);background:linear-gradient(100deg,rgba(251,191,36,.2),rgba(251,191,36,.06));color:inherit;font:800 13.5px/1 Inter,system-ui,sans-serif;cursor:pointer;position:relative;z-index:2}
+.pc-open::before{content:"";width:16px;height:16px;flex:none;background:currentColor;--pi:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect x=%275%27 y=%273%27 width=%2714%27 height=%2718%27 rx=%272.5%27/%3E%3Ccircle cx=%2712%27 cy=%279.5%27 r=%272.6%27/%3E%3Cpath d=%27M8.5 16.5h7%27/%3E%3C/svg%3E");-webkit-mask:var(--pi) center/contain no-repeat;mask:var(--pi) center/contain no-repeat}
+.pc-open:hover{border-color:rgba(251,191,36,.9)}.pc-open:focus-visible{outline:2px solid #8fb4ff;outline-offset:2px}
+/* a header's decorations (snow cap, light sweep, frame) never take a row of their own: the NFL and CBB headers grew 12px when the sweep arrived */
+.thead>:is(.jsh-cap,.jg-sweep,.holo-frame,.sh-tb){position:absolute!important}
 /* 12-29: a game page's Catch me up strip and Win chance card, before winodds.js reaches them: the room both will take (it sets data-wo-on and carries on from there) */
 .wo[data-lg]:not([data-wo-on]){margin-top:14px;min-height:471px}@media (min-width:900px){.wo[data-lg]:not([data-wo-on]){min-height:459px}}
-body:not(.tvfull) #view{min-height:calc(100vh - 96px)}   /* the footer starts below the screen, not in the middle of a page that is still loading */
+body:not(.tvfull) #view{min-height:calc(100vh - 96px)}html.jsh-1row body:not(.tvfull) #view{min-height:calc(100vh - 46px)}   /* the footer starts below the screen, not in the middle of a page that is still loading */
 /* 12-22 (feel and graphics): on phones a game's header is a scoreboard - one row per team with its score at the right
    edge, the winner bright and marked - instead of two team blocks with the score between them. Only when there are
    score numbers (.sc-num), so a game that has not started keeps its "at 7:00 PM" layout. The hubs' markup is untouched:
@@ -739,7 +748,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Catch me up (polish/catchup.js, 2026-12-12): the game so far in 15 seconds, on game pages and the Live Center -->
 <script src="/sports/catchup.js?v=20261229a" defer></script>
 <!-- Player cards (polish/playercard.js, 2026-12-12): a collectible-style card for any NBA or NFL player, shareable as a picture -->
-<script src="/sports/playercard.js?v=20261212b" defer></script>
+<script src="/sports/playercard.js?v=20261229a" defer></script>
 <!-- One pop-up look + loading placeholders (polish/sheets.js, 2026-12-12): every pop-up gets the Catch me up sheet look; "Loading" lines get soft placeholder bars -->
 <script src="/sports/sheets.js?v=20261212a" defer></script>
 <!-- The bolder scoreboard (polish/bold.js, 2026-12-12): bigger scores, team-color washes and bars in place of outlines -->
@@ -764,7 +773,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Inter+Tight:wght@500..800&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 <script>function jshS(l){ var n=0; (window.__jshSt=window.__jshSt||[]).push(new Promise(function(ok){ (function go(){ setTimeout(function(){ fetch(l.href,{cache:"reload"}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){ var s=document.createElement("style"); s.textContent=t; l.replaceWith(s); ok(); }).catch(function(){ if(++n<16) go(); else ok(); }); }, Math.min(4000, 400*(n+1))); })(); })); }</script><link rel="stylesheet" href="d/s-0.5f217d8802.css" onerror="jshS(this)">
 
-<link rel="stylesheet" href="d/s-1.244832949a.css" onerror="jshS(this)">
+<link rel="stylesheet" href="d/s-1.463508b65e.css" onerror="jshS(this)">
 
 <header class="top">
   <div class="top-in">
@@ -4560,7 +4569,7 @@ var JSHTrend = window.JSHTrend || (window.JSHTrend = (function(){
 })());
 /* trend:end */
 </script>
-<script type="text/x-jsh-app" data-src="d/a-1.d6461cb938.js"></script>
+<script type="text/x-jsh-app" data-src="d/a-1.08cb50a2b3.js"></script>
 <script type="text/x-jsh-app">
 /* Jamo Sports Hub grouped navigation (2026-10-07): the long row of tabs on the college, NFL and NBA pages becomes four or
    five sections (Scores, Standings, Players, Teams, More), with the section's pages as small tabs underneath. Nothing is

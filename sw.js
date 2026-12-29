@@ -4,8 +4,8 @@
    scores always come from the network.
    - Pages: fresh from the network first. With no connection, or after 4 seconds with no answer, the last saved copy,
      marked with the time it was saved so the page can say "Showing the copy saved at 2:14 PM".
-   - Files whose address carries a version (?v=...) and the hubs' data blocks (/cfb/d/...): the saved copy (they never
-     change; a new version has a new address). The older version of the same file is dropped when a new one is saved.
+   - Files whose address carries a version (?v=...) and the hubs' data blocks (/cfb/d/<id>.<hash>.txt; the hash is in the name
+     since 2026-12-29): the saved copy (they never change; a new version has a new address). The older version of the same file is dropped when a new one is saved.
    - Logos and icons: the saved copy at once, refreshed in the background.
    - Everything else (data .json files and the like): the network first, the saved copy only when offline.
    - Live scores (2026-12-03, Jamo picked "Works on bad signal"): the score feeds (/api/cfb|nfl|nba|cbb scoreboard and
@@ -89,6 +89,7 @@ async function marked(res) {
 }
 
 /* versioned files and data blocks: the saved copy, else the network (and keep only the newest version of each file) */
+const stem = (p) => p.replace(/\.[0-9a-f]{10}(?=\.(txt|js|css)$)/, '');
 async function kept(e, r, u) {
   const cache = await caches.open(FILES);
   const hit = await cache.match(r);
@@ -98,7 +99,7 @@ async function kept(e, r, u) {
     const copy = res.clone();
     e.waitUntil((async () => {
       const old = await cache.keys();
-      await Promise.all(old.filter((k) => { const x = new URL(k.url); return x.pathname === u.pathname && k.url !== r.url; }).map((k) => cache.delete(k)));
+      await Promise.all(old.filter((k) => { const x = new URL(k.url); return stem(x.pathname) === stem(u.pathname) && k.url !== r.url; }).map((k) => cache.delete(k)));
       await cache.put(r, copy);
     })());
   }

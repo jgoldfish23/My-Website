@@ -139,6 +139,7 @@
   addEventListener('hashchange', function(){ want = ((location.hash || '').split('#')[2] || ''); soon(); });
   function start(){ view = D.getElementById('view'); if (!view) return; css(); new MutationObserver(function(ms){ if (busy) return; for (var i = 0; i < ms.length; i++) { var t = ms[i].target; if (t === view || (t.parentElement === view && [].some.call(ms[i].addedNodes, function(n){ return n.nodeType === 1 && (n.matches('.sec, .card') || n.querySelector && n.querySelector('.sec')); }))) { apply(); return; } } }).observe(view, { childList: true, subtree: true });   /* the page itself, or a slot filled in later (box score, analytics) */ apply(); }
   window.JSH_TABS = { apply: apply, show: show };
+  if (window.jshDrawn) jshDrawn.on(apply);   /* 12-30: before the hub puts the scroll position back: the row came after it, and an iPhone page hopped 60px on every live refresh */
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start); else start();
 })();
 /* tabs:end */

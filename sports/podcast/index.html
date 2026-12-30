@@ -245,6 +245,36 @@ body.jbl-on .mini{bottom:calc(52px + env(safe-area-inset-bottom,0px))}
      hub does and can hand it to /sports/fluid.js, which lets the hub draw the new page inside a view transition. Until that
      file has loaded (or when it declines), the page change goes straight through as before. -->
 <script>addEventListener('hashchange', function (e) { var f = window.__jshNav; if (!f || e.__jshPass) return; try { if (f(e) === true) e.stopImmediatePropagation(); } catch (x) {} }, true);</script>
+<!-- Live pages (2026-12-30, Jamo: "Fix the live game page shift too"). Three small tools every hub and shared script uses:
+     jshGet(url, {max}) one answer per address for 8 seconds (max = another age in ms; 0 = a new one, but a request still on its way is
+                       shared; the hubs’ 30-second polls use 0 once the page is up): the page, the Win chance card, the drive chart and game night all
+                       want the same /api/<league>/game answer and used to ask for it separately (and redraw separately).
+                       jshGet.peek(url) = the parsed answer if it is already here (a game's own answer only), else null.
+     jshDrawn.on(fn)   fn runs in the same step as every page draw (the hubs call jshDrawn() right after drawing), so what the
+                       shared scripts add to a page is there before it is painted and before the scroll position is put back.
+     jshKeep(el, fn)   for a card that updates by itself: fn() changes it, what is being read below it stays put.
+     jshAct(el)        the one row for a game header's buttons (Share, Follow).
+     And a page opened straight on a game asks for that game right here, before the hub's own code has even loaded. -->
+<script>(function(){ var W = window, got = {}, fns = [];
+  var key = function(u){ return String(u).replace(/^https:\/\/(www\.)?djgolding\.com(?=\/api\/)/, ''); };
+  W.jshGet = function(u, o){ var k = key(u), c = got[k], now = Date.now(), max = o && o.max != null ? o.max : 8000; if (!c || (now - c.t >= max && !(c.on && now - c.t < 8000))) {
+      c = got[k] = {t: now, j: null, on: true, p: fetch(u, {cache: 'no-store'})};
+      c.p.then(function(r){ c.on = false; if (!r.ok) { if (got[k] === c) delete got[k]; return; } if (/\/game\?/.test(k)) r.clone().json().then(function(j){ c.j = j; }).catch(function(){}); }, function(){ c.on = false; if (got[k] === c) delete got[k]; }); }
+    return c.p.then(function(r){ return r.clone(); }); };
+  W.jshGet.peek = function(u){ var c = got[key(u)]; return c && c.j && Date.now() - c.t < 45000 ? c.j : null; };
+  W.jshSame = function(a, b){ return !!(a && b) && JSON.stringify(Object.assign({}, a, {t: 0})) === JSON.stringify(Object.assign({}, b, {t: 0})); };   /* the same answer but for its time stamp: nothing to redraw */
+  W.jshDrawn = function(){ for (var i = 0; i < fns.length; i++) { try { fns[i](); } catch (e) { console.warn('jshDrawn', e); } } };
+  W.jshDrawn.on = function(f){ if (fns.indexOf(f) < 0) fns.push(f); };
+  /* a card that updates by itself: when it sits above what is being read, the page is scrolled by whatever it grew or shrank */
+  W.jshKeep = function(el, fn){ var n = el.nextElementSibling; while (n && !n.getClientRects().length) n = n.nextElementSibling; var a = n && el.isConnected && scrollY > 60 ? n.getBoundingClientRect().top : null; fn(); if (a == null || a > innerHeight * .45) return; var d = n.getBoundingClientRect().top - a; if (Math.abs(d) > 1) scrollBy({top: d, behavior: 'instant'}); };
+  /* the scoreboard font, asked for while a live page waits: it used to be fetched when the board was first drawn, and its wider letters re-wrapped the board a moment later */
+  W.jshBoard = function(){ try { ['600', '800'].forEach(function(w){ document.fonts.load(w + ' 16px Orbitron').catch(function(){}); }); } catch (e) {} };
+  W.jshAct = function(el){ var a = el.querySelector(':scope > .gh-act'); if (!a) { a = document.createElement('div'); a.className = 'gh-act'; el.appendChild(a); } return a; };
+  try { var m = /^\/(cfb|nfl|nba|cbb)(\/|$)/.exec(location.pathname), h = /^#\/(?:game|gameday|gamenight)\/(post-)?(\d{6,})(?=$|[\/?#])/.exec(location.hash);
+    if (m && h) { var b = (/(^|\.)djgolding\.com$/.test(location.hostname) ? '' : 'https://djgolding.com') + '/api/' + m[1], no = function(){}; W.jshGet(b + '/game?event=' + h[2]).catch(no);
+      if (h[1]) W.jshGet(b + '/scoreboard?stype=3').catch(no);
+      if (m[1] === 'nba' || m[1] === 'cbb') W.jshGet(b + '/scoreboard?date=' + new Date().toLocaleDateString('en-CA', {timeZone: 'America/New_York'}).replace(/-/g, '')).catch(no); } } catch (e) {}
+})();</script>
 <script>
 /* Favorites are per phone. A browser that already used the hub keeps the teams it was showing
    (BYU football, Eagles, Jazz, BYU hoops) the first time this runs. A new browser starts with none,
@@ -365,6 +395,12 @@ html.jsh-1row header.top .nav:not(.navg){min-height:0;height:44px;overflow:hidde
 .thead>:is(.jsh-cap,.jg-sweep,.holo-frame,.sh-tb){position:absolute!important}
 /* 12-29: a game page's Catch me up strip and Win chance card, before winodds.js reaches them: the room both will take (it sets data-wo-on and carries on from there) */
 .wo[data-lg]:not([data-wo-on]){margin-top:14px;min-height:471px}@media (min-width:900px){.wo[data-lg]:not([data-wo-on]){min-height:459px}}
+/* 12-30 live pages: the Catch me up strip (67px + its 14px gap) has its room above the Win chance card until catchup.js is running; a live card is taller (momentum and the scoring feed) */
+html:not(.jsh-cmu) .wo[data-wo-on]:not([hidden]):not(.cmu-strip + .wo){margin-top:95px}
+/* and the basketball play-by-play card while its plays are on the way (a live game opened from inside the hub) */
+.pbp-wait{min-height:649px}@media (min-width:900px){.pbp-wait{min-height:627px}}
+.jt.jt-wait{margin-bottom:524px}.mcb.jt-wait{margin-bottom:453px}@media (min-width:900px){.jt.jt-wait{margin-bottom:443px}.mcb.jt-wait{margin-bottom:316px}}   /* the same for the two game night boards */
+.gh-act{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:10px}.gh-act>button{margin:0!important}.gh-act>.fw-btn{order:2}
 body:not(.tvfull) #view{min-height:calc(100vh - 96px)}html.jsh-1row body:not(.tvfull) #view{min-height:calc(100vh - 46px)}   /* the footer starts below the screen, not in the middle of a page that is still loading */
 /* 12-22 (feel and graphics): on phones a game's header is a scoreboard - one row per team with its score at the right
    edge, the winner bright and marked - instead of two team blocks with the score between them. Only when there are
@@ -396,7 +432,7 @@ body:not(.tvfull) #view{min-height:calc(100vh - 96px)}html.jsh-1row body:not(.tv
 #view>.ghead:has(.sc>.sc-num)>.jsh-ups{top:auto;right:auto;left:16px;bottom:22px}   /* the Upset tag arrives after the first paint: it stays out of the flow (beside Share) so nothing below moves */
 html.jsh-game #view>.ghead:has(.sc>.sc-num).jsh-framed::after{content:none}   /* the corner marks sat on the top score */
 #view>.ghead:has(.sc>.sc-num)>.mid>.when{margin-top:3px}
-#view>.ghead:has(.sc>.sc-num):not(:has(.sh-btn)){padding-bottom:62px}   /* holds the Share button's row (36 + 10) until share.js adds it */
+#view>.ghead:is(.gh-pre,:has(.sc>.sc-num)):not(:has(.gh-act)){padding-bottom:62px!important}   /* holds the row of buttons (Share, Follow: 36 + 10) until the scripts add it */
 /* 12-23: the same rows for a game that has not started. There are no scores yet, so each row ends with that team's win
    chance instead: the hub's own number, handed over by the hub as CSS counters (JSHViz.pre in polish/viz.js; .gh-fa / .gh-fh
    say who is favored). Kickoff time, TV, the venue and the buttons sit under the two rows. */
@@ -898,7 +934,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Stage: the clean team-color gradient behind every CFB, NFL and NBA page (polish/stage.js, published by build.sh as /sports/stage.js) -->
 <script src="/sports/stage.js?v=20261127a" defer></script>
 <!-- Glow: spotlight, tap light, header sweeps, live glow and win confetti on every page (polish/glow.js, published by build.sh as /sports/glow.js) -->
-<script src="/sports/glow.js?v=20261128a" defer></script>
+<script src="/sports/glow.js?v=20261229a" defer></script>
 <!-- Vibe: glowing numbers, live breathe and a declutter pass (arena beams removed 2026-11-24; polish/vibe.js) -->
 <script src="/sports/vibe.js?v=20261224a" defer></script>
 <!-- Touch: the phone tune-up on every page - bigger tap areas, nothing under 11 px, names not cut off (polish/touch.js, published by build.sh as /sports/touch.js) -->
@@ -910,27 +946,27 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- Explain: tap a dotted stat name for what it means; press and hold a column name that sorts (polish/explain.js, published by build.sh as /sports/explain.js) -->
 <script src="/sports/explain.js?v=20261110b" defer></script>
 <!-- Follow: up to two followed games in a slim scoreboard on every page, with the hub's own win chance (polish/winodds.js + polish/follow.js, published by build.sh as /sports/follow.js) -->
-<script src="/sports/follow.js?v=20261222v" defer></script>
+<script src="/sports/follow.js?v=20261229a" defer></script>
 <!-- Fluid: page changes inside view transitions (rows grow into headers, highlights slide, days and weeks slide sideways), swiping between days and weeks, rolling scores (polish/fluid.js, published by build.sh as /sports/fluid.js) -->
 <script src="/sports/fluid.js?v=20261119a" defer></script>
 <!-- Finish: the refined look - floating bottom menu, press feedback, card depth, steadier type, blocks that ease in as you scroll (polish/finish.js, published by build.sh as /sports/finish.js) -->
 <script src="/sports/finish.js?v=20261222a" defer></script>
 <!-- Team pages in tabs: Overview, Schedule, Stats, Players, More (polish/tabs.js, published by build.sh as /sports/tabs.js, 2026-11-18) -->
-<script src="/sports/tabs.js?v=20261210a" defer></script>
+<script src="/sports/tabs.js?v=20261229a" defer></script>
 <!-- Moments (polish/moments.js, 2026-11-19): win celebrations, upset ribbons, league-best glow, loading bars, chart draw-in and tap tips -->
 <script src="/sports/moments.js?v=20261224a" defer></script>
 <!-- Share cards (polish/share.js, 2026-12-08): a Share button on game and team pages draws a team-color picture to send -->
-<script src="/sports/share.js?v=20261210b" defer></script>
+<script src="/sports/share.js?v=20261229a" defer></script>
 <!-- Season badges (polish/badges.js, 2026-12-10): earned badges on team pages, from each hub's played games -->
 <script src="/sports/badges.js?v=20261210a" defer></script>
 <!-- Night (polish/night.js, 2026-11-24): Live night feel + heat motion on Live Center and home; still backdrop, no beams/grids -->
 <script src="/sports/night.js?v=20261222a" defer></script>
 <!-- Gameday (polish/gameday.js, 2026-11-24): BYU Game day + Jazz Game night — night wash, HUD, TV mode, now-strip focus -->
-<script src="/sports/gameday.js?v=20261223a" defer></script>
+<script src="/sports/gameday.js?v=20261229a" defer></script>
 <!-- Cheer (polish/cheer.js, 2026-12-12): the board celebrates BYU scores and Jazz runs, leads and wins -->
 <script src="/sports/cheer.js?v=20261218c" defer></script>
 <!-- Catch me up (polish/catchup.js, 2026-12-12): the game so far in 15 seconds, on game pages and the Live Center -->
-<script src="/sports/catchup.js?v=20261229a" defer></script>
+<script src="/sports/catchup.js?v=20261229b" defer></script>
 <!-- Player cards (polish/playercard.js, 2026-12-12): a collectible-style card for any NBA or NFL player, shareable as a picture -->
 <script src="/sports/playercard.js?v=20261229a" defer></script>
 <!-- One pop-up look + loading placeholders (polish/sheets.js, 2026-12-12): every pop-up gets the Catch me up sheet look; "Loading" lines get soft placeholder bars -->
@@ -938,7 +974,7 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 <!-- The bolder scoreboard (polish/bold.js, 2026-12-12): bigger scores, team-color washes and bars in place of outlines -->
 <script src="/sports/bold.js?v=20261223a" defer></script>
 <!-- Shell (polish/shell.js, 2026-11-24): phone dock, home-screen splash, night game pages -->
-<script src="/sports/shell.js?v=20261222a" defer></script>
+<script src="/sports/shell.js?v=20261229a" defer></script>
 <!-- Holiday (polish/holiday.js, 2026-11-26): Thanksgiving for the day, then Christmas through December 26 -->
 <script src="/sports/holiday.js?v=20261222a" defer></script>
 <!-- BYU game-day takeover (polish/takeover.js, 2026-12-18): on a BYU football game day the band under the top bar turns royal blue (countdown, live score, final) -->

@@ -186,6 +186,7 @@
   var q = 0;
   function soon() { if (!q) q = setTimeout(function () { q = 0; mark(); gameNow(); }, 120); }
   if (D.body) boot(); else D.addEventListener('DOMContentLoaded', boot);
+  if (W.jshDrawn) W.jshDrawn.on(gameNow);
   if (W.MutationObserver && D.body) new MutationObserver(soon).observe(D.body, { childList: true, subtree: true });
 })();
 /* shell:end */

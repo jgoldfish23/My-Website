@@ -153,7 +153,7 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
      colors, with the run in words), and a scoring feed whose new lines slide in. Everything comes from the scoring
      timeline (tl) the card already loads. A slim scoreboard also drops in under the hub header once the big score
      header has scrolled away (miniBar, below). */
-  var CSS = '.wo-wait{min-height:390px}@media (min-width:900px){.wo-wait{min-height:378px}}.wo-w1,.wo-w2{display:block;border-radius:7px;background:var(--surface-3,rgba(255,255,255,.08));opacity:.55}.wo-w1{height:12px;margin:34px 0 14px}.wo-w2{height:190px;border-radius:12px}'
+  var CSS = '.wo-wait{min-height:390px}.wo-wait[data-live]{min-height:687px}@media (min-width:900px){.wo-wait{min-height:378px}.wo-wait[data-live]{min-height:675px}}.wo-w1,.wo-w2{display:block;border-radius:7px;background:var(--surface-3,rgba(255,255,255,.08));opacity:.55}.wo-w1{height:12px;margin:34px 0 14px}.wo-w2{height:190px;border-radius:12px}'
     + '.wo{margin-top:14px}.wo .wo-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}'
     + '.wo-live{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ff6b81}'
     + '.wo-live[hidden]{display:none}'
@@ -232,9 +232,11 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
   }
   function draw(el, j){
     var o = opts(el), st = String(j.st || ''), live = /IN_PROGRESS|HALFTIME|END_PERIOD|DELAYED/.test(st), fin = /FINAL/.test(st);
-    if (!live && !fin) { el.hidden = true; return; }
+    var k = o.lg + '|' + o.id; el._j = j; el._at = Date.now();
+    if (!live && !fin) { el.hidden = true; NONE[k] = Date.now(); return; }
     var end = live ? {per: (j.pc && j.pc[0]) || 1, sec: (j.pc && j.pc[1]) || 0} : null;
-    var S = series(o, j.tl || [], end); if (S.pts.length < 2) { el.hidden = true; return; }
+    var S = series(o, j.tl || [], end); if (S.pts.length < 2) { el.hidden = true; NONE[k] = Date.now(); return; }
+    delete NONE[k]; KEPT[k] = el;
     var p = S.pts[S.pts.length - 1].p, fav = o.mu >= 0 ? o.hn : o.an, q = function(s){ return el.querySelector(s); }, first = !el._built;
     el.hidden = false; el.classList.remove('wo-wait');
     if (first) { el._built = true;
@@ -250,14 +252,25 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
     var ev = scores(o, j.tl);
     q('.wo-mo').innerHTML = live ? momentum(o, ev) : ''; q('.wo-fd').innerHTML = live ? feed(el, o, ev) : '';
     q('.wo-n').innerHTML = 'The hub’s own live model: the score, the time left and the hub’s pregame pick (' + (Math.abs(o.mu) < 0.05 ? 'a toss-up' : esc(fav) + ' by ' + Math.abs(o.mu).toFixed(1)) + ').' + (live ? ' Updates every 30 seconds.' : '');
-    if (live && !el._wt) el._wt = setInterval(function(){ if (!el.isConnected) { clearInterval(el._wt); return; } if (!D.hidden) load(el); }, 30000);
+    if (live && !el._wt) el._wt = setInterval(function(){ if (!el.isConnected) { clearInterval(el._wt); el._wt = 0; return; } if (!D.hidden) load(el); }, 30000);
     if (!live && el._wt) { clearInterval(el._wt); el._wt = 0; }
+    /* 12-30: a live card only ever grows - a story that needs one line less must not pull the page up under the reader */
+    if (live && el.isConnected) { var w = el.offsetWidth; if (el._mw !== w) { el._mw = w; el._mh = 0; el.style.minHeight = ''; } var h = el.offsetHeight; if (h > (el._mh || 0)) { el._mh = h; el.style.minHeight = h + 'px'; } } else if (el._mh) { el._mh = 0; el.style.minHeight = ''; }
   }
   /* 12-29: the card holds its place while the play-by-play is on its way (it used to appear a second in and push the page down 450px); no data, no card */
-  function gone(el){ if (el.classList.contains('wo-wait')) el.hidden = true; }
+  function gone(el){ if (el.classList.contains('wo-wait')) { el.hidden = true; NONE[el.dataset.lg + '|' + el.dataset.id] = Date.now(); } }
+  /* 12-30 (live pages): a live page is drawn again with every score change. The card used to start over each time - a short
+     placeholder, a new request, then the full card - which moved everything under it by about 300px twice a minute. Now the
+     finished card is carried over to the new page (KEPT), and a card whose answer is already here is drawn on the spot. */
+  var KEPT = {}, NONE = {}, DK = ['mu', 'sd', 'a', 'h', 'an', 'hn', 'ac', 'hc'];
+  var url = function(o){ return '/api/' + o.lg + '/game?event=' + encodeURIComponent(o.id); };
+  function adopt(ph){ var old = KEPT[ph.dataset.lg + '|' + ph.dataset.id]; if (!old || old === ph || !old._built || old.isConnected || Date.now() - old._at > 3e5) return false;
+    var diff = false; DK.forEach(function(k){ if (old.dataset[k] !== ph.dataset[k]) { diff = true; if (ph.dataset[k] == null) delete old.dataset[k]; else old.dataset[k] = ph.dataset[k]; } });
+    ph.parentNode.replaceChild(old, ph); var nj = W.jshGet && jshGet.peek && jshGet.peek(url(opts(old))); if (nj && nj !== old._j && nj.t !== old._j.t) draw(old, nj); else if (diff) { var at = old._at; draw(old, old._j); old._at = at; } if (Date.now() - old._at > 25e3 || (/IN_PROGRESS|HALFTIME|END_PERIOD|DELAYED/.test(String(old._j.st || '')) && !old._wt)) load(old); return true; }
   function load(el){ var o = opts(el); if (!o.lg || !o.id) { gone(el); return; }
-    fetch('/api/' + o.lg + '/game?event=' + encodeURIComponent(o.id), {cache: 'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if (!el.isConnected) return; if (j) draw(el, j); else gone(el); }).catch(function(){ gone(el); }); }
-  function scan(root){ (root || D).querySelectorAll('.wo[data-lg]:not([data-wo-on])').forEach(function(el){ el.setAttribute('data-wo-on', '1'); el.classList.add('card', 'wo-wait'); el.innerHTML = '<div class="hd wo-hd"><h3>Win chance</h3></div><div class="bd" aria-hidden="true"><i class="wo-w1"></i><i class="wo-w2"></i></div>'; css(); load(el); }); sparks(root); }
+    (window.jshGet || fetch)(url(o), {cache: 'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if (!el.isConnected) return; if (j) (window.jshKeep || function(x, f){ f(); })(el, function(){ draw(el, j); }); else gone(el); }).catch(function(){ gone(el); }); }
+  function scan(root){ (root && root.querySelectorAll ? root : D).querySelectorAll('.wo[data-lg]:not([data-wo-on])').forEach(function(el){ if (adopt(el)) return; el.setAttribute('data-wo-on', '1'); el.classList.add('card', 'wo-wait'); el.innerHTML = '<div class="hd wo-hd"><h3>Win chance</h3></div><div class="bd" aria-hidden="true"><i class="wo-w1"></i><i class="wo-w2"></i></div>'; css(); var o = opts(el), j = window.jshGet && jshGet.peek && o.lg && o.id ? jshGet.peek(url(o)) : null; if (NONE[o.lg + '|' + o.id] > Date.now() - 9e4) el.hidden = true; if (j) draw(el, j); if (!el._built) load(el); }); sparks(root); }
+  if (window.jshDrawn) jshDrawn.on(function(){ scan(); });
   /* the slim scoreboard: on a game page, once the big score header has scrolled under the hub header, the teams, score,
      clock and live win chance stay pinned there; tap it to go back to the top. Reads window.JSH_GAME(id). */
   function miniBar(v){
@@ -380,7 +393,7 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
     if (v.querySelector('.fw-btn')) { sync(); return; }
     var host = v.querySelector('.ghead .mid') || v.querySelector('.gd-st') || v.querySelector('.ghead'); if (!host) return;
     var b = D.createElement('button'); b.type = 'button'; b.className = 'fw-btn'; b.setAttribute('data-k', key(info)); b._info = info;
-    host.appendChild(b); sync();
+    (W.jshAct && host.classList.contains('mid') ? W.jshAct(host) : host).appendChild(b); sync();   /* 12-30: one row with Share (it took a second row, which arrived late and moved the page) */
   }
   function sync(){ D.querySelectorAll('.fw-btn').forEach(function(b){ var on = LIST.some(function(f){ return key(f) === b.getAttribute('data-k'); });
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); var tx = on ? '★ Following' : '☆ Follow this game'; if (b.textContent !== tx) b.textContent = tx; }); } /* only when it changes: rewriting it re-fired the page observers in a loop (11-26) */
@@ -487,7 +500,7 @@ var JSHOdds = window.JSHOdds || (window.JSHOdds = (function(){
     D.addEventListener('visibilitychange', function(){ if (!D.hidden) { autoFollow(); poll(true); } });
     W.addEventListener('storage', function(e){ if (e.key === KEY) { LIST = get(KEY, []); sync(); draw(); poll(true); } if (e.key === 'jsh-favgames') autoFollow(); });
     var v = D.getElementById('view');
-    if (v) { var q = 0; new MutationObserver(function(){ if (!q) q = setTimeout(function(){ q = 0; button(); }, 120); }).observe(v, {childList: true, subtree: true}); button(); }
+    if (v) { var q = 0; new MutationObserver(function(){ if (!q) q = setTimeout(function(){ q = 0; button(); }, 120); }).observe(v, {childList: true, subtree: true}); if (W.jshDrawn) W.jshDrawn.on(button); button(); }
   }
   if (D.body) start(); else D.addEventListener('DOMContentLoaded', start);
 })();

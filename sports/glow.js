@@ -76,7 +76,9 @@
   function sweep(el){ if (calm || !el || el.offsetHeight < 60) return; var s = el.querySelector(':scope > .jg-sweep');
     if (!s) { if (getComputedStyle(el).position === 'static') el.style.position = 'relative'; s = D.createElement('div'); s.className = 'jg-sweep'; s.setAttribute('aria-hidden', 'true'); el.appendChild(s); }
     s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); }
-  function sweepAll(){ D.querySelectorAll(HEROES).forEach(function (h) { if (!h.dataset.jgSwept) { h.dataset.jgSwept = '1'; setTimeout(function () { sweep(h); }, 250); } }); }
+  /* 12-30: once per page - a live page is drawn again with every score change, and the light ran across the header each time */
+  var swKey = '', swN = {};
+  function sweepAll(){ var k = location.pathname + location.hash; if (k !== swKey) { swKey = k; swN = {}; } D.querySelectorAll(HEROES).forEach(function (h, i) { if (!h.dataset.jgSwept) { h.dataset.jgSwept = '1'; if (swN[i]) return; swN[i] = 1; setTimeout(function () { sweep(h); }, 250); } }); }
   if (fine && !calm) D.addEventListener('pointerover', function (e) { var h = e.target.closest && e.target.closest(HEROES); if (!h || h.dataset.jgHover) return; h.dataset.jgHover = '1'; sweep(h); setTimeout(function () { delete h.dataset.jgHover; }, 2200); });
 
   /* ---------- live glow (home page live cards) ---------- */

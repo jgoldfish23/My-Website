@@ -252,7 +252,7 @@
       prev.innerHTML = '<span class="ic">' + ICON + '</span><span><b>' + (live ? 'Catch me up' : 'How it happened') + '</b><small>' + (live ? 'The game so far, in about 15 seconds' : 'The story of this game, in about 15 seconds') + '</small></span><span class="go" aria-hidden="true">›</span>'; } }
   var due = 0; function soon(){ if (D.querySelector('.wo-wait:not([data-cmu-on])')) { D.querySelectorAll('.wo-wait').forEach(function(w){ w.setAttribute('data-cmu-on', '1'); }); try { strips(); } catch (x) {} }   /* 12-29: the strip comes with the card, in the same frame */
     if (due) return; due = setTimeout(function(){ due = 0; try { strips(); } catch (x) {} }, 350); }
-  function start(){ strips(); try { new MutationObserver(soon).observe(D.body, {childList: true, subtree: true, attributes: true, attributeFilter: ['hidden']}); } catch (x) {} }
+  function start(){ strips(); D.documentElement.classList.add('jsh-cmu'); if (window.jshDrawn) jshDrawn.on(strips);   /* 12-30: with the draw, not a third of a second later */ try { new MutationObserver(soon).observe(D.body, {childList: true, subtree: true, attributes: true, attributeFilter: ['hidden']}); } catch (x) {} }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start); else start();
 
   W.JSHCatchUp = {open: open, close: close, analyze: analyze, icon: ICON, css: css};

@@ -39,7 +39,7 @@
   /* ---------- buttons ---------- */
   function place(){ view = D.getElementById('view'); if (!view) return;
     var mid = /^#\/game\//.test(location.hash) ? view.querySelector(':scope > .ghead .mid, .ghead .mid') : null;
-    if (mid && !mid.querySelector('.sh-btn')) { var b = D.createElement('button'); b.type = 'button'; b.className = 'sh-btn'; b.dataset.sh = 'game'; b.innerHTML = ICON + 'Share'; mid.appendChild(b); }
+    if (mid && !mid.querySelector('.sh-btn')) { var b = D.createElement('button'); b.type = 'button'; b.className = 'sh-btn'; b.dataset.sh = 'game'; b.innerHTML = ICON + 'Share'; (window.jshAct ? jshAct(mid) : mid).appendChild(b); }
     var th = /^#\/team\//.test(location.hash) ? view.querySelector(':scope > .thead') : null;
     if (th && !th.querySelector('.sh-tb')) { var t = D.createElement('button'); t.type = 'button'; t.className = 'sh-tb'; t.dataset.sh = 'team'; t.setAttribute('aria-label', 'Share this team as a picture'); t.innerHTML = ICON + '<span>Share</span>'; if (getComputedStyle(th).position === 'static') th.style.position = 'relative'; th.appendChild(t); } }
 
@@ -179,7 +179,7 @@
   D.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('.sh-btn, .sh-tb'); if (!b) return; e.preventDefault(); e.stopPropagation(); open(b.dataset.sh, b); }, true);
 
   function start(){ view = D.getElementById('view'); if (!view) return; var s = D.createElement('style'); s.id = 'jsh-share'; s.textContent = css; D.head.appendChild(s);
-    new MutationObserver(place).observe(view, { childList: true, subtree: true }); addEventListener('hashchange', function(){ close(); setTimeout(place, 0); }); place(); }
+    new MutationObserver(place).observe(view, { childList: true, subtree: true }); addEventListener('hashchange', function(){ close(); setTimeout(place, 0); }); if (window.jshDrawn) jshDrawn.on(place); place(); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start); else start();
 })();
 /* share:end */

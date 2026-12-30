@@ -227,6 +227,7 @@
   function soon() { if (!q) q = setTimeout(function () { q = 0; arm(); }, 80); }
   function start() {
     arm();
+    if (W.jshDrawn) W.jshDrawn.on(arm);   /* 12-30: the TV button is in the Back row when the page is painted, not 80 ms later */
     if (W.MutationObserver) new MutationObserver(soon).observe(D.body, { childList: true, subtree: true });
   }
   if (D.body) start(); else D.addEventListener('DOMContentLoaded', start);

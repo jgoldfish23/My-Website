@@ -33,7 +33,7 @@
 </head>
 <body>
 <script>/* jsh-speed loader (sports-hub/speed/split.pl) */(function(){
-var URLS=["d/d-injuries.d803f487eb.txt","d/d-rosters.b70c2fd555.txt","d/d-teamstats.f141215048.txt","d/d-box.0.4d774dbb41.txt","d/d-box.1.d343bd62c5.txt","d/d-box.2.9b0980efb1.txt","d/d-box.3.dbf1f97903.txt","d/d-box.4.c397d1f4c7.txt","d/a-0.48605f4e04.js","d/a-1.a2513f230f.js"], P={};
+var URLS=["d/d-injuries.d803f487eb.txt","d/d-rosters.b70c2fd555.txt","d/d-teamstats.f141215048.txt","d/d-box.0.4d774dbb41.txt","d/d-box.1.d343bd62c5.txt","d/d-box.2.9b0980efb1.txt","d/d-box.3.dbf1f97903.txt","d/d-box.4.c397d1f4c7.txt","d/a-0.48605f4e04.js","d/a-1.483dede15d.js"], P={};
 /* 2026-12-29: a 404 means a publish is still rolling out: ask again for up to about a minute, past the cache; no answer at all is tried once more, as before */
 function one(u,tries,n){ n=n||0; return fetch(u,n?{cache:'reload'}:undefined).then(function(r){ if(!r.ok){ var e=new Error('HTTP '+r.status); e.wait=r.status===404; throw e; } return r.text(); }).catch(function(err){
   if(err.wait&&n<16) return new Promise(function(ok){ setTimeout(ok, Math.min(4000, 400*(n+1))); }).then(function(){ return one(u,tries,n+1); }); if(!err.wait&&tries>0) return one(u,tries-1,n); throw err; }); }
@@ -1106,21 +1106,21 @@ body .jsh-xs.jsh-xl.jsh-xr{-webkit-mask-image:linear-gradient(90deg,transparent,
 2|16|2026-12-27|4:25 PM|401873153|SF|KC|9|20|FINAL||Arrowhead Stadium|Kansas City, MO|CBS|3|46.5|-152|129|-2.5|46.5|130|-155||3;3;0;3|0;6;7;7|Final
 2|16|2026-12-27|8:20 PM|401873154|JAX|DAL|30|24|FINAL||AT&T Stadium|Arlington, TX|NBC|3|54.5|-180|151|-2.5|51.5|120|-142||14;6;0;10|3;14;7;0|Final
 2|16|2026-12-28|8:15 PM|401873155|NYG|DET|10|17|FINAL||Ford Field|Detroit, MI|ESPN/ABC/ESPN/ABC|-6.5|50.5|265|-329|-5.5|48.5|200|-245||0;0;0;10|0;14;0;3|Final
-2|17|2026-12-31|8:15 PM|401873156|BAL|CIN|||SCHEDULED||Paycor Stadium|Cincinnati, OH|Prime Video|-11.5|51.5|435|-581|-1.5|51.5|110|-130||||12/31 - 8:15 PM EST
+2|17|2026-12-31|8:15 PM|401873156|BAL|CIN|||SCHEDULED||Paycor Stadium|Cincinnati, OH|Prime Video|-11.5|51.5|466|-630|-1.5|51.5|110|-130||||12/31 - 8:15 PM EST
 2|17|2027-01-02|4:30 PM|401873160|WSH|JAX|||SCHEDULED||EverBank Stadium|Jacksonville, FL|NBC|-6.5|43.5|252|-310|-3.5|48.5|160|-192||||1/2 - 4:30 PM EST
 2|17|2027-01-02|8:00 PM|401873158|KC|LAC|||SCHEDULED||SoFi Stadium|Inglewood, CA|Peacock|7.5|43.5|-399|316|-1.5|45.5|105|-125||||1/2 - 8:00 PM EST
-2|17|2027-01-03|1:00 PM|401873164|NO|ATL|||SCHEDULED||Mercedes-Benz Stadium|Atlanta, GA|Fox|2.5|45.5|-142|120|-1.5|44.5|105|-125||||1/3 - 1:00 PM EST
-2|17|2027-01-03|1:00 PM|401873162|IND|CLE|||SCHEDULED||Huntington Bank Field|Cleveland, OH|Fox|-6|41.5|225|-274|1.5|43.5|-122|102||||1/3 - 1:00 PM EST
-2|17|2027-01-03|1:00 PM|401873165|NYG|DAL|||SCHEDULED||AT&T Stadium|Arlington, TX|Fox|-3|53.5|134|-158|-4.5|49.5|180|-218||||1/3 - 1:00 PM EST
+2|17|2027-01-03|1:00 PM|401873164|NO|ATL|||SCHEDULED||Mercedes-Benz Stadium|Atlanta, GA|Fox|2.5|45.5|-136|115|-1.5|44.5|105|-125||||1/3 - 1:00 PM EST
+2|17|2027-01-03|1:00 PM|401873162|IND|CLE|||SCHEDULED||Huntington Bank Field|Cleveland, OH|Fox|-6|41.5|228|-278|1.5|43.5|-122|102||||1/3 - 1:00 PM EST
+2|17|2027-01-03|1:00 PM|401873165|NYG|DAL|||SCHEDULED||AT&T Stadium|Arlington, TX|Fox|-2.5|53.5|132|-156|-4.5|49.5|180|-218||||1/3 - 1:00 PM EST
 2|17|2027-01-03|1:00 PM|401873166|PIT|TEN|||SCHEDULED||Nissan Stadium|Nashville, TN|CBS|2.5|38.5|-135|114|1.5|42.5|-125|105||||1/3 - 1:00 PM EST
-2|17|2027-01-03|1:00 PM|401873161|BUF|MIA|||SCHEDULED||Hard Rock Stadium|Miami Gardens, FL|CBS|15.5|43.5|-1600|910|7.5|48.5|-355|280||||1/3 - 1:00 PM EST
+2|17|2027-01-03|1:00 PM|401873161|BUF|MIA|||SCHEDULED||Hard Rock Stadium|Miami Gardens, FL|CBS|15.5|43.5|-1500|870|7.5|48.5|-355|280||||1/3 - 1:00 PM EST
 2|17|2027-01-03|1:00 PM|401873163|MIN|NYJ|||SCHEDULED||MetLife Stadium|East Rutherford, NJ|CBS|4.5|38.5|-197|165|3.5|40.5|-185|154||||1/3 - 1:00 PM EST
-2|17|2027-01-03|1:00 PM|401873159|LAR|TB|||SCHEDULED||Raymond James Stadium|Tampa, FL|Fox|3.5|40.5|-194|163|3.5|48.5|-185|154||||1/3 - 1:00 PM EST
-2|17|2027-01-03|1:00 PM|401873167|SEA|CAR|||SCHEDULED||Bank of America Stadium|Charlotte, NC|CBS|3.5|45.5|-183|154|5.5|42.5|-245|200||||1/3 - 1:00 PM EST
-2|17|2027-01-03|4:05 PM|401873168|LV|ARI|||SCHEDULED||State Farm Stadium|Glendale, AZ|CBS|6|46.5|-268|220|1.5|42.5|-125|105||||1/3 - 4:05 PM EST
+2|17|2027-01-03|1:00 PM|401873159|LAR|TB|||SCHEDULED||Raymond James Stadium|Tampa, FL|Fox|3.5|40.5|-195|163|3.5|48.5|-185|154||||1/3 - 1:00 PM EST
+2|17|2027-01-03|1:00 PM|401873167|SEA|CAR|||SCHEDULED||Bank of America Stadium|Charlotte, NC|CBS|3.5|45.5|-195|163|5.5|42.5|-245|200||||1/3 - 1:00 PM EST
+2|17|2027-01-03|4:05 PM|401873168|LV|ARI|||SCHEDULED||State Farm Stadium|Glendale, AZ|CBS|6|46.5|-267|219|1.5|42.5|-125|105||||1/3 - 4:05 PM EST
 2|17|2027-01-03|4:25 PM|401873169|DET|CHI|||SCHEDULED||Soldier Field|Chicago, IL|Fox|-5.5|50.5|194|-234|-1.5|49.5|105|-125||||1/3 - 4:25 PM EST
 2|17|2027-01-03|4:25 PM|401873170|PHI|SF|||SCHEDULED||Levi's Stadium|Santa Clara, CA|Fox|-16.5|41.5|970|-1780|-1.5|45.5|105|-125||||1/3 - 4:25 PM EST
-2|17|2027-01-03|8:20 PM|401873157|DEN|NE|||SCHEDULED||Gillette Stadium|Foxborough, MA|NBC|2.5|38.5|-145|123|-2.5|43.5|114|-135||||1/3 - 8:20 PM EST
+2|17|2027-01-03|8:20 PM|401873157|DEN|NE|||SCHEDULED||Gillette Stadium|Foxborough, MA|NBC|2.5|38.5|-145|122|-2.5|43.5|114|-135||||1/3 - 8:20 PM EST
 2|17|2027-01-04|8:15 PM|401873171|HOU|GB|||SCHEDULED||Lambeau Field|Green Bay, WI|ESPN|-3.5|41.5|146|-173|-2.5|42.5|114|-135||||1/4 - 8:15 PM EST
 2|18|2027-01-10|TBD|401873181|NYJ|BUF|||SCHEDULED||Highmark Stadium|Orchard Park, NY||||||-9.5|42.5|360|-470|Flex Game: 1/9 or 1/10|||TBD
 2|18|2027-01-10|TBD|401873174|CLE|CIN|||SCHEDULED||Paycor Stadium|Cincinnati, OH||||||-7.5|43.5|280|-355|Flex Game: 1/9 or 1/10|||TBD
@@ -2639,7 +2639,7 @@ ATL|3|GB|25|7.916|41|11.363|3|2|0|6|83|0|0|1
 ATL|4|NO|21|8.374|35|11.031|5|1|1|8|70|0|0|0
 ATL|5|BAL|38|2.291|26|-4.914|4|2|3|7|67|1|0|1
 ATL|6|CHI|38|-5.974|12|-2.69|4|1|5|4|31|4|3|0
-ATL|7|SF|34|7.781|29|-4.522|1|0|0|5|39|1|0|0
+ATL|7|SF|34|7.783|29|-4.522|1|0|0|5|39|2|0|0
 ATL|8|TB|24|-19.342|28|-2.55|1|1|0|3|25|1|0|4
 ATL|9|CIN|31|-2.097|24|7.211|2|2|0|12|88|1|0|1
 BAL|10|LAC|51|1.067|15|-0.648|4|0|2|6|45|1|1|1
@@ -2662,11 +2662,11 @@ BUF|11|MIA|49|1.679|27|0.502|5|0|3|7|48|0|0|2
 BUF|12|KC|23|-12.822|43|5.049|0|0|2|3|24|0|0|2
 BUF|13|NE|31|2.493|26|1.455|2|1|0|7|52|0|0|1
 BUF|14|GB|34|17.971|28|-1.851|1|1|0|7|50|2|1|1
-BUF|15|CHI|31|12.451|29|3.421|5|2|3|7|65|0|0|1
+BUF|15|CHI|31|12.451|29|3.421|5|2|3|7|65|1|0|1
 BUF|16|DEN|43|13.561|22|0.576|3|0|4|5|60|3|2|0
 BUF|1|HOU|31|10.455|21|-1.145|5|1|2|10|85|2|0|0
-BUF|2|DET|33|12.04|36|8.812|4|3|2|5|46|1|0|0
-BUF|3|LAC|30|0.135|33|2.298|3|1|4|10|88|3|3|2
+BUF|2|DET|33|12.034|36|8.812|4|3|2|5|46|1|0|0
+BUF|3|LAC|30|0.137|33|2.296|3|1|4|10|88|3|3|2
 BUF|4|NE|34|4.234|20|2.396|5|0|1|5|31|2|1|1
 BUF|5|LAR|20|6.948|37|9.184|4|2|1|13|112|2|1|1
 BUF|6|LV|35|8.687|29|0.82|4|0|2|8|77|0|0|0
@@ -2696,14 +2696,14 @@ CHI|16|GB|31|-4.103|37|1.975|0|0|3|9|72|2|1|0
 CHI|1|CAR|31|14.642|39|14.644|4|4|2|12|57|1|1|0
 CHI|2|MIN|39|-3.505|31|-4.086|2|0|4|8|58|2|1|1
 CHI|3|PHI|34|6.415|35|-4.216|3|0|0|5|45|1|0|0
-CHI|4|NYJ|35|6.849|54|-5.671|5|1|1|4|29|1|1|1
+CHI|4|NYJ|35|6.849|54|-5.679|5|1|1|4|29|1|1|1
 CHI|5|GB|44|-13.621|24|-1.186|2|0|4|3|20|2|2|3
 CHI|6|ATL|40|8.317|33|-8.897|3|0|4|12|133|2|1|0
 CHI|7|NE|36|10.109|30|-1.286|8|0|3|9|69|0|0|0
 CHI|8|SEA|35|5.506|35|5.825|4|1|1|10|85|1|1|0
 CHI|9|TB|38|-5.711|22|-2.486|4|0|1|9|74|2|1|4
 CIN|10|PIT|45|20.002|20|1.701|5|0|1|8|80|1|0|0
-CIN|11|WSH|43|8.166|14|-6.046|3|0|3|5|39|1|0|0
+CIN|11|WSH|43|8.159|14|-6.046|3|0|3|5|39|1|0|0
 CIN|12|NO|21|1.552|34|-1.462|2|0|2|7|81|0|0|0
 CIN|13|CLE|52|-6.541|17|-4.538|4|0|5|9|83|1|1|1
 CIN|14|KC|33|-1.231|31|-0.628|3|0|2|8|75|1|1|0
@@ -2715,7 +2715,7 @@ CIN|3|PIT|38|12.789|18|1.297|4|0|1|6|40|2|2|0
 CIN|4|JAX|56|5.472|15|-3.559|3|0|2|11|108|1|0|2
 CIN|5|MIA|32|12.355|31|-1.286|1|0|0|4|39|2|1|0
 CIN|7|BAL|31|15.197|20|-0.061|3|0|1|1|15|1|0|0
-CIN|8|TEN|51|14.695|19|-4.268|6|0|3|8|67|1|1|3
+CIN|8|TEN|51|14.669|19|-4.268|6|0|3|8|67|1|1|3
 CIN|9|ATL|31|14.658|24|-1.042|3|0|2|6|43|0|0|0
 CLE|10|HOU|44|-2.203|23|-0.095|3|1|4|2|47|1|0|1
 CLE|12|LV|41|4.943|21|-3.131|4|0|3|7|45|3|1|0
@@ -2740,13 +2740,13 @@ DAL|15|LAR|28|0.666|24|8.254|3|1|3|7|83|2|1|0
 DAL|16|JAX|43|0.033|21|-1.737|4|0|2|12|73|0|0|2
 DAL|1|NYG|34|8.489|18|0.831|0|0|0|9|90|0|0|1
 DAL|2|WSH|33|11.254|21|-1.208|4|0|2|5|32|0|0|0
-DAL|3|BAL|41|10.635|30|1.026|1|1|1|7|88|2|1|0
-DAL|4|HOU|48|7.258|25|0.737|4|0|3|6|47|0|0|0
+DAL|3|BAL|41|10.635|30|1.027|1|1|1|7|88|2|1|0
+DAL|4|HOU|48|7.259|25|0.736|4|0|3|6|47|0|0|0
 DAL|5|TB|42|-3.181|13|1.215|5|1|0|7|57|1|1|2
 DAL|6|GB|55|-6.917|15|-0.061|1|0|1|11|108|1|0|2
 DAL|7|PHI|27|10.644|38|7.517|4|1|0|8|47|0|0|0
 DAL|8|ARI|33|1.454|39|-4.601|2|0|4|7|45|2|0|0
-DAL|9|IND|37|8.985|34|2.175|7|0|3|14|153|2|2|0
+DAL|9|IND|37|8.986|34|2.175|7|0|3|14|153|2|2|0
 DEN|11|LV|36|2.917|34|1.27|4|0|1|2|10|0|0|1
 DEN|12|PIT|43|-19.761|26|-2.703|1|0|3|6|45|1|1|2
 DEN|13|MIA|30|16.284|40|-0.347|5|0|1|6|41|0|0|0
@@ -2769,12 +2769,12 @@ DET|13|ATL|31|6.045|33|-8.79|5|0|2|6|38|0|0|0
 DET|14|TEN|35|10.34|30|-2.174|4|0|1|4|33|0|0|0
 DET|15|MIN|27|1.327|29|-1.801|1|1|1|3|18|0|0|0
 DET|16|NYG|35|2.182|30|-5.83|3|1|3|3|45|3|2|0
-DET|1|NO|40|5.248|33|1.495|1|1|1|8|61|2|1|0
+DET|1|NO|40|5.244|33|1.495|1|1|1|8|61|3|1|0
 DET|2|BUF|42|15.865|20|-3.001|5|0|4|10|58|2|0|0
 DET|3|NYJ|34|10.289|30|-0.736|3|0|2|4|41|0|0|0
 DET|4|CAR|53|9.453|15|-0.487|4|0|1|9|67|0|0|0
 DET|5|ARI|33|14.813|32|5.041|4|1|3|4|31|3|0|0
-DET|7|GB|33|8.099|33|-11.042|4|0|1|5|50|3|2|0
+DET|7|GB|33|8.099|33|-11.036|4|0|1|5|50|3|2|0
 DET|8|MIN|29|-2.89|39|0.529|1|1|4|7|76|0|0|1
 DET|9|MIA|29|-0.87|28|-2.307|1|0|3|9|63|0|0|1
 GB|10|MIN|37|-3.496|17|-6.005|3|0|8|6|45|3|3|1
@@ -2783,7 +2783,7 @@ GB|13|NO|33|8.449|26|-4.047|6|0|2|6|46|1|0|1
 GB|14|BUF|35|12.282|26|5.165|4|2|0|8|59|0|0|0
 GB|15|MIA|34|8.637|39|2.745|2|2|2|4|40|2|0|0
 GB|16|CHI|40|4.974|17|-4.172|5|0|2|11|94|0|0|2
-GB|1|MIN|46|-1.85|21|-5.876|7|0|4|12|98|2|1|1
+GB|1|MIN|46|-1.849|21|-5.876|7|0|4|12|98|2|1|1
 GB|2|NYJ|32|-2.146|18|-5.627|1|0|3|14|133|5|1|0
 GB|3|ATL|54|2.316|9|-1.649|4|0|1|6|45|1|0|1
 GB|4|TB|30|5.526|25|-4.706|1|2|0|10|68|2|1|1
@@ -2864,7 +2864,7 @@ LAC|2|LV|30|0.121|32|-10.776|1|0|3|8|45|6|1|2
 LAC|3|BUF|36|-5.681|28|1.289|5|0|2|7|50|0|0|1
 LAC|4|SEA|36|-7.8|32|2.543|3|2|4|16|130|2|2|2
 LAC|5|DEN|29|-8.553|34|-4.375|0|2|5|9|93|3|2|1
-LAC|6|KC|41|-11.477|22|-2.096|1|0|4|7|59|1|1|1
+LAC|6|KC|41|-11.477|22|-2.094|1|0|4|7|59|1|1|1
 LAC|8|LAR|34|-11.755|25|-7.744|4|0|2|3|20|1|0|2
 LAC|9|HOU|38|-3.816|30|-6.142|2|1|8|9|79|1|1|1
 LAR|10|ARI|28|13.624|46|0.714|5|0|2|5|15|0|0|1
@@ -2900,7 +2900,7 @@ LV|9|SF|32|0.173|15|-2.561|4|0|0|5|29|3|2|3
 MIA|10|IND|36|-8.422|26|-3.902|4|0|3|3|30|1|1|0
 MIA|11|BUF|35|-14.331|20|-0.552|1|1|2|3|25|0|0|1
 MIA|12|NYJ|45|-11.393|21|-3.509|2|0|5|9|61|0|0|2
-MIA|13|DEN|29|-4.174|18|-1.505|2|0|4|7|85|0|0|0
+MIA|13|DEN|29|-4.172|18|-1.505|2|0|4|7|85|0|0|0
 MIA|14|CHI|46|-0.604|30|-3.293|4|0|2|8|66|2|0|0
 MIA|15|GB|19|-3.406|21|-1.943|2|0|4|3|20|0|0|0
 MIA|16|LAC|34|-5.642|26|-2.386|5|1|4|4|37|2|0|2
@@ -2919,10 +2919,10 @@ MIN|13|CAR|44|11.597|32|1.463|6|2|2|2|15|0|0|1
 MIN|14|NE|40|-2.561|25|-8.309|3|0|2|8|60|2|1|2
 MIN|15|DET|51|-6.652|18|0.64|3|0|7|4|40|0|0|2
 MIN|16|WSH|38|-2.582|26|0.601|2|0|2|6|47|2|1|1
-MIN|1|GB|27|2.015|34|-0.242|1|1|3|3|15|0|0|1
+MIN|1|GB|27|2.014|34|-0.242|1|1|3|3|15|0|0|1
 MIN|2|CHI|23|-1.188|28|-2.817|2|1|3|3|25|1|0|0
 MIN|3|TB|32|-9.507|23|-1.346|3|0|3|9|95|0|0|1
-MIN|4|MIA|41|0.33|31|-6.57|3|0|4|11|85|1|0|0
+MIN|4|MIA|41|0.329|31|-6.57|3|0|4|11|85|1|0|0
 MIN|5|NO|32|6.693|36|-4.546|3|0|2|4|30|3|2|0
 MIN|7|IND|27|-0.731|29|-4.857|3|1|3|4|24|1|0|0
 MIN|8|DET|32|-1.093|18|-1.607|3|1|3|5|40|0|0|1
@@ -2946,7 +2946,7 @@ NO|10|CAR|38|-3.089|23|-10.641|2|0|3|3|46|1|1|1
 NO|11|CHI|49|-4.327|22|-1.622|1|2|6|7|30|1|1|1
 NO|12|CIN|41|-3.369|26|-4.542|4|0|2|8|66|0|0|1
 NO|13|GB|28|-1.441|41|-1.522|1|4|4|6|55|3|2|1
-NO|14|CAR|38|6.602|18|0.246|6|0|3|3|25|1|0|2
+NO|14|CAR|38|6.599|18|0.246|6|0|3|3|25|1|0|2
 NO|15|TB|39|-2.568|26|4.236|3|1|4|7|76|0|0|1
 NO|16|ARI|30|9.636|32|4.562|6|0|3|5|25|0|0|0
 NO|1|DET|61|0.966|25|-0.621|6|0|5|6|53|2|1|2
@@ -2962,13 +2962,13 @@ NYG|11|JAX|40|-5.011|25|-5.328|1|1|1|6|46|1|1|0
 NYG|12|IND|26|3.775|28|0.937|6|1|4|6|51|1|0|1
 NYG|13|SF|35|4.497|21|-0.355|2|0|1|7|78|0|0|2
 NYG|14|SEA|37|-9.301|24|-0.043|2|1|6|8|36|3|0|2
-NYG|15|CLE|19|7.999|38|-1.199|2|1|1|6|74|0|0|0
+NYG|15|CLE|19|8|38|-1.199|2|1|1|6|74|0|0|0
 NYG|16|DET|34|-4.585|20|-5.697|4|0|2|5|29|2|0|0
 NYG|1|DAL|31|18.427|37|-0.905|0|1|2|10|114|4|1|0
 NYG|2|LAR|34|-12.617|21|-4.014|1|0|2|3|20|1|0|1
 NYG|3|TEN|25|-5.931|33|-0.232|1|0|3|10|88|1|0|0
 NYG|4|ARI|33|2.396|28|-6.987|5|0|4|6|44|1|1|2
-NYG|5|WSH|56|8.527|28|-4.106|4|0|2|7|35|2|2|0
+NYG|5|WSH|56|8.526|28|-4.106|4|0|2|7|35|3|2|0
 NYG|6|NO|52|-6.201|20|1.012|6|2|5|10|73|1|1|3
 NYG|7|HOU|31|5.135|34|8.676|5|2|3|4|50|0|0|0
 NYG|9|PHI|33|1.636|31|-5.943|3|0|6|9|86|3|1|0
@@ -2976,12 +2976,12 @@ NYJ|10|BUF|45|-7.079|23|3.784|5|0|4|7|53|1|1|1
 NYJ|11|LAC|22|11.595|37|2.22|1|1|1|4|18|0|0|0
 NYJ|12|MIA|24|6.045|29|-6.762|5|0|2|9|54|1|1|0
 NYJ|14|DEN|40|-7.983|30|-0.006|2|1|1|5|56|1|0|0
-NYJ|15|ARI|27|11.812|40|-8.512|5|1|2|5|39|3|2|1
+NYJ|15|ARI|27|11.816|40|-8.517|5|1|2|5|39|3|2|1
 NYJ|16|NE|32|15.176|44|0.257|7|0|2|7|50|1|1|0
 NYJ|1|TEN|24|7.704|39|-0.456|4|0|0|8|48|1|0|0
 NYJ|2|GB|45|3.762|27|-8.235|1|0|4|13|156|3|0|0
 NYJ|3|DET|42|8.651|19|-2.72|6|0|5|4|30|1|1|0
-NYJ|4|CHI|18|-4.315|14|0.665|1|0|3|12|76|0|0|0
+NYJ|4|CHI|18|-4.313|14|0.662|1|0|3|12|76|0|0|0
 NYJ|5|CLE|34|-8.842|32|-0.201|2|1|4|10|102|4|2|0
 NYJ|6|NE|33|2.9|27|-5.96|1|0|3|5|35|0|0|1
 NYJ|7|MIA|32|9.545|21|1.544|4|1|2|6|36|0|0|1
@@ -3011,7 +3011,7 @@ PIT|15|BAL|44|-8.48|34|-3.155|0|0|1|5|50|3|2|0
 PIT|16|CAR|34|-18.911|24|-4.074|2|0|1|8|55|0|0|5
 PIT|1|ATL|43|-7.978|21|-4.702|3|0|2|7|52|1|1|0
 PIT|2|NE|44|-17.479|23|-1.435|1|0|4|5|59|2|1|1
-PIT|3|CIN|36|6.406|23|0.953|5|2|2|5|37|0|0|1
+PIT|3|CIN|36|6.406|23|0.954|5|2|2|5|37|0|0|1
 PIT|4|CLE|45|2.376|19|1.936|5|1|5|8|50|0|0|2
 PIT|5|IND|32|4.327|22|5.983|3|1|1|6|50|1|0|0
 PIT|6|TB|54|-9.353|22|-0.15|0|0|5|5|62|0|0|1
@@ -3063,7 +3063,7 @@ TB|7|CAR|11|4.559|49|6.84|0|2|0|6|35|1|0|0
 TB|8|ATL|4|-4.947|56|-4.483|0|4|1|5|40|4|1|0
 TB|9|CHI|36|-10.253|28|-0.465|3|1|4|8|45|1|0|2
 TEN|10|JAX|40|-6.299|17|4.433|2|1|1|5|27|0|0|1
-TEN|11|DAL|35|1.994|28|1.006|3|0|5|8|60|3|1|0
+TEN|11|DAL|35|1.991|28|1.008|3|0|5|8|60|3|1|0
 TEN|12|JAX|39|-2.316|29|0.899|3|0|3|2|10|0|0|0
 TEN|13|WSH|26|10.382|44|-3.008|3|0|1|4|35|0|0|0
 TEN|14|DET|44|4.425|24|4.07|2|0|4|4|39|1|0|0
@@ -3088,7 +3088,7 @@ WSH|1|PHI|35|3.547|32|0.792|1|0|1|6|45|1|0|0
 WSH|2|DAL|35|2.905|32|3.78|3|1|0|5|38|3|1|0
 WSH|3|SEA|33|3.86|32|-7.66|2|0|2|9|57|0|0|0
 WSH|4|IND|39|-8.197|22|-4.113|3|1|2|10|84|0|0|1
-WSH|5|NYG|30|-3.009|30|7.583|3|4|5|9|69|1|0|0
+WSH|5|NYG|30|-3.008|30|7.583|3|4|5|9|69|1|0|0
 WSH|6|SF|44|2.457|17|-2.709|4|0|4|7|66|0|0|0
 WSH|8|PHI|31|1.48|26|3.576|5|1|2|9|70|1|1|0
 WSH|9|LAR|39|-3.107|19|-2.94|3|0|4|6|39|4|2|0
@@ -3104,41 +3104,41 @@ WSH|9|LAR|39|-3.107|19|-2.94|3|0|4|6|39|4|2|0
 <script type="application/json" id="d-draft">{"year":2026,"picks":[{"r":1,"pick":1,"ov":1,"ab":"LV","id":"110770","n":"Fernando Mendoza","pos":"QB","col":"","traded":false},{"r":1,"pick":2,"ov":2,"ab":"NYJ","id":"109531","n":"David Bailey","pos":"EDGE","col":"","traded":false},{"r":1,"pick":3,"ov":3,"ab":"ARI","id":"110732","n":"Jeremiyah Love","pos":"RB","col":"","traded":false},{"r":1,"pick":4,"ov":4,"ab":"TEN","id":"110757","n":"Carnell Tate","pos":"WR","col":"","traded":false},{"r":1,"pick":5,"ov":5,"ab":"NYG","id":"110756","n":"Arvell Reese","pos":"LB","col":"","traded":false},{"r":1,"pick":6,"ov":6,"ab":"KC","id":"110736","n":"Mansoor Delane","pos":"CB","col":"","traded":true},{"r":1,"pick":7,"ov":7,"ab":"WSH","id":"110775","n":"Sonny Styles","pos":"LB","col":"","traded":false},{"r":1,"pick":8,"ov":8,"ab":"NO","id":"110721","n":"Jordyn Tyson","pos":"WR","col":"","traded":false},{"r":1,"pick":9,"ov":9,"ab":"CLE","id":"110719","n":"Spencer Fano","pos":"OT","col":"","traded":true},{"r":1,"pick":10,"ov":10,"ab":"NYG","id":"110734","n":"Francis Mauigoa","pos":"OT","col":"","traded":true},{"r":1,"pick":11,"ov":11,"ab":"DAL","id":"110717","n":"Caleb Downs","pos":"S","col":"","traded":true},{"r":1,"pick":12,"ov":12,"ab":"MIA","id":"110750","n":"Kadyn Proctor","pos":"OT","col":"","traded":true},{"r":1,"pick":13,"ov":13,"ab":"LAR","id":"110769","n":"Ty Simpson","pos":"QB","col":"","traded":true},{"r":1,"pick":14,"ov":14,"ab":"BAL","id":"110761","n":"Olaivavega Ioane","pos":"OG","col":"","traded":false},{"r":1,"pick":15,"ov":15,"ab":"TB","id":"110720","n":"Rueben Bain Jr.","pos":"EDGE","col":"","traded":false},{"r":1,"pick":16,"ov":16,"ab":"NYJ","id":"110752","n":"Kenyon Sadiq","pos":"TE","col":"","traded":true},{"r":1,"pick":17,"ov":17,"ab":"DET","id":"110821","n":"Blake Miller","pos":"OT","col":"","traded":false},{"r":1,"pick":18,"ov":18,"ab":"MIN","id":"109841","n":"Caleb Banks","pos":"DT","col":"","traded":false},{"r":1,"pick":19,"ov":19,"ab":"CAR","id":"110818","n":"Monroe Freeling","pos":"OT","col":"","traded":false},{"r":1,"pick":20,"ov":20,"ab":"PHI","id":"110773","n":"Makai Lemon","pos":"WR","col":"","traded":true},{"r":1,"pick":21,"ov":21,"ab":"PIT","id":"110317","n":"Max Iheanachor","pos":"OT","col":"","traded":false},{"r":1,"pick":22,"ov":22,"ab":"LAC","id":"110814","n":"Akheem Mesidor","pos":"EDGE","col":"","traded":false},{"r":1,"pick":23,"ov":23,"ab":"DAL","id":"109921","n":"Malachi Lawrence","pos":"EDGE","col":"","traded":true},{"r":1,"pick":24,"ov":24,"ab":"CLE","id":"110819","n":"KC Concepcion","pos":"WR","col":"","traded":true},{"r":1,"pick":25,"ov":25,"ab":"CHI","id":"110779","n":"Dillon Thieneman","pos":"S","col":"","traded":false},{"r":1,"pick":26,"ov":26,"ab":"HOU","id":"110858","n":"Keylan Rutledge","pos":"OG","col":"","traded":true},{"r":1,"pick":27,"ov":27,"ab":"MIA","id":"110809","n":"Chris Johnson","pos":"CB","col":"","traded":true},{"r":1,"pick":28,"ov":28,"ab":"NE","id":"110726","n":"Caleb Lomu","pos":"OT","col":"","traded":true},{"r":1,"pick":29,"ov":29,"ab":"KC","id":"110718","n":"Peter Woods","pos":"DT","col":"","traded":true},{"r":1,"pick":30,"ov":30,"ab":"NYJ","id":"110852","n":"Omar Cooper Jr.","pos":"WR","col":"","traded":true},{"r":1,"pick":31,"ov":31,"ab":"TEN","id":"110725","n":"Keldric Faulk","pos":"EDGE","col":"","traded":true},{"r":1,"pick":32,"ov":32,"ab":"SEA","id":"110873","n":"Jadarian Price","pos":"RB","col":"","traded":false},{"r":2,"pick":1,"ov":33,"ab":"SF","id":"110893","n":"De'Zhaun Stribling","pos":"WR","col":"","traded":true},{"r":2,"pick":2,"ov":34,"ab":"ARI","id":"110861","n":"Chase Bisontis","pos":"OG","col":"","traded":false},{"r":2,"pick":3,"ov":35,"ab":"BUF","id":"110716","n":"T.J. Parker","pos":"EDGE","col":"","traded":true},{"r":2,"pick":4,"ov":36,"ab":"HOU","id":"110815","n":"Kayden McDonald","pos":"DT","col":"","traded":true},{"r":2,"pick":5,"ov":37,"ab":"NYG","id":"110774","n":"Colton Hood","pos":"CB","col":"","traded":false},{"r":2,"pick":6,"ov":38,"ab":"LV","id":"110205","n":"Treydan Stukes","pos":"S","col":"","traded":true},{"r":2,"pick":7,"ov":39,"ab":"CLE","id":"110742","n":"Denzel Boston","pos":"WR","col":"","traded":false},{"r":2,"pick":8,"ov":40,"ab":"KC","id":"110802","n":"R Mason Thomas","pos":"EDGE","col":"","traded":false},{"r":2,"pick":9,"ov":41,"ab":"CIN","id":"110777","n":"Cashius Howell","pos":"EDGE","col":"","traded":false},{"r":2,"pick":10,"ov":42,"ab":"NO","id":"109844","n":"Christen Miller","pos":"DT","col":"","traded":false},{"r":2,"pick":11,"ov":43,"ab":"MIA","id":"110839","n":"Jacob Rodriguez","pos":"LB","col":"","traded":false},{"r":2,"pick":12,"ov":44,"ab":"DET","id":"110800","n":"Derrick Moore","pos":"EDGE","col":"","traded":true},{"r":2,"pick":13,"ov":45,"ab":"BAL","id":"110794","n":"Zion Young","pos":"EDGE","col":"","traded":false},{"r":2,"pick":14,"ov":46,"ab":"TB","id":"110868","n":"Josiah Trotter","pos":"LB","col":"","traded":false},{"r":2,"pick":15,"ov":47,"ab":"PIT","id":"110150","n":"Germie Bernard","pos":"WR","col":"","traded":true},{"r":2,"pick":16,"ov":48,"ab":"ATL","id":"110733","n":"Avieon Terrell","pos":"CB","col":"","traded":false},{"r":2,"pick":17,"ov":49,"ab":"CAR","id":"110817","n":"Lee Hunter","pos":"DT","col":"","traded":true},{"r":2,"pick":18,"ov":50,"ab":"NYJ","id":"110833","n":"D'Angelo Ponds","pos":"CB","col":"","traded":true},{"r":2,"pick":19,"ov":51,"ab":"MIN","id":"110820","n":"Jake Golday","pos":"LB","col":"","traded":true},{"r":2,"pick":20,"ov":52,"ab":"GB","id":"110816","n":"Brandon Cisse","pos":"CB","col":"","traded":false},{"r":2,"pick":21,"ov":53,"ab":"IND","id":"110739","n":"CJ Allen","pos":"LB","col":"","traded":true},{"r":2,"pick":22,"ov":54,"ab":"PHI","id":"110829","n":"Eli Stowers","pos":"TE","col":"","traded":false},{"r":2,"pick":23,"ov":55,"ab":"NE","id":"110859","n":"Gabe Jacas","pos":"EDGE","col":"","traded":true},{"r":2,"pick":24,"ov":56,"ab":"JAX","id":"111035","n":"Nate Boerkircher","pos":"TE","col":"","traded":false},{"r":2,"pick":25,"ov":57,"ab":"CHI","id":"110831","n":"Logan Jones","pos":"C","col":"","traded":false},{"r":2,"pick":26,"ov":58,"ab":"CLE","id":"110823","n":"Emmanuel McNeil-Warren","pos":"S","col":"","traded":true},{"r":2,"pick":27,"ov":59,"ab":"HOU","id":"111041","n":"Marlin Klein","pos":"TE","col":"","traded":false},{"r":2,"pick":28,"ov":60,"ab":"TEN","id":"110751","n":"Anthony Hill Jr.","pos":"LB","col":"","traded":true},{"r":2,"pick":29,"ov":61,"ab":"LAR","id":"110784","n":"Max Klare","pos":"TE","col":"","traded":false},{"r":2,"pick":30,"ov":62,"ab":"BUF","id":"110808","n":"Davison Igbinosun","pos":"CB","col":"","traded":true},{"r":2,"pick":31,"ov":63,"ab":"LAC","id":"110836","n":"Jake Slaughter","pos":"C","col":"","traded":true},{"r":2,"pick":32,"ov":64,"ab":"SEA","id":"110249","n":"Bud Clark","pos":"S","col":"","traded":false},{"r":3,"pick":1,"ov":65,"ab":"ARI","id":"110740","n":"Carson Beck","pos":"QB","col":"","traded":false},{"r":3,"pick":2,"ov":66,"ab":"DEN","id":"111047","n":"Tyler Onyedim","pos":"DT","col":"","traded":true},{"r":3,"pick":3,"ov":67,"ab":"LV","id":"110865","n":"Keyron Crawford","pos":"EDGE","col":"","traded":false},{"r":3,"pick":4,"ov":68,"ab":"PHI","id":"111012","n":"Markel Bell","pos":"OT","col":"","traded":true},{"r":3,"pick":5,"ov":69,"ab":"CHI","id":"110855","n":"Sam Roush","pos":"TE","col":"","traded":true},{"r":3,"pick":6,"ov":70,"ab":"SF","id":"110901","n":"Romello Height","pos":"EDGE","col":"","traded":true},{"r":3,"pick":7,"ov":71,"ab":"WSH","id":"110813","n":"Antonio Williams","pos":"WR","col":"","traded":false},{"r":3,"pick":8,"ov":72,"ab":"CIN","id":"111008","n":"Tacario Davis","pos":"CB","col":"","traded":false},{"r":3,"pick":9,"ov":73,"ab":"NO","id":"111057","n":"Oscar Delp","pos":"TE","col":"","traded":false},{"r":3,"pick":10,"ov":74,"ab":"NYG","id":"109556","n":"Malachi Fields","pos":"WR","col":"","traded":true},{"r":3,"pick":11,"ov":75,"ab":"MIA","id":"110883","n":"Caleb Douglas","pos":"WR","col":"","traded":false},{"r":3,"pick":12,"ov":76,"ab":"PIT","id":"110899","n":"Drew Allar","pos":"QB","col":"","traded":true},{"r":3,"pick":13,"ov":77,"ab":"GB","id":"111013","n":"Chris McClellan","pos":"DT","col":"","traded":true},{"r":3,"pick":14,"ov":78,"ab":"IND","id":"110785","n":"A.J. Haulcy","pos":"S","col":"","traded":false},{"r":3,"pick":15,"ov":79,"ab":"ATL","id":"110795","n":"Zachariah Branch","pos":"WR","col":"","traded":false},{"r":3,"pick":16,"ov":80,"ab":"BAL","id":"110783","n":"Ja'Kobi Lane","pos":"WR","col":"","traded":false},{"r":3,"pick":17,"ov":81,"ab":"JAX","id":"109836","n":"Albert Regis","pos":"DT","col":"","traded":true},{"r":3,"pick":18,"ov":82,"ab":"MIN","id":"110876","n":"Domonique Orange","pos":"DT","col":"","traded":false},{"r":3,"pick":19,"ov":83,"ab":"CAR","id":"110763","n":"Chris Brazzell II","pos":"WR","col":"","traded":false},{"r":3,"pick":20,"ov":84,"ab":"TB","id":"110867","n":"Ted Hurst","pos":"WR","col":"","traded":true},{"r":3,"pick":21,"ov":85,"ab":"PIT","id":"109783","n":"Daylen Everette","pos":"CB","col":"","traded":false},{"r":3,"pick":22,"ov":86,"ab":"CLE","id":"110856","n":"Austin Barber","pos":"OT","col":"","traded":true},{"r":3,"pick":23,"ov":87,"ab":"MIA","id":"111042","n":"Will Kacmarek","pos":"TE","col":"","traded":true},{"r":3,"pick":24,"ov":88,"ab":"JAX","id":"110018","n":"Emmanuel Pregnon","pos":"OG","col":"","traded":false},{"r":3,"pick":25,"ov":89,"ab":"CHI","id":"111070","n":"Zavion Thomas","pos":"WR","col":"","traded":false},{"r":3,"pick":26,"ov":90,"ab":"SF","id":"110894","n":"Kaelon Black","pos":"RB","col":"","traded":true},{"r":3,"pick":27,"ov":91,"ab":"LV","id":"110303","n":"Trey Zuhn III","pos":"C","col":"","traded":true},{"r":3,"pick":28,"ov":92,"ab":"DAL","id":"110898","n":"Jaishawn Barham","pos":"EDGE","col":"","traded":true},{"r":3,"pick":29,"ov":93,"ab":"LAR","id":"111051","n":"Keagen Trost","pos":"OT","col":"","traded":false},{"r":3,"pick":30,"ov":94,"ab":"MIA","id":"110771","n":"Chris Bell","pos":"WR","col":"","traded":true},{"r":3,"pick":31,"ov":95,"ab":"NE","id":"110897","n":"Eli Raridon","pos":"TE","col":"","traded":false},{"r":3,"pick":32,"ov":96,"ab":"PIT","id":"110805","n":"Gennings Dunker","pos":"OT","col":"","traded":true},{"r":3,"pick":33,"ov":97,"ab":"MIN","id":"110822","n":"Caleb Tiernan","pos":"OT","col":"","traded":false},{"r":3,"pick":34,"ov":98,"ab":"MIN","id":"111050","n":"Jakobe Thomas","pos":"S","col":"","traded":true},{"r":3,"pick":35,"ov":99,"ab":"SEA","id":"110851","n":"Julian Neal","pos":"CB","col":"","traded":true},{"r":3,"pick":36,"ov":100,"ab":"JAX","id":"111075","n":"Jalen Huskey","pos":"CB","col":"","traded":true},{"r":4,"pick":1,"ov":101,"ab":"LV","id":"110724","n":"Jermod McCoy","pos":"CB","col":"","traded":true},{"r":4,"pick":2,"ov":102,"ab":"BUF","id":"111024","n":"Jude Bowry","pos":"OT","col":"","traded":true},{"r":4,"pick":3,"ov":103,"ab":"NYJ","id":"110827","n":"Darrell Jackson Jr.","pos":"DT","col":"","traded":false},{"r":4,"pick":4,"ov":104,"ab":"ARI","id":"111033","n":"Kaleb Proctor","pos":"DT","col":"","traded":false},{"r":4,"pick":5,"ov":105,"ab":"LAC","id":"110869","n":"Brenen Thompson","pos":"WR","col":"","traded":true},{"r":4,"pick":6,"ov":106,"ab":"HOU","id":"111261","n":"Febechi Nwaiwu","pos":"OG","col":"","traded":true},{"r":4,"pick":7,"ov":107,"ab":"SF","id":"110826","n":"Gracen Halton","pos":"DT","col":"","traded":true},{"r":4,"pick":8,"ov":108,"ab":"DEN","id":"111018","n":"Jonah Coleman","pos":"RB","col":"","traded":true},{"r":4,"pick":9,"ov":109,"ab":"KC","id":"111009","n":"Jadon Canady","pos":"S","col":"","traded":false},{"r":4,"pick":10,"ov":110,"ab":"NYJ","id":"111078","n":"Cade Klubnik","pos":"QB","col":"","traded":true},{"r":4,"pick":11,"ov":111,"ab":"DEN","id":"110323","n":"Kage Casey","pos":"OT","col":"","traded":true},{"r":4,"pick":12,"ov":112,"ab":"DAL","id":"110746","n":"Drew Shelton","pos":"OT","col":"","traded":false},{"r":4,"pick":13,"ov":113,"ab":"IND","id":"111007","n":"Jalen Farmer","pos":"OG","col":"","traded":false},{"r":4,"pick":14,"ov":114,"ab":"DAL","id":"110824","n":"Devin Moore","pos":"CB","col":"","traded":true},{"r":4,"pick":15,"ov":115,"ab":"BAL","id":"110842","n":"Elijah Sarratt","pos":"WR","col":"","traded":false},{"r":4,"pick":16,"ov":116,"ab":"TB","id":"109806","n":"Keionte Scott","pos":"CB","col":"","traded":false},{"r":4,"pick":17,"ov":117,"ab":"LAC","id":"111277","n":"Travis Burke","pos":"OT","col":"","traded":true},{"r":4,"pick":18,"ov":118,"ab":"DET","id":"111054","n":"Jimmy Rolder","pos":"LB","col":"","traded":false},{"r":4,"pick":19,"ov":119,"ab":"JAX","id":"111289","n":"Wesley Williams","pos":"EDGE","col":"","traded":true},{"r":4,"pick":20,"ov":120,"ab":"GB","id":"111014","n":"Dani Dennis-Sutton","pos":"EDGE","col":"","traded":false},{"r":4,"pick":21,"ov":121,"ab":"PIT","id":"111163","n":"Kaden Wetjen","pos":"WR","col":"","traded":false},{"r":4,"pick":22,"ov":122,"ab":"LV","id":"110863","n":"Mike Washington Jr.","pos":"RB","col":"","traded":true},{"r":4,"pick":23,"ov":123,"ab":"HOU","id":"111080","n":"Wade Woodaz","pos":"LB","col":"","traded":true},{"r":4,"pick":24,"ov":124,"ab":"CHI","id":"110780","n":"Malik Muhammad","pos":"CB","col":"","traded":true},{"r":4,"pick":25,"ov":125,"ab":"BUF","id":"111021","n":"Skyler Bell","pos":"WR","col":"","traded":true},{"r":4,"pick":26,"ov":126,"ab":"BUF","id":"111023","n":"Kaleb Elarms-Orr","pos":"LB","col":"","traded":false},{"r":4,"pick":27,"ov":127,"ab":"SF","id":"111241","n":"Carver Willis","pos":"OT","col":"","traded":false},{"r":4,"pick":28,"ov":128,"ab":"CIN","id":"110810","n":"Connor Lew","pos":"C","col":"","traded":true},{"r":4,"pick":29,"ov":129,"ab":"CAR","id":"110878","n":"Will Lee III","pos":"CB","col":"","traded":true},{"r":4,"pick":30,"ov":130,"ab":"MIA","id":"109936","n":"Trey Moore","pos":"EDGE","col":"","traded":true},{"r":4,"pick":31,"ov":131,"ab":"LAC","id":"111003","n":"Genesis Smith","pos":"S","col":"","traded":true},{"r":4,"pick":32,"ov":132,"ab":"NO","id":"111025","n":"Jeremiah Wright","pos":"OG","col":"","traded":true},{"r":4,"pick":33,"ov":133,"ab":"BAL","id":"111038","n":"Matthew Hibner","pos":"TE","col":"","traded":true},{"r":4,"pick":34,"ov":134,"ab":"ATL","id":"111325","n":"Kendal Daniels","pos":"LB","col":"","traded":true},{"r":4,"pick":35,"ov":135,"ab":"IND","id":"110887","n":"Bryce Boettcher","pos":"LB","col":"","traded":true},{"r":4,"pick":36,"ov":136,"ab":"NO","id":"111010","n":"Bryce Lance","pos":"WR","col":"","traded":false},{"r":4,"pick":37,"ov":137,"ab":"DAL","id":"110902","n":"LT Overton","pos":"EDGE","col":"","traded":true},{"r":4,"pick":38,"ov":138,"ab":"MIA","id":"110828","n":"Kyle Louis","pos":"LB","col":"","traded":true},{"r":4,"pick":39,"ov":139,"ab":"SF","id":"111053","n":"Ephesians Prysock","pos":"CB","col":"","traded":false},{"r":4,"pick":40,"ov":140,"ab":"CIN","id":"110165","n":"Colbie Young","pos":"WR","col":"","traded":true},{"r":5,"pick":1,"ov":141,"ab":"HOU","id":"110792","n":"Kamari Ramsey","pos":"S","col":"","traded":true},{"r":5,"pick":2,"ov":142,"ab":"TEN","id":"110331","n":"Fernando Carmona","pos":"OG","col":"","traded":true},{"r":5,"pick":3,"ov":143,"ab":"ARI","id":"111067","n":"Reggie Virgil","pos":"WR","col":"","traded":false},{"r":5,"pick":4,"ov":144,"ab":"CAR","id":"110870","n":"Sam Hecht","pos":"C","col":"","traded":true},{"r":5,"pick":5,"ov":145,"ab":"LAC","id":"111031","n":"Nick Barrett","pos":"DT","col":"","traded":true},{"r":5,"pick":6,"ov":146,"ab":"CLE","id":"111022","n":"Parker Brailsford","pos":"C","col":"","traded":false},{"r":5,"pick":7,"ov":147,"ab":"WSH","id":"110841","n":"Joshua Josephs","pos":"EDGE","col":"","traded":false},{"r":5,"pick":8,"ov":148,"ab":"SEA","id":"111257","n":"Beau Stephens","pos":"OG","col":"","traded":true},{"r":5,"pick":9,"ov":149,"ab":"CLE","id":"111005","n":"Justin Jefferson","pos":"LB","col":"","traded":true},{"r":5,"pick":10,"ov":150,"ab":"LV","id":"111071","n":"Dalton Johnson","pos":"S","col":"","traded":true},{"r":5,"pick":11,"ov":151,"ab":"CAR","id":"110804","n":"Zakee Wheatley","pos":"S","col":"","traded":true},{"r":5,"pick":12,"ov":152,"ab":"DEN","id":"110183","n":"Justin Joly","pos":"TE","col":"","traded":true},{"r":5,"pick":13,"ov":153,"ab":"GB","id":"111264","n":"Jager Burton","pos":"C","col":"","traded":true},{"r":5,"pick":14,"ov":154,"ab":"SF","id":"111332","n":"Jaden Dugger","pos":"LB","col":"","traded":true},{"r":5,"pick":15,"ov":155,"ab":"TB","id":"109850","n":"DeMonte Capehart","pos":"DT","col":"","traded":false},{"r":5,"pick":16,"ov":156,"ab":"IND","id":"111016","n":"George Gumbs Jr.","pos":"EDGE","col":"","traded":false},{"r":5,"pick":17,"ov":157,"ab":"DET","id":"110874","n":"Keith Abney II","pos":"CB","col":"","traded":false},{"r":5,"pick":18,"ov":158,"ab":"MIA","id":"111015","n":"Michael Taaffe","pos":"S","col":"","traded":true},{"r":5,"pick":19,"ov":159,"ab":"MIN","id":"111185","n":"Max Bredeson","pos":"TE","col":"","traded":true},{"r":5,"pick":20,"ov":160,"ab":"TB","id":"110830","n":"Billy Schrauth","pos":"OG","col":"","traded":true},{"r":5,"pick":21,"ov":161,"ab":"KC","id":"110866","n":"Emmett Johnson","pos":"RB","col":"","traded":true},{"r":5,"pick":22,"ov":162,"ab":"BAL","id":"110864","n":"Chandler Rivers","pos":"CB","col":"","traded":true},{"r":5,"pick":23,"ov":163,"ab":"MIN","id":"110854","n":"Charles Demmings","pos":"CB","col":"","traded":true},{"r":5,"pick":24,"ov":164,"ab":"JAX","id":"111066","n":"Tanner Koziol","pos":"TE","col":"","traded":false},{"r":5,"pick":25,"ov":165,"ab":"TEN","id":"110835","n":"Nicholas Singleton","pos":"RB","col":"","traded":true},{"r":5,"pick":26,"ov":166,"ab":"CHI","id":"111322","n":"Keyshaun Elliott","pos":"LB","col":"","traded":true},{"r":5,"pick":27,"ov":167,"ab":"BUF","id":"110849","n":"Jalon Kilgore","pos":"S","col":"","traded":true},{"r":5,"pick":28,"ov":168,"ab":"DET","id":"111177","n":"Kendrick Law","pos":"WR","col":"","traded":true},{"r":5,"pick":29,"ov":169,"ab":"PIT","id":"111058","n":"Riley Nowakowski","pos":"TE","col":"","traded":true},{"r":5,"pick":30,"ov":170,"ab":"CLE","id":"110803","n":"Joe Royer","pos":"TE","col":"","traded":true},{"r":5,"pick":31,"ov":171,"ab":"NE","id":"111357","n":"Karon Prunty","pos":"CB","col":"","traded":false},{"r":5,"pick":32,"ov":172,"ab":"NO","id":"111073","n":"Lorenzo Styles Jr.","pos":"S","col":"","traded":true},{"r":5,"pick":33,"ov":173,"ab":"BAL","id":"111052","n":"Josh Cuevas","pos":"TE","col":"","traded":false},{"r":5,"pick":34,"ov":174,"ab":"BAL","id":"110891","n":"Adam Randall","pos":"RB","col":"","traded":false},{"r":5,"pick":35,"ov":175,"ab":"LV","id":"111055","n":"Hezekiah Masses","pos":"CB","col":"","traded":false},{"r":5,"pick":36,"ov":176,"ab":"KC","id":"111153","n":"Cyrus Allen","pos":"WR","col":"","traded":false},{"r":5,"pick":37,"ov":177,"ab":"MIA","id":"111030","n":"Kevin Coleman Jr.","pos":"WR","col":"","traded":true},{"r":5,"pick":38,"ov":178,"ab":"PHI","id":"111029","n":"Cole Payton","pos":"QB","col":"","traded":false},{"r":5,"pick":39,"ov":179,"ab":"SF","id":"111278","n":"Enrique Cruz Jr.","pos":"OT","col":"","traded":true},{"r":5,"pick":40,"ov":180,"ab":"MIA","id":"111192","n":"Seydou Traore","pos":"TE","col":"","traded":true},{"r":5,"pick":41,"ov":181,"ab":"BUF","id":"110892","n":"Zane Durant","pos":"DT","col":"","traded":true},{"r":6,"pick":1,"ov":182,"ab":"CLE","id":"111004","n":"Taylen Green","pos":"QB","col":"","traded":true},{"r":6,"pick":2,"ov":183,"ab":"ARI","id":"111324","n":"Karson Sharar","pos":"LB","col":"","traded":false},{"r":6,"pick":3,"ov":184,"ab":"TEN","id":"111309","n":"Jackie Marshall","pos":"DT","col":"","traded":false},{"r":6,"pick":4,"ov":185,"ab":"TB","id":"111183","n":"Bauer Sharp","pos":"TE","col":"","traded":true},{"r":6,"pick":5,"ov":186,"ab":"NYG","id":"111303","n":"Bobby Jamison-Travis","pos":"DT","col":"","traded":false},{"r":6,"pick":6,"ov":187,"ab":"WSH","id":"110847","n":"Kaytron Allen","pos":"RB","col":"","traded":false},{"r":6,"pick":7,"ov":188,"ab":"NYJ","id":"111048","n":"Anez Cooper","pos":"OG","col":"","traded":true},{"r":6,"pick":8,"ov":189,"ab":"CIN","id":"110882","n":"Brian Parker II","pos":"C","col":"","traded":false},{"r":6,"pick":9,"ov":190,"ab":"NO","id":"111044","n":"Barion Brown","pos":"WR","col":"","traded":false},{"r":6,"pick":10,"ov":191,"ab":"JAX","id":"110862","n":"Josh Cameron","pos":"WR","col":"","traded":true},{"r":6,"pick":11,"ov":192,"ab":"NYG","id":"111247","n":"J.C. Davis","pos":"OT","col":"","traded":true},{"r":6,"pick":12,"ov":193,"ab":"NYG","id":"109902","n":"Jack Kelly","pos":"LB","col":"","traded":true},{"r":6,"pick":13,"ov":194,"ab":"TEN","id":"111034","n":"Pat Coogan","pos":"C","col":"","traded":true},{"r":6,"pick":14,"ov":195,"ab":"LV","id":"111045","n":"Malik Benson","pos":"WR","col":"","traded":true},{"r":6,"pick":15,"ov":196,"ab":"NE","id":"110853","n":"Dametrious Crownover","pos":"OT","col":"","traded":true},{"r":6,"pick":16,"ov":197,"ab":"LAR","id":"111174","n":"CJ Daniels","pos":"WR","col":"","traded":true},{"r":6,"pick":17,"ov":198,"ab":"MIN","id":"111020","n":"Demond Claiborne","pos":"RB","col":"","traded":true},{"r":6,"pick":18,"ov":199,"ab":"SEA","id":"111157","n":"Emmanuel Henderson Jr.","pos":"WR","col":"","traded":true},{"r":6,"pick":19,"ov":200,"ab":"MIA","id":"111258","n":"DJ Campbell","pos":"OG","col":"","traded":true},{"r":6,"pick":20,"ov":201,"ab":"GB","id":"109787","n":"Domani Jackson","pos":"CB","col":"","traded":false},{"r":6,"pick":21,"ov":202,"ab":"LAC","id":"111068","n":"Logan Taylor","pos":"OG","col":"","traded":true},{"r":6,"pick":22,"ov":203,"ab":"JAX","id":"111179","n":"CJ Williams","pos":"WR","col":"","traded":true},{"r":6,"pick":23,"ov":204,"ab":"HOU","id":"111165","n":"Lewis Bond","pos":"WR","col":"","traded":true},{"r":6,"pick":24,"ov":205,"ab":"DET","id":"110845","n":"Skyler Gill-Howard","pos":"DT","col":"","traded":true},{"r":6,"pick":25,"ov":206,"ab":"LAC","id":"111026","n":"Alex Harkey","pos":"OG","col":"","traded":true},{"r":6,"pick":26,"ov":207,"ab":"PHI","id":"111268","n":"Micah Morris","pos":"OG","col":"","traded":true},{"r":6,"pick":27,"ov":208,"ab":"ATL","id":"111592","n":"Anterio Thompson","pos":"DT","col":"","traded":true},{"r":6,"pick":28,"ov":209,"ab":"WSH","id":"110886","n":"Matt Gulbin","pos":"C","col":"","traded":true},{"r":6,"pick":29,"ov":210,"ab":"PIT","id":"111307","n":"Gabriel Rubio","pos":"DT","col":"","traded":true},{"r":6,"pick":30,"ov":211,"ab":"BAL","id":"111386","n":"Ryan Eckley","pos":"P","col":"","traded":true},{"r":6,"pick":31,"ov":212,"ab":"NE","id":"109991","n":"Namdi Obiazor","pos":"LB","col":"","traded":false},{"r":6,"pick":32,"ov":213,"ab":"CHI","id":"111748","n":"Jordan Van den Berg","pos":"DT","col":"","traded":true},{"r":6,"pick":33,"ov":214,"ab":"IND","id":"111056","n":"Caden Curry","pos":"EDGE","col":"","traded":true},{"r":6,"pick":34,"ov":215,"ab":"ATL","id":"111046","n":"Harold Perkins Jr.","pos":"LB","col":"","traded":true},{"r":6,"pick":35,"ov":216,"ab":"GB","id":"111391","n":"Trey Smack","pos":"PK","col":"","traded":true},{"r":7,"pick":1,"ov":217,"ab":"ARI","id":"111246","n":"Jayden Williams","pos":"OT","col":"","traded":false},{"r":7,"pick":2,"ov":218,"ab":"DAL","id":"111430","n":"Anthony Smith","pos":"WR","col":"","traded":true},{"r":7,"pick":3,"ov":219,"ab":"NO","id":"111061","n":"TJ Hall","pos":"CB","col":"","traded":true},{"r":7,"pick":4,"ov":220,"ab":"BUF","id":"109827","n":"Toriano Pride Jr.","pos":"CB","col":"","traded":true},{"r":7,"pick":5,"ov":221,"ab":"CIN","id":"110838","n":"Jack Endries","pos":"TE","col":"","traded":true},{"r":7,"pick":6,"ov":222,"ab":"DET","id":"111320","n":"Tyre West","pos":"EDGE","col":"","traded":true},{"r":7,"pick":7,"ov":223,"ab":"WSH","id":"111122","n":"Athan Kaliakmanis","pos":"QB","col":"","traded":false},{"r":7,"pick":8,"ov":224,"ab":"PIT","id":"111037","n":"Robert Spears-Jennings","pos":"S","col":"","traded":true},{"r":7,"pick":9,"ov":225,"ab":"TEN","id":"111189","n":"Jaren Kanak","pos":"TE","col":"","traded":true},{"r":7,"pick":10,"ov":226,"ab":"CIN","id":"111313","n":"Landon Robinson","pos":"DT","col":"","traded":false},{"r":7,"pick":11,"ov":227,"ab":"CAR","id":"111331","n":"Jackson Kuwatch","pos":"LB","col":"","traded":true},{"r":7,"pick":12,"ov":228,"ab":"NYJ","id":"111006","n":"VJ Payne","pos":"S","col":"","traded":true},{"r":7,"pick":13,"ov":229,"ab":"LV","id":"111065","n":"Brandon Cleveland","pos":"DT","col":"","traded":true},{"r":7,"pick":14,"ov":230,"ab":"PIT","id":"111082","n":"Eli Heidenreich","pos":"RB","col":"","traded":true},{"r":7,"pick":15,"ov":231,"ab":"ATL","id":"111243","n":"Ethan Onianwa","pos":"OT","col":"","traded":false},{"r":7,"pick":16,"ov":232,"ab":"LAR","id":"110807","n":"Tim Keenan III","pos":"DT","col":"","traded":true},{"r":7,"pick":17,"ov":233,"ab":"JAX","id":"111757","n":"Zach Durfee","pos":"EDGE","col":"","traded":true},{"r":7,"pick":18,"ov":234,"ab":"NE","id":"111064","n":"Behren Morton","pos":"QB","col":"","traded":true},{"r":7,"pick":19,"ov":235,"ab":"MIN","id":"111422","n":"Gavin Gerhardt","pos":"C","col":"","traded":true},{"r":7,"pick":20,"ov":236,"ab":"SEA","id":"111344","n":"Andre Fuller","pos":"CB","col":"","traded":true},{"r":7,"pick":21,"ov":237,"ab":"IND","id":"111036","n":"Seth McGowan","pos":"RB","col":"","traded":true},{"r":7,"pick":22,"ov":238,"ab":"MIA","id":"111283","n":"Max Llewellyn","pos":"EDGE","col":"","traded":true},{"r":7,"pick":23,"ov":239,"ab":"BUF","id":"111384","n":"Tommy Doman","pos":"P","col":"","traded":true},{"r":7,"pick":24,"ov":240,"ab":"JAX","id":"111758","n":"Parker Hughes","pos":"LB","col":"","traded":false},{"r":7,"pick":25,"ov":241,"ab":"BUF","id":"110832","n":"Ar'maj Reed-Adams","pos":"OG","col":"","traded":true},{"r":7,"pick":26,"ov":242,"ab":"SEA","id":"111301","n":"Deven Eastern","pos":"DT","col":"","traded":true},{"r":7,"pick":27,"ov":243,"ab":"HOU","id":"110877","n":"Aiden Fisher","pos":"LB","col":"","traded":true},{"r":7,"pick":28,"ov":244,"ab":"PHI","id":"110244","n":"Cole Wisniewski","pos":"S","col":"","traded":true},{"r":7,"pick":29,"ov":245,"ab":"NE","id":"111032","n":"Jam Miller","pos":"RB","col":"","traded":true},{"r":7,"pick":30,"ov":246,"ab":"DEN","id":"111375","n":"Miles Scott","pos":"S","col":"","traded":false},{"r":7,"pick":31,"ov":247,"ab":"NE","id":"110872","n":"Quintayvious Hutchins","pos":"EDGE","col":"","traded":false},{"r":7,"pick":32,"ov":248,"ab":"CLE","id":"111186","n":"Carsen Ryan","pos":"TE","col":"","traded":true},{"r":7,"pick":33,"ov":249,"ab":"KC","id":"110860","n":"Garrett Nussmeier","pos":"QB","col":"","traded":true},{"r":7,"pick":34,"ov":250,"ab":"BAL","id":"110879","n":"Rayshaun Benny","pos":"DT","col":"","traded":false},{"r":7,"pick":35,"ov":251,"ab":"PHI","id":"111528","n":"Uar Bernard","pos":"DT","col":"","traded":true},{"r":7,"pick":36,"ov":252,"ab":"PHI","id":"111312","n":"Keyshawn James-Newby","pos":"EDGE","col":"","traded":true},{"r":7,"pick":37,"ov":253,"ab":"BAL","id":"111260","n":"Evan Beerntsen","pos":"OG","col":"","traded":false},{"r":7,"pick":38,"ov":254,"ab":"IND","id":"110159","n":"Deion Burks","pos":"WR","col":"","traded":false},{"r":7,"pick":39,"ov":255,"ab":"SEA","id":"111401","n":"Michael Dansby","pos":"CB","col":"","traded":true},{"r":7,"pick":40,"ov":256,"ab":"DEN","id":"110837","n":"Dallen Bentley","pos":"TE","col":"","traded":false},{"r":7,"pick":41,"ov":257,"ab":"DEN","id":"111337","n":"Red Murdock","pos":"LB","col":"","traded":false}],"needs":{"ATL":["DT","WR","LB","CB","OT"],"BUF":["WR","EDGE","LB","OG","CB"],"CHI":["S","DT","EDGE","C","WR"],"CIN":["CB","OT","WR","LB","OG"],"CLE":["QB","WR","OT","OG","CB"],"DAL":["CB","S","LB","EDGE","TE"],"DEN":["DT","LB","TE","OT","OG"],"DET":["EDGE","DT","OT","CB","RB"],"GB":["CB","OT","EDGE","LB","OG"],"TEN":["EDGE","WR","OG","RB","LB"],"IND":["EDGE","WR","LB","S","C"],"KC":["WR","EDGE","DT","TE","CB"],"LV":["QB","WR","DT","CB","OG"],"LAR":["WR","OT","CB","QB","TE"],"MIA":["WR","CB","EDGE","TE","S"],"MIN":["S","C","WR","OG","LB"],"NE":["OT","DT","TE","S","EDGE"],"NO":["EDGE","WR","CB","OG","LB"],"NYG":["WR","OG","CB","DT","OT"],"NYJ":["QB","WR","EDGE","OG","CB"],"PHI":["EDGE","TE","OT","LB","S"],"ARI":["QB","OT","EDGE","S","DT"],"PIT":["QB","OG","OT","S","DT"],"LAC":["OG","DT","EDGE","WR","TE"],"SF":["OT","EDGE","WR","C","S"],"SEA":["RB","EDGE","CB","OT","WR"],"TB":["EDGE","CB","DT","LB","TE"],"WSH":["WR","CB","C","RB","S"],"CAR":["S","WR","EDGE","CB","RB"],"JAX":["DT","EDGE","LB","CB","RB"],"BAL":["CB","S","DT","OG","WR"],"HOU":["OG","C","DT","CB","EDGE"]}}
 </script>
 <script type="text/plain" id="d-box" data-src="d/d-box.0.4d774dbb41.txt d/d-box.1.d343bd62c5.txt d/d-box.2.9b0980efb1.txt d/d-box.3.dbf1f97903.txt d/d-box.4.c397d1f4c7.txt"></script>
-<script type="text/plain" id="d-gameinfo">M|401873156|-1.5|-11.5|51.5|51.5|110|435|-130|-581|76.9|33|0|7|DraftKings
-M|401873160|-3.5|-6.5|48.5|43.5|160|252|-192|-310|82.4|65|0|5|DraftKings
-M|401873158|-1.5|7.5|45.5|43.5|105|-399|-125|316|22.3|60|7|14|DraftKings
-M|401873164|-1.5|2.5|44.5|45.5|105|-142|-125|120|36.3|51|5|14|DraftKings
-M|401873162|1.5|-6|43.5|41.5|-122|225|102|-274|50.4|41|0|13|DraftKings
-M|401873165|-4.5|-3|49.5|53.5|180|134|-218|-158|68.9|62|29|13|DraftKings
-M|401873166|1.5|2.5|42.5|38.5|-125|-135|105|114|56.3|53|6|12|DraftKings
-M|401873161|7.5|15.5|48.5|43.5|-355|-1600|280|910|5.8|74|0|5|DraftKings
-M|401873163|3.5|4.5|40.5|38.5|-185|-197|154|165|41|41|0|14|DraftKings
-M|401873159|3.5|3.5|48.5|40.5|-185|-194|154|163|40.6|70|0|13|DraftKings
-M|401873167|5.5|3.5|42.5|45.5|-245|-183|200|154|37.3|48|1|9|DraftKings
-M|401873168|1.5|6|42.5|46.5|-125|-268|105|220|28.4|60|1|4|DraftKings
-M|401873169|-1.5|-5.5|49.5|50.5|105|194|-125|-234|57.4|43|2|20|DraftKings
-M|401873170|-1.5|-16.5|45.5|41.5|105|970|-125|-1780|95.5|55|25|8|DraftKings
-M|401873157|-2.5|2.5|43.5|38.5|114|-145|-135|123|37.4|29|0|13|DraftKings
-M|401873171|-2.5|-3.5|42.5|41.5|114|146|-135|-173|60.2|37|51|21|DraftKings
-M|401873181|||||||||83.3|35|38|15|
-M|401873174|||||||||82.3|42|5|9|
-M|401873179|||||||||73.5|38|0|8|
-M|401873176|||||||||52.2|33|1|8|
-M|401873177|||||||||20.9|38|1|9|
-M|401873178|||||||||90.3|36|0|9|
-M|401873185|||||||||53.7|60|55|1|
-M|401873173|||||||||44.1|28|6|5|
-M|401873180|||||||||83.5|36|47|18|
-M|401873186|||||||||36.8|54|7|9|
-M|401873182|||||||||73.2|42|3|8|
-M|401873184|||||||||2.6|53|0|5|
-M|401873175|||||||||43.6|44|0|14|
-M|401873172|||||||||82.7|45|7|10|
-M|401873183|||||||||57.9|44|0|15|
-M|401873187|||||||||79.8|54|34|17|
+<script type="text/plain" id="d-gameinfo">M|401873156|-1.5|-11.5|51.5|51.5|110|466|-130|-630|82.5|32|0|7|DraftKings
+M|401873160|-3.5|-6.5|48.5|43.5|160|252|-192|-310|82.4|65|0|9|DraftKings
+M|401873158|-1.5|7.5|45.5|43.5|105|-399|-125|316|22.3|60|0|10|DraftKings
+M|401873164|-1.5|2.5|44.5|45.5|105|-136|-125|115|36.3|53|4|17|DraftKings
+M|401873162|1.5|-6|43.5|41.5|-122|228|102|-278|50.4|39|0|10|DraftKings
+M|401873165|-4.5|-2.5|49.5|53.5|180|132|-218|-156|68.9|62|59|16|DraftKings
+M|401873166|1.5|2.5|42.5|38.5|-125|-135|105|114|52.3|57|7|15|DraftKings
+M|401873161|7.5|15.5|48.5|43.5|-355|-1500|280|870|5.8|75|0|10|DraftKings
+M|401873163|3.5|4.5|40.5|38.5|-185|-197|154|165|35.2|40|0|15|DraftKings
+M|401873159|3.5|3.5|48.5|40.5|-185|-195|154|163|40.6|70|0|13|DraftKings
+M|401873167|5.5|3.5|42.5|45.5|-245|-195|200|163|37.3|50|0|6|DraftKings
+M|401873168|1.5|6|42.5|46.5|-125|-267|105|219|28.4|61|0|6|DraftKings
+M|401873169|-1.5|-5.5|49.5|50.5|105|194|-125|-234|57.4|42|0|25|DraftKings
+M|401873170|-1.5|-16.5|45.5|41.5|105|970|-125|-1780|95.5|57|7|13|DraftKings
+M|401873157|-2.5|2.5|43.5|38.5|114|-145|-135|122|31.5|28|0|15|DraftKings
+M|401873171|-2.5|-3.5|42.5|41.5|114|146|-135|-173|60.2|42|51|20|DraftKings
+M|401873181|||||||||86.6|34|0|13|
+M|401873174|||||||||82.3|43|6|10|
+M|401873179|||||||||73.5|41|0|8|
+M|401873176|||||||||52.2|35|0|8|
+M|401873177|||||||||20.9|39|5|9|
+M|401873178|||||||||90.3|43|0|5|
+M|401873185|||||||||53.7|60|0|5|
+M|401873173|||||||||44.1|31|0|13|
+M|401873180|||||||||83.5|37|0|15|
+M|401873186|||||||||36.8|61|56|13|
+M|401873182|||||||||74.9|40|0|10|
+M|401873184|||||||||2.6|53|0|2|
+M|401873175|||||||||43.6|43|0|6|
+M|401873172|||||||||82.7|44|0|7|
+M|401873183|||||||||49.3|43|0|10|
+M|401873187|||||||||79.8|57|0|14|
 
 </script>
-<script type="application/json" id="d-weather">{"401873156":{"temp":33,"cond":"Partly cloudy"},"401873157":{"temp":29,"cond":"Mostly clear"},"401873158":{"temp":60,"cond":"Intermittent clouds"},"401873159":{"temp":70,"cond":"Sunny"},"401873160":{"temp":65,"cond":"Mostly sunny"},"401873161":{"temp":74,"cond":"Sunny"},"401873162":{"temp":41,"cond":"Sunny"},"401873163":{"temp":41,"cond":"Sunny"},"401873164":{"temp":51,"cond":"Mostly cloudy"},"401873165":{"temp":62,"cond":"Intermittent clouds"},"401873166":{"temp":53,"cond":"Cloudy"},"401873167":{"temp":48,"cond":"Mostly cloudy"},"401873168":{"temp":60,"cond":"Mostly cloudy"},"401873169":{"temp":43,"cond":"Cloudy"},"401873170":{"temp":55,"cond":"Cloudy"},"401873171":{"temp":37,"cond":"Showers"},"401873172":{"temp":45,"cond":"Cloudy"},"401873173":{"temp":28,"cond":"Cloudy"},"401873174":{"temp":42,"cond":"Mostly cloudy"},"401873175":{"temp":44,"cond":"Intermittent clouds"},"401873176":{"temp":33,"cond":"Mostly cloudy"},"401873177":{"temp":38,"cond":"Cloudy"},"401873178":{"temp":36,"cond":"Partly cloudy"},"401873179":{"temp":38,"cond":"Clear"},"401873180":{"temp":36,"cond":"Cloudy"},"401873181":{"temp":35,"cond":"Cloudy"},"401873182":{"temp":42,"cond":"Mostly cloudy"},"401873183":{"temp":44,"cond":"Intermittent clouds"},"401873184":{"temp":53,"cond":"Cloudy"},"401873185":{"temp":60,"cond":"Showers"},"401873186":{"temp":54,"cond":"Clear"},"401873187":{"temp":54,"cond":"Clear"}}
+<script type="application/json" id="d-weather">{"401873156":{"temp":32,"cond":"Intermittent clouds"},"401873157":{"temp":28,"cond":"Mostly clear"},"401873158":{"temp":60,"cond":"Intermittent clouds"},"401873159":{"temp":70,"cond":"Sunny"},"401873160":{"temp":65,"cond":"Mostly sunny"},"401873161":{"temp":75,"cond":"Sunny"},"401873162":{"temp":39,"cond":"Sunny"},"401873163":{"temp":40,"cond":"Sunny"},"401873164":{"temp":53,"cond":"Mostly cloudy"},"401873165":{"temp":62,"cond":"Rain"},"401873166":{"temp":57,"cond":"Cloudy"},"401873167":{"temp":50,"cond":"Intermittent clouds"},"401873168":{"temp":61,"cond":"Intermittent clouds"},"401873169":{"temp":42,"cond":"Mostly cloudy"},"401873170":{"temp":57,"cond":"Cloudy"},"401873171":{"temp":42,"cond":"Showers"},"401873172":{"temp":44,"cond":"Clear"},"401873173":{"temp":31,"cond":"Mostly cloudy"},"401873174":{"temp":43,"cond":"Mostly clear"},"401873175":{"temp":43,"cond":"Clear"},"401873176":{"temp":35,"cond":"Mostly clear"},"401873177":{"temp":39,"cond":"Partly cloudy"},"401873178":{"temp":43,"cond":"Intermittent clouds"},"401873179":{"temp":41,"cond":"Partly cloudy"},"401873180":{"temp":37,"cond":"Mostly clear"},"401873181":{"temp":34,"cond":"Cloudy"},"401873182":{"temp":40,"cond":"Intermittent clouds"},"401873183":{"temp":43,"cond":"Mostly clear"},"401873184":{"temp":53,"cond":"Intermittent clouds"},"401873185":{"temp":60,"cond":"Partly cloudy"},"401873186":{"temp":61,"cond":"Showers"},"401873187":{"temp":57,"cond":"Clear"}}
 </script>
 <script type="text/plain" id="d-headlines">401872656|Seahawks pick off Drake Maye 3 times to beat Patriots 13-10 in Super Bowl rematch
 401872657|49ers rout Rams 27-7 in NFL's first Australia game behind Brock Purdy's 3 TD passes
@@ -4608,7 +4608,7 @@ var JSHTrend = window.JSHTrend || (window.JSHTrend = (function(){
 })());
 /* trend:end */
 </script>
-<script type="text/x-jsh-app" data-src="d/a-1.a2513f230f.js"></script>
+<script type="text/x-jsh-app" data-src="d/a-1.483dede15d.js"></script>
 <script type="text/x-jsh-app">
 /* Jamo Sports Hub grouped navigation (2026-10-07): the long row of tabs on the college, NFL and NBA pages becomes four or
    five sections (Scores, Standings, Players, Teams, More), with the section's pages as small tabs underneath. Nothing is

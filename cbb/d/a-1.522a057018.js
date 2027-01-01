@@ -11,8 +11,8 @@
      p2br.js Jamo's Bracketology: the projected field of 68 and the bracket predictor
      p2c.js  live scores, the header ticker, search, the phone tab bar, the router and start-up
    ===================================================================================================================== */
-const AS_OF = 'Tue Dec 29, 2026 · 8:11 AM ET';
-const AS_OF_DATE = '2026-12-29';
+const AS_OF = 'Thu Dec 31, 2026 · 7:02 PM ET';
+const AS_OF_DATE = '2026-12-31';
 const $ = s => document.querySelector(s);
 const view = document.getElementById('view');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -274,7 +274,7 @@ function renderTeam(id){ setNav('teams'); id = String(id || ''); const t = T[id]
    a live game, woTag for score rows, woHTML for the line through the game (starts from the hub's pick, margin(g)) */
 function woNow(g){ if (!g.live || !window.JSHOdds || team(g.home).other || team(g.away).other) return null; const ph = JSHOdds.now({lg: 'cbb', mu: margin(g), sd: SD, as: g.as, hs: g.hs, per: g.per, det: g.clk}); return {id: ph >= 0.5 ? g.home : g.away, p: Math.max(ph, 1 - ph)}; }
 function woTag(g){ const w = woNow(g); return w ? '<span class="wo-tag" title="Hub win chance">' + (team(w.id).ab ? '<span class="cb-wt">' + esc(team(w.id).short || tname(w.id)) + '</span><span class="cb-ab">' + esc(team(w.id).ab) + '</span>' : esc(tname(w.id))) + ' ' + JSHOdds.pc(w.p) + '</span>' : ''; }
-function woHTML(g){ if (!(g.played || g.live) || !window.JSHOdds) return ''; const a = team(g.away), h = team(g.home); return '<div class="wo" data-lg="cbb" data-id="' + esc(g.id) + '" data-mu="' + margin(g).toFixed(2) + '" data-sd="' + SD + '" data-a="' + esc(a.short) + '" data-h="' + esc(h.short) + '" data-an="' + esc(a.short || a.full) + '" data-hn="' + esc(h.short || h.full) + '" data-ac="' + esc(uiColor(a)) + '" data-hc="' + esc(uiColor(h)) + '"></div>'; }
+function woHTML(g){ if (!(g.played || g.live) || !window.JSHOdds) return ''; const a = team(g.away), h = team(g.home); return '<div class="wo" data-lg="cbb" data-id="' + esc(g.id) + '" data-mu="' + margin(g).toFixed(2) + '" data-sd="' + SD + '"' + (g.live ? ' data-live="1"' : '') + ' data-a="' + esc(a.short) + '" data-h="' + esc(h.short) + '" data-an="' + esc(a.short || a.full) + '" data-hn="' + esc(h.short || h.full) + '" data-ac="' + esc(uiColor(a)) + '" data-hc="' + esc(uiColor(h)) + '"></div>'; }
 /* Follow a game (sports-hub/polish/follow.js, 2026-11-10): what the Follow button needs to know about a game */
 window.JSH_GAME = function(id){ const g = GI[id]; if (!g) return null; const a = team(g.away), h = team(g.home); const la = logoOf(a), lh = logoOf(h); return {lg: 'cbb', eid: String(g.id), gid: String(g.id), live: !!(g.live && LIVE.last && Date.now() - LIVE.last < 90000), as: g.as, hs: g.hs, det: g.clk, per: g.per, a: a.short || a.full, h: h.short || h.full, an: a.full || a.short, hn: h.full || h.short, ac: uiColor(a), hc: uiColor(h), al: la ? la.icon : '', hl: lh ? lh.icon : '', mu: +margin(g).toFixed(2), sd: SD, href: '/cbb/#/game/' + encodeURIComponent(g.id), ln: (g.spread==null||isNaN(g.spread))?null:-g.spread, done: !!g.played, d: String(g.date||'')}; }; /* 2026-12-10 season badges (Jamo: "Update the hub some more"): this team's played games for /sports/badges.js, which turns them into earned badges on the team page. Every badge comes from these scores; nothing else is read. */ window.JSH_SEASON = function(id){ id = String(id || ''); if (!T[id]) return null; return {lg: 'cbb', games: teamGamesOf(id).filter(g => g.played).map(g => { const home = g.home === id; const oid = home ? g.away : g.home; const o = team(oid); const r = REC[oid]; let ats = null; if (g.spread != null && !isNaN(g.spread)) { const m = (g.hs - g.as) + g.spread; ats = m === 0 ? 'P' : ((m > 0) === home ? 'W' : 'L'); } return {d: g.date, home, neutral: !!g.neutral, opp: o.short || o.full || o.loc || 'Opponent', rk: apRank(oid) || 0, ow: r ? r.w : 0, ol: r ? r.l : 0, pf: home ? g.hs : g.as, pa: home ? g.as : g.hs, ats}; })}; };
 function renderGame(id){ setNav('scores'); const g = GI[id]; if (!g) { view.innerHTML = '<div class="note">Game not found. <a href="#/scores">Back to the scoreboard.</a></div>'; return; }
@@ -297,10 +297,12 @@ function renderGame(id){ setNav('scores'); const g = GI[id]; if (!g) { view.inne
   html += '<div id="gbox"></div>';
   const form = id2 => { const gs = teamGamesOf(id2).filter(x => x.played).slice(-5); return gs.length ? gs.map(x => { const home = x.home === id2; const won = home ? x.hs > x.as : x.as > x.hs; return '<span class="pill ' + (won ? 'good' : 'bad') + '" title="' + esc(fmtDate(x.date) + ' ' + (home ? 'vs ' : 'at ') + tname(home ? x.away : x.home)) + '">' + (won ? 'W' : 'L') + '</span>'; }).join(' ') : '<span class="dim">no games yet</span>'; };
   if (both) html += '<div class="sec"><h2>Form</h2><span class="muted">last five</span></div><div class="grid g2"><div class="card"><div class="bd">' + logoImg(a) + ' <b>' + esc(a.short) + '</b> &nbsp;' + form(a.id) + '</div></div><div class="card"><div class="bd">' + logoImg(h) + ' <b>' + esc(h.short) + '</b> &nbsp;' + form(h.id) + '</div></div></div>';
-  view.innerHTML = html; bbFill(g); if (done) loadBox(g); anGameFill(g); }
+  view.innerHTML = html; bbFill(g); if (done) { if (BB_SUM[g.id]) boxFill(g); loadBox(g); } anGameFill(g); }
 /* the box score from the live relay (ESPN's summary, trimmed): team stats and every player's line */
-async function loadBox(g){ const el = $('#gbox'); if (!el || !LIVE.on) return; try { const r = await fetch(LIVE_API + '/game?event=' + enc(g.id), {cache: 'no-store'}); if (!r.ok) throw 0; const j = await r.json(); BB_SUM[g.id] = j; bbFill(g); csFill(g); if (!document.body.contains(el)) return;
-    const teams = j.teams || []; if (!teams.length) return;
+/* 12-30: the answer already in hand is drawn with the page (it used to empty the box score and fill it again on every refresh) */
+async function boxGet(g, fresh){ if (!LIVE.on) return null; try { const r = await (window.jshGet || fetch)(LIVE_API + '/game?event=' + enc(g.id), {cache: 'no-store', max: fresh ? 0 : 8000}); if (!r.ok) return null; return BB_SUM[g.id] = await r.json(); } catch (e) { return null; } }
+async function loadBox(g){ const el = $('#gbox'); if (!el) return; const o = BB_SUM[g.id], j = await boxGet(g); if (!j || !document.body.contains(el) || (el.firstChild && window.jshSame && jshSame(o, j))) return; const drawn = !!el.firstChild; bbFill(g); csFill(g); boxFill(g, el); if (window.jshDrawn && !drawn) jshDrawn(); }
+function boxFill(g, box){ const el = box || $('#gbox'), j = BB_SUM[g.id]; if (!el || !j) return; try { const teams = j.teams || []; if (!teams.length) return;
     el.innerHTML = '<div class="sec"><h2>Box score</h2><span class="muted">from ESPN</span></div>' + teams.map(tb => { const t = team(tb.id); const cols = tb.labels || []; const show = ['MIN', 'PTS', 'REB', 'AST', 'FG', '3PT', 'FT', 'STL', 'BLK', 'TO']; const ix = show.map(s => cols.indexOf(s));
       return '<div class="card" style="margin-bottom:12px"><div class="hd"><h3>' + logoImg(t) + ' ' + esc(t.short || tb.name || '') + '</h3><span class="mini">' + esc(tb.line || '') + '</span></div><div class="tblwrap" style="border:0"><table class="tbl"><thead><tr><th>Player</th>' + show.map((s, i) => ix[i] >= 0 ? '<th class="r">' + s + '</th>' : '').join('') + '</tr></thead><tbody>'
         + (tb.players || []).map(pl => '<tr><td class="nw">' + esc(pl.n) + (pl.st ? ' <span class="dim">' + esc(pl.pos || '') + '</span>' : '') + '</td>' + show.map((s, i) => ix[i] >= 0 ? '<td class="r">' + esc((pl.s || [])[ix[i]] == null ? '' : pl.s[ix[i]]) + '</td>' : '').join('') + '</tr>').join('') + '</tbody></table></div></div>'; }).join('');
@@ -794,19 +796,20 @@ function renderGameNight(id){ setNav('gamenight'); let g = gnGame(id);
   if (!g) { g = gnPick(favId()); if (!g) { view.innerHTML = '<div class="note">No ' + esc(tname(favId())) + ' game on the schedule. <a href="#/scores">Back to the scoreboard.</a></div>'; return; } try { history.replaceState(history.state, '', location.pathname + location.search + '#/gamenight/' + enc(g.id)); } catch (e) {} }
   if (GN.id !== g.id) { GN.id = g.id; GN.sum = null; GN.parts = {}; }
   const us = isFavTeam(g.home) ? g.home : isFavTeam(g.away) ? g.away : g.home;
-  let html = backBar('#/game/' + enc(g.demoOf || g.id), '<a href="#/game/' + enc(g.demoOf || g.id) + '">Game page</a> &middot; ' + esc(fmtDateLong(g.date))) + '<div class="eyebrow" style="margin:6px 0 10px">Game night' + (GN_DEMO ? ' &middot; practice mode (a replay of the last final)' : g.live ? ' &middot; updates live' : '') + '</div>';
+  let html = backBar('#/game/' + enc(g.demoOf || g.id), '<a href="#/game/' + enc(g.demoOf || g.id) + '">Game page</a> &middot; ' + esc(fmtDateLong(g.date))) + '<div class="eyebrow" hidden>Game night' + (GN_DEMO ? ' &middot; practice mode (a replay of the last final)' : g.live ? ' &middot; updates live' : '') + '</div>';
   html += '<div id="gn-root">' + mcBoardHTML(g, GN.sum) + '<div id="gn-win">' + mcWinHTML(g, GN.sum) + '</div></div>';
   html += '<div class="gn-links"><a class="btn" href="#/game/' + enc(g.demoOf || g.id) + '">Full game page &amp; box score</a>' + (team(us).other ? '' : '<a class="btn" href="#/team/' + enc(us) + '">' + esc(tname(us)) + ' roster &amp; stats</a>') + '<a class="btn" href="#/scores/' + g.date + '">Scoreboard</a></div>';
-  view.innerHTML = html; gnWake(!g.played); setTimeout(sbStart, 0); plLoad(); gnLoad(); }
+  view.innerHTML = html; if (g.live && !GN.sum) { const b = $('.mcb'); if (b) b.classList.add('jt-wait'); }   /* 12-30: room for what the live box score adds to the board (hubbar.html) */ gnWake(!g.played); setTimeout(sbStart, 0); plLoad(); gnLoad(); }
 /* repaint only the parts that changed, so the ribbon keeps scrolling and the page never jumps */
 function gnPaint(force){ const g = gnGame(GN.id); if (!g || !$('#gn-root')) return; const ct = mcCrownTeam(g);
   const parts = {'mc-crown': mcCrown(g, GN.sum), 'mc-drum': mcFaces(g, GN.sum), 'mc-ring': mcRibbon(g, GN.sum, ct), 'mc-belly': mcBelly(g, GN.sum), 'gn-win': mcWinHTML(g, GN.sum)};
+  const KEEP = uiSnap(), y0 = window.scrollY;
   Object.keys(parts).forEach(k => { const el = document.getElementById(k); if (el && (force || GN.parts[k] !== parts[k])) { el.innerHTML = parts[k]; GN.parts[k] = parts[k]; } });
-  const b = $('.mcb'); if (b) b.classList.toggle('is-live', !!g.live); setTimeout(sbStart, 0); }
+  const b = $('.mcb'); if (b) b.classList.toggle('is-live', !!g.live); uiRestore(KEEP, y0); setTimeout(sbStart, 0); }
 async function gnLoad(){ clearTimeout(GN.timer); GN.timer = null; const g = gnGame(GN.id); if (!g || !LIVE.on) return; const k = kickMs(g) || 0;
   const want = g.live || g.played || (k - Date.now() < 30 * 60e3); if (!want) { GN.timer = setTimeout(gnLoad, 5 * 60e3); return; }
-  if (!GN.busy && !document.hidden) { GN.busy = true; try { const r = await fetch(LIVE_API + '/game?event=' + enc(g.demoOf || g.id), {cache: 'no-store'}); if (r.ok) { const s = await r.json(); if (s && s.teams) { GN.sum = s; gnApply(g, s); } } } catch (e) {} GN.busy = false; }
-  if (!/^#\/gamenight/.test(location.hash)) return; gnPaint(); if (!g.played || GN_DEMO) GN.timer = setTimeout(gnLoad, g.live ? 20e3 : 60e3); }
+  if (!GN.busy && !document.hidden) { GN.busy = true; try { const r = await (window.jshGet || fetch)(LIVE_API + '/game?event=' + enc(g.demoOf || g.id), {cache: 'no-store'}); if (r.ok) { const s = await r.json(); if (s && s.teams) { GN.sum = s; gnApply(g, s); } } } catch (e) {} GN.busy = false; }
+  if (!/^#\/gamenight/.test(location.hash)) return; { const b = $('.mcb'); if (b) b.classList.remove('jt-wait'); } gnPaint(); if (!g.played || GN_DEMO) GN.timer = setTimeout(gnLoad, g.live ? 20e3 : 60e3); }
 /* the summary is newer than the 30-second scoreboard poll: take its score and clock */
 function gnApply(g, s){ if (GN_DEMO) { if (g.as == null) { g.as = 0; g.hs = 0; } const ls = s.ls || {}; const tot = id => (ls[id] || []).reduce((x, y) => x + y, 0); const fa = tot(g.away), fh = tot(g.home); if (fa || fh) { g.as = Math.round(fa * .8); g.hs = Math.round(fh * .8); } s.det = g.clk; return; }
   const ls = s.ls || {}; const tot = id => (ls[id] || []).reduce((x, y) => x + y, 0); const as = tot(g.away), hs = tot(g.home);
@@ -1019,7 +1022,7 @@ function bbCardHTML(g, j, A){ if (!g || !g.live) return ''; const ps = (j && j.p
   const lastTx = last ? bbClean(last.tx) : bbClean(g.last);
   const now = (lastTx ? '<div class="pbp-last"><b>Last play</b>' + (last && last.ha ? esc(A.name(g, last.ha)) + ': ' : '') + esc(lastTx) + '</div>' : '')
     + (run ? '<div class="bb-run">' + A.logo(g, run.side) + '<span><b>' + esc(A.name(g, run.side)) + '</b> on a ' + run.pts + '-0 run</span></div>' : '');
-  return '<div class="card pv live pbpcard" style="margin-top:14px"><div class="hd"><h3><span class="livedot"></span>Live</h3><span class="mini">' + esc(g.clk || (j && j.det) || 'In progress') + '</span></div><div class="bd">'
+  return '<div class="card pv live pbpcard' + (j ? '' : ' pbp-wait') + '" style="margin-top:14px"><div class="hd"><h3><span class="livedot"></span>Live</h3><span class="mini">' + esc(g.clk || (j && j.det) || 'In progress') + '</span></div><div class="bd">'
     + (now ? '<div class="pbp-now">' + now + '</div>' : '') + (j ? bbListHTML(g, j, A) || '<div class="mini">No plays yet.</div>' : '<div class="mini">Loading the plays…</div>') + '</div></div>'; }
 function bbJump(){ let n = 0; const tick = () => { if (!BB_JUMP) return; if ((location.hash || '').indexOf('#/game/' + BB_JUMP) !== 0) { if (++n > 8) BB_JUMP = null; else setTimeout(tick, 150); return; }
     const el = document.querySelector('#pbp .pbp-l') || (n > 20 ? document.querySelector('.pbpcard') : null); if (el) { BB_JUMP = null; const box = el.closest('.pbpcard') || el.closest('.pbp') || el; try { box.scrollIntoView({block: 'start', behavior: 'auto'}); } catch (e) {} return; }
@@ -1173,18 +1176,50 @@ function myOrdC(n){ return n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({1: 'st
 const LIVE_API = (/(^|\.)djgolding\.com$/.test(location.hostname)) ? '/api/cbb' : 'https://djgolding.com/api/cbb';
 const LIVE = {on: typeof fetch === 'function' && location.protocol !== 'file:', last: 0, timer: null, busy: false};
 function liveDates(){ const ds = []; const y = addDays(todayStr, -1); if (G.some(g => g.date === y && !g.played && !g.off)) ds.push(y); if (DATES.includes(todayStr)) ds.push(todayStr); return ds; }
-async function livePoll(){ if (!LIVE.on || LIVE.busy || document.hidden) return; todayStr = etToday(); const ds = liveDates(); if (!ds.length) return; LIVE.busy = true; let changed = false;
-  for (const d of ds) { try { const r = await fetch(LIVE_API + '/scoreboard?date=' + d.replace(/-/g, ''), {cache: 'no-store'}); if (!r.ok) continue; const j = await r.json();
+let HOLD = 0;   /* 12-30: 1 while a page opened on a live game waits for its first answers (holdOpen, at the end) */
+async function livePoll(){ if (!LIVE.on || LIVE.busy || document.hidden) return; todayStr = etToday(); const ds = liveDates(); if (!ds.length) return; LIVE.busy = true; let changed = false; const ids = [];
+  for (const d of ds) { try { const r = await (window.jshGet || fetch)(LIVE_API + '/scoreboard?date=' + d.replace(/-/g, ''), {cache: 'no-store', max: HOLD ? 8000 : 0}); if (!r.ok) continue; const j = await r.json();
       (j.games || []).forEach(e => { const g = GI[e.id]; if (!g) return; const as = e.away.s === '' || e.away.s == null ? null : +e.away.s, hs = e.home.s === '' || e.home.s == null ? null : +e.home.s;
         const fin = e.st === 'FINAL', lv = LIVE_ST.test(e.st); if (lv) g.last = e.last || '';
-        if (fin && (!g.played || g.as !== as || g.hs !== hs)) { g.as = as; g.hs = hs; g.played = true; g.live = false; g.st = 'FINAL'; g.ot = Math.max(0, (e.per || 2) - 2); g.clk = ''; changed = true; }
-        else if (lv && (g.as !== as || g.hs !== hs || g.clk !== e.det || !g.live)) { g.as = as; g.hs = hs; g.live = true; g.clk = e.det; changed = true; } }); LIVE.last = Date.now(); } catch (e) {} }
-  LIVE.busy = false; if (changed) { recalcRecords(); quiet(); } liveStamp(); liveSchedule(); }
+        if (fin && (!g.played || g.as !== as || g.hs !== hs)) { g.as = as; g.hs = hs; g.played = true; g.live = false; g.st = 'FINAL'; g.ot = Math.max(0, (e.per || 2) - 2); g.clk = ''; changed = true; ids.push(g.id); }
+        else if (lv && (g.as !== as || g.hs !== hs || g.clk !== e.det || !g.live)) { g.as = as; g.hs = hs; g.live = true; g.clk = e.det; changed = true; ids.push(g.id); } }); LIVE.last = Date.now(); } catch (e) {} }
+  LIVE.busy = false; if (changed) { recalcRecords(); await quiet(ids); } liveStamp(); liveSchedule(); }
 function liveSchedule(){ clearTimeout(LIVE.timer); const now = Date.now(); const soon = G.some(g => (g.date === todayStr || g.live) && !g.played && !g.off && ((kickMs(g) || 0) - now < 20 * 60e3)); LIVE.timer = setTimeout(livePoll, soon ? 30e3 : 5 * 60e3); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) livePoll(); });
 function liveStamp(){ const s = $('#livestamp'); if (!s) return; const n = G.filter(g => g.live).length; s.innerHTML = LIVE.last ? (n ? '<span class="livedot"></span>' + n + ' live · ' : '<span class="ok"></span>') + 'scores checked ' + fmtIn({hour: 'numeric', minute: '2-digit'}, LIVE.last) : ''; }
 /* redraw the current page in place (scores, team and game pages show live numbers) without jumping */
-function quiet(){ const h = location.hash || '#/'; renderTicker(); if (!/^#\/(|scores|schedule|tv|team|game|gamenight|rankings|standings)(\/|$)/.test(h.replace(/^#\/?$/, '#/scores'))) return; const y = window.scrollY; routeInner(true); window.scrollTo(0, y); }
+/* keep:start - keep the reader's place through quiet live re-renders (2026-10-10): expanded <details> (a recap's
+   "Read the full recap"), rows scrolled sideways, and the words being read stay where they were. Shared by the four
+   hubs; sports-hub/keep/apply.pl puts this block in each one.
+   12-30: the place used to be the first card touching the top of the screen, so a line added inside that card, or a
+   scoreboard that is not a card, still moved what was being read (iPhones do not correct for that by themselves, Chrome
+   does). Now it is the words nearest the reading line, by their own text without the numbers; the card is the fallback.
+   At the very top of a page nothing is moved. Lists with their own scrolling keep their place too. */
+function uiCardKey(c){ const h=c.querySelector('h3,h2'); return (c.getAttribute('href')||'')+'|'+(h?h.textContent.trim().slice(0,60):''); }
+function uiWords(){ const m=new Map(), w=document.createTreeWalker(view, NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ const v=n.nodeValue; if(v.length<4||!/[A-Za-z]{3}/.test(v)) continue; const k=n.parentNode.nodeName+'|'+v.replace(/[\d:.%+\-\u2013\u2212]+/g,'#').replace(/\s+/g,' ').trim().slice(0,70); m.set(k, m.has(k)?null:n.parentNode); } return m; }
+function uiSnap(){ const s={det:{},sx:[],anchor:null,words:[]}; const seen={};
+  view.querySelectorAll('details').forEach(d=>{ const c=d.closest('.card'); const k=(c?uiCardKey(c):'')+'|'+d.className; seen[k]=(seen[k]||0)+1; s.det[k+'#'+seen[k]]=d.open; });
+  const box=[]; view.querySelectorAll('*').forEach(el=>{ if((el.scrollLeft>0||el.scrollTop>0)&&typeof el.className==='string'&&el.className){ const c1=el.className.split(' ')[0]; const all=view.getElementsByClassName(c1); s.sx.push({c:c1,i:Array.prototype.indexOf.call(all,el),x:el.scrollLeft,y:el.scrollTop}); if(el.scrollTop>0) box.push(el); } });
+  if(window.scrollY<=60) return s;
+  const H=window.innerHeight; uiWords().forEach((el,k)=>{ if(!el) return; const r=el.getBoundingClientRect(); if(r.height&&r.top>=96&&r.top<=H*.8&&!box.some(b=>b.contains(el))) s.words.push({k,top:r.top}); });
+  s.words.sort((a,b)=>Math.abs(a.top-H*.3)-Math.abs(b.top-H*.3)); s.words.length=Math.min(s.words.length,14);
+  const pin=Math.min(140, H/4); const cs=view.querySelectorAll('.card'); const cnt={};
+  for(const c of cs){ const k=uiCardKey(c); cnt[k]=(cnt[k]||0)+1; const r=c.getBoundingClientRect(); if(r.bottom>pin){ s.anchor={k:k+'#'+cnt[k], top:r.top}; break; } }
+  return s; }
+function uiRestore(s,y){ const seen={}; const by=d=>{ if(Math.abs(d)>1){ try{ window.scrollBy({top:d,behavior:'instant'}); }catch(e){ window.scrollBy(0,d); } } };
+  view.querySelectorAll('details').forEach(d=>{ const c=d.closest('.card'); const k=(c?uiCardKey(c):'')+'|'+d.className; seen[k]=(seen[k]||0)+1; const v=s.det[k+'#'+seen[k]]; if(v!=null&&d.open!==v) d.open=v; });
+  s.sx.forEach(o=>{ const el=view.getElementsByClassName(o.c)[o.i]; if(el){ if(o.x) el.scrollLeft=o.x; if(o.y) el.scrollTop=o.y; } });
+  /* the middle one of the five nearest words still on the page: one that really moved (a leader list in a new order) does not count */
+  if(s.words.length){ const m=uiWords(), d=[]; for(const o of s.words){ const el=m.get(o.k); if(!el) continue; const r=el.getBoundingClientRect(); if(r.height) d.push(r.top-o.top); if(d.length===5) break; } if(d.length){ d.sort((a,b)=>a-b); by(d[d.length>>1]); return; } }
+  let done=false; if(s.anchor){ const cnt={}; for(const c of view.querySelectorAll('.card')){ const k=uiCardKey(c); cnt[k]=(cnt[k]||0)+1; if(k+'#'+cnt[k]===s.anchor.k){ by(c.getBoundingClientRect().top-s.anchor.top); done=true; break; } } }
+  if(!done&&Math.abs(window.scrollY-y)>1){ try{ window.scrollTo({top:y,behavior:'instant'}); }catch(e){ window.scrollTo(0,y); } } }
+/* a game page only redraws when that game changed (other games' live scores just update the ticker) */
+function quietSkip(ids){ const m=(location.hash||'').match(/^#\/game\/([^\/#?]+)/); if(!m) return false; let id=m[1]; try{ id=decodeURIComponent(id); }catch(e){} return !(ids||[]).some(x=>String(x)===id); }
+/* keep:end */
+async function quiet(ids){ const h = location.hash || '#/'; renderTicker(); if (!/^#\/(|scores|schedule|tv|team|game|gamenight|rankings|standings)(\/|$)/.test(h.replace(/^#\/?$/, '#/scores')) || (ids && quietSkip(ids))) return;
+  /* 12-30: a live game's page is redrawn once, with its new play-by-play already in hand, and what is being read stays where it is */
+  const m = /^#\/game\/([^\/#?]+)/.exec(h), g = m && GI[dec(m[1])]; if (g && (g.live || g.played)) { await Promise.race([boxGet(g, !HOLD), new Promise(z => setTimeout(z, 2500))]); if ((location.hash || '#/') !== h) return; }
+  if (HOLD) return; const y = window.scrollY, KEEP = uiSnap(); view.style.minHeight = view.offsetHeight + 'px'; routeInner(true); if (window.jshDrawn) jshDrawn(); uiRestore(KEEP, y); view.style.minHeight = ''; }
 
 /* ---------- the score strip under the header: your teams, live games, then ranked teams today ---------- */
 function renderTicker(){ const el = $('#ticker'); if (!el) return; if (SETTINGS.ticker === 'off') { el.hidden = true; return; }
@@ -1241,7 +1276,7 @@ function routeInner(isQuiet){ const h = location.hash || '#/'; const p = h.repla
   try { if (r === '' || r === 'scores') renderScores(p[1], p[2]); else if (r === 'schedule') renderSchedule(); else if (r === 'rankings') renderRankings(p[1], p[2]); else if (r === 'standings') renderStandings(p[1]); else if (r === 'bracket') renderBracket(p[1], p[2]); else if (r === 'tv') renderTV(p[1], isQuiet); else if (r === 'draft') renderDraft(p[1]);
     else if (r === 'teams') renderTeams(); else if (r === 'team') renderTeam(p[1]); else if (r === 'game') renderGame(p[1]); else if (r === 'gamenight') { if (isQuiet && GN.id && $('#gn-root')) gnPaint(); else renderGameNight(p[1]); } else if (r === 'player') renderPlayer(p[1]); else if (r === 'settings') renderSettings(); else renderScores(); }
   catch (err) { console.error(err); view.innerHTML = '<div class="note">Something went wrong drawing this page (' + esc(err.message || err) + '). <a href="#/scores">Back to the scoreboard.</a></div>'; } }
-function route(){ routeInner(false); applyPageTheme(); renderTicker(); btMark(); btSheet(false); }
+function route(){ HOLD = 0; routeInner(false); applyPageTheme(); renderTicker(); btMark(); btSheet(false); if (window.jshDrawn) jshDrawn(); }
 let NAVS = -1;   /* page changes inside the hub this visit: Back steps back through them, else opens the parent page */
 window.addEventListener('hashchange', () => { NAVS++; route(); });
 /* 12-05 audit: the stamp is written in Eastern time; show it in the reader's zone like the other hubs ("8:11 AM ET" read as 6:11 MT) */
@@ -1251,6 +1286,11 @@ function asofLocal(){ const m = /^(.*?)(\d{1,2}):(\d{2}) ([AP]M) ET$/.exec(AS_OF
   return fmtIn({ weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }, t) + ' · ' + fmtIn({ hour: 'numeric', minute: '2-digit' }, t) + ' ' + tzName(); }
 function asofBar(){ const a = $('#asof'); if (a) a.innerHTML = '<span>Updated <b>' + esc(asofLocal()) + '</b> · times in ' + tzName() + '</span><span id="livestamp"></span>'; }
 /* 11-28 (smoothness): the mark goes on before the first paint - it used to arrive with the bar a moment later, so a phone drew the top tab row, then dropped it, and the whole page hopped up */
-document.body.classList.add('has-btab'); asofBar(); route(); setTimeout(btBuild, 0);
-if (LIVE.on) setTimeout(livePoll, 50);
+/* 12-30 (Jamo: "Fix the live game page shift too"): a page opened straight on a game in progress used to be drawn three times in a
+   second - as a game still to come, again when the scoreboard answered, again when the play-by-play did. It now waits for both
+   (they are asked for before this code even loads, see hubbar.html) and is drawn once; after HOLD_MS it is drawn with what is here. */
+const HOLD_MS = 1600;
+function holdGame(){ if (!LIVE.on || document.hidden || GN_DEMO) return null; const m = /^#\/(game|gamenight)(?:\/([^\/#?]+))?(?=$|[#?])/.exec(location.hash || ''); if (!m) return null; const g = m[2] ? GI[dec(m[2])] : m[1] === 'gamenight' ? gnPick(favId()) : null; if (!g || g.played || g.off) return null; const k = kickMs(g), n = Date.now(); return g.live || (k != null && n > k && n - k < 4 * 3600e3) ? {g, night: m[1] === 'gamenight'} : null; }
+async function holdOpen(x){ HOLD = 1; if(window.jshBoard) jshBoard(); const go = () => { if (HOLD) route(); }; const t = setTimeout(go, HOLD_MS); try { await Promise.all([livePoll(), boxGet(x.g)]); if (x.night && HOLD && BB_SUM[x.g.id]) { GN.id = x.g.id; GN.parts = {}; GN.sum = BB_SUM[x.g.id]; gnApply(x.g, GN.sum); } } catch (e) {} clearTimeout(t); go(); }
+document.body.classList.add('has-btab'); asofBar(); { const x = holdGame(); if (x) { renderTicker(); holdOpen(x); } else { route(); if (LIVE.on) setTimeout(livePoll, 50); } } setTimeout(btBuild, 0);
 })();
